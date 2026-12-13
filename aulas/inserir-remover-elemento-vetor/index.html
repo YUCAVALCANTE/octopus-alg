@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Inserir e remover em vetor (array): por que custa O(n) · Octopus.alg</title>
 <meta name="description" content="Pratique inserir e remover elementos no meio de um vetor, deslocando gaveta por gaveta, e entenda por que essas operações custam O(n) enquanto mexer no fim é barato.">
 <link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/inserir-remover-elemento-vetor/">
@@ -76,6 +76,7 @@
  }
 ]
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>

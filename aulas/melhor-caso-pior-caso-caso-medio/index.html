@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Melhor caso, pior caso e caso médio de algoritmos (aula grátis) · Octopus.alg</title>
 <meta name="description" content="Aprenda a diferença entre melhor caso, pior caso e caso médio de um algoritmo, com a busca linear em gavetas, e por que as garantias quase sempre falam do pior caso.">
 <link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/melhor-caso-pior-caso-caso-medio/">
@@ -76,6 +76,7 @@
  }
 ]
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>
