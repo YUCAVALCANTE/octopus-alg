@@ -1,0 +1,266 @@
+{
+ "id": "como-o-trabalho-cresce",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Como o trabalho cresce: n, n² e log n",
+  "en": "How work grows: n, n² and log n"
+ },
+ "seo": {
+  "slug": "crescimento-linear-quadratico-logaritmico",
+  "titulo": {
+   "pt": "Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)",
+   "en": "Linear, quadratic and logarithmic growth in algorithms (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja na prática como o número de operações cresce em algoritmos lineares (n), quadráticos (n²) e logarítmicos (log n), e por que para entradas grandes a forma do crescimento vale mais que a constante.",
+   "en": "See in practice how the number of operations grows in linear (n), quadratic (n²) and logarithmic (log n) algorithms, and why for large inputs the shape of growth matters more than the constant."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Três formas aparecem o tempo todo. **Linear (n)**: dobrou n, dobra o trabalho. **Quadrática (n²)**: dobrou n, o trabalho vezes 4. **Logarítmica (log n)**: dobrou n, só **uma** operação a mais.",
+    "en": "Three shapes show up all the time. **Linear (n)**: double n, double the work. **Quadratic (n²)**: double n, work times 4. **Logarithmic (log n)**: double n, just **one** more operation."
+   },
+   "titulo": {
+    "pt": "Três formas de crescer",
+    "en": "Three ways to grow"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "log₂ n é quantas vezes dá para dividir n por 2 até sobrar 1, como no desafio da comporta mestra: log₂ 16 = 4, log₂ 1.024 = 10, log₂ 1.000.000 ≈ 20. Cresce devagar demais!",
+    "en": "log₂ n is how many times you can halve n until 1 is left, like in the master floodgate challenge: log₂ 16 = 4, log₂ 1,024 = 10, log₂ 1,000,000 ≈ 20. It grows incredibly slowly!"
+   },
+   "titulo": {
+    "pt": "O que é log n",
+    "en": "What log n is"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Logaritmo (log₂ n)",
+     "en": "Logarithm (log₂ n)"
+    },
+    "def": {
+     "pt": "Quantas vezes dá para dividir n por 2 até chegar a 1.",
+     "en": "How many times you can halve n until you reach 1."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Para n pequeno, quase tudo é rápido e as constantes confundem: uma rotina que faz 50 operações por registro perde para n² quando n = 10. Mas a forma sempre vence no fim. É isso que você vai ver agora.",
+    "en": "For small n, almost everything is fast and constants confuse: a routine doing 50 operations per record loses to n² when n = 10. But the shape always wins in the end. That's what you'll see now."
+   },
+   "titulo": {
+    "pt": "No começo, engana",
+    "en": "At first, it fools you"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Arraste o tamanho do acervo e veja qual rotina faz menos operações. Olhe pelo menos n = 10, n = 1.000 e n = 100.000.",
+    "en": "Drag the archive size and see which routine does fewer operations. Look at least at n = 10, n = 1,000 and n = 100,000."
+   },
+   "bancada": {
+    "tipo": "crescimento",
+    "rotinas": [
+     {
+      "nome": {
+       "pt": "A · verificar um a um (50 por registro)",
+       "en": "A · check one by one (50 per record)"
+      },
+      "formula": "n",
+      "k": 50,
+      "cor": "turq"
+     },
+     {
+      "nome": {
+       "pt": "B · comparar todos os pares",
+       "en": "B · compare all pairs"
+      },
+      "formula": "n2",
+      "cor": "rosa"
+     },
+     {
+      "nome": {
+       "pt": "C · dividir ao meio (20 por divisão)",
+       "en": "C · halve repeatedly (20 per halving)"
+      },
+      "formula": "log",
+      "k": 20,
+      "cor": "ambar"
+     }
+    ],
+    "marcos": [
+     10,
+     1000,
+     100000
+    ],
+    "inicio": 10
+   },
+   "pistas": [
+    {
+     "pt": "Comece em n = 10: quem vence? Agora vá para 1.000.",
+     "en": "Start at n = 10: who wins? Now go to 1,000."
+    },
+    {
+     "pt": "Repare quando B (n²) passa A (50 · n).",
+     "en": "Notice when B (n²) overtakes A (50 · n)."
+    },
+    {
+     "pt": "Exemplo resolvido: n = 10 → A 500, B 100, C ≈ 66. n = 1.000 → A 50.000, B 1.000.000, C ≈ 200. B vira a pior.",
+     "en": "Worked example: n = 10 → A 500, B 100, C ≈ 66. n = 1,000 → A 50,000, B 1,000,000, C ≈ 200. B becomes the worst."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para n grande, quem manda é a forma: log n < n < n², não importa a constante na frente.",
+    "en": "For large n, the shape rules: log n < n < n², no matter the constant in front."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Para n = 10, B faz 100 operações e A faz 500. E para **n = 1.000**, quem faz menos?",
+     "en": "For n = 10, B does 100 operations and A does 500. And for **n = 1,000**, who does fewer?"
+    },
+    "opcoes": [
+     {
+      "pt": "B continua melhor que A",
+      "en": "B is still better than A"
+     },
+     {
+      "pt": "A passa a ser melhor que B",
+      "en": "A becomes better than B"
+     },
+     {
+      "pt": "Ficam iguais",
+      "en": "They end up equal"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "n² cresce muito mais rápido: em n = 1.000, B faz 1.000.000 e A, 50.000.",
+     "en": "n² grows much faster: at n = 1,000, B does 1,000,000 and A, 50,000."
+    }
+   },
+   "id": "como-o-trabalho-cresce.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto é **log₂ 1.024**?",
+    "en": "What is **log₂ 1,024**?"
+   },
+   "valor": 10,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 512,
+     "fb": {
+      "pt": "512 é a primeira metade. Conte quantas divisões até 1.",
+      "en": "512 is the first half. Count how many halvings to reach 1."
+     }
+    },
+    {
+     "valor": 11,
+     "fb": {
+      "pt": "Contou os números; conte as divisões (as setas).",
+      "en": "You counted the numbers; count the halvings (the arrows)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas vezes dá para dividir 1.024 por 2 até chegar a 1?",
+     "en": "How many times can you halve 1,024 until you reach 1?"
+    },
+    {
+     "pt": "1.024 → 512 → 256 → …",
+     "en": "1,024 → 512 → 256 → …"
+    },
+    {
+     "pt": "Exemplo resolvido: 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1: **10** divisões (2¹⁰ = 1.024).",
+     "en": "Worked example: 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1: **10** halvings (2¹⁰ = 1,024)."
+    }
+   ],
+   "explicacao": {
+    "pt": "log₂ desfaz a potência de 2: se 2¹⁰ = 1.024, então log₂ 1.024 = 10.",
+    "en": "log₂ undoes the power of 2: if 2¹⁰ = 1,024, then log₂ 1,024 = 10."
+   },
+   "id": "como-o-trabalho-cresce.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Mora precisa escolher a rotina para um arquivo que vai chegar a **10 milhões** de registros. Qual ela deve evitar?",
+    "en": "Mora must choose the routine for an archive that will reach **10 million** records. Which should she avoid?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A, linear com 50 operações por registro",
+      "en": "A, linear with 50 operations per record"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "500 milhões de operações: pesado, mas cresce junto com o arquivo.",
+      "en": "500 million operations: heavy, but it grows along with the archive."
+     }
+    },
+    {
+     "texto": {
+      "pt": "B, quadrática",
+      "en": "B, quadratic"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "10 milhões ao quadrado são 100 trilhões de operações: impraticável.",
+      "en": "10 million squared is 100 trillion operations: impractical."
+     }
+    },
+    {
+     "texto": {
+      "pt": "C, logarítmica",
+      "en": "C, logarithmic"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cerca de 23 divisões × 20 ≈ 465 operações: a melhor de longe.",
+      "en": "About 23 halvings × 20 ≈ 465 operations: by far the best."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Pense na forma, não no número da frente.",
+     "en": "Think about the shape, not the number in front."
+    },
+    {
+     "pt": "Quanto é 10.000.000 × 10.000.000?",
+     "en": "What is 10,000,000 × 10,000,000?"
+    },
+    {
+     "pt": "Exemplo resolvido: A ≈ 5 × 10⁸; B = 10¹⁴; C ≈ 465. B é a que não termina a tempo.",
+     "en": "Worked example: A ≈ 5 × 10⁸; B = 10¹⁴; C ≈ 465. B is the one that won't finish in time."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para entradas grandes, fuja do quadrático quando houver alternativa.",
+    "en": "For large inputs, avoid quadratic when there is an alternative."
+   },
+   "quem": "mora",
+   "id": "como-o-trabalho-cresce.3"
+  }
+ ],
+ "diario": {
+  "pt": "Dobrou n: linear dobra, quadrático ×4, logarítmico +1. Para n grande, log n < n < n², seja qual for a constante.",
+  "en": "Double n: linear doubles, quadratic ×4, logarithmic +1. For large n, log n < n < n², whatever the constant."
+ }
+}

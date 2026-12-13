@@ -1,0 +1,249 @@
+{
+ "id": "um-milhao-em-20-passos",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Um milhão de registros em 20 passos",
+  "en": "A million records in 20 steps"
+ },
+ "seo": {
+  "slug": "complexidade-da-busca-binaria",
+  "titulo": {
+   "pt": "Complexidade da busca binária: O(log n) na prática (aula grátis)",
+   "en": "Binary search complexity: O(log n) in practice (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda na prática por que a busca binária acha um item entre um milhão em cerca de 20 passos, compare com a busca linear e aprenda a escolher entre as duas.",
+   "en": "Understand in practice why binary search finds an item among a million in about 20 steps, compare it with linear search and learn to choose between them."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Busca linear num milhão de registros: até 1.000.000 de aberturas. Busca binária: cerca de **20**. Não é um pouco melhor; é outra ordem de grandeza.",
+    "en": "Linear search over a million records: up to 1,000,000 openings. Binary search: about **20**. It's not a bit better; it's another order of magnitude."
+   },
+   "titulo": {
+    "pt": "Outra ordem de grandeza",
+    "en": "Another order of magnitude"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "É por isso que dicionários, listas telefônicas e índices de bancos de dados guardam tudo **em ordem**: pagam o custo de ordenar uma vez e ganham buscas rapidíssimas para sempre.",
+    "en": "That's why dictionaries, phone books and database indexes keep everything **in order**: they pay the cost of sorting once and gain lightning-fast searches forever."
+   },
+   "titulo": {
+    "pt": "Por que tudo é ordenado",
+    "en": "Why everything is sorted"
+   },
+   "quem": "octo"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Um acervo ordenado tem **1.000.000** de registros. No máximo quantas aberturas a busca binária precisa?",
+    "en": "A sorted archive has **1,000,000** records. At most how many openings does binary search need?"
+   },
+   "valor": 20,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 500000,
+     "fb": {
+      "pt": "Isso é a média da busca linear. A binária corta pela metade a cada passo.",
+      "en": "That's linear search's average. Binary search halves at every step."
+     }
+    },
+    {
+     "valor": 1000,
+     "fb": {
+      "pt": "1.000 seria a raiz quadrada; a binária é ainda melhor: log₂.",
+      "en": "1,000 would be the square root; binary search is even better: log₂."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas vezes dá para dividir 1.000.000 por 2 até chegar a 1?",
+     "en": "How many times can you halve 1,000,000 until you reach 1?"
+    },
+    {
+     "pt": "2¹⁰ = 1.024, perto de mil. E 2²⁰?",
+     "en": "2¹⁰ = 1,024, close to a thousand. And 2²⁰?"
+    },
+    {
+     "pt": "Exemplo resolvido: 2²⁰ = 1.048.576 ≥ 1.000.000, então no máximo **20** aberturas.",
+     "en": "Worked example: 2²⁰ = 1,048,576 ≥ 1,000,000, so at most **20** openings."
+    }
+   ],
+   "explicacao": {
+    "pt": "log₂ de um milhão ≈ 20. Um bilhão? ≈ 30. Essa é a mágica do O(log n).",
+    "en": "log₂ of a million ≈ 20. A billion? ≈ 30. That's the magic of O(log n)."
+   },
+   "id": "um-milhao-em-20-passos.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Linear ou binária? Escolha a busca para cada situação.",
+    "en": "Linear or binary? Choose the search for each situation."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "lin",
+      "texto": {
+       "pt": "Busca linear",
+       "en": "Linear search"
+      }
+     },
+     {
+      "id": "bin",
+      "texto": {
+       "pt": "Busca binária",
+       "en": "Binary search"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Lista de chegada de pedidos, fora de ordem, consultada **uma vez**",
+       "en": "Arrival list of requests, unsorted, queried **once**"
+      },
+      "certa": "lin",
+      "fb": {
+       "pt": "Sem ordem e com uma consulta só, ordenar não compensa.",
+       "en": "Without order and with one query only, sorting doesn't pay."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dicionário em ordem alfabética",
+       "en": "Dictionary in alphabetical order"
+      },
+      "certa": "bin",
+      "fb": {
+       "pt": "Já está ordenado: a binária é muito mais rápida.",
+       "en": "It's already sorted: binary is much faster."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Índice de códigos ordenado, consultado **10 mil vezes por dia**",
+       "en": "Sorted code index, queried **10 thousand times a day**"
+      },
+      "certa": "bin",
+      "fb": {
+       "pt": "Ordem + muitas consultas: binária.",
+       "en": "Order + many queries: binary."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Lista encadeada ordenada",
+       "en": "Sorted linked list"
+      },
+      "certa": "lin",
+      "fb": {
+       "pt": "Sem acesso direto ao meio, a binária perde a vantagem: chegar ao meio já custa O(n).",
+       "en": "Without direct access to the middle, binary loses its edge: reaching the middle already costs O(n)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: está ordenado? Dá para pular direto para o meio?",
+     "en": "Ask: is it sorted? Can you jump straight to the middle?"
+    },
+    {
+     "pt": "Lista encadeada não tem acesso direto.",
+     "en": "A linked list has no direct access."
+    },
+    {
+     "pt": "Exemplo resolvido: pedidos fora de ordem → linear; dicionário → binária; índice com muitas consultas → binária; lista encadeada → linear.",
+     "en": "Worked example: unsorted requests → linear; dictionary → binary; index with many queries → binary; linked list → linear."
+    }
+   ],
+   "explicacao": {
+    "pt": "Busca binária precisa de duas coisas: ordem e acesso direto (vetor).",
+    "en": "Binary search needs two things: order and direct access (an array)."
+   },
+   "id": "um-milhao-em-20-passos.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O acervo dobrou de 1 milhão para **2 milhões** de registros ordenados. O que acontece com o pior caso da busca binária?",
+    "en": "The archive doubled from 1 million to **2 million** sorted records. What happens to binary search's worst case?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Dobra: de 20 para 40",
+      "en": "It doubles: from 20 to 40"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria linear. Na binária, dobrar n acrescenta um passo.",
+      "en": "That would be linear. In binary search, doubling n adds one step."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma abertura a mais: de 20 para 21",
+      "en": "One more opening: from 20 to 21"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A primeira abertura corta 2 milhões em 1 milhão, e daí em diante é igual.",
+      "en": "The first opening cuts 2 million down to 1 million, and from there it's the same."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não muda",
+      "en": "It doesn't change"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Muda, mas só um pouquinho.",
+      "en": "It changes, but just a tiny bit."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembre do mundo 02: logarítmico, dobrou n…",
+     "en": "Remember world 02: logarithmic, double n…"
+    },
+    {
+     "pt": "Depois da primeira abertura, quantos sobram?",
+     "en": "After the first opening, how many are left?"
+    },
+    {
+     "pt": "Exemplo resolvido: 2.000.000 → 1.000.000 (1 passo) → mais 20 = **21**.",
+     "en": "Worked example: 2,000,000 → 1,000,000 (1 step) → 20 more = **21**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O(log n) quase não sente o crescimento: dobrar custa um passo.",
+    "en": "O(log n) barely feels growth: doubling costs one step."
+   },
+   "quem": "octo",
+   "id": "um-milhao-em-20-passos.3"
+  }
+ ],
+ "diario": {
+  "pt": "Binária num milhão ≈ 20 passos; dobrar n soma 1 passo. Precisa de ordem e de acesso direto (vetor). Muitas buscas? Ordene uma vez.",
+  "en": "Binary over a million ≈ 20 steps; doubling n adds 1 step. Needs order and direct access (an array). Many searches? Sort once."
+ }
+}

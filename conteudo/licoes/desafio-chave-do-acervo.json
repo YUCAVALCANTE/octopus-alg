@@ -1,0 +1,184 @@
+{
+ "id": "desafio-chave-do-acervo",
+ "mundo": "04",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a chave do acervo",
+  "en": "Challenge: the archive key"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O acervo central tem 31 gavetas em ordem. Ache o **84** com no máximo **5** aberturas.",
+    "en": "The central archive has 31 drawers in order. Find **84** with at most **5** openings."
+   },
+   "bancada": {
+    "tipo": "busca",
+    "modo": "binaria",
+    "valores": [
+     2,
+     5,
+     9,
+     11,
+     14,
+     18,
+     21,
+     25,
+     28,
+     31,
+     35,
+     38,
+     42,
+     45,
+     49,
+     52,
+     56,
+     59,
+     63,
+     66,
+     70,
+     73,
+     77,
+     80,
+     84,
+     87,
+     91,
+     94,
+     97,
+     99,
+     103
+    ],
+    "alvo": 84,
+    "limite": 5
+   },
+   "pistas": [
+    {
+     "pt": "O meio de 0 a 30 é 15.",
+     "en": "The middle of 0 to 30 is 15."
+    },
+    {
+     "pt": "52 < 84: vá para a direita. Meio de 16 a 30?",
+     "en": "52 < 84: go right. Middle of 16 to 30?"
+    },
+    {
+     "pt": "Exemplo resolvido: gaveta 15 (52) → 23 (80) → 27 (94) → 25 (87) → 24 (**84**).",
+     "en": "Worked example: drawer 15 (52) → 23 (80) → 27 (94) → 25 (87) → 24 (**84**)."
+    }
+   ],
+   "explicacao": {
+    "pt": "31 gavetas, 5 aberturas: log₂ 32 = 5.",
+    "en": "31 drawers, 5 openings: log₂ 32 = 5."
+   },
+   "id": "desafio-chave-do-acervo.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia achou um atalho: “vou fazer busca binária direto na pilha de fichas que acabou de chegar”. O que Mora diz?",
+    "en": "Lia found a shortcut: “I'll binary search straight in the pile of cards that just arrived”. What does Mora say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Ótimo, é mais rápido.”",
+      "en": "“Great, it's faster.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A pilha recém-chegada não está em ordem.",
+      "en": "The freshly arrived pile isn't in order."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“A pilha está em ordem? Se não, a resposta pode sair errada sem aviso.”",
+      "en": "“Is the pile in order? If not, the answer may come out wrong without warning.”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Pré-condição primeiro.",
+      "en": "Precondition first."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Só se forem 31 fichas.”",
+      "en": "“Only if there are 31 cards.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O número não importa; a ordem sim.",
+      "en": "The count doesn't matter; the order does."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a busca binária exige?",
+     "en": "What does binary search require?"
+    },
+    {
+     "pt": "Fichas recém-chegadas costumam estar em ordem?",
+     "en": "Are freshly arrived cards usually in order?"
+    },
+    {
+     "pt": "Exemplo resolvido: sem ordem, use linear (ou ordene antes, se forem muitas buscas).",
+     "en": "Worked example: without order, use linear (or sort first, if there will be many searches)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Algoritmo certo + pré-condição falsa = resposta errada.",
+    "en": "Right algorithm + false precondition = wrong answer."
+   },
+   "quem": "mora",
+   "id": "desafio-chave-do-acervo.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Um índice ordenado tem **4.000** registros. No máximo quantas aberturas a busca binária precisa?",
+    "en": "A sorted index has **4,000** records. At most how many openings does binary search need?"
+   },
+   "valor": 12,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 11,
+     "fb": {
+      "pt": "2¹¹ = 2.048 não cobre 4.000. Precisa de mais um.",
+      "en": "2¹¹ = 2,048 doesn't cover 4,000. You need one more."
+     }
+    },
+    {
+     "valor": 2000,
+     "fb": {
+      "pt": "Isso é a metade, não o número de passos.",
+      "en": "That's half, not the number of steps."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ache a menor potência de 2 maior ou igual a 4.000.",
+     "en": "Find the smallest power of 2 greater than or equal to 4,000."
+    },
+    {
+     "pt": "2¹¹ = 2.048; 2¹² = 4.096.",
+     "en": "2¹¹ = 2,048; 2¹² = 4,096."
+    },
+    {
+     "pt": "Exemplo resolvido: 2¹² = 4.096 ≥ 4.000 → no máximo **12** aberturas.",
+     "en": "Worked example: 2¹² = 4,096 ≥ 4,000 → at most **12** openings."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pior caso da binária: o menor k com 2ᵏ maior que n (arredondando log₂ n para cima).",
+    "en": "Binary search's worst case: the smallest k with 2ᵏ greater than n (log₂ n rounded up)."
+   },
+   "id": "desafio-chave-do-acervo.3"
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ementa do Octopus.alg · curso de algoritmos e estruturas de dados grátis</title>
+<meta name="description" content="Aprenda algoritmos e estruturas de dados do zero, de graça e jogando: Big O, vetores, busca binária, pilhas, hash, ordenação, recursão, árvores e grafos. 12 mundos, sem precisar programar.">
+<meta name="theme-color" content="#3A1F4A">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/ementa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/octopus-alg/ementa/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/octopus-alg/ementa/?lang=en">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Octopus.alg · Many paths. Better solutions.">
+<meta property="og:description" content="Curso de algoritmos e estruturas de dados grátis, do zero e jogando: 12 mundos, de Big O a grafos. Open source e bilíngue.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/ementa/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O polvo Octo no centro de um labirinto de linhas que se ramificam, com o nome Octopus.alg.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/octopus.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+ "description": "Aprenda algoritmos e estruturas de dados do zero jogando: 12 mundos, de passos e Big O a vetores, busca binária, pilhas, hash, ordenação, recursão, árvores, grafos e programação dinâmica, sem precisar programar.",
+ "url": "https://yucavalcante.com/octopus-alg/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "Algoritmos",
+  "Estruturas de dados",
+  "Notação Big O",
+  "Busca binária",
+  "Pilhas e filas",
+  "Tabelas hash",
+  "Algoritmos de ordenação",
+  "Recursão",
+  "Árvores",
+  "Grafos",
+  "Programação dinâmica"
+ ],
+ "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT36H"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 01: Steps",
+   "description": "Algoritmo como sequência finita e precisa; decomposição; sequência, condição e repetição; rastreio de estados; invariantes; pseudocódigo."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 02: Cost",
+   "description": "Contar operações em vez de segundos; crescimento linear, quadrático e logarítmico; melhor, pior e caso médio; notação Big O; custo de memória."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 03: Arrays",
+   "description": "Vetores e índices a partir de zero; acesso direto; inserir e remover com deslocamentos; vetor dinâmico e capacidade; listas encadeadas e ponteiros."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 04: Search",
+   "description": "Busca linear; pré-condição de ordem; busca binária; log₂ n na prática; primeira ocorrência e limites; quando ordenar antes compensa."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 05: Stacks",
+   "description": "Pilhas (LIFO) e filas (FIFO); deque; fila circular; desfazer, parênteses e pedidos; escolher pelo padrão de entrada e saída."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 06: Lookup",
+   "description": "Função hash e baldes; colisões por encadeamento e por sondagem; conjuntos e mapas; fator de carga e redimensionamento; quando o hash não serve."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 07: Sort",
+   "description": "Seleção e inserção; estabilidade; merge sort; quicksort, pivô e partição; limite n log n por comparações; ordenação por contagem."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 08: Recursion",
+   "description": "Caso base e passo recursivo; pilha de chamadas; dividir e conquistar; recursão versus iteração; memoização como prévia."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 09: Trees",
+   "description": "Raiz, folhas e altura; percursos em pré-ordem, em ordem, pós-ordem e por nível; árvore binária de busca; balanceamento; heaps e fila de prioridade."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Graphs",
+   "description": "Vértices e arestas; matriz e lista de adjacência; BFS e menor número de arestas; DFS, ciclos e ordem topológica; Dijkstra com pesos não negativos."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Strategies",
+   "description": "Algoritmos gulosos e quando falham; programação dinâmica e subproblemas sobrepostos; backtracking e poda; escolher sob restrições."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Proof",
+   "description": "Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#principal" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <symbol id="octo" viewBox="0 0 240 240"><g class="octo">
+  <ellipse class="sombra-chao" cx="120" cy="230" rx="70" ry="6" fill="#3A1F4A" opacity=".12"/>
+  <g class="bracos-atras"><g class="braco b3"><path d="M106 147C103 174 98 196 105 220" stroke="#D9668F" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M106 147C103 174 98 196 105 220" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b4"><path d="M117 149C119 177 116 200 122 224" stroke="#D9668F" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M117 149C119 177 116 200 122 224" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b5"><path d="M128 149C132 176 139 198 134 222" stroke="#D9668F" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M128 149C132 176 139 198 134 222" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g></g>
+  <g class="corpo-octo">
+    <path d="M58 106C58 58 88 26 120 26S182 58 182 106C182 134 160 150 120 150S58 134 58 106Z" fill="#F08FB0"/>
+    <path d="M150 38C170 52 182 76 182 106C182 128 168 143 142 148C162 132 170 108 166 84C163 64 158 50 150 38Z" fill="#D9668F" opacity=".55"/>
+    <path d="M84 52C92 42 104 36 116 35" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
+    <circle cx="146" cy="58" r="5" fill="#FFD6E4"/><circle cx="160" cy="74" r="3.4" fill="#FFD6E4"/><circle cx="82" cy="78" r="3.6" fill="#FFD6E4"/>
+    <g class="olhos">
+      <ellipse cx="100" cy="104" rx="15" ry="16" fill="#fff"/><ellipse cx="140" cy="104" rx="15" ry="16" fill="#fff"/>
+      <g class="pupilas"><circle cx="102" cy="107" r="8" fill="#3A1F4A"/><circle cx="142" cy="107" r="8" fill="#3A1F4A"/>
+      <circle cx="105" cy="103" r="2.8" fill="#fff"/><circle cx="145" cy="103" r="2.8" fill="#fff"/></g>
+      <g class="palpebras" fill="#F08FB0"><rect x="84" y="86" width="32" height="0" class="palp"/><rect x="124" y="86" width="32" height="0" class="palp"/></g>
+    </g>
+    <ellipse cx="86" cy="124" rx="7" ry="4" fill="#D9668F" opacity=".5"/><ellipse cx="154" cy="124" rx="7" ry="4" fill="#D9668F" opacity=".5"/>
+    <path d="M113 126Q120 133 127 126" stroke="#3A1F4A" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <g class="bracos-frente"><g class="braco b1"><path d="M80 136C62 156 40 166 30 192C24 208 38 218 47 207" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M80 136C62 156 40 166 30 192C24 208 38 218 47 207" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b2"><path d="M92 143C84 168 70 188 72 212C74 227 89 226 88 213" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M92 143C84 168 70 188 72 212C74 227 89 226 88 213" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b6"><path d="M141 147C147 171 155 193 151 215C149 228 164 228 165 214" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M141 147C147 171 155 193 151 215C149 228 164 228 165 214" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b7"><path d="M153 143C163 165 179 183 187 205C191 219 205 214 201 201" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M153 143C163 165 179 183 187 205C191 219 205 214 201 201" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b8"><path d="M163 136C184 154 205 164 212 189C216 203 204 210 197 200" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M163 136C184 154 205 164 212 189C216 203 204 210 197 200" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g></g>
+</g></symbol>
+    <symbol id="retrato-octo" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#FBEEF3" stroke="#D9668F" stroke-width="2.5"/><clipPath id="corte-retrato-octo"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-octo)"><svg x="5" y="5" width="110" height="110" viewBox="30 22 180 180"><use href="#octo" x="0" y="0" width="240" height="240"/></svg></g></symbol>
+    <symbol id="retrato-lia" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#E2F5F3" stroke="#2E9C94" stroke-width="2.5"/><svg x="8" y="6" width="104" height="104" viewBox="0 0 120 120"><g class="lia">
+  <path d="M60 10L80 34H40Z" fill="#2E9C94"/>
+  <path d="M40 34C40 22 50 12 60 10C70 12 80 22 80 34V66C80 76 72 82 60 82S40 76 40 66Z" fill="#3FB8AF"/>
+  <path d="M28 40L40 34V56Z" fill="#2E9C94"/><path d="M92 40L80 34V56Z" fill="#2E9C94"/>
+  <circle cx="50" cy="40" r="2.2" fill="#BFEDE8"/><circle cx="68" cy="30" r="2.6" fill="#BFEDE8"/><circle cx="70" cy="48" r="1.8" fill="#BFEDE8"/>
+  <ellipse cx="51" cy="62" rx="8" ry="9" fill="#fff"/><ellipse cx="69" cy="62" rx="8" ry="9" fill="#fff"/>
+  <circle cx="52" cy="64" r="4.4" fill="#3A1F4A"/><circle cx="70" cy="64" r="4.4" fill="#3A1F4A"/>
+  <circle cx="53.6" cy="62" r="1.5" fill="#fff"/><circle cx="71.6" cy="62" r="1.5" fill="#fff"/>
+  <path d="M56 74Q60 77 64 74" stroke="#3A1F4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <g stroke="#3FB8AF" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M45 80C42 92 38 100 40 108"/><path d="M53 82C52 94 50 102 52 110"/><path d="M60 82V112"/><path d="M67 82C68 94 70 102 68 110"/><path d="M75 80C78 92 82 100 80 108"/>
+  </g>
+</g></svg></symbol>
+    <symbol id="retrato-mora" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#FDF0DA" stroke="#C98A2E" stroke-width="2.5"/><svg x="8" y="8" width="104" height="104" viewBox="0 0 120 120"><g class="mora">
+  <path d="M14 112C14 96 24 88 40 88H84C98 88 106 96 106 112Z" fill="#5B3A6B"/>
+  <path d="M40 104C34 84 40 64 54 52C64 43 70 34 70 24" stroke="#D99A3D" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M40 104C34 84 40 64 54 52C64 43 70 34 70 24" stroke="#F4B860" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <g fill="#B97A24" opacity=".7"><circle cx="44" cy="90" r="3"/><circle cx="40" cy="76" r="2.4"/><circle cx="50" cy="62" r="3"/><circle cx="60" cy="50" r="2.4"/></g>
+  <path d="M58 14C68 8 86 10 92 22C96 30 90 36 80 36C72 36 62 34 58 28Z" fill="#F4B860"/>
+  <path d="M80 36C84 36 92 34 94 28L86 30Z" fill="#7A2E3A"/>
+  <path d="M62 12C70 4 82 4 88 12" stroke="#D99A3D" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="76" cy="20" r="6" fill="#fff"/><circle cx="77" cy="21" r="3.2" fill="#3A1F4A"/><circle cx="78.2" cy="19.6" r="1.1" fill="#fff"/>
+  <path d="M68 16l14-4" stroke="#3A1F4A" stroke-width="2.4" stroke-linecap="round"/>
+</g></svg></symbol>
+</defs></svg>
+
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span><span class="vt"> Code Fauna</span><span class="so-leitor" data-pt=" (voltar ao ecossistema)" data-en=" (back to the ecosystem)"> (voltar ao ecossistema)</span></a>
+    <a class="marca-topo" href="#inicio"><img src="../img/icone.svg" alt="" width="34" height="34"><span>Octopus<em>.alg</em></span></a>
+    <nav class="menu" aria-label="Seções" data-pt-aria-label="Seções" data-en-aria-label="Sections">
+      <a href="../" data-pt="Jogar" data-en="Play">Jogar</a>
+      <a href="#bancada" data-pt="Experimente" data-en="Try it">Experimente</a>
+      <a href="#ementa" data-pt="Ementa" data-en="Syllabus">Ementa</a>
+      <a href="#ciclo" data-pt="Como funciona" data-en="How it works">Como funciona</a>
+      <a href="#personagens" data-pt="Personagens" data-en="Characters">Personagens</a>
+      <a href="#projeto" data-pt="Projeto final" data-en="Final project">Projeto final</a>
+    </nav>
+    <div class="acoes-topo">
+      <button type="button" class="b-topo" id="b-movimento" aria-pressed="false"><span class="ico-mov" aria-hidden="true"></span><span class="so-leitor" id="movimento-rotulo">Pausar animações</span></button>
+      <button type="button" class="b-topo b-idioma" id="b-idioma" lang="en" aria-label="EN, switch to English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="heroi" id="inicio" aria-labelledby="titulo">
+    <svg class="labirinto" viewBox="0 0 1120 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="raiz" d="M560 380L560 250"/><path class="raiz" d="M560 380L666 288"/><path class="raiz" d="M560 380L710 380"/><path class="raiz" d="M560 380L666 472"/><path class="raiz" d="M560 380L560 510"/><path class="raiz" d="M560 380L454 472"/><path class="raiz" d="M560 380L410 380"/><path class="raiz" d="M560 380L454 288"/><path class="ar n0" d="M550 250Q509 192 497 153"/><path class="ar n0" d="M550 250Q559 197 572 147"/><path class="ar n1" d="M572 147Q550 88 557 48"/><path class="ar n1" d="M572 147Q601 103 601 67"/><path class="ar n2" d="M601 67Q608 38 623 -16"/><path class="ar n2" d="M557 48Q550 13 543 -32"/><path class="ar n1" d="M497 153Q454 141 442 97"/><path class="ar n1" d="M497 153Q485 111 466 52"/><path class="ar n2" d="M466 52Q429 23 417 -25"/><path class="ar n2" d="M466 52Q481 24 463 -29"/><path class="ar n2" d="M442 97Q421 83 389 46"/><path class="ar n0" d="M675 296Q719 251 734 220"/><path class="ar n0" d="M675 296Q710 279 760 247"/><path class="ar n1" d="M760 247Q805 234 820 196"/><path class="ar n1" d="M760 247Q787 246 842 224"/><path class="ar n2" d="M842 224Q867 200 912 183"/><path class="ar n2" d="M842 224Q880 205 932 216"/><path class="ar n2" d="M820 196Q840 186 885 145"/><path class="ar n1" d="M734 220Q738 191 764 132"/><path class="ar n1" d="M734 220Q759 189 797 171"/><path class="ar n2" d="M797 171Q836 130 848 122"/><path class="ar n2" d="M797 171Q849 143 896 137"/><path class="ar n2" d="M764 132Q763 92 762 54"/><path class="ar n2" d="M764 132Q780 83 800 61"/><path class="ar n0" d="M710 378Q761 362 820 355"/><path class="ar n0" d="M710 378Q752 392 821 390"/><path class="ar n1" d="M821 390Q856 384 901 383"/><path class="ar n1" d="M821 390Q873 417 925 429"/><path class="ar n2" d="M925 429Q964 431 1002 455"/><path class="ar n2" d="M901 383Q963 388 994 359"/><path class="ar n2" d="M901 383Q963 380 990 386"/><path class="ar n1" d="M820 355Q871 352 912 316"/><path class="ar n1" d="M820 355Q868 350 937 355"/><path class="ar n2" d="M937 355Q992 348 1018 339"/><path class="ar n2" d="M937 355Q986 370 1028 373"/><path class="ar n2" d="M912 316Q948 282 1002 278"/><path class="ar n0" d="M660 477Q711 493 738 525"/><path class="ar n0" d="M660 477Q677 535 711 566"/><path class="ar n1" d="M711 566Q761 614 790 645"/><path class="ar n1" d="M711 566Q733 606 731 655"/><path class="ar n2" d="M731 655Q750 712 750 733"/><path class="ar n2" d="M790 645Q829 658 855 701"/><path class="ar n1" d="M738 525Q807 533 845 570"/><path class="ar n1" d="M738 525Q764 545 802 600"/><path class="ar n2" d="M802 600Q837 640 848 658"/><path class="ar n2" d="M845 570Q876 578 918 598"/><path class="ar n0" d="M559 510Q555 547 574 601"/><path class="ar n0" d="M559 510Q531 554 532 618"/><path class="ar n1" d="M532 618Q521 650 539 715"/><path class="ar n1" d="M532 618Q506 656 476 705"/><path class="ar n2" d="M476 705Q470 757 433 773"/><path class="ar n2" d="M539 715Q530 745 548 779"/><path class="ar n1" d="M574 601Q588 656 618 687"/><path class="ar n1" d="M574 601Q563 651 560 697"/><path class="ar n2" d="M560 697Q554 730 571 780"/><path class="ar n2" d="M560 697Q529 740 513 773"/><path class="ar n2" d="M618 687Q631 715 670 743"/><path class="ar n2" d="M618 687Q639 716 633 745"/><path class="ar n0" d="M459 476Q443 514 402 586"/><path class="ar n0" d="M459 476Q411 520 343 540"/><path class="ar n1" d="M343 540Q297 576 261 612"/><path class="ar n1" d="M343 540Q314 535 250 558"/><path class="ar n2" d="M250 558Q208 568 184 588"/><path class="ar n2" d="M250 558Q196 564 151 561"/><path class="ar n2" d="M261 612Q231 622 190 665"/><path class="ar n1" d="M402 586Q395 617 390 672"/><path class="ar n1" d="M402 586Q379 607 359 644"/><path class="ar n2" d="M359 644Q347 684 335 713"/><path class="ar n2" d="M359 644Q315 686 296 693"/><path class="ar n2" d="M390 672Q382 704 377 745"/><path class="ar n0" d="M410 379Q375 377 318 405"/><path class="ar n0" d="M410 379Q367 355 315 350"/><path class="ar n1" d="M315 350Q256 358 231 350"/><path class="ar n1" d="M315 350Q270 333 208 299"/><path class="ar n2" d="M208 299Q152 306 109 287"/><path class="ar n2" d="M208 299Q201 263 161 257"/><path class="ar n2" d="M231 350Q200 361 135 343"/><path class="ar n1" d="M318 405Q290 442 248 447"/><path class="ar n1" d="M318 405Q271 400 213 413"/><path class="ar n2" d="M213 413Q157 406 116 424"/><path class="ar n2" d="M248 447Q216 469 182 484"/><path class="ar n0" d="M452 290Q389 271 348 229"/><path class="ar n0" d="M452 290Q422 249 392 192"/><path class="ar n1" d="M392 192Q361 164 341 135"/><path class="ar n1" d="M392 192Q396 158 374 90"/><path class="ar n2" d="M374 90Q378 62 361 25"/><path class="ar n2" d="M341 135Q325 120 296 74"/><path class="ar n1" d="M348 229Q279 208 240 200"/><path class="ar n1" d="M348 229Q309 175 278 156"/><path class="ar n2" d="M278 156Q246 148 222 115"/><path class="ar n2" d="M278 156Q258 122 238 85"/><path class="ar n2" d="M240 200Q201 185 147 183"/><path class="acesa a0" d="M278 156Q258 122 238 85"/><path class="acesa a1" d="M343 540Q314 535 250 558"/><path class="acesa a2" d="M208 299Q152 306 109 287"/><path class="acesa a3" d="M760 247Q805 234 820 196"/><path class="acesa a4" d="M318 405Q271 400 213 413"/><path class="acesa a5" d="M764 132Q763 92 762 54"/><path class="acesa a6" d="M760 247Q787 246 842 224"/><path class="acesa a7" d="M497 153Q454 141 442 97"/><path class="acesa a8" d="M618 687Q631 715 670 743"/><path class="acesa a9" d="M912 316Q948 282 1002 278"/><circle class="no n0" cx="550" cy="250" r="5"/><circle class="no n1" cx="497" cy="153" r="4"/><circle class="no n1" cx="572" cy="147" r="4"/><circle class="no n2" cx="557" cy="48" r="3"/><circle class="no n2" cx="601" cy="67" r="3"/><circle class="no n3" cx="623" cy="-16" r="2"/><circle class="no n3" cx="543" cy="-32" r="2"/><circle class="no n2" cx="442" cy="97" r="3"/><circle class="no n2" cx="466" cy="52" r="3"/><circle class="no n3" cx="417" cy="-25" r="2"/><circle class="no n3" cx="463" cy="-29" r="2"/><circle class="no n3" cx="389" cy="46" r="2"/><circle class="no n0" cx="675" cy="296" r="5"/><circle class="no n1" cx="734" cy="220" r="4"/><circle class="no n1" cx="760" cy="247" r="4"/><circle class="no n2" cx="820" cy="196" r="3"/><circle class="no n2" cx="842" cy="224" r="3"/><circle class="no n3" cx="912" cy="183" r="2"/><circle class="no n3" cx="932" cy="216" r="2"/><circle class="no n3" cx="885" cy="145" r="2"/><circle class="no n2" cx="764" cy="132" r="3"/><circle class="no n2" cx="797" cy="171" r="3"/><circle class="no n3" cx="848" cy="122" r="2"/><circle class="no n3" cx="896" cy="137" r="2"/><circle class="no n3" cx="762" cy="54" r="2"/><circle class="no n3" cx="800" cy="61" r="2"/><circle class="no n0" cx="710" cy="378" r="5"/><circle class="no n1" cx="820" cy="355" r="4"/><circle class="no n1" cx="821" cy="390" r="4"/><circle class="no n2" cx="901" cy="383" r="3"/><circle class="no n2" cx="925" cy="429" r="3"/><circle class="no n3" cx="1002" cy="455" r="2"/><circle class="no n3" cx="994" cy="359" r="2"/><circle class="no n3" cx="990" cy="386" r="2"/><circle class="no n2" cx="912" cy="316" r="3"/><circle class="no n2" cx="937" cy="355" r="3"/><circle class="no n3" cx="1018" cy="339" r="2"/><circle class="no n3" cx="1028" cy="373" r="2"/><circle class="no n3" cx="1002" cy="278" r="2"/><circle class="no n0" cx="660" cy="477" r="5"/><circle class="no n1" cx="738" cy="525" r="4"/><circle class="no n1" cx="711" cy="566" r="4"/><circle class="no n2" cx="790" cy="645" r="3"/><circle class="no n2" cx="731" cy="655" r="3"/><circle class="no n3" cx="750" cy="733" r="2"/><circle class="no n3" cx="855" cy="701" r="2"/><circle class="no n2" cx="845" cy="570" r="3"/><circle class="no n2" cx="802" cy="600" r="3"/><circle class="no n3" cx="848" cy="658" r="2"/><circle class="no n3" cx="918" cy="598" r="2"/><circle class="no n0" cx="559" cy="510" r="5"/><circle class="no n1" cx="574" cy="601" r="4"/><circle class="no n1" cx="532" cy="618" r="4"/><circle class="no n2" cx="539" cy="715" r="3"/><circle class="no n2" cx="476" cy="705" r="3"/><circle class="no n3" cx="433" cy="773" r="2"/><circle class="no n3" cx="548" cy="779" r="2"/><circle class="no n2" cx="618" cy="687" r="3"/><circle class="no n2" cx="560" cy="697" r="3"/><circle class="no n3" cx="571" cy="780" r="2"/><circle class="no n3" cx="513" cy="773" r="2"/><circle class="no n3" cx="670" cy="743" r="2"/><circle class="no n3" cx="633" cy="745" r="2"/><circle class="no n0" cx="459" cy="476" r="5"/><circle class="no n1" cx="402" cy="586" r="4"/><circle class="no n1" cx="343" cy="540" r="4"/><circle class="no n2" cx="261" cy="612" r="3"/><circle class="no n2" cx="250" cy="558" r="3"/><circle class="no n3" cx="184" cy="588" r="2"/><circle class="no n3" cx="151" cy="561" r="2"/><circle class="no n3" cx="190" cy="665" r="2"/><circle class="no n2" cx="390" cy="672" r="3"/><circle class="no n2" cx="359" cy="644" r="3"/><circle class="no n3" cx="335" cy="713" r="2"/><circle class="no n3" cx="296" cy="693" r="2"/><circle class="no n3" cx="377" cy="745" r="2"/><circle class="no n0" cx="410" cy="379" r="5"/><circle class="no n1" cx="318" cy="405" r="4"/><circle class="no n1" cx="315" cy="350" r="4"/><circle class="no n2" cx="231" cy="350" r="3"/><circle class="no n2" cx="208" cy="299" r="3"/><circle class="no n3" cx="109" cy="287" r="2"/><circle class="no n3" cx="161" cy="257" r="2"/><circle class="no n3" cx="135" cy="343" r="2"/><circle class="no n2" cx="248" cy="447" r="3"/><circle class="no n2" cx="213" cy="413" r="3"/><circle class="no n3" cx="116" cy="424" r="2"/><circle class="no n3" cx="182" cy="484" r="2"/><circle class="no n0" cx="452" cy="290" r="5"/><circle class="no n1" cx="348" cy="229" r="4"/><circle class="no n1" cx="392" cy="192" r="4"/><circle class="no n2" cx="341" cy="135" r="3"/><circle class="no n2" cx="374" cy="90" r="3"/><circle class="no n3" cx="361" cy="25" r="2"/><circle class="no n3" cx="296" cy="74" r="2"/><circle class="no n2" cx="240" cy="200" r="3"/><circle class="no n2" cx="278" cy="156" r="3"/><circle class="no n3" cx="222" cy="115" r="2"/><circle class="no n3" cx="238" cy="85" r="2"/><circle class="no n3" cx="147" cy="183" r="2"/></svg>
+    <div class="heroi-in">
+      <div class="heroi-texto">
+        <p class="sobretitulo"><span>Code Fauna</span><span>Nº 01</span><span data-pt="Algoritmos" data-en="Algorithms">Algoritmos</span></p>
+        <h1 id="titulo"><span class="marca">Octopus<em>.alg</em></span> <span class="h1-busca" data-pt="Curso de algoritmos e estruturas de dados grátis" data-en="A free algorithms and data structures course">Curso de algoritmos e estruturas de dados grátis</span></h1>
+        <p class="lema" lang="en">Many paths. Better solutions.</p>
+        <p class="lead" data-pt="Um arquivo submerso perdeu as rotas de acesso. Ao lado do polvo Octo, você organiza os registros e encontra caminhos eficientes: prevê o que um algoritmo faz, conta quanto ele custa e escolhe a estrutura certa. Começa sem código, com cartões, gavetas e contadores, e vai até grafos e programação dinâmica." data-en="A sunken archive has lost its access routes. Alongside Octo the octopus, you organize the records and find efficient paths: predict what an algorithm does, count what it costs and choose the right structure. It starts with no code, using cards, drawers and counters, and goes all the way to graphs and dynamic programming.">Um arquivo submerso perdeu as rotas de acesso. Ao lado do polvo Octo, você organiza os registros e encontra caminhos eficientes: prevê o que um algoritmo faz, conta quanto ele custa e escolhe a estrutura certa. Começa sem código, com cartões, gavetas e contadores, e vai até grafos e programação dinâmica.</p>
+        <div class="heroi-acoes">
+          <a class="cta" href="../"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">→</span></a>
+          <a class="cta fantasma" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
+      </div>
+      <figure class="heroi-arte">
+        <svg class="octo-heroi" viewBox="0 0 240 240" role="img" aria-labelledby="octo-tit">
+          <title id="octo-tit" data-pt="Octo, o polvo guia do arquivo submerso, acenando com os oito braços" data-en="Octo, the sunken archive's octopus guide, waving all eight arms">Octo, o polvo guia do arquivo submerso, acenando com os oito braços</title>
+          <g class="octo animado">
+  <ellipse class="sombra-chao" cx="120" cy="230" rx="70" ry="6" fill="#3A1F4A" opacity=".12"/>
+  <g class="bracos-atras"><g class="braco b3"><path d="M106 147C103 174 98 196 105 220" stroke="#D9668F" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M106 147C103 174 98 196 105 220" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b4"><path d="M117 149C119 177 116 200 122 224" stroke="#D9668F" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M117 149C119 177 116 200 122 224" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b5"><path d="M128 149C132 176 139 198 134 222" stroke="#D9668F" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M128 149C132 176 139 198 134 222" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g></g>
+  <g class="corpo-octo">
+    <path d="M58 106C58 58 88 26 120 26S182 58 182 106C182 134 160 150 120 150S58 134 58 106Z" fill="#F08FB0"/>
+    <path d="M150 38C170 52 182 76 182 106C182 128 168 143 142 148C162 132 170 108 166 84C163 64 158 50 150 38Z" fill="#D9668F" opacity=".55"/>
+    <path d="M84 52C92 42 104 36 116 35" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
+    <circle cx="146" cy="58" r="5" fill="#FFD6E4"/><circle cx="160" cy="74" r="3.4" fill="#FFD6E4"/><circle cx="82" cy="78" r="3.6" fill="#FFD6E4"/>
+    <g class="olhos">
+      <ellipse cx="100" cy="104" rx="15" ry="16" fill="#fff"/><ellipse cx="140" cy="104" rx="15" ry="16" fill="#fff"/>
+      <g class="pupilas"><circle cx="102" cy="107" r="8" fill="#3A1F4A"/><circle cx="142" cy="107" r="8" fill="#3A1F4A"/>
+      <circle cx="105" cy="103" r="2.8" fill="#fff"/><circle cx="145" cy="103" r="2.8" fill="#fff"/></g>
+      <g class="palpebras" fill="#F08FB0"><rect x="84" y="86" width="32" height="0" class="palp"/><rect x="124" y="86" width="32" height="0" class="palp"/></g>
+    </g>
+    <ellipse cx="86" cy="124" rx="7" ry="4" fill="#D9668F" opacity=".5"/><ellipse cx="154" cy="124" rx="7" ry="4" fill="#D9668F" opacity=".5"/>
+    <path d="M113 126Q120 133 127 126" stroke="#3A1F4A" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+  <g class="bracos-frente"><g class="braco b1"><path d="M80 136C62 156 40 166 30 192C24 208 38 218 47 207" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M80 136C62 156 40 166 30 192C24 208 38 218 47 207" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b2"><path d="M92 143C84 168 70 188 72 212C74 227 89 226 88 213" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M92 143C84 168 70 188 72 212C74 227 89 226 88 213" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b6"><path d="M141 147C147 171 155 193 151 215C149 228 164 228 165 214" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M141 147C147 171 155 193 151 215C149 228 164 228 165 214" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b7"><path d="M153 143C163 165 179 183 187 205C191 219 205 214 201 201" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M153 143C163 165 179 183 187 205C191 219 205 214 201 201" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g><g class="braco b8"><path d="M163 136C184 154 205 164 212 189C216 203 204 210 197 200" stroke="#F08FB0" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M163 136C184 154 205 164 212 189C216 203 204 210 197 200" stroke="#FFD6E4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g></g>
+</g>
+        </svg>
+        <div class="bolhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faixa-numeros" aria-label="O jogo em números" data-pt-aria-label="O jogo em números" data-en-aria-label="The game in numbers">
+    <ul>
+      <li class="revela"><strong>12</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
+      <li class="revela"><strong>48</strong><span data-pt="aulas" data-en="lessons">aulas</span></li>
+      <li class="revela"><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
+      <li class="revela"><strong>0</strong><span data-pt="linhas de código exigidas" data-en="lines of code required">linhas de código exigidas</span></li>
+      <li class="revela"><strong>R$ 0</strong><span data-pt="para sempre" data-en="forever">para sempre</span></li>
+    </ul>
+  </section>
+
+  <section class="bancada" id="bancada" aria-labelledby="bancada-tit">
+    <div class="wrap">
+      <div class="bancada-cab">
+        <p class="rotulo" data-pt="Experimente · Mundo 04" data-en="Try it · World 04">Experimente · Mundo 04</p>
+        <h2 id="bancada-tit" data-pt="Ache a chave abrindo poucas gavetas" data-en="Find the key opening few drawers">Ache a chave abrindo poucas gavetas</h2>
+        <p data-pt="As 15 gavetas guardam códigos em ordem crescente, mas estão fechadas. Clique numa gaveta para abrir. Se você sempre abrir a do meio do que sobrou, acha qualquer código em no máximo 4 tentativas. Depois embaralhe as gavetas e veja o que acontece com a mesma estratégia." data-en="The 15 drawers hold codes in ascending order, but they are closed. Click a drawer to open it. If you always open the middle one of what is left, you find any code in at most 4 tries. Then shuffle the drawers and see what happens with the same strategy.">As 15 gavetas guardam códigos em ordem crescente, mas estão fechadas. Clique numa gaveta para abrir. Se você sempre abrir a do meio do que sobrou, acha qualquer código em no máximo 4 tentativas. Depois embaralhe as gavetas e veja o que acontece com a mesma estratégia.</p>
+      </div>
+      <div class="bancada-corpo" id="demo-busca">
+        <div class="painel">
+          <p class="alvo"><span data-pt="Procure o código" data-en="Look for code">Procure o código</span> <strong id="demo-alvo">—</strong></p>
+          <ol class="gavetas" id="demo-gavetas" aria-label="Gavetas" data-pt-aria-label="Gavetas" data-en-aria-label="Drawers"></ol>
+          <p class="demo-msg" id="demo-msg" aria-live="polite"></p>
+        </div>
+        <div class="controles">
+          <div class="placar">
+            <p><strong id="demo-abertas">0</strong> <span data-pt="gavetas abertas" data-en="drawers opened">gavetas abertas</span></p>
+            <p><strong id="demo-restam">15</strong> <span data-pt="ainda possíveis" data-en="still possible">ainda possíveis</span></p>
+          </div>
+          <div class="botoes">
+            <button type="button" class="b" id="demo-meio" data-pt="Abrir a do meio" data-en="Open the middle one">Abrir a do meio</button>
+            <button type="button" class="b fantasma" id="demo-novo" data-pt="Novo código" data-en="New code">Novo código</button>
+            <button type="button" class="b fantasma" id="demo-embaralhar" aria-pressed="false" data-pt="Embaralhar as gavetas" data-en="Shuffle the drawers">Embaralhar as gavetas</button>
+          </div>
+          <p class="nota-sim" data-pt="Sem pré-condição, sem garantia: a busca binária só funciona se as gavetas estiverem em ordem." data-en="No precondition, no guarantee: binary search only works if the drawers are in order.">Sem pré-condição, sem garantia: a busca binária só funciona se as gavetas estiverem em ordem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ementa" id="ementa" aria-labelledby="ementa-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Ementa" data-en="Syllabus">Ementa</p>
+        <h2 id="ementa-tit" data-pt="Doze mundos, quarenta e oito aulas" data-en="Twelve worlds, forty-eight lessons">Doze mundos, quarenta e oito aulas</h2>
+        <p data-pt="Do primeiro passo de um algoritmo à defesa de uma solução. Cada mundo tem introdução, prática guiada, desafio independente, retorno e transferência. O começo é leve de propósito: primeiro você prevê e manipula, depois formaliza. A revisão espaçada traz os conceitos de volta sem punir ausências." data-en="From an algorithm's first step to defending a solution. Each world has an introduction, guided practice, an independent challenge, feedback and transfer. The start is gentle on purpose: first you predict and manipulate, then you formalize. Spaced review brings concepts back without punishing absences.">Do primeiro passo de um algoritmo à defesa de uma solução. Cada mundo tem introdução, prática guiada, desafio independente, retorno e transferência. O começo é leve de propósito: primeiro você prevê e manipula, depois formaliza. A revisão espaçada traz os conceitos de volta sem punir ausências.</p>
+      </div>
+      <article class="ato" id="ato-1" aria-labelledby="ato-1-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato I" data-en="Act I">Ato I</span>
+          <h3 id="ato-1-tit" lang="en">Recognize</h3>
+          <p class="ato-sub" data-pt="Reconhecer · passos, custo e memória" data-en="Recognize · steps, cost and memory">Reconhecer · passos, custo e memória</p>
+          <p class="ato-meta" data-pt="Ler um algoritmo como uma receita precisa, prever o que ele faz e contar quanto trabalho ele dá, antes de escrever qualquer código." data-en="Read an algorithm as a precise recipe, predict what it does and count how much work it takes, before writing any code.">Ler um algoritmo como uma receita precisa, prever o que ele faz e contar quanto trabalho ele dá, antes de escrever qualquer código.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela jogavel-m">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g01"/></svg><span class="mundo-no">01</span><span class="jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4 lang="en">Steps</h4>
+            <p class="comp" data-pt="Algoritmo como sequência finita e precisa; decomposição; sequência, condição e repetição; rastreio de estados; invariantes; pseudocódigo." data-en="Algorithms as finite, precise sequences; decomposition; sequence, condition and repetition; state tracing; invariants; pseudocode.">Algoritmo como sequência finita e precisa; decomposição; sequência, condição e repetição; rastreio de estados; invariantes; pseudocódigo.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="O que é um algoritmo: entrada, passos e saída" data-en="What an algorithm is: input, steps and output">O que é um algoritmo: entrada, passos e saída</span></li><li><span data-pt="A ordem importa: sequência, condição e repetição" data-en="Order matters: sequence, condition and repetition">A ordem importa: sequência, condição e repetição</span></li><li><span data-pt="Rastrear estados com uma tabela" data-en="Tracing states with a table">Rastrear estados com uma tabela</span></li><li><span data-pt="Invariantes: o que continua verdadeiro a cada volta" data-en="Invariants: what stays true on every pass">Invariantes: o que continua verdadeiro a cada volta</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Pôr em ordem as instruções que abrem uma comporta e prever o valor de cada variável a cada volta do laço." data-en="Put the instructions that open a floodgate in order and predict each variable&#x27;s value on every pass of the loop.">Pôr em ordem as instruções que abrem uma comporta e prever o valor de cada variável a cada volta do laço.</span></p>
+          </li>
+          <li class="mundo revela jogavel-m">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g02"/></svg><span class="mundo-no">02</span><span class="jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4 lang="en">Cost</h4>
+            <p class="comp" data-pt="Contar operações em vez de segundos; crescimento linear, quadrático e logarítmico; melhor, pior e caso médio; notação Big O; custo de memória." data-en="Counting operations instead of seconds; linear, quadratic and logarithmic growth; best, worst and average case; Big O notation; memory cost.">Contar operações em vez de segundos; crescimento linear, quadrático e logarítmico; melhor, pior e caso médio; notação Big O; custo de memória.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Contar passos, não segundos" data-en="Count steps, not seconds">Contar passos, não segundos</span></li><li><span data-pt="Como o trabalho cresce: n, n² e log n" data-en="How work grows: n, n² and log n">Como o trabalho cresce: n, n² e log n</span></li><li><span data-pt="Melhor caso, pior caso e caso médio" data-en="Best case, worst case and average case">Melhor caso, pior caso e caso médio</span></li><li><span data-pt="Big O: a forma do crescimento, tempo e espaço" data-en="Big O: the shape of growth, time and space">Big O: a forma do crescimento, tempo e espaço</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Comparar quantas operações três estratégias fazem para 10, 100 e 1.000 registros e escolher a que aguenta o acervo crescer." data-en="Compare how many operations three strategies take for 10, 100 and 1,000 records and pick the one that survives the archive growing.">Comparar quantas operações três estratégias fazem para 10, 100 e 1.000 registros e escolher a que aguenta o acervo crescer.</span></p>
+          </li>
+          <li class="mundo revela jogavel-m">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g03"/></svg><span class="mundo-no">03</span><span class="jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4 lang="en">Arrays</h4>
+            <p class="comp" data-pt="Vetores e índices a partir de zero; acesso direto; inserir e remover com deslocamentos; vetor dinâmico e capacidade; listas encadeadas e ponteiros." data-en="Arrays and zero-based indices; direct access; inserting and removing with shifts; dynamic arrays and capacity; linked lists and pointers.">Vetores e índices a partir de zero; acesso direto; inserir e remover com deslocamentos; vetor dinâmico e capacidade; listas encadeadas e ponteiros.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Índices começam em zero: acesso direto" data-en="Indices start at zero: direct access">Índices começam em zero: acesso direto</span></li><li><span data-pt="Inserir e remover no meio custa deslocar" data-en="Inserting and removing in the middle means shifting">Inserir e remover no meio custa deslocar</span></li><li><span data-pt="Vetor dinâmico: quando a prateleira enche" data-en="Dynamic arrays: when the shelf fills up">Vetor dinâmico: quando a prateleira enche</span></li><li><span data-pt="Listas encadeadas: correntes de ponteiros" data-en="Linked lists: chains of pointers">Listas encadeadas: correntes de ponteiros</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Inserir, acessar e remover registros numa prateleira de gavetas, contando os deslocamentos, e decidir quando uma corrente de ponteiros sai mais barata." data-en="Insert, access and remove records on a shelf of drawers, counting the shifts, and decide when a chain of pointers is cheaper.">Inserir, acessar e remover registros numa prateleira de gavetas, contando os deslocamentos, e decidir quando uma corrente de ponteiros sai mais barata.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Lia trouxe duas rotinas para catalogar o acervo e jura que a mais curta é a mais rápida. Você rastreia as duas, conta as operações para três tamanhos de acervo e explica qual cresce pior, sem cronômetro e sem rodar nada." data-en="Lia brought two routines to catalogue the archive and swears the shorter one is faster. You trace both, count the operations for three archive sizes and explain which one grows worse, with no stopwatch and without running anything.">Lia trouxe duas rotinas para catalogar o acervo e jura que a mais curta é a mais rápida. Você rastreia as duas, conta as operações para três tamanhos de acervo e explica qual cresce pior, sem cronômetro e sem rodar nada.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Código mais curto não é, por isso, mais rápido." data-en="Shorter code is not faster because of that.">Código mais curto não é, por isso, mais rápido.</span></li><li><span data-pt="Medir em segundos mede a máquina, não o algoritmo." data-en="Measuring in seconds measures the machine, not the algorithm.">Medir em segundos mede a máquina, não o algoritmo.</span></li><li><span data-pt="Acessar a posição 1.000 de um vetor não custa mil passos." data-en="Accessing position 1,000 of an array does not cost a thousand steps.">Acessar a posição 1.000 de um vetor não custa mil passos.</span></li><li><span data-pt="Big O não é o tempo exato: é a forma do crescimento." data-en="Big O is not the exact time: it is the shape of the growth.">Big O não é o tempo exato: é a forma do crescimento.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-2" aria-labelledby="ato-2-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato II" data-en="Act II">Ato II</span>
+          <h3 id="ato-2-tit" lang="en">Apply</h3>
+          <p class="ato-sub" data-pt="Aplicar · buscar, empilhar e consultar" data-en="Apply · search, stack and look up">Aplicar · buscar, empilhar e consultar</p>
+          <p class="ato-meta" data-pt="Escolher a estrutura certa para cada padrão de acesso e respeitar as pré-condições de cada método." data-en="Choose the right structure for each access pattern and respect each method&#x27;s preconditions.">Escolher a estrutura certa para cada padrão de acesso e respeitar as pré-condições de cada método.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela jogavel-m">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g04"/></svg><span class="mundo-no">04</span><span class="jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4 lang="en">Search</h4>
+            <p class="comp" data-pt="Busca linear; pré-condição de ordem; busca binária; log₂ n na prática; primeira ocorrência e limites; quando ordenar antes compensa." data-en="Linear search; the ordering precondition; binary search; log₂ n in practice; first occurrence and bounds; when sorting first pays off.">Busca linear; pré-condição de ordem; busca binária; log₂ n na prática; primeira ocorrência e limites; quando ordenar antes compensa.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Busca linear: uma gaveta de cada vez" data-en="Linear search: one drawer at a time">Busca linear: uma gaveta de cada vez</span></li><li><span data-pt="A pré-condição: a lista precisa estar ordenada" data-en="The precondition: the list must be sorted">A pré-condição: a lista precisa estar ordenada</span></li><li><span data-pt="Busca binária: descartar metade a cada passo" data-en="Binary search: discard half at every step">Busca binária: descartar metade a cada passo</span></li><li><span data-pt="Um milhão de registros em 20 passos" data-en="A million records in 20 steps">Um milhão de registros em 20 passos</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Localizar chaves num acervo de gavetas abrindo o mínimo possível, e perceber quando a busca binária não vale porque a pré-condição falhou." data-en="Find keys in an archive of drawers opening as few as possible, and notice when binary search does not apply because the precondition failed.">Localizar chaves num acervo de gavetas abrindo o mínimo possível, e perceber quando a busca binária não vale porque a pré-condição falhou.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g05"/></svg><span class="mundo-no">05</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Stacks</h4>
+            <p class="comp" data-pt="Pilhas (LIFO) e filas (FIFO); deque; fila circular; desfazer, parênteses e pedidos; escolher pelo padrão de entrada e saída." data-en="Stacks (LIFO) and queues (FIFO); deques; circular queues; undo, brackets and requests; choosing by the in-and-out pattern.">Pilhas (LIFO) e filas (FIFO); deque; fila circular; desfazer, parênteses e pedidos; escolher pelo padrão de entrada e saída.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Pilha: o último que entra é o primeiro que sai" data-en="Stack: last in, first out">Pilha: o último que entra é o primeiro que sai</span></li><li><span data-pt="Fila: quem chega primeiro passa primeiro" data-en="Queue: first come, first served">Fila: quem chega primeiro passa primeiro</span></li><li><span data-pt="Deque e fila circular" data-en="Deques and circular queues">Deque e fila circular</span></li><li><span data-pt="Parênteses balanceados e o botão desfazer" data-en="Balanced brackets and the undo button">Parênteses balanceados e o botão desfazer</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Organizar os pedidos de passagem pelas comportas e conferir se os túneis abertos foram fechados na ordem certa." data-en="Organize the passage requests through the floodgates and check whether the open tunnels were closed in the right order.">Organizar os pedidos de passagem pelas comportas e conferir se os túneis abertos foram fechados na ordem certa.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g06"/></svg><span class="mundo-no">06</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Lookup</h4>
+            <p class="comp" data-pt="Função hash e baldes; colisões por encadeamento e por sondagem; conjuntos e mapas; fator de carga e redimensionamento; quando o hash não serve." data-en="Hash functions and buckets; collisions by chaining and by probing; sets and maps; load factor and resizing; when hashing does not help.">Função hash e baldes; colisões por encadeamento e por sondagem; conjuntos e mapas; fator de carga e redimensionamento; quando o hash não serve.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Do nome ao balde: a função hash" data-en="From name to bucket: the hash function">Do nome ao balde: a função hash</span></li><li><span data-pt="Colisões: encadear ou sondar" data-en="Collisions: chaining or probing">Colisões: encadear ou sondar</span></li><li><span data-pt="Conjuntos e mapas no dia a dia" data-en="Sets and maps in everyday code">Conjuntos e mapas no dia a dia</span></li><li><span data-pt="Fator de carga e quando o hash não serve" data-en="Load factor and when hashing does not help">Fator de carga e quando o hash não serve</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Escolher a estratégia de consulta de um índice de etiquetas: lista, busca binária ou tabela hash, conforme as perguntas que o arquivo recebe." data-en="Choose the lookup strategy for a tag index: list, binary search or hash table, depending on the questions the archive receives.">Escolher a estratégia de consulta de um índice de etiquetas: lista, busca binária ou tabela hash, conforme as perguntas que o arquivo recebe.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Mora recebe três tipos de consulta (por código exato, por intervalo de datas e pelo pedido mais antigo) e pergunta qual estrutura atende cada uma. Você justifica as escolhas pelo padrão de acesso e aponta a pré-condição de cada método." data-en="Mora receives three kinds of query (by exact code, by date range and by the oldest request) and asks which structure serves each one. You justify the choices by the access pattern and point out each method&#x27;s precondition.">Mora recebe três tipos de consulta (por código exato, por intervalo de datas e pelo pedido mais antigo) e pergunta qual estrutura atende cada uma. Você justifica as escolhas pelo padrão de acesso e aponta a pré-condição de cada método.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Busca binária numa lista fora de ordem pode errar sem avisar." data-en="Binary search on an unsorted list can be wrong without warning.">Busca binária numa lista fora de ordem pode errar sem avisar.</span></li><li><span data-pt="Tabela hash não guarda ordem e não responde bem a intervalos." data-en="A hash table keeps no order and does not answer ranges well.">Tabela hash não guarda ordem e não responde bem a intervalos.</span></li><li><span data-pt="“Constante em média” não é “constante sempre”." data-en="“Constant on average” is not “always constant”.">“Constante em média” não é “constante sempre”.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-3" aria-labelledby="ato-3-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato III" data-en="Act III">Ato III</span>
+          <h3 id="ato-3-tit" lang="en">Compare</h3>
+          <p class="ato-sub" data-pt="Comparar · ordenar, dividir e hierarquizar" data-en="Compare · sort, divide and rank">Comparar · ordenar, dividir e hierarquizar</p>
+          <p class="ato-meta" data-pt="Comparar estratégias que resolvem o mesmo problema e diagnosticar onde cada uma ganha, perde ou quebra." data-en="Compare strategies that solve the same problem and diagnose where each one wins, loses or breaks.">Comparar estratégias que resolvem o mesmo problema e diagnosticar onde cada uma ganha, perde ou quebra.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g07"/></svg><span class="mundo-no">07</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Sort</h4>
+            <p class="comp" data-pt="Seleção e inserção; estabilidade; merge sort; quicksort, pivô e partição; limite n log n por comparações; ordenação por contagem." data-en="Selection and insertion sort; stability; merge sort; quicksort, pivot and partition; the n log n bound for comparisons; counting sort.">Seleção e inserção; estabilidade; merge sort; quicksort, pivô e partição; limite n log n por comparações; ordenação por contagem.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Seleção e inserção: ordenar à mão" data-en="Selection and insertion: sorting by hand">Seleção e inserção: ordenar à mão</span></li><li><span data-pt="Estabilidade: empates que guardam a ordem" data-en="Stability: ties that keep their order">Estabilidade: empates que guardam a ordem</span></li><li><span data-pt="Merge sort: dividir e intercalar" data-en="Merge sort: divide and merge">Merge sort: dividir e intercalar</span></li><li><span data-pt="Quicksort: pivô, partição e o pior caso" data-en="Quicksort: pivot, partition and the worst case">Quicksort: pivô, partição e o pior caso</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Comparar estratégias em listas quase ordenadas, invertidas e com repetidos, contando comparações e trocas." data-en="Compare strategies on nearly sorted, reversed and duplicate-heavy lists, counting comparisons and swaps.">Comparar estratégias em listas quase ordenadas, invertidas e com repetidos, contando comparações e trocas.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g08"/></svg><span class="mundo-no">08</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Recursion</h4>
+            <p class="comp" data-pt="Caso base e passo recursivo; pilha de chamadas; dividir e conquistar; recursão versus iteração; memoização como prévia." data-en="Base case and recursive step; the call stack; divide and conquer; recursion versus iteration; memoization as a preview.">Caso base e passo recursivo; pilha de chamadas; dividir e conquistar; recursão versus iteração; memoização como prévia.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Caso base: onde a recursão para" data-en="Base case: where recursion stops">Caso base: onde a recursão para</span></li><li><span data-pt="A pilha de chamadas, quadro a quadro" data-en="The call stack, frame by frame">A pilha de chamadas, quadro a quadro</span></li><li><span data-pt="Dividir e conquistar" data-en="Divide and conquer">Dividir e conquistar</span></li><li><span data-pt="Recursão ou laço? E a memoização" data-en="Recursion or loop? And memoization">Recursão ou laço? E a memoização</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Resolver câmaras que se repetem dentro de câmaras, desenhando a pilha de chamadas até o caso base." data-en="Solve chambers nested inside chambers, drawing the call stack down to the base case.">Resolver câmaras que se repetem dentro de câmaras, desenhando a pilha de chamadas até o caso base.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g09"/></svg><span class="mundo-no">09</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Trees</h4>
+            <p class="comp" data-pt="Raiz, folhas e altura; percursos em pré-ordem, em ordem, pós-ordem e por nível; árvore binária de busca; balanceamento; heaps e fila de prioridade." data-en="Root, leaves and height; pre-order, in-order, post-order and level-order traversals; binary search trees; balancing; heaps and priority queues.">Raiz, folhas e altura; percursos em pré-ordem, em ordem, pós-ordem e por nível; árvore binária de busca; balanceamento; heaps e fila de prioridade.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Árvores: raiz, galhos, folhas e altura" data-en="Trees: root, branches, leaves and height">Árvores: raiz, galhos, folhas e altura</span></li><li><span data-pt="Quatro jeitos de percorrer" data-en="Four ways to traverse">Quatro jeitos de percorrer</span></li><li><span data-pt="Árvore binária de busca e balanceamento" data-en="Binary search trees and balancing">Árvore binária de busca e balanceamento</span></li><li><span data-pt="Heaps e fila de prioridade" data-en="Heaps and priority queues">Heaps e fila de prioridade</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Manter a fila de prioridade dos reparos do arquivo e pesquisar registros numa árvore que precisa continuar baixa." data-en="Keep the archive&#x27;s repair priority queue and search records in a tree that must stay short.">Manter a fila de prioridade dos reparos do arquivo e pesquisar registros numa árvore que precisa continuar baixa.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Um relatório diz que “o quicksort é sempre o melhor”. Você monta três listas que contradizem a frase, mede comparações nelas e escreve em que condições a afirmação vale e em quais não." data-en="A report says “quicksort is always the best”. You build three lists that contradict the claim, count comparisons on them and write under which conditions the statement holds and under which it does not.">Um relatório diz que “o quicksort é sempre o melhor”. Você monta três listas que contradizem a frase, mede comparações nelas e escreve em que condições a afirmação vale e em quais não.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Não existe ordenação que vença em todos os casos." data-en="No sorting algorithm wins in every case.">Não existe ordenação que vença em todos os casos.</span></li><li><span data-pt="Recursão sem caso base não termina." data-en="Recursion without a base case does not terminate.">Recursão sem caso base não termina.</span></li><li><span data-pt="Árvore binária de busca desbalanceada pode virar uma lista." data-en="An unbalanced binary search tree can turn into a list.">Árvore binária de busca desbalanceada pode virar uma lista.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-4" aria-labelledby="ato-4-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato IV" data-en="Act IV">Ato IV</span>
+          <h3 id="ato-4-tit" lang="en">Defend</h3>
+          <p class="ato-sub" data-pt="Defender · rotas, estratégias e provas" data-en="Defend · routes, strategies and proofs">Defender · rotas, estratégias e provas</p>
+          <p class="ato-meta" data-pt="Integrar estruturas e estratégias num problema aberto e defender a solução com testes, contagens e limites declarados." data-en="Combine structures and strategies on an open problem and defend the solution with tests, counts and stated limits.">Integrar estruturas e estratégias num problema aberto e defender a solução com testes, contagens e limites declarados.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g10"/></svg><span class="mundo-no">10</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Graphs</h4>
+            <p class="comp" data-pt="Vértices e arestas; matriz e lista de adjacência; BFS e menor número de arestas; DFS, ciclos e ordem topológica; Dijkstra com pesos não negativos." data-en="Vertices and edges; adjacency matrices and lists; BFS and the fewest edges; DFS, cycles and topological order; Dijkstra with non-negative weights.">Vértices e arestas; matriz e lista de adjacência; BFS e menor número de arestas; DFS, ciclos e ordem topológica; Dijkstra com pesos não negativos.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Grafos: pontos, ligações e como guardá-los" data-en="Graphs: points, links and how to store them">Grafos: pontos, ligações e como guardá-los</span></li><li><span data-pt="BFS: explorar em camadas" data-en="BFS: exploring in layers">BFS: explorar em camadas</span></li><li><span data-pt="DFS: ir fundo, voltar e achar ciclos" data-en="DFS: go deep, come back and find cycles">DFS: ir fundo, voltar e achar ciclos</span></li><li><span data-pt="Dijkstra: a rota mais curta com pesos" data-en="Dijkstra: the shortest route with weights">Dijkstra: a rota mais curta com pesos</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Mapear as rotas dos oito braços do labirinto e achar o caminho de menor custo, explicando por que a BFS sozinha não basta quando há pesos." data-en="Map the routes of the labyrinth&#x27;s eight arms and find the lowest-cost path, explaining why BFS alone is not enough when there are weights.">Mapear as rotas dos oito braços do labirinto e achar o caminho de menor custo, explicando por que a BFS sozinha não basta quando há pesos.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g11"/></svg><span class="mundo-no">11</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Strategies</h4>
+            <p class="comp" data-pt="Algoritmos gulosos e quando falham; programação dinâmica e subproblemas sobrepostos; backtracking e poda; escolher sob restrições." data-en="Greedy algorithms and when they fail; dynamic programming and overlapping subproblems; backtracking and pruning; choosing under constraints.">Algoritmos gulosos e quando falham; programação dinâmica e subproblemas sobrepostos; backtracking e poda; escolher sob restrições.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Guloso: a melhor escolha agora" data-en="Greedy: the best choice right now">Guloso: a melhor escolha agora</span></li><li><span data-pt="Quando o guloso falha" data-en="When greedy fails">Quando o guloso falha</span></li><li><span data-pt="Programação dinâmica: guardar subproblemas" data-en="Dynamic programming: remembering subproblems">Programação dinâmica: guardar subproblemas</span></li><li><span data-pt="Backtracking: tentar, podar e voltar" data-en="Backtracking: try, prune and go back">Backtracking: tentar, podar e voltar</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Escolher a estratégia de uma expedição com carga limitada e justificar por que a escolha gulosa falha naquele caso." data-en="Choose the strategy for an expedition with limited cargo and justify why the greedy choice fails in that case.">Escolher a estratégia de uma expedição com carga limitada e justificar por que a escolha gulosa falha naquele caso.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g12"/></svg><span class="mundo-no">12</span><span class="embreve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4 lang="en">Proof</h4>
+            <p class="comp" data-pt="Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites." data-en="Correctness through invariants and termination; edge cases and property tests; trade-offs between time, memory and simplicity; communicating limits.">Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites.</p>
+            <p class="aulas-rot"><span data-pt="Aulas" data-en="Lessons">Aulas</span></p>
+            <ol class="aulas"><li><span data-pt="Por que funciona: invariante e terminação" data-en="Why it works: invariant and termination">Por que funciona: invariante e terminação</span></li><li><span data-pt="Casos de borda e testes por propriedade" data-en="Edge cases and property tests">Casos de borda e testes por propriedade</span></li><li><span data-pt="Tempo, memória e simplicidade" data-en="Time, memory and simplicity">Tempo, memória e simplicidade</span></li><li><span data-pt="Defender uma solução com evidências" data-en="Defending a solution with evidence">Defender uma solução com evidências</span></li></ol>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Defender uma solução com evidências: invariante, testes de borda, contagem de operações e uma alternativa comparada." data-en="Defend a solution with evidence: an invariant, edge-case tests, an operation count and a compared alternative.">Defender uma solução com evidências: invariante, testes de borda, contagem de operações e uma alternativa comparada.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="A entrega autônoma no Labirinto de Oito Braços: projetar um indexador e um planejador de rotas para o acervo, apresentar testes, complexidade e uma alternativa comparada, e responder às objeções de Mora." data-en="The independent delivery in the Eight-Armed Labyrinth: design an indexer and a route planner for the archive, present tests, complexity and a compared alternative, and answer Mora&#x27;s objections.">A entrega autônoma no Labirinto de Oito Braços: projetar um indexador e um planejador de rotas para o acervo, apresentar testes, complexidade e uma alternativa comparada, e responder às objeções de Mora.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Extensões opcionais" data-en="Optional extensions">Extensões opcionais</p><p data-pt="Depois da campanha, desafios opcionais: union-find, árvores geradoras mínimas, tries, A*, fluxo em redes e algoritmos aproximados." data-en="After the campaign, optional challenges: union-find, minimum spanning trees, tries, A*, network flow and approximation algorithms.">Depois da campanha, desafios opcionais: union-find, árvores geradoras mínimas, tries, A*, fluxo em redes e algoritmos aproximados.</p></div>
+        </div>
+      </article>
+      <div class="aulas-abertas revela">
+        <h3><span data-pt="Aulas abertas dos mundos 01 a 04" data-en="Open lessons from worlds 01 to 04">Aulas abertas dos mundos 01 a 04</span></h3>
+        <p><span data-pt="Cada aula explica a ideia com exemplos e leva direto para a lição jogável." data-en="Each lesson explains the idea with examples and takes you straight to the playable lesson.">Cada aula explica a ideia com exemplos e leva direto para a lição jogável.</span></p>
+        <ul>
+          <li><span class="aula-no">01</span> <a href="../aulas/o-que-e-algoritmo/"><span data-pt="O que é um algoritmo" data-en="What is an algorithm">O que é um algoritmo</span></a></li>
+          <li><span class="aula-no">01</span> <a href="../aulas/sequencia-condicao-repeticao/"><span data-pt="Sequência, condição e repetição" data-en="Sequence, condition and repetition">Sequência, condição e repetição</span></a></li>
+          <li><span class="aula-no">01</span> <a href="../aulas/teste-de-mesa/"><span data-pt="Teste de mesa" data-en="Desk checking">Teste de mesa</span></a></li>
+          <li><span class="aula-no">01</span> <a href="../aulas/invariante-de-laco/"><span data-pt="Invariante de laço" data-en="Loop invariant">Invariante de laço</span></a></li>
+          <li><span class="aula-no">02</span> <a href="../aulas/contar-operacoes-de-um-algoritmo/"><span data-pt="Como medir a eficiência de um algoritmo contando operações (aula grátis)" data-en="How to measure an algorithm&#x27;s efficiency by counting operations (free lesson)">Como medir a eficiência de um algoritmo contando operações (aula grátis)</span></a></li>
+          <li><span class="aula-no">02</span> <a href="../aulas/crescimento-linear-quadratico-logaritmico/"><span data-pt="Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)" data-en="Linear, quadratic and logarithmic growth in algorithms (free lesson)">Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</span></a></li>
+          <li><span class="aula-no">02</span> <a href="../aulas/melhor-caso-pior-caso-caso-medio/"><span data-pt="Melhor caso, pior caso e caso médio de algoritmos (aula grátis)" data-en="Best, worst and average case of algorithms (free lesson)">Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</span></a></li>
+          <li><span class="aula-no">02</span> <a href="../aulas/notacao-big-o/"><span data-pt="Notação Big O explicada do zero" data-en="Big O notation explained from zero">Notação Big O explicada do zero</span></a></li>
+          <li><span class="aula-no">03</span> <a href="../aulas/vetor-array-indice/"><span data-pt="Vetor (array) e índice" data-en="Array and index">Vetor (array) e índice</span></a></li>
+          <li><span class="aula-no">03</span> <a href="../aulas/inserir-remover-elemento-vetor/"><span data-pt="Inserir e remover em vetor (array)" data-en="Inserting and removing in an array">Inserir e remover em vetor (array)</span></a></li>
+          <li><span class="aula-no">03</span> <a href="../aulas/vetor-dinamico/"><span data-pt="Vetor dinâmico" data-en="Dynamic arrays">Vetor dinâmico</span></a></li>
+          <li><span class="aula-no">03</span> <a href="../aulas/lista-encadeada/"><span data-pt="Lista encadeada explicada" data-en="Linked list explained">Lista encadeada explicada</span></a></li>
+          <li><span class="aula-no">04</span> <a href="../aulas/busca-linear/"><span data-pt="Busca linear (sequencial)" data-en="Linear (sequential) search">Busca linear (sequencial)</span></a></li>
+          <li><span class="aula-no">04</span> <a href="../aulas/busca-binaria-precisa-de-lista-ordenada/"><span data-pt="Por que a busca binária precisa de lista ordenada (pré-condição)" data-en="Why binary search needs a sorted list (precondition)">Por que a busca binária precisa de lista ordenada (pré-condição)</span></a></li>
+          <li><span class="aula-no">04</span> <a href="../aulas/busca-binaria/"><span data-pt="Busca binária explicada passo a passo" data-en="Binary search explained step by step">Busca binária explicada passo a passo</span></a></li>
+          <li><span class="aula-no">04</span> <a href="../aulas/complexidade-da-busca-binaria/"><span data-pt="Complexidade da busca binária" data-en="Binary search complexity">Complexidade da busca binária</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ciclo" id="ciclo" aria-labelledby="ciclo-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Como funciona" data-en="How it works">Como funciona</p>
+        <h2 id="ciclo-tit" data-pt="Uma missão em seis etapas" data-en="A mission in six steps">Uma missão em seis etapas</h2>
+        <p data-pt="Ver uma animação ensina pouco; prever, mexer e explicar ensina muito. Por isso toda missão pede uma previsão antes do resultado, e você mesmo move as peças. XP registra prática, mas não substitui domínio, e não há cronômetro: a dificuldade cresce pelo problema, nunca pela pressa." data-en="Watching an animation teaches little; predicting, tinkering and explaining teaches a lot. That is why every mission asks for a prediction before the result, and you move the pieces yourself. XP records practice but does not replace mastery, and there is no timer: difficulty grows with the problem, never with speed.">Ver uma animação ensina pouco; prever, mexer e explicar ensina muito. Por isso toda missão pede uma previsão antes do resultado, e você mesmo move as peças. XP registra prática, mas não substitui domínio, e não há cronômetro: a dificuldade cresce pelo problema, nunca pela pressa.</p>
+      </div>
+      <ol class="etapas">
+        <li class="etapa revela"><span class="etapa-no">1</span><h3 data-pt="Observar" data-en="Observe">Observar</h3><p class="acao" data-pt="Receber o contexto e identificar o problema." data-en="Get the context and identify the problem.">Receber o contexto e identificar o problema.</p><p class="retorno"><span class="ret-txt" data-pt="Octo aponta a pergunta central." data-en="Octo points out the central question.">Octo aponta a pergunta central.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">2</span><h3 data-pt="Prever" data-en="Predict">Prever</h3><p class="acao" data-pt="Registrar a hipótese e o grau de certeza." data-en="Record the hypothesis and how sure you are.">Registrar a hipótese e o grau de certeza.</p><p class="retorno"><span class="ret-txt" data-pt="A previsão fica guardada para comparar." data-en="The prediction is saved for comparison.">A previsão fica guardada para comparar.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">3</span><h3 data-pt="Construir" data-en="Build">Construir</h3><p class="acao" data-pt="Mover cartões, abrir gavetas, ligar ponteiros." data-en="Move cards, open drawers, link pointers.">Mover cartões, abrir gavetas, ligar ponteiros.</p><p class="retorno"><span class="ret-txt" data-pt="Contador de operações ao vivo." data-en="A live operation counter.">Contador de operações ao vivo.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">4</span><h3 data-pt="Testar" data-en="Test">Testar</h3><p class="acao" data-pt="Executar passo a passo e conferir o critério." data-en="Run step by step and check the criterion.">Executar passo a passo e conferir o critério.</p><p class="retorno"><span class="ret-txt" data-pt="Resultado observado lado a lado com o previsto." data-en="Observed result side by side with the prediction.">Resultado observado lado a lado com o previsto.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">5</span><h3 data-pt="Refletir" data-en="Reflect">Refletir</h3><p class="acao" data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</p><p class="retorno"><span class="ret-txt" data-pt="A regra vai para o diário de evidências." data-en="The rule goes into the evidence journal.">A regra vai para o diário de evidências.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">6</span><h3 data-pt="Transferir" data-en="Transfer">Transferir</h3><p class="acao" data-pt="Resolver um caso novo com menos apoio." data-en="Solve a new case with less support.">Resolver um caso novo com menos apoio.</p><p class="retorno"><span class="ret-txt" data-pt="Selo por competência demonstrada." data-en="A badge for demonstrated skill.">Selo por competência demonstrada.</span></p></li>
+      </ol>
+      <div class="secao-cab sub">
+        <h2 class="h2-menor" data-pt="Missões de exemplo" data-en="Sample missions">Missões de exemplo</h2>
+      </div>
+      <div class="missoes">
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">A</span><span class="missao-mundo" data-pt="Mundo 04" data-en="World 04">Mundo 04</span></p>
+          <h3 data-pt="A chave do acervo" data-en="The archive key">A chave do acervo</h3>
+          <p data-pt="O acervo tem 1.023 gavetas com códigos em ordem crescente. A busca linear pode precisar abrir todas; a busca binária abre no máximo 10, porque cada gaveta aberta descarta metade do que sobrou (2¹⁰ = 1.024)." data-en="The archive has 1,023 drawers with codes in ascending order. Linear search may need to open all of them; binary search opens at most 10, because each opened drawer discards half of what is left (2¹⁰ = 1,024).">O acervo tem 1.023 gavetas com códigos em ordem crescente. A busca linear pode precisar abrir todas; a busca binária abre no máximo 10, porque cada gaveta aberta descarta metade do que sobrou (2¹⁰ = 1.024).</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Só usar a busca binária depois de conferir que as gavetas estão em ordem." data-en="Only use binary search after checking that the drawers are in order.">Só usar a busca binária depois de conferir que as gavetas estão em ordem.</span></p>
+        </article>
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">B</span><span class="missao-mundo" data-pt="Mundo 02" data-en="World 02">Mundo 02</span></p>
+          <h3 data-pt="A rotina que parecia rápida" data-en="The routine that looked fast">A rotina que parecia rápida</h3>
+          <p data-pt="Uma rotina compara cada registro com todos os outros: para 10 registros são 45 comparações; para 1.000, quase meio milhão. Outra ordena uma vez e compara vizinhos, crescendo perto de n log n." data-en="One routine compares each record with every other: 45 comparisons for 10 records; almost half a million for 1,000. Another sorts once and compares neighbours, growing close to n log n.">Uma rotina compara cada registro com todos os outros: para 10 registros são 45 comparações; para 1.000, quase meio milhão. Outra ordena uma vez e compara vizinhos, crescendo perto de n log n.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Comparar pela contagem de operações em vários tamanhos, não por um teste só." data-en="Compare by operation counts over several sizes, not by a single test.">Comparar pela contagem de operações em vários tamanhos, não por um teste só.</span></p>
+        </article>
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">C</span><span class="missao-mundo" data-pt="Mundo 10" data-en="World 10">Mundo 10</span></p>
+          <h3 data-pt="A rota mais curta" data-en="The shortest route">A rota mais curta</h3>
+          <p data-pt="Cinco salas A, B, C, D e E com passagens A–B = 2, B–E = 5, A–C = 3, C–D = 1 e D–E = 1. A rota A–C–D–E custa 5 e A–B–E custa 7. A BFS acha o caminho com menos passagens, mas não o mais barato; Dijkstra serve porque os pesos não são negativos." data-en="Five rooms A, B, C, D and E with passages A–B = 2, B–E = 5, A–C = 3, C–D = 1 and D–E = 1. Route A–C–D–E costs 5 and A–B–E costs 7. BFS finds the path with the fewest passages, but not the cheapest; Dijkstra works because no weight is negative.">Cinco salas A, B, C, D e E com passagens A–B = 2, B–E = 5, A–C = 3, C–D = 1 e D–E = 1. A rota A–C–D–E custa 5 e A–B–E custa 7. A BFS acha o caminho com menos passagens, mas não o mais barato; Dijkstra serve porque os pesos não são negativos.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Transferência: com C–D = 4, refazer a rota e justificar o critério." data-en="Transfer: with C–D = 4, rebuild the route and justify the criterion.">Transferência: com C–D = 4, refazer a rota e justificar o critério.</span></p>
+        </article>
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">D</span><span class="missao-mundo" data-pt="Mundo 12" data-en="World 12">Mundo 12</span></p>
+          <h3 data-pt="A defesa no labirinto" data-en="The defence in the labyrinth">A defesa no labirinto</h3>
+          <p data-pt="Você entrega um indexador de registros e precisa convencer Mora: qual invariante garante que ele funciona, que casos de borda foram testados (vazio, um item, repetidos) e quanto ele custa comparado a uma alternativa." data-en="You hand in a record indexer and have to convince Mora: which invariant guarantees it works, which edge cases were tested (empty, one item, duplicates) and how much it costs compared with an alternative.">Você entrega um indexador de registros e precisa convencer Mora: qual invariante garante que ele funciona, que casos de borda foram testados (vazio, um item, repetidos) e quanto ele custa comparado a uma alternativa.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Erros críticos, como ignorar uma pré-condição, não são compensados por XP." data-en="Critical errors, such as ignoring a precondition, are not offset by XP.">Erros críticos, como ignorar uma pré-condição, não são compensados por XP.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="personagens" id="personagens" aria-labelledby="pers-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Personagens" data-en="Characters">Personagens</p>
+        <h2 id="pers-tit" data-pt="Sem vilão. Só rotas perdidas e pressa." data-en="No villain. Just lost routes and haste.">Sem vilão. Só rotas perdidas e pressa.</h2>
+        <p data-pt="Octo guia, mas não resolve. Lia erra do jeito que todo iniciante erra, e Mora pede provas. Errar é parte da rota: cada resposta errada vem explicada e você tenta de novo." data-en="Octo guides, but does not solve. Lia makes the mistakes every beginner makes, and Mora asks for proof. Getting it wrong is part of the route: every wrong answer is explained and you try again.">Octo guia, mas não resolve. Lia erra do jeito que todo iniciante erra, e Mora pede provas. Errar é parte da rota: cada resposta errada vem explicada e você tenta de novo.</p>
+      </div>
+      <ul class="lista-pers">
+        <li class="pers revela pers-octo">
+          <svg class="retrato-p" viewBox="0 0 120 120" aria-hidden="true"><use href="#retrato-octo"/></svg>
+          <h3>Octo</h3>
+          <p class="papel" data-pt="Polvo guia do arquivo" data-en="The archive&#x27;s octopus guide">Polvo guia do arquivo</p>
+          <p data-pt="Oito braços, oito caminhos possíveis. Octo mostra o problema e pergunta antes de explicar, mas nunca resolve por você." data-en="Eight arms, eight possible paths. Octo shows the problem and asks before explaining, but never solves it for you.">Oito braços, oito caminhos possíveis. Octo mostra o problema e pergunta antes de explicar, mas nunca resolve por você.</p>
+        </li>
+        <li class="pers revela pers-lia">
+          <svg class="retrato-p" viewBox="0 0 120 120" aria-hidden="true"><use href="#retrato-lia"/></svg>
+          <h3>Lia</h3>
+          <p class="papel" data-pt="Lula aprendiz" data-en="Apprentice squid">Lula aprendiz</p>
+          <p data-pt="Chega com hipóteses rápidas e incompletas. Descobrir onde ela errou é metade da aula." data-en="Arrives with quick, incomplete hypotheses. Finding where she went wrong is half the lesson.">Chega com hipóteses rápidas e incompletas. Descobrir onde ela errou é metade da aula.</p>
+        </li>
+        <li class="pers revela pers-mora">
+          <svg class="retrato-p" viewBox="0 0 120 120" aria-hidden="true"><use href="#retrato-mora"/></svg>
+          <h3>Mora</h3>
+          <p class="papel" data-pt="Moreia mentora de campo" data-en="Field mentor moray">Moreia mentora de campo</p>
+          <p data-pt="Guarda os túneis mais antigos e desconfia de respostas sem evidência: quer contagens, testes e limites." data-en="Keeps the oldest tunnels and distrusts answers without evidence: she wants counts, tests and limits.">Guarda os túneis mais antigos e desconfia de respostas sem evidência: quer contagens, testes e limites.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="projeto" id="projeto" aria-labelledby="projeto-tit">
+    <div class="wrap projeto-in">
+      <div>
+        <p class="rotulo" data-pt="Projeto final" data-en="Final project">Projeto final</p>
+        <h2 id="projeto-tit" data-pt="O indexador do labirinto" data-en="The labyrinth indexer">O indexador do labirinto</h2>
+        <p data-pt="Projetar um indexador e um planejador de rotas para o acervo do Labirinto de Oito Braços: escolher as estruturas, apresentar testes, calcular a complexidade e comparar com pelo menos uma alternativa." data-en="Design an indexer and a route planner for the Eight-Armed Labyrinth's archive: choose the structures, present tests, work out the complexity and compare with at least one alternative.">Projetar um indexador e um planejador de rotas para o acervo do Labirinto de Oito Braços: escolher as estruturas, apresentar testes, calcular a complexidade e comparar com pelo menos uma alternativa.</p>
+        <p class="conclusao" data-pt="Para concluir: 80% ou mais na rubrica, com todos os critérios essenciais. Erros críticos, como usar busca binária sem ordem ou Dijkstra com peso negativo, não são compensados por XP nem por outros acertos. Dá para refazer quantas vezes quiser." data-en="To complete it: 80% or more on the rubric, with all essential criteria met. Critical errors, such as binary search without order or Dijkstra with a negative weight, are not offset by XP or other correct answers. You can redo it as many times as you like.">Para concluir: 80% ou mais na rubrica, com todos os critérios essenciais. Erros críticos, como usar busca binária sem ordem ou Dijkstra com peso negativo, não são compensados por XP nem por outros acertos. Dá para refazer quantas vezes quiser.</p>
+        <p class="nota" data-pt="Certificado de curso livre, sem equivalência acadêmica automática." data-en="A non-formal course certificate, with no automatic academic equivalence.">Certificado de curso livre, sem equivalência acadêmica automática.</p>
+      </div>
+      <figure class="rubrica">
+        <figcaption data-pt="Rubrica (peso de cada dimensão, total 100%)" data-en="Rubric (weight of each dimension, 100% total)">Rubrica (peso de cada dimensão, total 100%)</figcaption>
+        <ul>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Compreensão" data-en="Understanding">Compreensão</span><span class="rub-peso">20%</span></div><div class="rub-barra" aria-hidden="true"><span class="w20"></span></div><p class="rub-desc" data-pt="Explica conceitos e pré-condições." data-en="Explains concepts and preconditions.">Explica conceitos e pré-condições.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Aplicação" data-en="Application">Aplicação</span><span class="rub-peso">30%</span></div><div class="rub-barra" aria-hidden="true"><span class="w30"></span></div><p class="rub-desc" data-pt="Resolve a tarefa e valida o resultado." data-en="Solves the task and validates the result.">Resolve a tarefa e valida o resultado.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Transferência" data-en="Transfer">Transferência</span><span class="rub-peso">30%</span></div><div class="rub-barra" aria-hidden="true"><span class="w30"></span></div><p class="rub-desc" data-pt="Adapta o método a um problema não visto." data-en="Adapts the method to an unseen problem.">Adapta o método a um problema não visto.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Justificativa" data-en="Justification">Justificativa</span><span class="rub-peso">20%</span></div><div class="rub-barra" aria-hidden="true"><span class="w20"></span></div><p class="rub-desc" data-pt="Comunica limites, escolhas e riscos." data-en="Communicates limits, choices and risks.">Comunica limites, escolhas e riscos.</p></li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="publico" aria-labelledby="publico-tit">
+    <div class="wrap publico-in">
+      <div>
+        <p class="rotulo" data-pt="Para quem é" data-en="Who it is for">Para quem é</p>
+        <h2 id="publico-tit" data-pt="Basta saber o que é um passo a passo" data-en="All you need is to know what step by step means">Basta saber o que é um passo a passo</h2>
+        <p data-pt="Para quem já entende a ideia de variável, condição e repetição, ou quer entender agora: o mundo 01 começa do zero. Útil para estudantes de computação, quem se prepara para entrevistas técnicas e quem programa sem nunca ter visto por que um código fica lento." data-en="For anyone who already gets the idea of variables, conditions and repetition, or wants to get it now: world 01 starts from zero. Useful for computing students, people preparing for technical interviews and anyone who codes without ever having seen why some code gets slow.">Para quem já entende a ideia de variável, condição e repetição, ou quer entender agora: o mundo 01 começa do zero. Útil para estudantes de computação, quem se prepara para entrevistas técnicas e quem programa sem nunca ter visto por que um código fica lento.</p>
+        <p data-pt="Acessível por princípio: navegação por teclado, alternativa em texto para toda animação, cor e som nunca como único sinal, animações e sons que podem ser desligados, e nenhum cronômetro." data-en="Accessible by principle: keyboard navigation, a text alternative for every animation, colour and sound never the only signal, animations and sounds that can be turned off, and no timers.">Acessível por princípio: navegação por teclado, alternativa em texto para toda animação, cor e som nunca como único sinal, animações e sons que podem ser desligados, e nenhum cronômetro.</p>
+      </div>
+      <div>
+        <h3 data-pt="Como ele conversa com os outros jogos" data-en="How it fits with the other games">Como ele conversa com os outros jogos</h3>
+        <ul class="fronteiras">
+          <li><a href="/sepia-lab/">Sepia.lab</a><span data-pt="Lógica de programação elementar. O Octopus.alg aprofunda escolha, correção e custo dos algoritmos." data-en="Elementary programming logic. Octopus.alg goes deeper into choosing algorithms, their correctness and their cost.">Lógica de programação elementar. O Octopus.alg aprofunda escolha, correção e custo dos algoritmos.</span></li>
+          <li><a href="/coral-py/">Coral.py</a><span data-pt="Oficina opcional para implementar em Python o que você aprendeu aqui, sem que o Octopus.alg exija código." data-en="An optional workshop to implement in Python what you learned here, without Octopus.alg requiring code.">Oficina opcional para implementar em Python o que você aprendeu aqui, sem que o Octopus.alg exija código.</span></li>
+          <li><a href="/nautilus-math/">Nautilus.math</a><span data-pt="Logaritmos, potências e indução, que aparecem no custo e na correção dos algoritmos." data-en="Logarithms, powers and induction, which show up in the cost and correctness of algorithms.">Logaritmos, potências e indução, que aparecem no custo e na correção dos algoritmos.</span></li>
+        </ul>
+        <p class="nota" data-pt="Primeiro jogo da trilha Computational Foundations da Code Fauna, sem ser pré-requisito obrigatório de nenhum outro." data-en="The first game in the Code Fauna Computational Foundations track, without being a mandatory prerequisite for any other.">Primeiro jogo da trilha Computational Foundations da Code Fauna, sem ser pré-requisito obrigatório de nenhum outro.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div>
+      <p class="marca-rodape"><img src="../img/icone.svg" alt="" width="40" height="40"><span>Octopus<em>.alg</em></span></p>
+      <p data-pt="Um jogo da Code Fauna, coleção gratuita e open source de jogos para aprender tecnologia. Projeto de Yury Cavalcante." data-en="A Code Fauna game, a free and open source collection of games to learn tech. A project by Yury Cavalcante.">Um jogo da Code Fauna, coleção gratuita e open source de jogos para aprender tecnologia. Projeto de Yury Cavalcante.</p>
+      <p class="links-rodape"><a href="/code-fauna/" data-pt="Todos os jogos" data-en="All games">Todos os jogos</a> <a href="https://github.com/YUCAVALCANTE/octopus-alg">GitHub</a> <a href="/code-fauna/privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a> <a href="/code-fauna/termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></p>
+    </div>
+    <div>
+      <p class="mini-tit" data-pt="Referências do currículo" data-en="Curriculum references">Referências do currículo</p>
+      <ul class="refs">
+          <li><a href="https://csed.acm.org/knowledge-areas/" rel="noopener">ACM/IEEE/AAAI · CS2023 Knowledge Areas</a></li>
+          <li><a href="https://opendsa.org/" rel="noopener">OpenDSA · Data Structures and Algorithms</a></li>
+          <li><a href="https://opendatastructures.org/" rel="noopener">Pat Morin · Open Data Structures</a></li>
+          <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" rel="noopener">MIT OpenCourseWare · 6.006 Introduction to Algorithms</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="mini-tit" data-pt="Licenças" data-en="Licenses">Licenças</p>
+      <p data-pt="Código sob AGPL-3.0. Textos e arte sob CC BY-NC-SA 4.0: use em aulas e projetos sem fins lucrativos, citando a fonte, mas não venda. Fontes sob SIL OFL." data-en="Code under AGPL-3.0. Text and art under CC BY-NC-SA 4.0: use it in classes and non-profit projects with credit, but do not sell it. Fonts under SIL OFL.">Código sob AGPL-3.0. Textos e arte sob CC BY-NC-SA 4.0: use em aulas e projetos sem fins lucrativos, citando a fonte, mas não venda. Fontes sob SIL OFL.</p>
+      <p class="lema-rodape" lang="en">Different worlds. Different languages. One journey.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/octopus.js"></script>
+<script src="../js/bancada.js"></script>
+</body>
+</html>

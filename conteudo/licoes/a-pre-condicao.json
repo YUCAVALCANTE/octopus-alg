@@ -1,0 +1,255 @@
+{
+ "id": "a-pre-condicao",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "A pré-condição: a lista precisa estar ordenada",
+  "en": "The precondition: the list must be sorted"
+ },
+ "seo": {
+  "slug": "busca-binaria-precisa-de-lista-ordenada",
+  "titulo": {
+   "pt": "Por que a busca binária precisa de lista ordenada (pré-condição)",
+   "en": "Why binary search needs a sorted list (precondition)"
+  },
+  "descricao": {
+   "pt": "Veja a busca binária falhar numa lista fora de ordem e entenda o que é uma pré-condição, por que ela importa e quando vale a pena ordenar antes de buscar.",
+   "en": "Watch binary search fail on an unsorted list and understand what a precondition is, why it matters and when it pays to sort before searching."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Com as gavetas **em ordem**, cada gaveta aberta fala das outras: se ela tem 40 e você procura 58, o 58 só pode estar à direita. Metade das gavetas some de uma vez.",
+    "en": "With the drawers **in order**, each opened drawer tells you about the others: if it holds 40 and you're looking for 58, 58 can only be to the right. Half the drawers vanish at once."
+   },
+   "titulo": {
+    "pt": "A ordem fala",
+    "en": "Order speaks"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "Mas isso só vale **se** as gavetas estiverem em ordem. Uma condição que precisa ser verdadeira antes de um algoritmo rodar se chama **pré-condição**. Sem ela, o algoritmo pode dar a resposta errada **sem avisar**.",
+    "en": "But that only holds **if** the drawers are in order. A condition that must be true before an algorithm runs is called a **precondition**. Without it, the algorithm may give the wrong answer **without warning**."
+   },
+   "titulo": {
+    "pt": "Pré-condição",
+    "en": "Precondition"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Pré-condição",
+     "en": "Precondition"
+    },
+    "def": {
+     "pt": "O que precisa ser verdade antes de rodar um algoritmo para que ele funcione.",
+     "en": "What must be true before running an algorithm for it to work."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Estas gavetas **não estão em ordem**. Use só “abrir a do meio” e veja o que acontece ao procurar o **72**.",
+    "en": "These drawers are **not in order**. Use only “open the middle one” and see what happens when looking for **72**."
+   },
+   "bancada": {
+    "tipo": "busca",
+    "modo": "binaria",
+    "soMeio": true,
+    "valores": [
+     50,
+     72,
+     13,
+     88,
+     41,
+     9,
+     60,
+     27,
+     95,
+     34,
+     66
+    ],
+    "alvo": 72
+   },
+   "pistas": [
+    {
+     "pt": "Aperte “abrir a do meio” até o processo terminar.",
+     "en": "Press “open the middle one” until the process ends."
+    },
+    {
+     "pt": "Repare: o 72 está à esquerda, mas foi descartado.",
+     "en": "Notice: 72 is on the left, but it was discarded."
+    },
+    {
+     "pt": "Exemplo resolvido: meio = 9 (< 72) → descarta a esquerda, onde o 72 estava. A busca termina sem achar.",
+     "en": "Worked example: middle = 9 (< 72) → discards the left, where 72 was. The search ends without finding it."
+    }
+   ],
+   "explicacao": {
+    "pt": "A busca binária confiou numa ordem que não existia e jogou fora a metade certa. Pré-condição quebrada = resposta errada, sem aviso.",
+    "en": "Binary search trusted an order that didn't exist and threw away the right half. Broken precondition = wrong answer, no warning."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Usando a estratégia de abrir o meio e descartar metades nessas gavetas fora de ordem, Octo…",
+     "en": "Using the open-the-middle, discard-half strategy on these unsorted drawers, Octo…"
+    },
+    "opcoes": [
+     {
+      "pt": "acha o 72 do mesmo jeito",
+      "en": "finds 72 anyway"
+     },
+     {
+      "pt": "pode descartar justo a metade com o 72 e não achar",
+      "en": "may discard exactly the half with 72 and not find it"
+     },
+     {
+      "pt": "fica num laço infinito",
+      "en": "gets stuck in an infinite loop"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Descartar metades só é seguro com ordem; sem ela, a metade descartada pode conter o alvo.",
+     "en": "Discarding halves is only safe with order; without it, the discarded half may contain the target."
+    }
+   },
+   "id": "a-pre-condicao.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a pré-condição da busca binária?",
+    "en": "What is binary search's precondition?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A lista ter um número ímpar de itens",
+      "en": "The list having an odd number of items"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona com qualquer quantidade; o meio é arredondado.",
+      "en": "It works with any count; the middle is rounded."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A lista estar ordenada",
+      "en": "The list being sorted"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É a ordem que permite descartar metade a cada passo.",
+      "en": "Order is what lets you discard half at every step."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O alvo estar na lista",
+      "en": "The target being in the list"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela também serve para concluir que algo não está, desde que haja ordem.",
+      "en": "It also serves to conclude something isn't there, as long as there's order."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que deu errado na bancada?",
+     "en": "What went wrong on the bench?"
+    },
+    {
+     "pt": "O que faz uma gaveta “falar” das outras?",
+     "en": "What makes one drawer “speak” about the others?"
+    },
+    {
+     "pt": "Exemplo resolvido: em ordem, menor que o alvo → alvo à direita. Sem ordem, não dá para concluir nada. Pré-condição: lista ordenada.",
+     "en": "Worked example: in order, smaller than target → target to the right. Without order, nothing can be concluded. Precondition: sorted list."
+    }
+   ],
+   "explicacao": {
+    "pt": "Antes de usar um algoritmo, confira a pré-condição dele.",
+    "en": "Before using an algorithm, check its precondition."
+   },
+   "id": "a-pre-condicao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O acervo de 1.000 gavetas está bagunçado. Mora vai fazer **uma única** busca. O que compensa?",
+    "en": "The 1,000-drawer archive is jumbled. Mora will do **a single** search. What pays off?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ordenar tudo (≈ 10.000 operações) e depois fazer busca binária",
+      "en": "Sort everything (≈ 10,000 operations) and then binary search"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ordenar custa bem mais que as 1.000 aberturas de uma busca linear.",
+      "en": "Sorting costs much more than the 1,000 openings of one linear search."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Busca linear direto (até 1.000 aberturas)",
+      "en": "Linear search straight away (up to 1,000 openings)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Para uma busca só, ordenar não se paga.",
+      "en": "For a single search, sorting doesn't pay for itself."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Busca binária sem ordenar",
+      "en": "Binary search without sorting"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pré-condição quebrada: pode errar.",
+      "en": "Broken precondition: it may be wrong."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare o custo total de cada opção.",
+     "en": "Compare the total cost of each option."
+    },
+    {
+     "pt": "Ordenar só vale se você for buscar muitas vezes.",
+     "en": "Sorting only pays if you'll search many times."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 busca → linear ≤ 1.000; ordenar + binária ≈ 10.010. Já com 500 buscas: linear ≈ 500.000; ordenar uma vez + 500 binárias ≈ 15.000.",
+     "en": "Worked example: 1 search → linear ≤ 1,000; sort + binary ≈ 10,010. With 500 searches: linear ≈ 500,000; sort once + 500 binary ≈ 15,000."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ordenar é investimento: compensa quando há muitas buscas depois.",
+    "en": "Sorting is an investment: it pays off when there are many searches afterwards."
+   },
+   "quem": "mora",
+   "id": "a-pre-condicao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Pré-condição da busca binária: lista ordenada. Sem ela, erra sem avisar. Ordenar antes compensa quando há muitas buscas.",
+  "en": "Binary search's precondition: a sorted list. Without it, it fails silently. Sorting first pays off when there are many searches."
+ }
+}

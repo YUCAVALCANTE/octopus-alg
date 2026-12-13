@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Sequência, condição e repetição: lógica de algoritmos grátis · Octopus.alg</title>
+<meta name="description" content="Aprenda as três estruturas de todo algoritmo (sequência, condição com se/senão e repetição com laços) e a ler pseudocódigo, com exercícios interativos e sem precisar programar.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/sequencia-condicao-repeticao/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sequência, condição e repetição: lógica de algoritmos grátis">
+<meta property="og:description" content="Aprenda as três estruturas de todo algoritmo (sequência, condição com se/senão e repetição com laços) e a ler pseudocódigo, com exercícios interativos e sem precisar programar.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/sequencia-condicao-repeticao/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Sequência, condição e repetição: lógica de algoritmos grátis",
+  "description": "Aprenda as três estruturas de todo algoritmo (sequência, condição com se/senão e repetição com laços) e a ler pseudocódigo, com exercícios interativos e sem precisar programar.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/sequencia-condicao-repeticao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Condição",
+   "Laço",
+   "Pseudocódigo"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Sequência, condição e repetição",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/sequencia-condicao-repeticao/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/sequencia-condicao-repeticao">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Steps</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Passos</p>
+    <h1>Sequência, condição e repetição: lógica de algoritmos grátis</h1>
+    <p class="lead">Aprenda as três estruturas de todo algoritmo (sequência, condição com se/senão e repetição com laços) e a ler pseudocódigo, com exercícios interativos e sem precisar programar.</p>
+    <p><a class="cta" href="../../#/licao/sequencia-condicao-repeticao">Praticar esta aula jogando: “Sequência, condição e repetição”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Três peças</h3>
+      <p>Todo algoritmo, do mais simples ao do GPS, é montado com só três peças: <strong>sequência</strong> (um passo depois do outro), <strong>condição</strong> (escolher um caminho) e <strong>repetição</strong> (fazer de novo).</p>
+      <h3>Condição: se… senão</h3>
+      <p>A condição pergunta algo que é verdadeiro ou falso e escolhe um caminho. As linhas com recuo pertencem ao “se” ou ao “senão”.</p>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>se a luz está verde:
+    nadar
+senão:
+    esperar</code></pre>
+      <h3>Repetição: o laço</h3>
+      <p>A repetição (o <strong>laço</strong>) roda o mesmo bloco várias vezes: um número fixo de vezes ou enquanto uma condição for verdadeira.</p>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>repita 3 vezes:
+    girar a roda 2 cliques</code></pre>
+      <h3>Pseudocódigo</h3>
+      <p>Esse jeito de escrever, meio português, meio programa, se chama <strong>pseudocódigo</strong>. Ele mostra a ideia sem se prender a uma linguagem. Python, JavaScript ou Rust são só jeitos diferentes de escrever a mesma ideia.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Condição</dt><dd><p>Pergunta de sim ou não que decide qual caminho o algoritmo segue.</p></dd></div>
+        <div class="termo"><dt>Laço</dt><dd><p>Bloco de passos que se repete um número de vezes ou enquanto uma condição valer.</p></dd></div>
+        <div class="termo"><dt>Pseudocódigo</dt><dd><p>Descrição de um algoritmo em linguagem quase natural, sem as regras de uma linguagem de programação.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Quantos cliques a roda dá no total?</p>
+      <p>Exemplo resolvido: 2 + 2 + 2 = 3 × 2 = <strong>6</strong> cliques.</p>
+      <p class="conclusao">Laço que repete k vezes um bloco de c passos faz k × c passos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Três peças: sequência (em ordem), condição (se/senão, só um caminho) e repetição (laço com fim). O recuo mostra o que fica dentro.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/sequencia-condicao-repeticao">Jogar “Sequência, condição e repetição”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Sequence, condition and repetition: free algorithm logic lesson</summary>
+      <div>
+        <p>Learn the three building blocks of every algorithm (sequence, if/else conditions and loops) and how to read pseudocode, with interactive exercises and no coding required.</p>
+        <p>Every algorithm, from the simplest to your GPS, is built from just three pieces: <strong>sequence</strong> (one step after another), <strong>condition</strong> (choosing a path) and <strong>repetition</strong> (doing it again).</p>
+        <p>A condition asks something that is true or false and picks a path. The indented lines belong to the “if” or the “else”.</p>
+        <p>Repetition (the <strong>loop</strong>) runs the same block several times: a fixed number of times or while a condition is true.</p>
+        <p>This way of writing, half English, half program, is called <strong>pseudocode</strong>. It shows the idea without tying it to one language. Python, JavaScript or Rust are just different ways of writing the same idea.</p>
+        <p class="regra">Three pieces: sequence (in order), condition (if/else, one path only) and repetition (a loop with an end). Indentation shows what is inside.</p>
+        <p><a href="../../?lang=en#/licao/sequencia-condicao-repeticao">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li aria-current="page"><span>Mundo 01 · Sequência, condição e repetição</span></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

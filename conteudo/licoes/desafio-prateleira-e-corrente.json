@@ -1,0 +1,194 @@
+{
+ "id": "desafio-prateleira-e-corrente",
+ "mundo": "03",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: prateleira e corrente",
+  "en": "Challenge: shelf and chain"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Um registro atrasado, **C**, precisa entrar no índice 1 da prateleira em ordem.",
+    "en": "A late record, **C**, has to go into index 1 of the ordered shelf."
+   },
+   "bancada": {
+    "tipo": "vetor",
+    "valores": [
+     "A",
+     "E",
+     "G",
+     "L"
+    ],
+    "capacidade": 5,
+    "tarefa": {
+     "op": "inserir",
+     "pos": 1,
+     "valor": "C"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece pela última gaveta ocupada.",
+     "en": "Start with the last occupied drawer."
+    },
+    {
+     "pt": "Desloque L, G e E.",
+     "en": "Shift L, G and E."
+    },
+    {
+     "pt": "Exemplo resolvido: L→4, G→3, E→2, C entra no 1.",
+     "en": "Worked example: L→4, G→3, E→2, C goes into 1."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três deslocamentos: n − i = 4 − 1.",
+    "en": "Three shifts: n − i = 4 − 1."
+   },
+   "id": "desafio-prateleira-e-corrente.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora tire o nó **C** da lista A → B → C → D.",
+    "en": "Now take node **C** out of the list A → B → C → D."
+   },
+   "bancada": {
+    "tipo": "lista",
+    "nos": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "acoes": [
+     {
+      "id": "b-d",
+      "de": "B",
+      "para": "D",
+      "texto": {
+       "pt": "Apontar **B** → **D**",
+       "en": "Point **B** → **D**"
+      },
+      "ok": {
+       "pt": "B pula o C e aponta direto para o D.",
+       "en": "B skips C and points straight to D."
+      }
+     },
+     {
+      "id": "c-a",
+      "de": "C",
+      "para": "A",
+      "texto": {
+       "pt": "Apontar **C** → **A**",
+       "en": "Point **C** → **A**"
+      },
+      "fb": {
+       "pt": "Isso cria um ciclo e não tira o C da lista. Quem precisa mudar é quem aponta para o C.",
+       "en": "That creates a cycle and doesn't take C out of the list. The one that must change is whoever points to C."
+      }
+     },
+     {
+      "id": "a-c",
+      "de": "A",
+      "para": "C",
+      "texto": {
+       "pt": "Apontar **A** → **C**",
+       "en": "Point **A** → **C**"
+      },
+      "fb": {
+       "pt": "Assim o B some, não o C.",
+       "en": "That makes B disappear, not C."
+      }
+     }
+    ],
+    "certa": [
+     "b-d"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem aponta para o C?",
+     "en": "Who points to C?"
+    },
+    {
+     "pt": "Faça esse nó pular o C.",
+     "en": "Make that node skip C."
+    },
+    {
+     "pt": "Exemplo resolvido: B → D. Ninguém aponta mais para C: ele saiu da lista.",
+     "en": "Worked example: B → D. Nobody points to C anymore: it's out of the list."
+    }
+   ],
+   "explicacao": {
+    "pt": "Remover da lista: o anterior aponta para o seguinte. Um ponteiro só.",
+    "en": "Removing from a list: the previous node points to the next one. Just one pointer."
+   },
+   "id": "desafio-prateleira-e-corrente.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O índice de etiquetas recebe **milhares de leituras por posição** e quase nunca muda. Qual estrutura?",
+    "en": "The tag index gets **thousands of reads by position** and almost never changes. Which structure?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lista encadeada",
+      "en": "Linked list"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada leitura custaria seguir ponteiros: O(n) por leitura.",
+      "en": "Each read would mean following pointers: O(n) per read."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vetor",
+      "en": "Array"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Leituras por índice O(1); as raras mudanças pagam O(n).",
+      "en": "Reads by index O(1); the rare changes pay O(n)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tanto faz",
+      "en": "Either"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com milhares de leituras, a diferença é enorme.",
+      "en": "With thousands of reads, the difference is huge."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual operação acontece mais?",
+     "en": "Which operation happens most?"
+    },
+    {
+     "pt": "Qual estrutura faz essa operação em O(1)?",
+     "en": "Which structure does that operation in O(1)?"
+    },
+    {
+     "pt": "Exemplo resolvido: muita leitura por posição → vetor.",
+     "en": "Worked example: lots of reads by position → array."
+    }
+   ],
+   "explicacao": {
+    "pt": "Escolha pela operação mais frequente.",
+    "en": "Choose by the most frequent operation."
+   },
+   "id": "desafio-prateleira-e-corrente.3"
+  }
+ ]
+}

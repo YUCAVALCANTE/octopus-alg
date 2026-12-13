@@ -1,0 +1,452 @@
+{
+ "id": "sequencia-condicao-repeticao",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Sequência, condição e repetição",
+  "en": "Sequence, condition and repetition"
+ },
+ "seo": {
+  "slug": "sequencia-condicao-repeticao",
+  "titulo": {
+   "pt": "Sequência, condição e repetição: lógica de algoritmos grátis",
+   "en": "Sequence, condition and repetition: free algorithm logic lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda as três estruturas de todo algoritmo (sequência, condição com se/senão e repetição com laços) e a ler pseudocódigo, com exercícios interativos e sem precisar programar.",
+   "en": "Learn the three building blocks of every algorithm (sequence, if/else conditions and loops) and how to read pseudocode, with interactive exercises and no coding required."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Todo algoritmo, do mais simples ao do GPS, é montado com só três peças: **sequência** (um passo depois do outro), **condição** (escolher um caminho) e **repetição** (fazer de novo).",
+    "en": "Every algorithm, from the simplest to your GPS, is built from just three pieces: **sequence** (one step after another), **condition** (choosing a path) and **repetition** (doing it again)."
+   },
+   "titulo": {
+    "pt": "Três peças",
+    "en": "Three pieces"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "A condição pergunta algo que é verdadeiro ou falso e escolhe um caminho. As linhas com recuo pertencem ao “se” ou ao “senão”.",
+    "en": "A condition asks something that is true or false and picks a path. The indented lines belong to the “if” or the “else”."
+   },
+   "titulo": {
+    "pt": "Condição: se… senão",
+    "en": "Condition: if… else"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Condição",
+     "en": "Condition"
+    },
+    "def": {
+     "pt": "Pergunta de sim ou não que decide qual caminho o algoritmo segue.",
+     "en": "A yes-or-no question that decides which path the algorithm takes."
+    }
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "se a luz está verde:",
+      "en": "if the light is green:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "nadar",
+      "en": "swim"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "senão:",
+      "en": "else:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "esperar",
+      "en": "wait"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "A repetição (o **laço**) roda o mesmo bloco várias vezes: um número fixo de vezes ou enquanto uma condição for verdadeira.",
+    "en": "Repetition (the **loop**) runs the same block several times: a fixed number of times or while a condition is true."
+   },
+   "titulo": {
+    "pt": "Repetição: o laço",
+    "en": "Repetition: the loop"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Laço",
+     "en": "Loop"
+    },
+    "def": {
+     "pt": "Bloco de passos que se repete um número de vezes ou enquanto uma condição valer.",
+     "en": "A block of steps that repeats a number of times or while a condition holds."
+    }
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "repita 3 vezes:",
+      "en": "repeat 3 times:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "girar a roda 2 cliques",
+      "en": "turn the wheel 2 clicks"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "Esse jeito de escrever, meio português, meio programa, se chama **pseudocódigo**. Ele mostra a ideia sem se prender a uma linguagem. Python, JavaScript ou Rust são só jeitos diferentes de escrever a mesma ideia.",
+    "en": "This way of writing, half English, half program, is called **pseudocode**. It shows the idea without tying it to one language. Python, JavaScript or Rust are just different ways of writing the same idea."
+   },
+   "titulo": {
+    "pt": "Pseudocódigo",
+    "en": "Pseudocode"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Pseudocódigo",
+     "en": "Pseudocode"
+    },
+    "def": {
+     "pt": "Descrição de um algoritmo em linguagem quase natural, sem as regras de uma linguagem de programação.",
+     "en": "A description of an algorithm in near-natural language, without a programming language's rules."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos cliques a roda dá no total?",
+    "en": "How many clicks does the wheel turn in total?"
+   },
+   "valor": 6,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "2 é só uma volta. O laço repete 3 vezes.",
+      "en": "2 is just one pass. The loop repeats 3 times."
+     }
+    },
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "Somou 3 + 2. Cada uma das 3 voltas tem 2 cliques: multiplique.",
+      "en": "You added 3 + 2. Each of the 3 passes has 2 clicks: multiply."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O bloco de dentro roda uma vez por repetição.",
+     "en": "The inner block runs once per repetition."
+    },
+    {
+     "pt": "São 3 repetições de 2 cliques.",
+     "en": "That's 3 repetitions of 2 clicks."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 + 2 + 2 = 3 × 2 = **6** cliques.",
+     "en": "Worked example: 2 + 2 + 2 = 3 × 2 = **6** clicks."
+    }
+   ],
+   "explicacao": {
+    "pt": "Laço que repete k vezes um bloco de c passos faz k × c passos.",
+    "en": "A loop repeating a block of c steps k times does k × c steps."
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "repita 3 vezes:",
+      "en": "repeat 3 times:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "girar a roda 2 cliques",
+      "en": "turn the wheel 2 clicks"
+     }
+    }
+   ],
+   "id": "sequencia-condicao-repeticao.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A luz está **vermelha**. O que Octo faz?",
+    "en": "The light is **red**. What does Octo do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada",
+      "en": "Swim"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nadar é o caminho do “se”, que só vale com luz verde.",
+      "en": "Swimming is the “if” path, which only applies with a green light."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Espera",
+      "en": "Wait"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A condição “luz está verde” é falsa, então vale o bloco do “senão”.",
+      "en": "The condition “light is green” is false, so the “else” block runs."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada e depois espera",
+      "en": "Swim and then wait"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só um dos dois blocos roda, nunca os dois.",
+      "en": "Only one of the two blocks runs, never both."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A pergunta da condição é verdadeira ou falsa agora?",
+     "en": "Is the condition's question true or false now?"
+    },
+    {
+     "pt": "Falso leva para o “senão”.",
+     "en": "False leads to the “else”."
+    },
+    {
+     "pt": "Exemplo resolvido: “a luz está verde?” Não. Então pula o “nadar” e executa o “esperar”.",
+     "en": "Worked example: “is the light green?” No. So skip “swim” and run “wait”."
+    }
+   ],
+   "explicacao": {
+    "pt": "Numa condição, roda um caminho ou o outro, nunca os dois.",
+    "en": "In a condition, one path or the other runs, never both."
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "se a luz está verde:",
+      "en": "if the light is green:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "nadar",
+      "en": "swim"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "senão:",
+      "en": "else:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "esperar",
+      "en": "wait"
+     }
+    }
+   ],
+   "id": "sequencia-condicao-repeticao.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o algoritmo de Mora para conferir uma gaveta. Os recuos mostram o que fica dentro do laço e da condição.",
+    "en": "Build Mora's algorithm for checking a drawer. The indents show what goes inside the loop and the condition."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "embaralho": [
+     3,
+     0,
+     4,
+     2,
+     1
+    ],
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "para cada ficha da gaveta:",
+       "en": "for each card in the drawer:"
+      },
+      "fb": {
+       "pt": "O laço vem primeiro: tudo que está recuado roda uma vez para cada ficha.",
+       "en": "The loop comes first: everything indented runs once per card."
+      }
+     },
+     {
+      "texto": {
+       "pt": "ler o código da ficha",
+       "en": "read the card's code"
+      },
+      "recuo": 1,
+      "fb": {
+       "pt": "Antes de comparar o código, é preciso lê-lo.",
+       "en": "Before comparing the code, you have to read it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "se o código não bate com a etiqueta:",
+       "en": "if the code doesn't match the label:"
+      },
+      "recuo": 1,
+      "fb": {
+       "pt": "A pergunta vem depois de ler o código.",
+       "en": "The question comes after reading the code."
+      }
+     },
+     {
+      "texto": {
+       "pt": "separar a ficha",
+       "en": "set the card aside"
+      },
+      "recuo": 2,
+      "fb": {
+       "pt": "Separar só acontece quando a condição é verdadeira: fica dentro do “se”.",
+       "en": "Setting aside only happens when the condition is true: it goes inside the “if”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "avisar quantas fichas foram separadas",
+       "en": "report how many cards were set aside"
+      },
+      "fb": {
+       "pt": "Avisar é depois do laço inteiro, uma vez só (não tem recuo).",
+       "en": "Reporting comes after the whole loop, just once (no indent)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que roda uma vez só fica sem recuo.",
+     "en": "What runs only once has no indent."
+    },
+    {
+     "pt": "Ler vem antes de perguntar; separar só dentro do “se”.",
+     "en": "Reading comes before asking; setting aside only inside the “if”."
+    },
+    {
+     "pt": "Exemplo resolvido: para cada ficha → ler o código → se não bate → separar → (fora do laço) avisar.",
+     "en": "Worked example: for each card → read the code → if it doesn't match → set aside → (outside the loop) report."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sequência, laço e condição juntos já resolvem muita coisa. O recuo diz quem está dentro de quem.",
+    "en": "Sequence, loop and condition together already solve a lot. The indent tells you what is inside what."
+   },
+   "quem": "mora",
+   "id": "sequencia-condicao-repeticao.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual peça você usaria para “conferir as 50 gavetas do corredor”?",
+    "en": "Which piece would you use to “check the 50 drawers in the corridor”?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Só sequência, escrevendo 50 linhas",
+      "en": "Just sequence, writing 50 lines"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona, mas é enorme e frágil: e se forem 5.000 gavetas?",
+      "en": "It works, but it's huge and fragile: what if there were 5,000 drawers?"
+     }
+    },
+    {
+     "texto": {
+      "pt": "Repetição: um laço que roda uma vez para cada gaveta",
+      "en": "Repetition: a loop that runs once per drawer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O laço escreve o passo uma vez e repete quantas vezes precisar.",
+      "en": "The loop writes the step once and repeats it as many times as needed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Condição",
+      "en": "Condition"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A condição escolhe caminhos; para fazer de novo, é o laço.",
+      "en": "A condition picks paths; to do it again, it's the loop."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A mesma ação, muitas vezes…",
+     "en": "The same action, many times…"
+    },
+    {
+     "pt": "Que peça serve para “fazer de novo”?",
+     "en": "Which piece is for “doing it again”?"
+    },
+    {
+     "pt": "Exemplo resolvido: “para cada gaveta do corredor: conferir” é um laço de 50 voltas.",
+     "en": "Worked example: “for each drawer in the corridor: check” is a 50-pass loop."
+    }
+   ],
+   "explicacao": {
+    "pt": "Repetiu a mesma ação? É hora de um laço.",
+    "en": "Repeating the same action? Time for a loop."
+   },
+   "id": "sequencia-condicao-repeticao.4"
+  }
+ ],
+ "diario": {
+  "pt": "Três peças: sequência (em ordem), condição (se/senão, só um caminho) e repetição (laço com fim). O recuo mostra o que fica dentro.",
+  "en": "Three pieces: sequence (in order), condition (if/else, one path only) and repetition (a loop with an end). Indentation shows what is inside."
+ }
+}

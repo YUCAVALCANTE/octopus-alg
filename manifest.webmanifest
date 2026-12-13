@@ -1,0 +1,38 @@
+{
+  "name": "Octopus.alg · Code Fauna",
+  "short_name": "Octopus.alg",
+  "description": "Curso de algoritmos e estruturas de dados grátis, do zero e jogando: passos, Big O, vetores, listas e busca binária. Gratuito, open source e bilíngue.",
+  "lang": "pt-BR",
+  "start_url": "/octopus-alg/",
+  "scope": "/octopus-alg/",
+  "display": "standalone",
+  "background_color": "#FBF6F2",
+  "theme_color": "#3A1F4A",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

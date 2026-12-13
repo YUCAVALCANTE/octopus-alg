@@ -1,0 +1,340 @@
+{
+ "id": "listas-encadeadas",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Listas encadeadas: correntes de ponteiros",
+  "en": "Linked lists: chains of pointers"
+ },
+ "seo": {
+  "slug": "lista-encadeada",
+  "titulo": {
+   "pt": "Lista encadeada explicada: ponteiros, inserção e vetor vs lista (aula grátis)",
+   "en": "Linked list explained: pointers, insertion and array vs list (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda o que é uma lista encadeada, como inserir e remover trocando ponteiros na ordem certa e quando ela é melhor ou pior que um vetor, com uma bancada interativa.",
+   "en": "Learn what a linked list is, how to insert and remove by changing pointers in the right order and when it beats or loses to an array, with an interactive bench."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "E se os registros não precisassem ficar lado a lado? Na **lista encadeada**, cada registro (um **nó**) pode estar em qualquer canto do arquivo e guarda um bilhete: “o próximo está ali”. Esse bilhete é o **ponteiro**.",
+    "en": "What if the records didn't have to sit side by side? In a **linked list**, each record (a **node**) can be anywhere in the archive and holds a note: “the next one is over there”. That note is the **pointer**."
+   },
+   "titulo": {
+    "pt": "Uma corrente",
+    "en": "A chain"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Ponteiro",
+     "en": "Pointer"
+    },
+    "def": {
+     "pt": "Referência que diz onde está outro dado; na lista, aponta para o próximo nó.",
+     "en": "A reference saying where other data is; in a list, it points to the next node."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Inserir no meio é só trocar **dois ponteiros**, sem deslocar ninguém: O(1), se você já está no nó certo. Mas a ordem importa: primeiro o novo nó aponta para o resto, depois o anterior aponta para o novo.",
+    "en": "Inserting in the middle is just changing **two pointers**, without shifting anyone: O(1), if you're already at the right node. But the order matters: first the new node points to the rest, then the previous one points to the new one."
+   },
+   "titulo": {
+    "pt": "Inserir sem empurrar",
+    "en": "Inserting without pushing"
+   }
+  },
+  {
+   "texto": {
+    "pt": "O preço: não existe acesso direto. Para chegar ao 500º nó, é preciso seguir 499 ponteiros: O(n). Vetor e lista são trocas: cada um é bom no que o outro é ruim.",
+    "en": "The price: there's no direct access. To reach the 500th node, you have to follow 499 pointers: O(n). Arrays and lists are trade-offs: each is good at what the other is bad at."
+   },
+   "titulo": {
+    "pt": "O preço da corrente",
+    "en": "The price of the chain"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Lista encadeada",
+     "en": "Linked list"
+    },
+    "def": {
+     "pt": "Sequência de nós ligados por ponteiros; insere fácil, mas o acesso é sequencial.",
+     "en": "A sequence of nodes linked by pointers; easy to insert into, but access is sequential."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Insira o nó **X** depois do **B** na lista A → B → C → D.",
+    "en": "Insert node **X** after **B** in the list A → B → C → D."
+   },
+   "bancada": {
+    "tipo": "lista",
+    "nos": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "novo": "X",
+    "acoes": [
+     {
+      "id": "x-c",
+      "de": "X",
+      "para": "C",
+      "texto": {
+       "pt": "Apontar **X** → **C**",
+       "en": "Point **X** → **C**"
+      },
+      "ok": {
+       "pt": "X já sabe quem vem depois dele. Ninguém se perdeu.",
+       "en": "X already knows who comes after it. Nobody got lost."
+      }
+     },
+     {
+      "id": "b-x",
+      "de": "B",
+      "para": "X",
+      "texto": {
+       "pt": "Apontar **B** → **X**",
+       "en": "Point **B** → **X**"
+      },
+      "fb": {
+       "pt": "B passou a apontar para X, mas X ainda não aponta para ninguém: C e D ficaram inalcançáveis! Primeiro faça X apontar para C.",
+       "en": "B now points to X, but X doesn't point anywhere yet: C and D became unreachable! First make X point to C."
+      }
+     },
+     {
+      "id": "a-x",
+      "de": "A",
+      "para": "X",
+      "texto": {
+       "pt": "Apontar **A** → **X**",
+       "en": "Point **A** → **X**"
+      },
+      "fb": {
+       "pt": "Isso põe X depois de A e perde B, C e D. A tarefa é pôr X depois de B.",
+       "en": "That puts X after A and loses B, C and D. The task is to put X after B."
+      }
+     }
+    ],
+    "certa": [
+     "x-c",
+     "b-x"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Se B deixar de apontar para C, alguém ainda sabe onde está o C?",
+     "en": "If B stops pointing to C, does anyone still know where C is?"
+    },
+    {
+     "pt": "Faça o novo nó segurar o resto da corrente antes.",
+     "en": "Make the new node hold the rest of the chain first."
+    },
+    {
+     "pt": "Exemplo resolvido: X → C (X segura o resto), depois B → X. Lista: A → B → X → C → D.",
+     "en": "Worked example: X → C (X holds the rest), then B → X. List: A → B → X → C → D."
+    }
+   ],
+   "explicacao": {
+    "pt": "Inserir na lista: novo aponta para o sucessor, depois o anterior aponta para o novo. Dois ponteiros, nenhum deslocamento.",
+    "en": "Inserting into a list: the new node points to the successor, then the previous one points to the new node. Two pointers, no shifts."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual ponteiro deve mudar **primeiro**?",
+     "en": "Which pointer should change **first**?"
+    },
+    "opcoes": [
+     {
+      "pt": "B passa a apontar para X",
+      "en": "B points to X"
+     },
+     {
+      "pt": "X passa a apontar para C",
+      "en": "X points to C"
+     },
+     {
+      "pt": "Tanto faz",
+      "en": "It doesn't matter"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Se B mudar antes, ninguém mais aponta para C: o resto da lista se perde.",
+     "en": "If B changes first, nobody points to C anymore: the rest of the list is lost."
+    }
+   },
+   "id": "listas-encadeadas.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para ler o **5º nó** de uma lista encadeada, a partir do início, quantos ponteiros você segue?",
+    "en": "To read the **5th node** of a linked list, starting from the head, how many pointers do you follow?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nenhum: é só pedir o 5º",
+      "en": "None: just ask for the 5th"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso vale para vetor. Na lista, os nós podem estar em qualquer lugar.",
+      "en": "That applies to arrays. In a list, nodes can be anywhere."
+     }
+    },
+    {
+     "texto": {
+      "pt": "4",
+      "en": "4"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Do 1º para o 2º, 3º, 4º e 5º: quatro saltos. Acesso O(n).",
+      "en": "From the 1st to the 2nd, 3rd, 4th and 5th: four hops. O(n) access."
+     }
+    },
+    {
+     "texto": {
+      "pt": "5",
+      "en": "5"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O início já te deixa no 1º nó.",
+      "en": "The head already puts you at the 1st node."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde você está ao começar?",
+     "en": "Where are you when you start?"
+    },
+    {
+     "pt": "Cada ponteiro leva ao nó seguinte.",
+     "en": "Each pointer takes you to the next node."
+    },
+    {
+     "pt": "Exemplo resolvido: 1º → 2º → 3º → 4º → 5º: **4** ponteiros.",
+     "en": "Worked example: 1st → 2nd → 3rd → 4th → 5th: **4** pointers."
+    }
+   ],
+   "explicacao": {
+    "pt": "Lista encadeada não tem acesso direto: chegar ao k-ésimo custa k − 1 saltos.",
+    "en": "A linked list has no direct access: reaching the k-th costs k − 1 hops."
+   },
+   "id": "listas-encadeadas.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Vetor ou lista encadeada? Escolha a estrutura melhor para cada uso.",
+    "en": "Array or linked list? Choose the better structure for each use."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "v",
+      "texto": {
+       "pt": "Vetor",
+       "en": "Array"
+      }
+     },
+     {
+      "id": "l",
+      "texto": {
+       "pt": "Lista encadeada",
+       "en": "Linked list"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Ler muitas vezes o registro de uma posição qualquer (a 300ª, a 812ª…)",
+       "en": "Read the record at an arbitrary position many times (the 300th, the 812th…)"
+      },
+      "certa": "v",
+      "fb": {
+       "pt": "Acesso por índice é O(1) no vetor e O(n) na lista.",
+       "en": "Access by index is O(1) in an array and O(n) in a list."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inserir registros **no começo** o tempo todo",
+       "en": "Insert records **at the start** all the time"
+      },
+      "certa": "l",
+      "fb": {
+       "pt": "No vetor, cada inserção no começo desloca todos; na lista, é trocar um ponteiro.",
+       "en": "In an array, each insertion at the start shifts everyone; in a list, it's one pointer change."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fazer busca binária",
+       "en": "Run a binary search"
+      },
+      "certa": "v",
+      "fb": {
+       "pt": "A busca binária pula para o meio: precisa de acesso direto.",
+       "en": "Binary search jumps to the middle: it needs direct access."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar um nó do meio quando você já está no nó anterior",
+       "en": "Remove a node from the middle when you're already at the previous node"
+      },
+      "certa": "l",
+      "fb": {
+       "pt": "É trocar um ponteiro, sem deslocar ninguém.",
+       "en": "It's one pointer change, no shifting."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Precisa pular direto para uma posição? Vetor.",
+     "en": "Need to jump straight to a position? Array."
+    },
+    {
+     "pt": "Muitas inserções e remoções no começo ou no meio? Lista.",
+     "en": "Lots of insertions and removals at the start or middle? List."
+    },
+    {
+     "pt": "Exemplo resolvido: posição qualquer → vetor; inserir no começo → lista; busca binária → vetor; remover do meio (já no nó) → lista.",
+     "en": "Worked example: arbitrary position → array; insert at start → list; binary search → array; remove from middle (already at node) → list."
+    }
+   ],
+   "explicacao": {
+    "pt": "Não existe estrutura melhor em tudo; existe a melhor para o padrão de uso.",
+    "en": "There's no structure that's best at everything; there's the best for the usage pattern."
+   },
+   "id": "listas-encadeadas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Lista encadeada: nós ligados por ponteiros. Inserir/remover (já no lugar) O(1), acesso por posição O(n). Inserir: primeiro o novo aponta para o resto.",
+  "en": "Linked list: nodes linked by pointers. Insert/remove (already in place) O(1), access by position O(n). Inserting: first the new node points to the rest."
+ }
+}

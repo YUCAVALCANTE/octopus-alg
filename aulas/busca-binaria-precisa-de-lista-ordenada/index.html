@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Por que a busca binária precisa de lista ordenada (pré-condição) · Octopus.alg</title>
+<meta name="description" content="Veja a busca binária falhar numa lista fora de ordem e entenda o que é uma pré-condição, por que ela importa e quando vale a pena ordenar antes de buscar.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/busca-binaria-precisa-de-lista-ordenada/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Por que a busca binária precisa de lista ordenada (pré-condição)">
+<meta property="og:description" content="Veja a busca binária falhar numa lista fora de ordem e entenda o que é uma pré-condição, por que ela importa e quando vale a pena ordenar antes de buscar.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/busca-binaria-precisa-de-lista-ordenada/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Por que a busca binária precisa de lista ordenada (pré-condição)",
+  "description": "Veja a busca binária falhar numa lista fora de ordem e entenda o que é uma pré-condição, por que ela importa e quando vale a pena ordenar antes de buscar.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/busca-binaria-precisa-de-lista-ordenada/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Pré-condição"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Por que a busca binária precisa de lista ordenada (pré-condição)",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/busca-binaria-precisa-de-lista-ordenada/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-pre-condicao">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Search</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Busca</p>
+    <h1>Por que a busca binária precisa de lista ordenada (pré-condição)</h1>
+    <p class="lead">Veja a busca binária falhar numa lista fora de ordem e entenda o que é uma pré-condição, por que ela importa e quando vale a pena ordenar antes de buscar.</p>
+    <p><a class="cta" href="../../#/licao/a-pre-condicao">Praticar esta aula jogando: “A pré-condição: a lista precisa estar ordenada”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>A ordem fala</h3>
+      <p>Com as gavetas <strong>em ordem</strong>, cada gaveta aberta fala das outras: se ela tem 40 e você procura 58, o 58 só pode estar à direita. Metade das gavetas some de uma vez.</p>
+      <h3>Pré-condição</h3>
+      <p>Mas isso só vale <strong>se</strong> as gavetas estiverem em ordem. Uma condição que precisa ser verdadeira antes de um algoritmo rodar se chama <strong>pré-condição</strong>. Sem ela, o algoritmo pode dar a resposta errada <strong>sem avisar</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Pré-condição</dt><dd><p>O que precisa ser verdade antes de rodar um algoritmo para que ele funcione.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Estas gavetas <strong>não estão em ordem</strong>. Use só “abrir a do meio” e veja o que acontece ao procurar o <strong>72</strong>.</p>
+      <p>Exemplo resolvido: meio = 9 (&lt; 72) → descarta a esquerda, onde o 72 estava. A busca termina sem achar.</p>
+      <p class="conclusao">A busca binária confiou numa ordem que não existia e jogou fora a metade certa. Pré-condição quebrada = resposta errada, sem aviso.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Pré-condição da busca binária: lista ordenada. Sem ela, erra sem avisar. Ordenar antes compensa quando há muitas buscas.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-pre-condicao">Jogar “A pré-condição: a lista precisa estar ordenada”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Why binary search needs a sorted list (precondition)</summary>
+      <div>
+        <p>Watch binary search fail on an unsorted list and understand what a precondition is, why it matters and when it pays to sort before searching.</p>
+        <p>With the drawers <strong>in order</strong>, each opened drawer tells you about the others: if it holds 40 and you&#x27;re looking for 58, 58 can only be to the right. Half the drawers vanish at once.</p>
+        <p>But that only holds <strong>if</strong> the drawers are in order. A condition that must be true before an algorithm runs is called a <strong>precondition</strong>. Without it, the algorithm may give the wrong answer <strong>without warning</strong>.</p>
+        <p class="regra">Binary search&#x27;s precondition: a sorted list. Without it, it fails silently. Sorting first pays off when there are many searches.</p>
+        <p><a href="../../?lang=en#/licao/a-pre-condicao">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li aria-current="page"><span>Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</span></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

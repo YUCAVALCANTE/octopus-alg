@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Lista encadeada explicada: ponteiros, inserção e vetor vs lista (aula grátis) · Octopus.alg</title>
+<meta name="description" content="Aprenda o que é uma lista encadeada, como inserir e remover trocando ponteiros na ordem certa e quando ela é melhor ou pior que um vetor, com uma bancada interativa.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/lista-encadeada/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lista encadeada explicada: ponteiros, inserção e vetor vs lista (aula grátis)">
+<meta property="og:description" content="Aprenda o que é uma lista encadeada, como inserir e remover trocando ponteiros na ordem certa e quando ela é melhor ou pior que um vetor, com uma bancada interativa.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/lista-encadeada/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lista encadeada explicada: ponteiros, inserção e vetor vs lista (aula grátis)",
+  "description": "Aprenda o que é uma lista encadeada, como inserir e remover trocando ponteiros na ordem certa e quando ela é melhor ou pior que um vetor, com uma bancada interativa.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/lista-encadeada/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Ponteiro",
+   "Lista encadeada"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Lista encadeada explicada",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/lista-encadeada/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/listas-encadeadas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Arrays</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Vetores</p>
+    <h1>Lista encadeada explicada: ponteiros, inserção e vetor vs lista (aula grátis)</h1>
+    <p class="lead">Aprenda o que é uma lista encadeada, como inserir e remover trocando ponteiros na ordem certa e quando ela é melhor ou pior que um vetor, com uma bancada interativa.</p>
+    <p><a class="cta" href="../../#/licao/listas-encadeadas">Praticar esta aula jogando: “Listas encadeadas: correntes de ponteiros”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Uma corrente</h3>
+      <p>E se os registros não precisassem ficar lado a lado? Na <strong>lista encadeada</strong>, cada registro (um <strong>nó</strong>) pode estar em qualquer canto do arquivo e guarda um bilhete: “o próximo está ali”. Esse bilhete é o <strong>ponteiro</strong>.</p>
+      <h3>Inserir sem empurrar</h3>
+      <p>Inserir no meio é só trocar <strong>dois ponteiros</strong>, sem deslocar ninguém: O(1), se você já está no nó certo. Mas a ordem importa: primeiro o novo nó aponta para o resto, depois o anterior aponta para o novo.</p>
+      <h3>O preço da corrente</h3>
+      <p>O preço: não existe acesso direto. Para chegar ao 500º nó, é preciso seguir 499 ponteiros: O(n). Vetor e lista são trocas: cada um é bom no que o outro é ruim.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Ponteiro</dt><dd><p>Referência que diz onde está outro dado; na lista, aponta para o próximo nó.</p></dd></div>
+        <div class="termo"><dt>Lista encadeada</dt><dd><p>Sequência de nós ligados por ponteiros; insere fácil, mas o acesso é sequencial.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Insira o nó <strong>X</strong> depois do <strong>B</strong> na lista A → B → C → D.</p>
+      <p>Exemplo resolvido: X → C (X segura o resto), depois B → X. Lista: A → B → X → C → D.</p>
+      <p class="conclusao">Inserir na lista: novo aponta para o sucessor, depois o anterior aponta para o novo. Dois ponteiros, nenhum deslocamento.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Lista encadeada: nós ligados por ponteiros. Inserir/remover (já no lugar) O(1), acesso por posição O(n). Inserir: primeiro o novo aponta para o resto.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/listas-encadeadas">Jogar “Listas encadeadas: correntes de ponteiros”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Linked list explained: pointers, insertion and array vs list (free lesson)</summary>
+      <div>
+        <p>Learn what a linked list is, how to insert and remove by changing pointers in the right order and when it beats or loses to an array, with an interactive bench.</p>
+        <p>What if the records didn&#x27;t have to sit side by side? In a <strong>linked list</strong>, each record (a <strong>node</strong>) can be anywhere in the archive and holds a note: “the next one is over there”. That note is the <strong>pointer</strong>.</p>
+        <p>Inserting in the middle is just changing <strong>two pointers</strong>, without shifting anyone: O(1), if you&#x27;re already at the right node. But the order matters: first the new node points to the rest, then the previous one points to the new one.</p>
+        <p>The price: there&#x27;s no direct access. To reach the 500th node, you have to follow 499 pointers: O(n). Arrays and lists are trade-offs: each is good at what the other is bad at.</p>
+        <p class="regra">Linked list: nodes linked by pointers. Insert/remove (already in place) O(1), access by position O(n). Inserting: first the new node points to the rest.</p>
+        <p><a href="../../?lang=en#/licao/listas-encadeadas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li aria-current="page"><span>Mundo 03 · Lista encadeada explicada</span></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

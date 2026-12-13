@@ -1,0 +1,369 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Steps",
+   "competencia": {
+    "pt": "Algoritmo como sequência finita e precisa; decomposição; sequência, condição e repetição; rastreio de estados; invariantes; pseudocódigo.",
+    "en": "Algorithms as finite, precise sequences; decomposition; sequence, condition and repetition; state tracing; invariants; pseudocode."
+   },
+   "missao": {
+    "pt": "Pôr em ordem as instruções que abrem uma comporta e prever o valor de cada variável a cada volta do laço.",
+    "en": "Put the instructions that open a floodgate in order and predict each variable's value on every pass of the loop."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Passos",
+    "en": "Steps"
+   },
+   "abertura": {
+    "pt": "O arquivo acordou com as comportas trancadas. Para passar, cada instrução precisa ser exata, na ordem certa e com fim. Antes de qualquer código, você aprende a ler, montar e rastrear algoritmos.",
+    "en": "The archive woke up with its floodgates locked. To get through, every instruction must be exact, in the right order and with an end. Before any code, you learn to read, build and trace algorithms."
+   },
+   "cor": "#F08FB0",
+   "licoes": [
+    "o-que-e-um-algoritmo",
+    "sequencia-condicao-repeticao",
+    "rastrear-estados",
+    "invariantes"
+   ],
+   "desafio": "desafio-comporta-mestra"
+  },
+  {
+   "numero": "02",
+   "nome": "Cost",
+   "competencia": {
+    "pt": "Contar operações em vez de segundos; crescimento linear, quadrático e logarítmico; melhor, pior e caso médio; notação Big O; custo de memória.",
+    "en": "Counting operations instead of seconds; linear, quadratic and logarithmic growth; best, worst and average case; Big O notation; memory cost."
+   },
+   "missao": {
+    "pt": "Comparar quantas operações três estratégias fazem para 10, 100 e 1.000 registros e escolher a que aguenta o acervo crescer.",
+    "en": "Compare how many operations three strategies take for 10, 100 and 1,000 records and pick the one that survives the archive growing."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Custo",
+    "en": "Cost"
+   },
+   "abertura": {
+    "pt": "O acervo cresce todo dia. Uma rotina rápida hoje pode travar amanhã. Aqui você aprende a contar o trabalho de um algoritmo e a prever como ele cresce.",
+    "en": "The collection grows every day. A routine that's fast today may grind to a halt tomorrow. Here you learn to count an algorithm's work and predict how it grows."
+   },
+   "cor": "#F4B860",
+   "licoes": [
+    "contar-passos",
+    "como-o-trabalho-cresce",
+    "melhor-e-pior-caso",
+    "big-o"
+   ],
+   "desafio": "desafio-rotina-rapida"
+  },
+  {
+   "numero": "03",
+   "nome": "Arrays",
+   "competencia": {
+    "pt": "Vetores e índices a partir de zero; acesso direto; inserir e remover com deslocamentos; vetor dinâmico e capacidade; listas encadeadas e ponteiros.",
+    "en": "Arrays and zero-based indices; direct access; inserting and removing with shifts; dynamic arrays and capacity; linked lists and pointers."
+   },
+   "missao": {
+    "pt": "Inserir, acessar e remover registros numa prateleira de gavetas, contando os deslocamentos, e decidir quando uma corrente de ponteiros sai mais barata.",
+    "en": "Insert, access and remove records on a shelf of drawers, counting the shifts, and decide when a chain of pointers is cheaper."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Vetores",
+    "en": "Arrays"
+   },
+   "abertura": {
+    "pt": "As prateleiras guardam os registros lado a lado. Pegar é instantâneo; enfiar um no meio dá trabalho. E quando as prateleiras não bastam, os registros viram correntes.",
+    "en": "The shelves keep records side by side. Grabbing one is instant; squeezing one into the middle takes work. And when shelves aren't enough, records become chains."
+   },
+   "cor": "#3FB8AF",
+   "licoes": [
+    "indices-comecam-em-zero",
+    "inserir-e-remover",
+    "vetor-dinamico",
+    "listas-encadeadas"
+   ],
+   "desafio": "desafio-prateleira-e-corrente"
+  },
+  {
+   "numero": "04",
+   "nome": "Search",
+   "competencia": {
+    "pt": "Busca linear; pré-condição de ordem; busca binária; log₂ n na prática; primeira ocorrência e limites; quando ordenar antes compensa.",
+    "en": "Linear search; the ordering precondition; binary search; log₂ n in practice; first occurrence and bounds; when sorting first pays off."
+   },
+   "missao": {
+    "pt": "Localizar chaves num acervo de gavetas abrindo o mínimo possível, e perceber quando a busca binária não vale porque a pré-condição falhou.",
+    "en": "Find keys in an archive of drawers opening as few as possible, and notice when binary search does not apply because the precondition failed."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Busca",
+    "en": "Search"
+   },
+   "abertura": {
+    "pt": "A chave mestra está perdida num acervo de milhares de gavetas. Abrir uma por uma levaria dias. Com ordem e a estratégia certa, bastam poucas tentativas.",
+    "en": "The master key is lost in an archive of thousands of drawers. Opening them one by one would take days. With order and the right strategy, a few tries are enough."
+   },
+   "cor": "#9C7CF4",
+   "licoes": [
+    "busca-linear",
+    "a-pre-condicao",
+    "busca-binaria",
+    "um-milhao-em-20-passos"
+   ],
+   "desafio": "desafio-chave-do-acervo"
+  },
+  {
+   "numero": "05",
+   "nome": "Stacks",
+   "competencia": {
+    "pt": "Pilhas (LIFO) e filas (FIFO); deque; fila circular; desfazer, parênteses e pedidos; escolher pelo padrão de entrada e saída.",
+    "en": "Stacks (LIFO) and queues (FIFO); deques; circular queues; undo, brackets and requests; choosing by the in-and-out pattern."
+   },
+   "missao": {
+    "pt": "Organizar os pedidos de passagem pelas comportas e conferir se os túneis abertos foram fechados na ordem certa.",
+    "en": "Organize the passage requests through the floodgates and check whether the open tunnels were closed in the right order."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Pilha: o último que entra é o primeiro que sai",
+     "en": "Stack: last in, first out"
+    },
+    {
+     "pt": "Fila: quem chega primeiro passa primeiro",
+     "en": "Queue: first come, first served"
+    },
+    {
+     "pt": "Deque e fila circular",
+     "en": "Deques and circular queues"
+    },
+    {
+     "pt": "Parênteses balanceados e o botão desfazer",
+     "en": "Balanced brackets and the undo button"
+    }
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Lookup",
+   "competencia": {
+    "pt": "Função hash e baldes; colisões por encadeamento e por sondagem; conjuntos e mapas; fator de carga e redimensionamento; quando o hash não serve.",
+    "en": "Hash functions and buckets; collisions by chaining and by probing; sets and maps; load factor and resizing; when hashing does not help."
+   },
+   "missao": {
+    "pt": "Escolher a estratégia de consulta de um índice de etiquetas: lista, busca binária ou tabela hash, conforme as perguntas que o arquivo recebe.",
+    "en": "Choose the lookup strategy for a tag index: list, binary search or hash table, depending on the questions the archive receives."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Do nome ao balde: a função hash",
+     "en": "From name to bucket: the hash function"
+    },
+    {
+     "pt": "Colisões: encadear ou sondar",
+     "en": "Collisions: chaining or probing"
+    },
+    {
+     "pt": "Conjuntos e mapas no dia a dia",
+     "en": "Sets and maps in everyday code"
+    },
+    {
+     "pt": "Fator de carga e quando o hash não serve",
+     "en": "Load factor and when hashing does not help"
+    }
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "Sort",
+   "competencia": {
+    "pt": "Seleção e inserção; estabilidade; merge sort; quicksort, pivô e partição; limite n log n por comparações; ordenação por contagem.",
+    "en": "Selection and insertion sort; stability; merge sort; quicksort, pivot and partition; the n log n bound for comparisons; counting sort."
+   },
+   "missao": {
+    "pt": "Comparar estratégias em listas quase ordenadas, invertidas e com repetidos, contando comparações e trocas.",
+    "en": "Compare strategies on nearly sorted, reversed and duplicate-heavy lists, counting comparisons and swaps."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Seleção e inserção: ordenar à mão",
+     "en": "Selection and insertion: sorting by hand"
+    },
+    {
+     "pt": "Estabilidade: empates que guardam a ordem",
+     "en": "Stability: ties that keep their order"
+    },
+    {
+     "pt": "Merge sort: dividir e intercalar",
+     "en": "Merge sort: divide and merge"
+    },
+    {
+     "pt": "Quicksort: pivô, partição e o pior caso",
+     "en": "Quicksort: pivot, partition and the worst case"
+    }
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Recursion",
+   "competencia": {
+    "pt": "Caso base e passo recursivo; pilha de chamadas; dividir e conquistar; recursão versus iteração; memoização como prévia.",
+    "en": "Base case and recursive step; the call stack; divide and conquer; recursion versus iteration; memoization as a preview."
+   },
+   "missao": {
+    "pt": "Resolver câmaras que se repetem dentro de câmaras, desenhando a pilha de chamadas até o caso base.",
+    "en": "Solve chambers nested inside chambers, drawing the call stack down to the base case."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Caso base: onde a recursão para",
+     "en": "Base case: where recursion stops"
+    },
+    {
+     "pt": "A pilha de chamadas, quadro a quadro",
+     "en": "The call stack, frame by frame"
+    },
+    {
+     "pt": "Dividir e conquistar",
+     "en": "Divide and conquer"
+    },
+    {
+     "pt": "Recursão ou laço? E a memoização",
+     "en": "Recursion or loop? And memoization"
+    }
+   ]
+  },
+  {
+   "numero": "09",
+   "nome": "Trees",
+   "competencia": {
+    "pt": "Raiz, folhas e altura; percursos em pré-ordem, em ordem, pós-ordem e por nível; árvore binária de busca; balanceamento; heaps e fila de prioridade.",
+    "en": "Root, leaves and height; pre-order, in-order, post-order and level-order traversals; binary search trees; balancing; heaps and priority queues."
+   },
+   "missao": {
+    "pt": "Manter a fila de prioridade dos reparos do arquivo e pesquisar registros numa árvore que precisa continuar baixa.",
+    "en": "Keep the archive's repair priority queue and search records in a tree that must stay short."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Árvores: raiz, galhos, folhas e altura",
+     "en": "Trees: root, branches, leaves and height"
+    },
+    {
+     "pt": "Quatro jeitos de percorrer",
+     "en": "Four ways to traverse"
+    },
+    {
+     "pt": "Árvore binária de busca e balanceamento",
+     "en": "Binary search trees and balancing"
+    },
+    {
+     "pt": "Heaps e fila de prioridade",
+     "en": "Heaps and priority queues"
+    }
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "Graphs",
+   "competencia": {
+    "pt": "Vértices e arestas; matriz e lista de adjacência; BFS e menor número de arestas; DFS, ciclos e ordem topológica; Dijkstra com pesos não negativos.",
+    "en": "Vertices and edges; adjacency matrices and lists; BFS and the fewest edges; DFS, cycles and topological order; Dijkstra with non-negative weights."
+   },
+   "missao": {
+    "pt": "Mapear as rotas dos oito braços do labirinto e achar o caminho de menor custo, explicando por que a BFS sozinha não basta quando há pesos.",
+    "en": "Map the routes of the labyrinth's eight arms and find the lowest-cost path, explaining why BFS alone is not enough when there are weights."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Grafos: pontos, ligações e como guardá-los",
+     "en": "Graphs: points, links and how to store them"
+    },
+    {
+     "pt": "BFS: explorar em camadas",
+     "en": "BFS: exploring in layers"
+    },
+    {
+     "pt": "DFS: ir fundo, voltar e achar ciclos",
+     "en": "DFS: go deep, come back and find cycles"
+    },
+    {
+     "pt": "Dijkstra: a rota mais curta com pesos",
+     "en": "Dijkstra: the shortest route with weights"
+    }
+   ]
+  },
+  {
+   "numero": "11",
+   "nome": "Strategies",
+   "competencia": {
+    "pt": "Algoritmos gulosos e quando falham; programação dinâmica e subproblemas sobrepostos; backtracking e poda; escolher sob restrições.",
+    "en": "Greedy algorithms and when they fail; dynamic programming and overlapping subproblems; backtracking and pruning; choosing under constraints."
+   },
+   "missao": {
+    "pt": "Escolher a estratégia de uma expedição com carga limitada e justificar por que a escolha gulosa falha naquele caso.",
+    "en": "Choose the strategy for an expedition with limited cargo and justify why the greedy choice fails in that case."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Guloso: a melhor escolha agora",
+     "en": "Greedy: the best choice right now"
+    },
+    {
+     "pt": "Quando o guloso falha",
+     "en": "When greedy fails"
+    },
+    {
+     "pt": "Programação dinâmica: guardar subproblemas",
+     "en": "Dynamic programming: remembering subproblems"
+    },
+    {
+     "pt": "Backtracking: tentar, podar e voltar",
+     "en": "Backtracking: try, prune and go back"
+    }
+   ]
+  },
+  {
+   "numero": "12",
+   "nome": "Proof",
+   "competencia": {
+    "pt": "Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites.",
+    "en": "Correctness through invariants and termination; edge cases and property tests; trade-offs between time, memory and simplicity; communicating limits."
+   },
+   "missao": {
+    "pt": "Defender uma solução com evidências: invariante, testes de borda, contagem de operações e uma alternativa comparada.",
+    "en": "Defend a solution with evidence: an invariant, edge-case tests, an operation count and a compared alternative."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Por que funciona: invariante e terminação",
+     "en": "Why it works: invariant and termination"
+    },
+    {
+     "pt": "Casos de borda e testes por propriedade",
+     "en": "Edge cases and property tests"
+    },
+    {
+     "pt": "Tempo, memória e simplicidade",
+     "en": "Time, memory and simplicity"
+    },
+    {
+     "pt": "Defender uma solução com evidências",
+     "en": "Defending a solution with evidence"
+    }
+   ]
+  }
+ ]
+}
