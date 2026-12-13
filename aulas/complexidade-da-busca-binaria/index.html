@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Complexidade da busca binária: O(log n) na prática (aula grátis) · Octopus.alg</title>
 <meta name="description" content="Entenda na prática por que a busca binária acha um item entre um milhão em cerca de 20 passos, compare com a busca linear e aprenda a escolher entre as duas.">
 <link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/complexidade-da-busca-binaria/">
@@ -74,6 +74,7 @@
  }
 ]
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>
