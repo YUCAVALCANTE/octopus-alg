@@ -1,0 +1,442 @@
+{
+ "id": "desafio-comporta-mestra",
+ "mundo": "01",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a comporta mestra",
+  "en": "Challenge: the master floodgate"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A comporta mestra só abre com o número de fichas pares. Rastreie e preveja.",
+    "en": "The master floodgate only opens with the number of even cards. Trace it and predict."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "pares ← 0",
+       "en": "pares ← 0"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "para cada x em [3, 8, 6, 1, 4]:",
+       "en": "for each x in [3, 8, 6, 1, 4]:"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se x é par:",
+       "en": "if x is even:"
+      }
+     },
+     {
+      "recuo": 2,
+      "texto": {
+       "pt": "pares ← pares + 1",
+       "en": "pares ← pares + 1"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "mostre pares",
+       "en": "show pares"
+      }
+     }
+    ],
+    "variaveis": [
+     "pares",
+     "x"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "pares": 0,
+       "x": null
+      },
+      "nota": {
+       "pt": "pares começa em 0.",
+       "en": "pares starts at 0."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "pares": 0,
+       "x": 3
+      },
+      "nota": {
+       "pt": "x = 3.",
+       "en": "x = 3."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pares": 0,
+       "x": 3
+      },
+      "nota": {
+       "pt": "3 é ímpar: nada muda.",
+       "en": "3 is odd: nothing changes."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "pares": 0,
+       "x": 8
+      },
+      "nota": {
+       "pt": "x = 8.",
+       "en": "x = 8."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pares": 0,
+       "x": 8
+      },
+      "nota": {
+       "pt": "8 é par.",
+       "en": "8 is even."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pares": 1,
+       "x": 8
+      },
+      "nota": {
+       "pt": "pares sobe para 1.",
+       "en": "pares goes up to 1."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "pares": 1,
+       "x": 6
+      },
+      "nota": {
+       "pt": "x = 6.",
+       "en": "x = 6."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pares": 1,
+       "x": 6
+      },
+      "nota": {
+       "pt": "6 é par.",
+       "en": "6 is even."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pares": 2,
+       "x": 6
+      },
+      "nota": {
+       "pt": "pares sobe para 2.",
+       "en": "pares goes up to 2."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "pares": 2,
+       "x": 1
+      },
+      "nota": {
+       "pt": "x = 1.",
+       "en": "x = 1."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pares": 2,
+       "x": 1
+      },
+      "nota": {
+       "pt": "1 é ímpar: nada muda.",
+       "en": "1 is odd: nothing changes."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "pares": 2,
+       "x": 4
+      },
+      "nota": {
+       "pt": "x = 4.",
+       "en": "x = 4."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pares": 2,
+       "x": 4
+      },
+      "nota": {
+       "pt": "4 é par.",
+       "en": "4 is even."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pares": 3,
+       "x": 4
+      },
+      "nota": {
+       "pt": "pares sobe para 3.",
+       "en": "pares goes up to 3."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "pares": 3,
+       "x": 4
+      },
+      "nota": {
+       "pt": "Mostra 3.",
+       "en": "Shows 3."
+      }
+     }
+    ],
+    "paradas": [
+     {
+      "passo": 8,
+      "var": "pares",
+      "valor": 2,
+      "fb": {
+       "pt": "8 e 6 são pares: duas contagens até aqui.",
+       "en": "8 and 6 are even: two counts so far."
+      }
+     },
+     {
+      "passo": 13,
+      "var": "pares",
+      "valor": 3,
+      "fb": {
+       "pt": "4 também é par: some mais um.",
+       "en": "4 is even too: add one more."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Par é o que dá resto 0 na divisão por 2.",
+     "en": "Even means remainder 0 when divided by 2."
+    },
+    {
+     "pt": "3 e 1 são ímpares: não contam.",
+     "en": "3 and 1 are odd: they don't count."
+    },
+    {
+     "pt": "Exemplo resolvido: 8, 6 e 4 são pares → pares = 3.",
+     "en": "Worked example: 8, 6 and 4 are even → pares = 3."
+    }
+   ],
+   "explicacao": {
+    "pt": "Contador dentro de uma condição: soma só quando a pergunta é verdadeira.",
+    "en": "A counter inside a condition: it only adds when the question is true."
+   },
+   "id": "desafio-comporta-mestra.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com **n = 16**, o que este algoritmo mostra?",
+    "en": "With **n = 16**, what does this algorithm show?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "Contou também o 16. Conte as divisões (as setas), não os números.",
+      "en": "You also counted the 16. Count the halvings (the arrows), not the numbers."
+     }
+    },
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 é o n depois da primeira volta, não o número de voltas.",
+      "en": "8 is n after the first pass, not the number of passes."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "“div” é a divisão inteira: 7 div 2 = 3.",
+     "en": "“div” is integer division: 7 div 2 = 3."
+    },
+    {
+     "pt": "Faça a tabela: 16, 8, 4, …",
+     "en": "Make the table: 16, 8, 4, …"
+    },
+    {
+     "pt": "Exemplo resolvido: 16 → 8 → 4 → 2 → 1: quatro divisões. Mostra **4**.",
+     "en": "Worked example: 16 → 8 → 4 → 2 → 1: four halvings. It shows **4**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Contar quantas vezes dá para dividir por 2 até chegar em 1 é o logaritmo na base 2. Ele volta no mundo 02 e é o segredo da busca binária.",
+    "en": "Counting how many times you can halve until you reach 1 is the base-2 logarithm. It comes back in world 02 and is the secret of binary search."
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "vezes ← 0",
+      "en": "vezes ← 0"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "enquanto n > 1:",
+      "en": "while n > 1:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "n ← n div 2",
+      "en": "n ← n div 2"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "vezes ← vezes + 1",
+      "en": "vezes ← vezes + 1"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "mostre vezes",
+      "en": "show vezes"
+     }
+    }
+   ],
+   "id": "desafio-comporta-mestra.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o algoritmo que acende as luzes do corredor só nas salas com gente.",
+    "en": "Build the algorithm that turns on the corridor lights only in rooms with someone inside."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "embaralho": [
+     2,
+     4,
+     0,
+     1,
+     3
+    ],
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "para cada sala do corredor:",
+       "en": "for each room in the corridor:"
+      },
+      "fb": {
+       "pt": "Tudo o que se repete por sala fica dentro deste laço.",
+       "en": "Everything repeated per room goes inside this loop."
+      }
+     },
+     {
+      "texto": {
+       "pt": "olhar o sensor da sala",
+       "en": "check the room's sensor"
+      },
+      "recuo": 1,
+      "fb": {
+       "pt": "Primeiro olhar o sensor, depois decidir.",
+       "en": "First check the sensor, then decide."
+      }
+     },
+     {
+      "texto": {
+       "pt": "se o sensor detecta alguém:",
+       "en": "if the sensor detects someone:"
+      },
+      "recuo": 1,
+      "fb": {
+       "pt": "A decisão usa o que o sensor mostrou.",
+       "en": "The decision uses what the sensor showed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "acender a luz",
+       "en": "turn on the light"
+      },
+      "recuo": 2,
+      "fb": {
+       "pt": "Só acende dentro do “se”.",
+       "en": "It only lights up inside the “if”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "registrar a ronda no diário",
+       "en": "log the round in the journal"
+      },
+      "fb": {
+       "pt": "Registrar a ronda é uma vez, depois do laço.",
+       "en": "Logging the round happens once, after the loop."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Laço por fora, condição por dentro.",
+     "en": "Loop outside, condition inside."
+    },
+    {
+     "pt": "O que acontece uma vez só não tem recuo.",
+     "en": "What happens only once has no indent."
+    },
+    {
+     "pt": "Exemplo resolvido: para cada sala → olhar o sensor → se detecta → acender → (fora) registrar.",
+     "en": "Worked example: for each room → check the sensor → if it detects → turn on → (outside) log."
+    }
+   ],
+   "explicacao": {
+    "pt": "Você montou e rastreou algoritmos com sequência, condição e repetição. A comporta mestra se abre!",
+    "en": "You built and traced algorithms with sequence, condition and repetition. The master floodgate opens!"
+   },
+   "id": "desafio-comporta-mestra.3"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "id": "melhor-e-pior-caso",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Melhor caso, pior caso e caso médio",
+  "en": "Best case, worst case and average case"
+ },
+ "seo": {
+  "slug": "melhor-caso-pior-caso-caso-medio",
+  "titulo": {
+   "pt": "Melhor caso, pior caso e caso médio de algoritmos (aula grátis)",
+   "en": "Best, worst and average case of algorithms (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a diferença entre melhor caso, pior caso e caso médio de um algoritmo, com a busca linear em gavetas, e por que as garantias quase sempre falam do pior caso.",
+   "en": "Learn the difference between an algorithm's best, worst and average case, using linear search in drawers, and why guarantees almost always talk about the worst case."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O mesmo algoritmo pode dar muito ou pouco trabalho, dependendo da entrada. Procurar uma ficha abrindo gaveta por gaveta: se ela estiver na primeira, 1 abertura. Se estiver na última (ou não existir), n aberturas.",
+    "en": "The same algorithm can take a lot or a little work, depending on the input. Looking for a card by opening drawer after drawer: if it is in the first, 1 opening. If it's in the last (or doesn't exist), n openings."
+   },
+   "titulo": {
+    "pt": "Depende da entrada",
+    "en": "It depends on the input"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "**Melhor caso**: a entrada mais favorável. **Pior caso**: a mais desfavorável. **Caso médio**: o esperado, em média, para entradas comuns. Na busca gaveta por gaveta: 1, n e cerca de n ÷ 2.",
+    "en": "**Best case**: the most favourable input. **Worst case**: the least favourable. **Average case**: what to expect, on average, for typical inputs. In drawer-by-drawer search: 1, n and about n ÷ 2."
+   },
+   "titulo": {
+    "pt": "Três casos",
+    "en": "Three cases"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Pior caso",
+     "en": "Worst case"
+    },
+    "def": {
+     "pt": "O maior trabalho que o algoritmo pode dar para entradas de tamanho n.",
+     "en": "The most work the algorithm can take for inputs of size n."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Quando alguém promete “responde em até X”, está falando do **pior caso**: é a garantia que vale até no dia de azar. Por isso, quando não se diz nada, a análise é do pior caso.",
+    "en": "When someone promises “answers within X”, they mean the **worst case**: it's the guarantee that holds even on an unlucky day. That's why, when nothing is said, the analysis is of the worst case."
+   },
+   "titulo": {
+    "pt": "Garantia é pior caso",
+    "en": "A guarantee is the worst case"
+   },
+   "quem": "octo"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Octo procura uma ficha abrindo as **40** gavetas uma por uma. No **pior caso**, quantas ele abre?",
+    "en": "Octo looks for a card opening the **40** drawers one by one. In the **worst case**, how many does he open?"
+   },
+   "valor": 40,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "1 é o melhor caso, quando a ficha está na primeira.",
+      "en": "1 is the best case, when the card is in the first drawer."
+     }
+    },
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "20 é perto do caso médio. O pior é abrir todas.",
+      "en": "20 is close to the average case. The worst is opening all of them."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual é a posição mais azarada para a ficha?",
+     "en": "What is the unluckiest position for the card?"
+    },
+    {
+     "pt": "E se a ficha nem estiver lá?",
+     "en": "And what if the card isn't there at all?"
+    },
+    {
+     "pt": "Exemplo resolvido: na última gaveta (ou ausente), ele abre todas: **40**.",
+     "en": "Worked example: in the last drawer (or absent), he opens all of them: **40**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Busca gaveta por gaveta: pior caso = n.",
+    "en": "Drawer-by-drawer search: worst case = n."
+   },
+   "id": "melhor-e-pior-caso.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual entrada dá o **melhor caso** para essa busca?",
+    "en": "Which input gives the **best case** for this search?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A ficha está na primeira gaveta",
+      "en": "The card is in the first drawer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Uma abertura e pronto.",
+      "en": "One opening and done."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A ficha está na gaveta do meio",
+      "en": "The card is in the middle drawer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso dá cerca de n ÷ 2 aberturas: perto do caso médio.",
+      "en": "That gives about n ÷ 2 openings: close to the average case."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A ficha não está no arquivo",
+      "en": "The card isn't in the archive"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é um pior caso: precisa abrir todas para ter certeza.",
+      "en": "That's a worst case: you must open them all to be sure."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual posição faz Octo parar mais cedo?",
+     "en": "Which position makes Octo stop earliest?"
+    },
+    {
+     "pt": "A busca começa pela gaveta 0.",
+     "en": "The search starts at drawer 0."
+    },
+    {
+     "pt": "Exemplo resolvido: na gaveta 0, a primeira abertura já acha. Melhor caso = 1.",
+     "en": "Worked example: in drawer 0, the first opening finds it. Best case = 1."
+    }
+   ],
+   "explicacao": {
+    "pt": "Melhor caso é sorte; ninguém planeja contando com ele.",
+    "en": "The best case is luck; nobody plans counting on it."
+   },
+   "id": "melhor-e-pior-caso.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia diz: “minha busca é ótima, achei a ficha na primeira tentativa!”. O que Mora responde?",
+    "en": "Lia says: “my search is great, I found the card on the first try!”. What does Mora answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Parabéns, então ela é sempre rápida.”",
+      "en": "“Congratulations, so it's always fast.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma tentativa de sorte não diz nada sobre os outros casos.",
+      "en": "One lucky try says nothing about the other cases."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Isso foi o melhor caso. E se a ficha estivesse na última gaveta?”",
+      "en": "“That was the best case. What if the card were in the last drawer?”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Avaliar pelo melhor caso esconde o problema; a garantia vem do pior.",
+      "en": "Judging by the best case hides the problem; the guarantee comes from the worst."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Teste de novo até dar errado.”",
+      "en": "“Test again until it fails.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Testar ajuda, mas o raciocínio sobre o pior caso responde de uma vez.",
+      "en": "Testing helps, but reasoning about the worst case answers it at once."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Um teste só mostra um caso.",
+     "en": "One test only shows one case."
+    },
+    {
+     "pt": "Qual caso importa para uma garantia?",
+     "en": "Which case matters for a guarantee?"
+    },
+    {
+     "pt": "Exemplo resolvido: com a ficha na última de 40 gavetas, a mesma busca abre 40. A análise deve olhar esse caso.",
+     "en": "Worked example: with the card in the last of 40 drawers, the same search opens 40. The analysis should look at that case."
+    }
+   ],
+   "explicacao": {
+    "pt": "Desconfie de “testei e foi rápido”: pergunte pelo pior caso.",
+    "en": "Be wary of “I tested it and it was fast”: ask about the worst case."
+   },
+   "quem": "mora",
+   "id": "melhor-e-pior-caso.3"
+  }
+ ],
+ "diario": {
+  "pt": "Melhor caso = sorte; pior caso = garantia; caso médio = o esperado. Sem aviso, analise o pior caso.",
+  "en": "Best case = luck; worst case = guarantee; average case = what to expect. Unless told otherwise, analyse the worst case."
+ }
+}

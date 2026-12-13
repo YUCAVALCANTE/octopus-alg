@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Como medir a eficiência de um algoritmo contando operações (aula grátis) · Octopus.alg</title>
+<meta name="description" content="Entenda por que algoritmos são comparados pelo número de operações e não pelos segundos, o que é o tamanho da entrada n e como um laço dentro de outro multiplica o trabalho.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/contar-operacoes-de-um-algoritmo/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como medir a eficiência de um algoritmo contando operações (aula grátis)">
+<meta property="og:description" content="Entenda por que algoritmos são comparados pelo número de operações e não pelos segundos, o que é o tamanho da entrada n e como um laço dentro de outro multiplica o trabalho.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/contar-operacoes-de-um-algoritmo/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como medir a eficiência de um algoritmo contando operações (aula grátis)",
+  "description": "Entenda por que algoritmos são comparados pelo número de operações e não pelos segundos, o que é o tamanho da entrada n e como um laço dentro de outro multiplica o trabalho.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/contar-operacoes-de-um-algoritmo/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Operação básica",
+   "Tamanho da entrada (n)"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como medir a eficiência de um algoritmo contando operações (aula grátis)",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/contar-operacoes-de-um-algoritmo/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/contar-passos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">Cost</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Custo</p>
+    <h1>Como medir a eficiência de um algoritmo contando operações (aula grátis)</h1>
+    <p class="lead">Entenda por que algoritmos são comparados pelo número de operações e não pelos segundos, o que é o tamanho da entrada n e como um laço dentro de outro multiplica o trabalho.</p>
+    <p><a class="cta" href="../../#/licao/contar-passos">Praticar esta aula jogando: “Contar passos, não segundos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>O arquivo cresce</h3>
+      <p>O arquivo cresce todo dia. Uma rotina que hoje termina num piscar pode virar uma espera de horas quando houver mil vezes mais registros. Como saber antes?</p>
+      <h3>Segundos medem a máquina</h3>
+      <p>Cronometrar não serve: o mesmo algoritmo leva 2 segundos num tablet velho e 0,1 num computador novo. Em vez de segundos, contamos <strong>operações básicas</strong> (comparar, guardar, somar), que não dependem da máquina.</p>
+      <h3>O tamanho n</h3>
+      <p>Chamamos de <strong>n</strong> o tamanho da entrada: quantos registros, gavetas ou salas. A pergunta que importa é: <strong>quando n cresce, o que acontece com o número de operações?</strong></p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Operação básica</dt><dd><p>Passo simples de custo fixo (comparar, guardar, somar) usado para medir o trabalho de um algoritmo.</p></dd></div>
+        <div class="termo"><dt>Tamanho da entrada (n)</dt><dd><p>Quantos itens o algoritmo recebe; o custo é escrito em função de n.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Lia rodou uma rotina no tablet antigo: 2 segundos. Mora rodou outra no computador novo: 1 segundo. Qual rotina é mais eficiente?</p>
+      <p>Exemplo resolvido: se o computador é 10× mais rápido, a rotina da Mora faria 10 segundos no tablet. Só a contagem de operações compara de forma justa.</p>
+      <p class="conclusao">Para comparar algoritmos, conte operações; segundos dependem da máquina.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Custo = número de operações em função de n, não segundos. Um laço: ~n. Laço dentro de laço: ~n × n.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/contar-passos">Jogar “Contar passos, não segundos”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to measure an algorithm&#x27;s efficiency by counting operations (free lesson)</summary>
+      <div>
+        <p>Understand why algorithms are compared by number of operations and not seconds, what the input size n is and how a loop inside another multiplies the work.</p>
+        <p>The archive grows every day. A routine that finishes in a blink today may become hours of waiting when there are a thousand times more records. How can we know in advance?</p>
+        <p>Timing won&#x27;t do: the same algorithm takes 2 seconds on an old tablet and 0.1 on a new computer. Instead of seconds, we count <strong>basic operations</strong> (compare, store, add), which don&#x27;t depend on the machine.</p>
+        <p>We call <strong>n</strong> the size of the input: how many records, drawers or rooms. The question that matters is: <strong>when n grows, what happens to the number of operations?</strong></p>
+        <p class="regra">Cost = number of operations as a function of n, not seconds. One loop: ~n. Loop inside a loop: ~n × n.</p>
+        <p><a href="../../?lang=en#/licao/contar-passos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li aria-current="page"><span>Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</span></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

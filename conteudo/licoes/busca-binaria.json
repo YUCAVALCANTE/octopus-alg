@@ -1,0 +1,518 @@
+{
+ "id": "busca-binaria",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Busca binária: descartar metade a cada passo",
+  "en": "Binary search: discard half at every step"
+ },
+ "seo": {
+  "slug": "busca-binaria",
+  "titulo": {
+   "pt": "Busca binária explicada passo a passo: aula grátis e interativa",
+   "en": "Binary search explained step by step: free interactive lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a busca binária abrindo gavetas em ordem, rastreie as variáveis início, fim e meio e entenda por que ela acha qualquer item entre 15 em no máximo 4 passos.",
+   "en": "Learn binary search by opening ordered drawers, trace the start, end and middle variables and understand why it finds any item among 15 in at most 4 steps."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A **busca binária** abre sempre a gaveta do **meio** do trecho que ainda pode ter o alvo. Se o valor for menor que o alvo, descarta a metade da esquerda; se for maior, a da direita. Repete até achar ou não sobrar nada.",
+    "en": "**Binary search** always opens the **middle** drawer of the stretch that may still hold the target. If the value is smaller than the target, discard the left half; if larger, the right half. Repeat until found or nothing is left."
+   },
+   "titulo": {
+    "pt": "Sempre o meio",
+    "en": "Always the middle"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Busca binária",
+     "en": "Binary search"
+    },
+    "def": {
+     "pt": "Em lista ordenada, olhar o meio e descartar a metade que não pode ter o alvo, repetindo.",
+     "en": "In a sorted list, look at the middle and discard the half that can't hold the target, repeatedly."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Duas variáveis marcam o trecho vivo: **ini** e **fim**. O meio é (ini + fim) div 2. Cada passo move ini ou fim para além do meio, e o trecho encolhe pela metade.",
+    "en": "Two variables mark the live stretch: **ini** and **fim** (start and end). The middle is (ini + fim) div 2. Each step moves ini or fim past the middle, and the stretch halves."
+   },
+   "titulo": {
+    "pt": "ini, fim e meio",
+    "en": "ini, fim and meio"
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "ini ← 0; fim ← n − 1",
+      "en": "ini ← 0; fim ← n − 1"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "enquanto ini ≤ fim:",
+      "en": "while ini ≤ fim:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "meio ← (ini + fim) div 2",
+      "en": "meio ← (ini + fim) div 2"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se lista[meio] = alvo: devolva meio",
+      "en": "if lista[meio] = target: return meio"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se lista[meio] < alvo: ini ← meio + 1",
+      "en": "if lista[meio] < target: ini ← meio + 1"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "senão: fim ← meio − 1",
+      "en": "else: fim ← meio − 1"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "devolva “não está”",
+      "en": "return “not here”"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "15 gavetas → 7 → 3 → 1: no máximo **4** aberturas. É o log₂ do mundo 02 trabalhando: busca binária é **O(log n)**.",
+    "en": "15 drawers → 7 → 3 → 1: at most **4** openings. That's the log₂ from world 02 at work: binary search is **O(log n)**."
+   },
+   "titulo": {
+    "pt": "Quantos passos",
+    "en": "How many steps"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "As 15 gavetas estão em ordem. Ache o **48** abrindo no máximo **4**.",
+    "en": "The 15 drawers are in order. Find **48** opening at most **4**."
+   },
+   "bancada": {
+    "tipo": "busca",
+    "modo": "binaria",
+    "valores": [
+     3,
+     8,
+     12,
+     17,
+     21,
+     26,
+     30,
+     34,
+     39,
+     44,
+     48,
+     53,
+     57,
+     62,
+     68
+    ],
+    "alvo": 48,
+    "limite": 4
+   },
+   "pistas": [
+    {
+     "pt": "Comece pela gaveta do meio (índice 7).",
+     "en": "Start with the middle drawer (index 7)."
+    },
+    {
+     "pt": "34 < 48: o 48 está à direita. Qual é o meio de 8 a 14?",
+     "en": "34 < 48: 48 is to the right. What's the middle of 8 to 14?"
+    },
+    {
+     "pt": "Exemplo resolvido: gaveta 7 (34) → gaveta 11 (53) → gaveta 9 (44) → gaveta 10 (**48**). Quatro aberturas.",
+     "en": "Worked example: drawer 7 (34) → drawer 11 (53) → drawer 9 (44) → drawer 10 (**48**). Four openings."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada abertura cortou o trecho pela metade: 15 → 7 → 3 → 1.",
+    "en": "Each opening cut the stretch in half: 15 → 7 → 3 → 1."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 15 gavetas em ordem, no máximo quantas aberturas a busca binária precisa?",
+     "en": "With 15 sorted drawers, at most how many openings does binary search need?"
+    },
+    "opcoes": [
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "8",
+      "en": "8"
+     },
+     {
+      "pt": "15",
+      "en": "15"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "15 → 7 → 3 → 1: quatro cortes pela metade.",
+     "en": "15 → 7 → 3 → 1: four halvings."
+    }
+   },
+   "id": "busca-binaria.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rastreie a busca binária do **48** e preveja as variáveis.",
+    "en": "Trace the binary search for **48** and predict the variables."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "ini ← 0; fim ← n − 1",
+       "en": "ini ← 0; fim ← n − 1"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "enquanto ini ≤ fim:",
+       "en": "while ini ≤ fim:"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "meio ← (ini + fim) div 2",
+       "en": "meio ← (ini + fim) div 2"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se lista[meio] = alvo: devolva meio",
+       "en": "if lista[meio] = target: return meio"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se lista[meio] < alvo: ini ← meio + 1",
+       "en": "if lista[meio] < target: ini ← meio + 1"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "senão: fim ← meio − 1",
+       "en": "else: fim ← meio − 1"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "devolva “não está”",
+       "en": "return “not here”"
+      }
+     }
+    ],
+    "variaveis": [
+     "ini",
+     "fim",
+     "meio",
+     "lista[meio]"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "ini": 0,
+       "fim": 14,
+       "meio": null,
+       "lista[meio]": null
+      },
+      "nota": {
+       "pt": "Procurar 48 entre as posições 0 e 14.",
+       "en": "Look for 48 between positions 0 and 14."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "ini": 0,
+       "fim": 14,
+       "meio": null,
+       "lista[meio]": null
+      },
+      "nota": {
+       "pt": "ini = 0 ≤ fim = 14: ainda há onde procurar.",
+       "en": "ini = 0 ≤ fim = 14: still somewhere to look."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "ini": 0,
+       "fim": 14,
+       "meio": 7,
+       "lista[meio]": 34
+      },
+      "nota": {
+       "pt": "meio = (0 + 14) div 2 = 7; lá está 34.",
+       "en": "meio = (0 + 14) div 2 = 7; it holds 34."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "ini": 8,
+       "fim": 14,
+       "meio": 7,
+       "lista[meio]": 34
+      },
+      "nota": {
+       "pt": "34 < 48: descarta a esquerda; ini = 8.",
+       "en": "34 < 48: discard the left; ini = 8."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "ini": 8,
+       "fim": 14,
+       "meio": 7,
+       "lista[meio]": 34
+      },
+      "nota": {
+       "pt": "ini = 8 ≤ fim = 14: ainda há onde procurar.",
+       "en": "ini = 8 ≤ fim = 14: still somewhere to look."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "ini": 8,
+       "fim": 14,
+       "meio": 11,
+       "lista[meio]": 53
+      },
+      "nota": {
+       "pt": "meio = (8 + 14) div 2 = 11; lá está 53.",
+       "en": "meio = (8 + 14) div 2 = 11; it holds 53."
+      }
+     },
+     {
+      "linha": 5,
+      "vars": {
+       "ini": 8,
+       "fim": 10,
+       "meio": 11,
+       "lista[meio]": 53
+      },
+      "nota": {
+       "pt": "53 > 48: descarta a direita; fim = 10.",
+       "en": "53 > 48: discard the right; fim = 10."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "ini": 8,
+       "fim": 10,
+       "meio": 11,
+       "lista[meio]": 53
+      },
+      "nota": {
+       "pt": "ini = 8 ≤ fim = 10: ainda há onde procurar.",
+       "en": "ini = 8 ≤ fim = 10: still somewhere to look."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "ini": 8,
+       "fim": 10,
+       "meio": 9,
+       "lista[meio]": 44
+      },
+      "nota": {
+       "pt": "meio = (8 + 10) div 2 = 9; lá está 44.",
+       "en": "meio = (8 + 10) div 2 = 9; it holds 44."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "ini": 10,
+       "fim": 10,
+       "meio": 9,
+       "lista[meio]": 44
+      },
+      "nota": {
+       "pt": "44 < 48: descarta a esquerda; ini = 10.",
+       "en": "44 < 48: discard the left; ini = 10."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "ini": 10,
+       "fim": 10,
+       "meio": 9,
+       "lista[meio]": 44
+      },
+      "nota": {
+       "pt": "ini = 10 ≤ fim = 10: ainda há onde procurar.",
+       "en": "ini = 10 ≤ fim = 10: still somewhere to look."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "ini": 10,
+       "fim": 10,
+       "meio": 10,
+       "lista[meio]": 48
+      },
+      "nota": {
+       "pt": "meio = (10 + 10) div 2 = 10; lá está 48.",
+       "en": "meio = (10 + 10) div 2 = 10; it holds 48."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "ini": 10,
+       "fim": 10,
+       "meio": 10,
+       "lista[meio]": 48
+      },
+      "nota": {
+       "pt": "Achou 48 na posição 10.",
+       "en": "Found 48 at position 10."
+      }
+     }
+    ],
+    "paradas": [
+     {
+      "passo": 5,
+      "var": "meio",
+      "valor": 11,
+      "fb": {
+       "pt": "Depois de ini ← 8, o trecho é 8 a 14: (8 + 14) div 2 = 11.",
+       "en": "After ini ← 8, the stretch is 8 to 14: (8 + 14) div 2 = 11."
+      }
+     },
+     {
+      "passo": 6,
+      "var": "fim",
+      "valor": 10,
+      "fb": {
+       "pt": "53 > 48: fim ← meio − 1 = 11 − 1.",
+       "en": "53 > 48: fim ← meio − 1 = 11 − 1."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "meio = (ini + fim) div 2, arredondando para baixo.",
+     "en": "meio = (ini + fim) div 2, rounding down."
+    },
+    {
+     "pt": "Se lista[meio] < alvo, ini passa para meio + 1.",
+     "en": "If lista[meio] < target, ini becomes meio + 1."
+    },
+    {
+     "pt": "Exemplo resolvido: (0,14) meio 7 → ini 8; (8,14) meio 11 → fim 10; (8,10) meio 9 → ini 10; (10,10) meio 10: achou.",
+     "en": "Worked example: (0,14) meio 7 → ini 8; (8,14) meio 11 → fim 10; (8,10) meio 9 → ini 10; (10,10) meio 10: found."
+    }
+   ],
+   "explicacao": {
+    "pt": "O invariante da busca binária: se o alvo está na lista, ele está entre ini e fim.",
+    "en": "Binary search's invariant: if the target is in the list, it is between ini and fim."
+   },
+   "id": "busca-binaria.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com **31** gavetas em ordem, no máximo quantas aberturas a busca binária precisa?",
+    "en": "With **31** sorted drawers, at most how many openings does binary search need?"
+   },
+   "valor": 5,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 dá para até 15 gavetas. Com 31, é uma a mais.",
+      "en": "4 works for up to 15 drawers. With 31, it's one more."
+     }
+    },
+    {
+     "valor": 16,
+     "fb": {
+      "pt": "16 é a metade, não o número de passos.",
+      "en": "16 is half, not the number of steps."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Corte pela metade (descartando a gaveta aberta): 31 → 15 → …",
+     "en": "Halve it (discarding the opened drawer): 31 → 15 → …"
+    },
+    {
+     "pt": "Continue até sobrar 1.",
+     "en": "Keep going until 1 is left."
+    },
+    {
+     "pt": "Exemplo resolvido: 31 → 15 → 7 → 3 → 1: **5** aberturas (2⁵ = 32).",
+     "en": "Worked example: 31 → 15 → 7 → 3 → 1: **5** openings (2⁵ = 32)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dobrar as gavetas acrescenta só uma abertura. Isso é O(log n).",
+    "en": "Doubling the drawers adds just one opening. That's O(log n)."
+   },
+   "id": "busca-binaria.3"
+  }
+ ],
+ "diario": {
+  "pt": "Busca binária: abre o meio, descarta a metade que não pode ter o alvo, repete. Invariante: o alvo, se existe, está entre ini e fim. O(log n).",
+  "en": "Binary search: open the middle, discard the half that can't hold the target, repeat. Invariant: the target, if present, is between ini and fim. O(log n)."
+ }
+}

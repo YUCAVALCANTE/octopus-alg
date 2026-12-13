@@ -1,0 +1,313 @@
+{
+ "id": "contar-passos",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Contar passos, não segundos",
+  "en": "Count steps, not seconds"
+ },
+ "seo": {
+  "slug": "contar-operacoes-de-um-algoritmo",
+  "titulo": {
+   "pt": "Como medir a eficiência de um algoritmo contando operações (aula grátis)",
+   "en": "How to measure an algorithm's efficiency by counting operations (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda por que algoritmos são comparados pelo número de operações e não pelos segundos, o que é o tamanho da entrada n e como um laço dentro de outro multiplica o trabalho.",
+   "en": "Understand why algorithms are compared by number of operations and not seconds, what the input size n is and how a loop inside another multiplies the work."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O arquivo cresce todo dia. Uma rotina que hoje termina num piscar pode virar uma espera de horas quando houver mil vezes mais registros. Como saber antes?",
+    "en": "The archive grows every day. A routine that finishes in a blink today may become hours of waiting when there are a thousand times more records. How can we know in advance?"
+   },
+   "titulo": {
+    "pt": "O arquivo cresce",
+    "en": "The archive grows"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "Cronometrar não serve: o mesmo algoritmo leva 2 segundos num tablet velho e 0,1 num computador novo. Em vez de segundos, contamos **operações básicas** (comparar, guardar, somar), que não dependem da máquina.",
+    "en": "Timing won't do: the same algorithm takes 2 seconds on an old tablet and 0.1 on a new computer. Instead of seconds, we count **basic operations** (compare, store, add), which don't depend on the machine."
+   },
+   "titulo": {
+    "pt": "Segundos medem a máquina",
+    "en": "Seconds measure the machine"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Operação básica",
+     "en": "Basic operation"
+    },
+    "def": {
+     "pt": "Passo simples de custo fixo (comparar, guardar, somar) usado para medir o trabalho de um algoritmo.",
+     "en": "A simple fixed-cost step (compare, store, add) used to measure an algorithm's work."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Chamamos de **n** o tamanho da entrada: quantos registros, gavetas ou salas. A pergunta que importa é: **quando n cresce, o que acontece com o número de operações?**",
+    "en": "We call **n** the size of the input: how many records, drawers or rooms. The question that matters is: **when n grows, what happens to the number of operations?**"
+   },
+   "titulo": {
+    "pt": "O tamanho n",
+    "en": "The size n"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Tamanho da entrada (n)",
+     "en": "Input size (n)"
+    },
+    "def": {
+     "pt": "Quantos itens o algoritmo recebe; o custo é escrito em função de n.",
+     "en": "How many items the algorithm receives; the cost is written as a function of n."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia rodou uma rotina no tablet antigo: 2 segundos. Mora rodou outra no computador novo: 1 segundo. Qual rotina é mais eficiente?",
+    "en": "Lia ran one routine on the old tablet: 2 seconds. Mora ran another on the new computer: 1 second. Which routine is more efficient?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A da Mora, porque levou menos tempo",
+      "en": "Mora's, because it took less time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As máquinas são diferentes: o computador novo pode ser 20 vezes mais rápido.",
+      "en": "The machines are different: the new computer may be 20 times faster."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para saber assim: é preciso contar as operações de cada uma",
+      "en": "You can't tell that way: you need to count each one's operations"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Comparar segundos em máquinas diferentes compara as máquinas, não as rotinas.",
+      "en": "Comparing seconds on different machines compares the machines, not the routines."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A da Lia, porque o tablet é mais lento",
+      "en": "Lia's, because the tablet is slower"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A lentidão do tablet não diz nada sobre a rotina.",
+      "en": "The tablet's slowness says nothing about the routine."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que mudou além da rotina?",
+     "en": "What changed besides the routine?"
+    },
+    {
+     "pt": "Uma máquina pode ser muito mais rápida que a outra.",
+     "en": "One machine may be much faster than the other."
+    },
+    {
+     "pt": "Exemplo resolvido: se o computador é 10× mais rápido, a rotina da Mora faria 10 segundos no tablet. Só a contagem de operações compara de forma justa.",
+     "en": "Worked example: if the computer is 10× faster, Mora's routine would take 10 seconds on the tablet. Only counting operations compares fairly."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para comparar algoritmos, conte operações; segundos dependem da máquina.",
+    "en": "To compare algorithms, count operations; seconds depend on the machine."
+   },
+   "quem": "lia",
+   "id": "contar-passos.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rode as duas rotinas e conte as operações para 4, 8 e 16 registros.",
+    "en": "Run both routines and count the operations for 4, 8 and 16 records."
+   },
+   "bancada": {
+    "tipo": "contar",
+    "codigo": [
+     {
+      "nome": {
+       "pt": "Rotina da Lia: conferir etiquetas",
+       "en": "Lia's routine: check labels"
+      },
+      "cor": "turq",
+      "texto": {
+       "pt": "para cada registro r:\n    conferir a etiqueta de r",
+       "en": "for each record r:\n    check r's label"
+      }
+     },
+     {
+      "nome": {
+       "pt": "Rotina do Octo: comparar pares",
+       "en": "Octo's routine: compare pairs"
+      },
+      "cor": "rosa",
+      "texto": {
+       "pt": "para cada registro a:\n    para cada registro b:\n        comparar a com b",
+       "en": "for each record a:\n    for each record b:\n        compare a with b"
+      }
+     }
+    ],
+    "rotinas": [
+     {
+      "nome": {
+       "pt": "Conferir etiquetas",
+       "en": "Check labels"
+      },
+      "formula": "n",
+      "cor": "turq"
+     },
+     {
+      "nome": {
+       "pt": "Comparar pares",
+       "en": "Compare pairs"
+      },
+      "formula": "n2",
+      "cor": "rosa"
+     }
+    ],
+    "ns": [
+     4,
+     8,
+     16
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Comece por n = 4 e anote os dois contadores.",
+     "en": "Start with n = 4 and note both counters."
+    },
+    {
+     "pt": "Depois compare o que acontece quando n dobra.",
+     "en": "Then compare what happens when n doubles."
+    },
+    {
+     "pt": "Exemplo resolvido: n = 4 → 4 e 16; n = 8 → 8 e 64; n = 16 → 16 e 256.",
+     "en": "Worked example: n = 4 → 4 and 16; n = 8 → 8 and 64; n = 16 → 16 and 256."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com um laço, o trabalho acompanha n. Com um laço dentro de outro, é n × n: dobrar n quadruplica o trabalho.",
+    "en": "With one loop, the work follows n. With a loop inside another, it's n × n: doubling n quadruples the work."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quando n dobra de 8 para 16, a rotina de **comparar pares** faz…",
+     "en": "When n doubles from 8 to 16, the **compare pairs** routine does…"
+    },
+    "opcoes": [
+     {
+      "pt": "o dobro de operações",
+      "en": "twice the operations"
+     },
+     {
+      "pt": "o quádruplo de operações",
+      "en": "four times the operations"
+     },
+     {
+      "pt": "a mesma quantidade",
+      "en": "the same amount"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Cada registro a mais compara com todos: são n × n. Dobrar n multiplica por 2 × 2 = 4.",
+     "en": "Each extra record compares with all: that's n × n. Doubling n multiplies by 2 × 2 = 4."
+    }
+   },
+   "id": "contar-passos.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantas comparações a rotina de comparar pares faz com **n = 10**?",
+    "en": "How many comparisons does the compare-pairs routine do with **n = 10**?"
+   },
+   "valor": 100,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "Somou 10 + 10. O laço de dentro roda inteiro a cada volta do de fora: multiplique.",
+      "en": "You added 10 + 10. The inner loop runs fully on every pass of the outer one: multiply."
+     }
+    },
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "10 é só o laço de fora.",
+      "en": "10 is just the outer loop."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O laço de fora roda 10 vezes.",
+     "en": "The outer loop runs 10 times."
+    },
+    {
+     "pt": "Em cada uma, o de dentro roda 10 vezes.",
+     "en": "In each one, the inner loop runs 10 times."
+    },
+    {
+     "pt": "Exemplo resolvido: 10 × 10 = **100**.",
+     "en": "Worked example: 10 × 10 = **100**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Laço dentro de laço: multiplique as voltas.",
+    "en": "Loop inside a loop: multiply the passes."
+   },
+   "quem": "octo",
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para cada registro a:",
+      "en": "for each record a:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "para cada registro b:",
+      "en": "for each record b:"
+     }
+    },
+    {
+     "recuo": 2,
+     "texto": {
+      "pt": "comparar a com b",
+      "en": "compare a with b"
+     }
+    }
+   ],
+   "id": "contar-passos.3"
+  }
+ ],
+ "diario": {
+  "pt": "Custo = número de operações em função de n, não segundos. Um laço: ~n. Laço dentro de laço: ~n × n.",
+  "en": "Cost = number of operations as a function of n, not seconds. One loop: ~n. Loop inside a loop: ~n × n."
+ }
+}

@@ -1,0 +1,415 @@
+{
+ "id": "invariantes",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Invariantes: o que continua verdadeiro",
+  "en": "Invariants: what stays true"
+ },
+ "seo": {
+  "slug": "invariante-de-laco",
+  "titulo": {
+   "pt": "Invariante de laço: como saber que um algoritmo funciona (aula grátis)",
+   "en": "Loop invariant: how to know an algorithm works (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o que é invariante de laço, como ele explica por que um algoritmo está certo e como garantir que um laço termina, rastreando o algoritmo do maior valor.",
+   "en": "Understand what a loop invariant is, how it explains why an algorithm is correct and how to make sure a loop ends, tracing the largest-value algorithm."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Rastrear mostra o que acontece com **uma** entrada. Mas como ter certeza de que funciona para **todas**? Mora tem um truque: procurar uma frase que continua verdadeira a cada volta do laço.",
+    "en": "Tracing shows what happens with **one** input. But how can you be sure it works for **all** of them? Mora has a trick: look for a sentence that stays true on every pass of the loop."
+   },
+   "titulo": {
+    "pt": "Uma entrada não basta",
+    "en": "One input is not enough"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "Essa frase é o **invariante**. No algoritmo do maior: “maior guarda o maior valor visto **até agora**”. Vale no começo (só vimos um), continua valendo a cada volta e, quando o laço acaba, “até agora” vira “de todos”.",
+    "en": "That sentence is the **invariant**. In the largest-value algorithm: “maior holds the largest value seen **so far**”. It holds at the start (we have seen only one), keeps holding on each pass and, when the loop ends, “so far” becomes “of all”."
+   },
+   "titulo": {
+    "pt": "O invariante",
+    "en": "The invariant"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Invariante",
+     "en": "Invariant"
+    },
+    "def": {
+     "pt": "Afirmação que é verdadeira antes de cada volta do laço; no fim, ela garante o resultado.",
+     "en": "A statement that is true before every pass of the loop; at the end, it guarantees the result."
+    }
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "maior ← primeiro registro",
+      "en": "maior ← first record"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para cada x nos outros registros:",
+      "en": "for each x in the other records:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se x > maior:",
+      "en": "if x > maior:"
+     }
+    },
+    {
+     "recuo": 2,
+     "texto": {
+      "pt": "maior ← x",
+      "en": "maior ← x"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "mostre maior",
+      "en": "show maior"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "E para terminar, algo precisa **avançar** a cada volta até o limite: aqui, cada volta consome um registro, e os registros acabam.",
+    "en": "And to finish, something must **advance** on every pass towards a limit: here, each pass uses up one record, and the records run out."
+   },
+   "titulo": {
+    "pt": "Avançar até acabar",
+    "en": "Advance until it ends"
+   },
+   "quem": "octo"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rastreie o algoritmo do maior com os registros 4, 9, 2 e 7.",
+    "en": "Trace the largest-value algorithm with the records 4, 9, 2 and 7."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "maior ← primeiro registro",
+       "en": "maior ← first record"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "para cada x nos outros registros:",
+       "en": "for each x in the other records:"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se x > maior:",
+       "en": "if x > maior:"
+      }
+     },
+     {
+      "recuo": 2,
+      "texto": {
+       "pt": "maior ← x",
+       "en": "maior ← x"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "mostre maior",
+       "en": "show maior"
+      }
+     }
+    ],
+    "variaveis": [
+     "maior",
+     "x"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "maior": 4,
+       "x": null
+      },
+      "nota": {
+       "pt": "maior começa com o primeiro registro, 4.",
+       "en": "maior starts with the first record, 4."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "maior": 4,
+       "x": 9
+      },
+      "nota": {
+       "pt": "Próximo registro: x = 9.",
+       "en": "Next record: x = 9."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "maior": 4,
+       "x": 9
+      },
+      "nota": {
+       "pt": "9 > 4? Sim.",
+       "en": "9 > 4? Yes."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "maior": 9,
+       "x": 9
+      },
+      "nota": {
+       "pt": "maior agora é 9.",
+       "en": "maior is now 9."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "maior": 9,
+       "x": 2
+      },
+      "nota": {
+       "pt": "Próximo registro: x = 2.",
+       "en": "Next record: x = 2."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "maior": 9,
+       "x": 2
+      },
+      "nota": {
+       "pt": "2 > 9? Não: maior continua 9.",
+       "en": "2 > 9? No: maior stays 9."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "maior": 9,
+       "x": 7
+      },
+      "nota": {
+       "pt": "Próximo registro: x = 7.",
+       "en": "Next record: x = 7."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "maior": 9,
+       "x": 7
+      },
+      "nota": {
+       "pt": "7 > 9? Não: maior continua 9.",
+       "en": "7 > 9? No: maior stays 9."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "maior": 9,
+       "x": 7
+      },
+      "nota": {
+       "pt": "Mostra 9.",
+       "en": "Shows 9."
+      }
+     }
+    ],
+    "paradas": [
+     {
+      "passo": 3,
+      "var": "maior",
+      "valor": 9,
+      "fb": {
+       "pt": "9 é maior que 4, então maior passa a ser 9.",
+       "en": "9 is larger than 4, so maior becomes 9."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare x com maior em cada volta.",
+     "en": "Compare x with maior on each pass."
+    },
+    {
+     "pt": "Só troca quando x é maior.",
+     "en": "It only changes when x is larger."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 → (9 > 4) 9 → (2 > 9? não) 9 → (7 > 9? não) 9.",
+     "en": "Worked example: 4 → (9 > 4) 9 → (2 > 9? no) 9 → (7 > 9? no) 9."
+    }
+   ],
+   "explicacao": {
+    "pt": "Em cada linha da tabela, maior era mesmo o maior visto até ali: esse é o invariante em ação.",
+    "en": "On every row of the table, maior really was the largest seen so far: that is the invariant at work."
+   },
+   "id": "invariantes.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual frase é verdadeira **antes de cada volta** do laço desse algoritmo?",
+    "en": "Which sentence is true **before every pass** of this algorithm's loop?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "maior é o maior de todos os registros",
+      "en": "maior is the largest of all records"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "No começo, maior é 4, e 9 ainda nem foi visto. Só vira verdade no fim.",
+      "en": "At the start, maior is 4, and 9 hasn't even been seen. It only becomes true at the end."
+     }
+    },
+    {
+     "texto": {
+      "pt": "maior é o maior entre os registros já vistos",
+      "en": "maior is the largest among the records seen so far"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: vale no começo, continua valendo e, no fim, “já vistos” são todos.",
+      "en": "Right: it holds at the start, keeps holding and, at the end, “seen so far” means all of them."
+     }
+    },
+    {
+     "texto": {
+      "pt": "maior é sempre igual a x",
+      "en": "maior always equals x"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quando x = 2, maior continua 9.",
+      "en": "When x = 2, maior stays 9."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Teste cada frase na primeira linha da tabela.",
+     "en": "Test each sentence on the first row of the table."
+    },
+    {
+     "pt": "Uma das frases só vale no final.",
+     "en": "One of the sentences only holds at the end."
+    },
+    {
+     "pt": "Exemplo resolvido: antes da volta com x = 2, maior = 9 e já vimos 4 e 9. “Maior dos já vistos” vale; “maior de todos” ainda não dá para saber.",
+     "en": "Worked example: before the pass with x = 2, maior = 9 and we have seen 4 and 9. “Largest seen so far” holds; “largest of all” can't be known yet."
+    }
+   ],
+   "explicacao": {
+    "pt": "Invariante bom: vale no começo, sobrevive a cada volta e, no fim, vira exatamente o que queremos.",
+    "en": "A good invariant: true at the start, survives every pass and, at the end, becomes exactly what we want."
+   },
+   "quem": "mora",
+   "id": "invariantes.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia escreveu: `enquanto n > 0: mostre n`. O que vai acontecer com n = 3?",
+    "en": "Lia wrote: `while n > 0: show n`. What will happen with n = 3?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mostra 3, 2, 1 e para",
+      "en": "Shows 3, 2, 1 and stops"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada diminui n: ele continua 3 para sempre.",
+      "en": "Nothing decreases n: it stays 3 forever."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mostra 3 para sempre: falta n ← n − 1 dentro do laço",
+      "en": "Shows 3 forever: n ← n − 1 is missing inside the loop"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Sem avançar em direção ao fim, o laço não termina.",
+      "en": "Without advancing towards the end, the loop never finishes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não mostra nada",
+      "en": "Shows nothing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "3 > 0 é verdadeiro, então entra no laço.",
+      "en": "3 > 0 is true, so it enters the loop."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que muda n dentro do laço?",
+     "en": "What changes n inside the loop?"
+    },
+    {
+     "pt": "Se nada muda, a condição muda?",
+     "en": "If nothing changes, does the condition change?"
+    },
+    {
+     "pt": "Exemplo resolvido: n continua 3, “3 > 0” é sempre verdadeiro: laço infinito. Com n ← n − 1, mostra 3, 2, 1 e para.",
+     "en": "Worked example: n stays 3, “3 > 0” is always true: infinite loop. With n ← n − 1, it shows 3, 2, 1 and stops."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para provar que termina: aponte o que avança a cada volta e o limite onde ele para.",
+    "en": "To prove it ends: point to what advances on each pass and the limit where it stops."
+   },
+   "quem": "lia",
+   "id": "invariantes.3"
+  }
+ ],
+ "diario": {
+  "pt": "Invariante: frase verdadeira antes de cada volta; no fim, ela é o resultado. Terminação: algo avança a cada volta até um limite.",
+  "en": "Invariant: a sentence true before every pass; at the end, it is the result. Termination: something advances each pass towards a limit."
+ }
+}

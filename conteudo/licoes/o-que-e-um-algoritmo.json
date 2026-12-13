@@ -1,0 +1,376 @@
+{
+ "id": "o-que-e-um-algoritmo",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "octo",
+ "titulo": {
+  "pt": "O que é um algoritmo",
+  "en": "What an algorithm is"
+ },
+ "seo": {
+  "slug": "o-que-e-algoritmo",
+  "titulo": {
+   "pt": "O que é um algoritmo: aula grátis com exemplos e exercícios",
+   "en": "What is an algorithm: free lesson with examples and exercises"
+  },
+  "descricao": {
+   "pt": "Entenda o que é um algoritmo (entrada, passos precisos e saída), por que a ordem importa e por que todo algoritmo precisa terminar, praticando com cartões e uma comporta para abrir.",
+   "en": "Understand what an algorithm is (input, precise steps and output), why order matters and why every algorithm must finish, practising with cards and a floodgate to open."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Bem-vindo ao arquivo submerso! As rotas entre as salas se perderam, e cada comporta só abre se alguém seguir as instruções certinho. Instruções certinhas, na computação, têm nome: **algoritmo**.",
+    "en": "Welcome to the sunken archive! The routes between the rooms are lost, and each floodgate only opens if someone follows the instructions exactly. Exact instructions, in computing, have a name: **algorithm**."
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "Um algoritmo é uma **sequência finita de passos precisos** que transforma uma **entrada** numa **saída**. Uma receita de bolo é quase um algoritmo: ingredientes (entrada), modo de preparo (passos) e o bolo (saída).",
+    "en": "An algorithm is a **finite sequence of precise steps** that turns an **input** into an **output**. A cake recipe is almost an algorithm: ingredients (input), method (steps) and the cake (output)."
+   },
+   "titulo": {
+    "pt": "Entrada, passos, saída",
+    "en": "Input, steps, output"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Algoritmo",
+     "en": "Algorithm"
+    },
+    "def": {
+     "pt": "Sequência finita de passos precisos que leva de uma entrada a uma saída.",
+     "en": "A finite sequence of precise steps that goes from an input to an output."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "“Mexa um pouco” não serve para um computador: quanto é “um pouco”? Cada passo precisa ser **preciso**, sem ambiguidade, para que qualquer um que siga chegue ao mesmo resultado.",
+    "en": "“Stir a little” won't do for a computer: how much is “a little”? Every step must be **precise**, with no ambiguity, so anyone who follows it reaches the same result."
+   },
+   "titulo": {
+    "pt": "Sem “mais ou menos”",
+    "en": "No “more or less”"
+   }
+  },
+  {
+   "texto": {
+    "pt": "E todo algoritmo **termina**. Uma instrução como “repita: girar a roda” nunca para; falta dizer **até quando**.",
+    "en": "And every algorithm **finishes**. An instruction like “repeat: turn the wheel” never stops; it is missing **until when**."
+   },
+   "titulo": {
+    "pt": "Ele precisa acabar",
+    "en": "It has to end"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas instruções é um algoritmo?",
+    "en": "Which of these instructions is an algorithm?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Organize o arquivo do jeito que achar melhor.",
+      "en": "Organize the archive however you think best."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não diz os passos: cada pessoa faria de um jeito.",
+      "en": "It doesn't say the steps: each person would do it differently."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pegue a primeira ficha; se o código for menor que 100, guarde na gaveta A, senão na B; repita até acabarem as fichas.",
+      "en": "Take the first card; if the code is below 100, file it in drawer A, otherwise in B; repeat until the cards run out."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Passos precisos, uma decisão clara e um fim: acaba quando não há mais fichas.",
+      "en": "Precise steps, a clear decision and an end: it stops when there are no more cards."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Deixe o arquivo bonito.",
+      "en": "Make the archive look nice."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Bonito” é opinião, não um passo preciso.",
+      "en": "“Nice” is an opinion, not a precise step."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure passos que qualquer pessoa seguiria do mesmo jeito.",
+     "en": "Look for steps that anyone would follow the same way."
+    },
+    {
+     "pt": "Um algoritmo também precisa dizer quando parar.",
+     "en": "An algorithm also needs to say when to stop."
+    },
+    {
+     "pt": "Exemplo resolvido: “se o código for menor que 100…” é uma decisão precisa e “até acabarem as fichas” é o fim. Essa é a alternativa.",
+     "en": "Worked example: “if the code is below 100…” is a precise decision and “until the cards run out” is the end. That's the answer."
+    }
+   ],
+   "explicacao": {
+    "pt": "Algoritmo = passos precisos + fim garantido.",
+    "en": "Algorithm = precise steps + a guaranteed end."
+   },
+   "id": "o-que-e-um-algoritmo.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia quer pôr as fichas em ordem crescente de código. Qual é a **entrada** e qual é a **saída** desse algoritmo?",
+    "en": "Lia wants to put the cards in ascending code order. What is the **input** and what is the **output** of this algorithm?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Entrada: as fichas bagunçadas. Saída: as mesmas fichas em ordem.",
+      "en": "Input: the jumbled cards. Output: the same cards in order."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: entra o que o algoritmo recebe, sai o que ele entrega.",
+      "en": "Right: in goes what the algorithm receives, out comes what it delivers."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Entrada: a ordem crescente. Saída: as fichas.",
+      "en": "Input: ascending order. Output: the cards."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A ordem crescente é o objetivo, não o que o algoritmo recebe.",
+      "en": "Ascending order is the goal, not what the algorithm receives."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não tem entrada: Lia já sabe a ordem.",
+      "en": "There's no input: Lia already knows the order."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem fichas para receber, não haveria nada para ordenar.",
+      "en": "Without cards to receive, there would be nothing to sort."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que Lia tem nas mãos antes de começar?",
+     "en": "What does Lia hold before she starts?"
+    },
+    {
+     "pt": "O que ela quer ter quando terminar?",
+     "en": "What does she want to have when she finishes?"
+    },
+    {
+     "pt": "Exemplo resolvido: antes, fichas fora de ordem (entrada); depois, as mesmas fichas em ordem (saída).",
+     "en": "Worked example: before, cards out of order (input); after, the same cards in order (output)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para entender qualquer algoritmo, pergunte primeiro: o que entra e o que sai?",
+    "en": "To understand any algorithm, first ask: what goes in and what comes out?"
+   },
+   "quem": "lia",
+   "id": "o-que-e-um-algoritmo.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A comporta 1 está fechada. Ponha as instruções na ordem certa para Octo passar.",
+    "en": "Floodgate 1 is closed. Put the instructions in the right order so Octo can get through."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Ler o código na placa da comporta",
+       "en": "Read the code on the floodgate's plate"
+      },
+      "fb": {
+       "pt": "Sem o código, não dá para girar a roda até o número certo. Ler vem antes de usar.",
+       "en": "Without the code you can't turn the wheel to the right number. Reading comes before using."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Girar a roda até o número do código",
+       "en": "Turn the wheel to the code's number"
+      },
+      "fb": {
+       "pt": "A roda precisa estar no número certo antes de puxar a alavanca.",
+       "en": "The wheel must be on the right number before you pull the lever."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Puxar a alavanca",
+       "en": "Pull the lever"
+      },
+      "fb": {
+       "pt": "A alavanca só abre se o código já estiver na roda.",
+       "en": "The lever only opens it if the code is already on the wheel."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esperar a luz ficar verde",
+       "en": "Wait for the light to turn green"
+      },
+      "fb": {
+       "pt": "Nadar antes da luz verde é perigoso: a comporta ainda está se abrindo.",
+       "en": "Swimming before the green light is dangerous: the gate is still opening."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nadar pela comporta",
+       "en": "Swim through the floodgate"
+      },
+      "fb": {
+       "pt": "Esse é o último passo: só depois que tudo estiver aberto.",
+       "en": "That is the last step: only once everything is open."
+      }
+     }
+    ],
+    "embaralho": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelo que precisa ser descoberto antes de qualquer coisa.",
+     "en": "Start with what must be found out before anything else."
+    },
+    {
+     "pt": "A alavanca só funciona com a roda no número certo.",
+     "en": "The lever only works with the wheel on the right number."
+    },
+    {
+     "pt": "Exemplo resolvido: ler o código → girar a roda → puxar a alavanca → esperar a luz verde → nadar.",
+     "en": "Worked example: read the code → turn the wheel → pull the lever → wait for the green light → swim."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mesmos passos em outra ordem dão outro resultado (ou nenhum). A ordem faz parte do algoritmo.",
+    "en": "The same steps in another order give a different result (or none). Order is part of the algorithm."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se Octo puxar a alavanca antes de girar a roda, o que acontece?",
+     "en": "If Octo pulls the lever before turning the wheel, what happens?"
+    },
+    "opcoes": [
+     {
+      "pt": "A comporta abre do mesmo jeito",
+      "en": "The gate opens anyway"
+     },
+     {
+      "pt": "Nada: a roda ainda não está no código",
+      "en": "Nothing: the wheel isn't on the code yet"
+     },
+     {
+      "pt": "A roda gira sozinha",
+      "en": "The wheel turns by itself"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Os passos dependem uns dos outros: a alavanca usa o que a roda preparou.",
+     "en": "The steps depend on each other: the lever uses what the wheel prepared."
+    }
+   },
+   "id": "o-que-e-um-algoritmo.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia escreveu para a comporta 2: “Repita: girar a roda um clique.” O que está faltando?",
+    "en": "Lia wrote for floodgate 2: “Repeat: turn the wheel one click.” What is missing?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada, está perfeito.",
+      "en": "Nothing, it's perfect."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Do jeito que está, Octo giraria a roda para sempre.",
+      "en": "As it stands, Octo would turn the wheel forever."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dizer quando parar, por exemplo “até a roda mostrar o código”.",
+      "en": "Saying when to stop, for example “until the wheel shows the code”."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: sem condição de parada, não é algoritmo, porque não termina.",
+      "en": "Right: without a stop condition it isn't an algorithm, because it never ends."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Girar dois cliques por vez.",
+      "en": "Turning two clicks at a time."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais rápido, mas continua sem fim.",
+      "en": "Faster, but still endless."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece depois do centésimo clique?",
+     "en": "What happens after the hundredth click?"
+    },
+    {
+     "pt": "Toda repetição precisa de um “até quando”.",
+     "en": "Every repetition needs an “until when”."
+    },
+    {
+     "pt": "Exemplo resolvido: “repita até a roda mostrar o código: girar um clique”. Agora há um fim.",
+     "en": "Worked example: “repeat until the wheel shows the code: turn one click”. Now there is an end."
+    }
+   ],
+   "explicacao": {
+    "pt": "Repetição sem condição de parada é laço infinito: o programa trava.",
+    "en": "A repetition without a stop condition is an infinite loop: the program hangs."
+   },
+   "quem": "lia",
+   "id": "o-que-e-um-algoritmo.4"
+  }
+ ],
+ "diario": {
+  "pt": "Algoritmo: entrada → passos precisos, em ordem → saída, e sempre termina.",
+  "en": "Algorithm: input → precise steps, in order → output, and it always finishes."
+ }
+}

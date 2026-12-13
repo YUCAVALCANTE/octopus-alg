@@ -1,0 +1,286 @@
+{
+ "id": "inserir-e-remover",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Inserir e remover no meio custa deslocar",
+  "en": "Inserting and removing in the middle means shifting"
+ },
+ "seo": {
+  "slug": "inserir-remover-elemento-vetor",
+  "titulo": {
+   "pt": "Inserir e remover em vetor (array): por que custa O(n)",
+   "en": "Inserting and removing in an array: why it costs O(n)"
+  },
+  "descricao": {
+   "pt": "Pratique inserir e remover elementos no meio de um vetor, deslocando gaveta por gaveta, e entenda por que essas operações custam O(n) enquanto mexer no fim é barato.",
+   "en": "Practise inserting and removing elements in the middle of an array, shifting drawer by drawer, and understand why these operations cost O(n) while working at the end is cheap."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A prateleira guarda os registros **em ordem e sem buracos**. Para pôr um registro novo no meio, é preciso abrir uma vaga: empurrar cada registro da direita uma gaveta para frente.",
+    "en": "The shelf keeps the records **in order and with no gaps**. To put a new record in the middle, you must open a slot: push each record on the right one drawer forward."
+   },
+   "titulo": {
+    "pt": "Sem buracos",
+    "en": "No gaps"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "A ordem dos empurrões importa: comece pela **última**. Se empurrar a do meio primeiro, ela cai em cima da vizinha e apaga o registro dela.",
+    "en": "The order of the pushes matters: start with the **last** one. If you push the middle one first, it lands on its neighbour and wipes out that record."
+   },
+   "titulo": {
+    "pt": "De trás para frente",
+    "en": "From back to front"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Deslocamento",
+     "en": "Shift"
+    },
+    "def": {
+     "pt": "Mover um elemento uma posição para abrir ou fechar espaço no vetor.",
+     "en": "Moving an element one slot to open or close space in the array."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "No pior caso (inserir no índice 0), **todos** se deslocam: O(n). No fim da prateleira, nenhum se desloca: O(1). Remover é o mesmo, ao contrário: fecha-se o buraco puxando os da direita.",
+    "en": "In the worst case (inserting at index 0), **all** of them shift: O(n). At the end of the shelf, none shift: O(1). Removing is the same in reverse: close the gap by pulling the ones on the right."
+   },
+   "titulo": {
+    "pt": "Quanto custa",
+    "en": "What it costs"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Guarde o registro **N** no índice 2, mantendo a ordem alfabética. Use → para deslocar.",
+    "en": "Store record **N** at index 2, keeping alphabetical order. Use → to shift."
+   },
+   "bancada": {
+    "tipo": "vetor",
+    "valores": [
+     "K",
+     "M",
+     "P",
+     "S",
+     "T"
+    ],
+    "capacidade": 6,
+    "tarefa": {
+     "op": "inserir",
+     "pos": 2,
+     "valor": "N"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Qual gaveta está vazia? Só dá para mover para ela.",
+     "en": "Which drawer is empty? You can only move into it."
+    },
+    {
+     "pt": "Comece pelo T, depois S, depois P.",
+     "en": "Start with T, then S, then P."
+    },
+    {
+     "pt": "Exemplo resolvido: T→5, S→4, P→3; a gaveta 2 fica livre e o N entra. Três deslocamentos.",
+     "en": "Worked example: T→5, S→4, P→3; drawer 2 is free and N goes in. Three shifts."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para inserir no índice i de n registros, deslocam-se n − i registros.",
+    "en": "To insert at index i among n records, n − i records shift."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos registros vão precisar se deslocar?",
+     "en": "How many records will need to shift?"
+    },
+    "opcoes": [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "5",
+      "en": "5"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "P, S e T estão do índice 2 em diante: os três andam uma gaveta.",
+     "en": "P, S and T are at index 2 onwards: all three move one drawer."
+    }
+   },
+   "id": "inserir-e-remover.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora tire o registro do **índice 1** sem deixar buraco. Use ← para fechar.",
+    "en": "Now take out the record at **index 1** without leaving a gap. Use ← to close it."
+   },
+   "bancada": {
+    "tipo": "vetor",
+    "valores": [
+     "B",
+     "D",
+     "F",
+     "H",
+     "J"
+    ],
+    "capacidade": 5,
+    "tarefa": {
+     "op": "remover",
+     "pos": 1
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro tire o registro; depois feche o buraco.",
+     "en": "First take the record out; then close the gap."
+    },
+    {
+     "pt": "Feche da esquerda para a direita: o F primeiro.",
+     "en": "Close it from left to right: F first."
+    },
+    {
+     "pt": "Exemplo resolvido: tirar D; F→1, H→2, J→3. Três deslocamentos.",
+     "en": "Worked example: take D out; F→1, H→2, J→3. Three shifts."
+    }
+   ],
+   "explicacao": {
+    "pt": "Remover do meio também é O(n): todos os da direita andam uma gaveta.",
+    "en": "Removing from the middle is also O(n): all the ones on the right move one drawer."
+   },
+   "id": "inserir-e-remover.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Numa prateleira com **1.000** registros, quantos deslocamentos para inserir um registro no **índice 0**?",
+    "en": "On a shelf with **1,000** records, how many shifts to insert a record at **index 0**?"
+   },
+   "valor": 1000,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 999,
+     "fb": {
+      "pt": "Quase: o registro do índice 0 também precisa sair do lugar para o novo entrar.",
+      "en": "Close: the record at index 0 must also move for the new one to fit."
+     }
+    },
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "1 seria inserir no fim. No começo, todos andam.",
+      "en": "1 would be inserting at the end. At the start, everyone moves."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem está do índice 0 em diante?",
+     "en": "Who is at index 0 onwards?"
+    },
+    {
+     "pt": "Todos precisam andar uma gaveta.",
+     "en": "All of them must move one drawer."
+    },
+    {
+     "pt": "Exemplo resolvido: os **1.000** registros se deslocam. Inserir no começo é o pior caso: O(n).",
+     "en": "Worked example: all **1,000** records shift. Inserting at the start is the worst case: O(n)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Inserir no começo de um vetor desloca todos: O(n).",
+    "en": "Inserting at the start of an array shifts all of them: O(n)."
+   },
+   "id": "inserir-e-remover.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Onde é mais barato inserir num vetor?",
+    "en": "Where is it cheapest to insert into an array?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No começo",
+      "en": "At the start"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "No começo, todos se deslocam.",
+      "en": "At the start, everyone shifts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No meio",
+      "en": "In the middle"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Metade se desloca.",
+      "en": "Half of them shift."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No fim, se houver espaço",
+      "en": "At the end, if there is room"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ninguém precisa se mover: O(1).",
+      "en": "Nobody has to move: O(1)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantos registros ficam à direita da posição?",
+     "en": "How many records are to the right of the position?"
+    },
+    {
+     "pt": "No fim, quantos ficam à direita?",
+     "en": "At the end, how many are to the right?"
+    },
+    {
+     "pt": "Exemplo resolvido: no fim, zero à direita, zero deslocamentos.",
+     "en": "Worked example: at the end, zero to the right, zero shifts."
+    }
+   ],
+   "explicacao": {
+    "pt": "Vetores adoram o fim: inserir e remover lá é O(1).",
+    "en": "Arrays love the end: inserting and removing there is O(1)."
+   },
+   "quem": "mora",
+   "id": "inserir-e-remover.4"
+  }
+ ],
+ "diario": {
+  "pt": "Inserir/remover no meio do vetor: desloca os da direita (O(n)); inserir: comece pelo último. No fim: O(1).",
+  "en": "Insert/remove in the middle of an array: shift the ones on the right (O(n)); inserting: start from the last. At the end: O(1)."
+ }
+}

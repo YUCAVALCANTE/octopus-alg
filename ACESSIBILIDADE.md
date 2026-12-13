@@ -1,0 +1,65 @@
+# Acessibilidade e UX do Octopus.alg
+
+A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2.2 nível AA, sem alegar conformidade antes de uma auditoria com pessoas**. Este arquivo registra o que já foi conferido, o que foi corrigido e o que ainda falta. Ele não é uma declaração de conformidade.
+
+## Auditoria automática de 13/12/2026
+
+**Como foi feita:** axe-core 4 no Chromium (Playwright), com as regras WCAG 2.0, 2.1 e 2.2 A/AA e as boas práticas do axe, em dois tamanhos: computador (1280 × 900) e celular emulado (iPhone 13). Além do axe, o teste confere a rolagem horizontal (reflow) e os alvos de toque menores que 24 px. O script é `testes/acessibilidade.mjs` e roda no GitHub a cada envio e a cada pull request (check `conteudo`).
+
+**Telas auditadas (36 em cada tamanho):** início na primeira visita e com progresso (com o mapa dos 12 mundos), ajustes, janela de entrar, lição (cartão da ideia, escolha marcada, retorno de resposta errada e de resposta certa, número com pistas abertas, janela "Revisar conceito"), as oito bancadas (ordenar, rastrear, classificar, contar, crescimento, vetor, lista, busca), a previsão antes de cada bancada, fim de lição, revisão (com perguntas e vazia), caderno (com conteúdo e vazio), coleção, diagnóstico (escolha do mundo e pergunta), certificado (incompleto e completo), ementa, página de aula e página 404.
+
+### O que foi encontrado e corrigido
+
+| Problema | Critério | Correção |
+|---|---|---|
+| A tela focada da lição tinha um segundo `<main>` dentro do `<main>` do jogo | 1.3.1 (boa prática) | O palco da lição virou `<div>`; o `<main id="app">` é o único. |
+| Desenho da lista encadeada, prateleira do vetor, gavetas da busca e pseudocódigo das aulas rolavam para o lado sem poder receber foco | 2.1.1 | Viraram regiões com nome (`role="region"`, `aria-label`) e `tabindex="0"`: dá para rolar com as setas. |
+| "< Code Fauna" ficava com 16 px de largura no celular (só o "<") | 2.5.8 | Largura e altura mínimas de 40 a 44 px no jogo, na ementa e nas aulas. |
+| No celular, a barra do topo passava 6 px da tela | 1.4.10 | Botões do topo mais compactos em telas estreitas. |
+| Botão de idioma da ementa: nome "Switch to English" e texto visível "EN" | 2.5.3 | O nome passou a começar pelo texto visível: "EN, switch to English". |
+| Trilha de navegação das aulas com links de 21 px de altura | 2.5.8 | Altura mínima de 24 px. |
+| Retrato do Octo cortado fora do círculo | (visual) | Recorte refeito e preso ao círculo. |
+
+**Resultado depois das correções:** 0 problemas no axe nas 36 telas, no computador e no celular; nenhuma tela com rolagem horizontal; nenhum alvo menor que 24 px fora de links no meio do texto (exceção da WCAG 2.5.8).
+
+### Conferido à mão
+
+- **Teclado:** tudo funciona sem mouse. Nas escolhas, as setas andam entre as alternativas e as teclas 1 a 4 escolhem direto; Enter verifica os números; nas bancadas, cartões sobem e descem com botões ↑ ↓ (arrastar é só um atalho), gavetas e ponteiros são botões. Todo elemento focado mostra um contorno de 3 px.
+- **Leitor de tela:** cada tela troca o foco para o seu título; acertos, erros, previsões e passos das bancadas são anunciados numa região viva; cor nunca é o único sinal (✓, !, textos "Concluída", "Próxima", "Conclua a anterior").
+- **Movimento:** o Octo, as bolhas e as transições param com "reduzir movimento" do sistema ou com o ajuste "Animações" do jogo.
+- **Som:** ligado por padrão, com botão no topo e ajuste; nenhum conteúdo depende só do som.
+- **Texto maior e mais contraste:** ajustes do jogo, testados nas telas novas.
+
+## Revisão de UI/UX (heurísticas de Nielsen e consistência com Coral.py e Silk.web)
+
+| Heurística | Como o jogo atende |
+|---|---|
+| Visibilidade do estado | Barra de progresso e "Passo k/N" no topo da lição; XP, nível e dias seguidos no topo; anel de progresso de cada mundo na cena; botão principal diz o que falta ("Cumpra a meta da bancada"). |
+| Correspondência com o mundo real | Arquivo submerso, gavetas, prateleiras, correntes e comportas: cada estrutura de dados tem um objeto concreto. |
+| Controle e liberdade | ✕ sai a qualquer momento e o progresso fica salvo; "Recomeçar" no rastreio, "Desfazer tudo" na lista, "Revisar conceito" sem sair do exercício. |
+| Consistência | Mesmo formato do Coral.py e do Silk.web: raiz abre o jogo, "Começar a jornada", mapa com todos os mundos, lição focada com botão fixo embaixo, "Já sei um pouco", caderno, coleção, "< Code Fauna" no topo e privacidade e termos no rodapé. |
+| Prevenção de erros | Lições liberadas em ordem; "Verificar" só acende depois de escolher; a busca binária avisa quando a gaveta já foi descartada. |
+| Reconhecer em vez de lembrar | Caderno de conceitos com as palavras e regras de cada lição; "Revisar conceito" na própria pergunta. |
+| Flexibilidade | Diagnóstico para pular mundos; atalhos de teclado; revisão espaçada e treino livre. |
+| Estética e minimalismo | Uma ideia por cartão, um exercício por tela. |
+| Recuperação de erros | Toda alternativa errada explica o porquê e mostra a resposta; números aceitam uma segunda tentativa; a pergunta errada volta no fim da lição; falha ao carregar mostra "Tentar de novo". |
+| Ajuda | Pistas em três degraus (pergunta, onde olhar, exemplo resolvido). |
+
+**Estados vazios cobertos:** caderno sem lições, revisão sem perguntas, coleção sem conquistas, certificado incompleto, erro ao carregar.
+
+**Textos PT/EN:** toda a interface e todo o conteúdo existem nos dois idiomas; o teste de ponta a ponta confere a versão em inglês do mapa.
+
+## O que ainda falta
+
+1. **Leitor de tela de verdade:** testar com NVDA, VoiceOver e TalkBack, principalmente as bancadas de rastreio e de lista encadeada.
+2. **Teste com pessoas**, incluindo quem usa só teclado, ampliação de tela ou leitor de tela.
+3. **Celular real**, com teclado virtual e zoom do navegador (o teste foi emulado).
+4. **Modo escuro:** o jogo usa só o tema claro.
+
+## Como rodar
+
+```
+python3 -m http.server 8765
+npm i --no-save playwright axe-core
+node testes/acessibilidade.mjs http://localhost:8765/
+```

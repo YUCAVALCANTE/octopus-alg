@@ -1,0 +1,269 @@
+{
+ "id": "busca-linear",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Busca linear: uma gaveta de cada vez",
+  "en": "Linear search: one drawer at a time"
+ },
+ "seo": {
+  "slug": "busca-linear",
+  "titulo": {
+   "pt": "Busca linear (sequencial): como funciona e quanto custa (aula grátis)",
+   "en": "Linear (sequential) search: how it works and what it costs (free lesson)"
+  },
+  "descricao": {
+   "pt": "Pratique a busca linear abrindo gavetas uma a uma, entenda quando ela para, por que custa O(n) no pior caso e por que ela funciona até em listas fora de ordem.",
+   "en": "Practise linear search by opening drawers one by one, understand when it stops, why it costs O(n) in the worst case and why it works even on unsorted lists."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Chegou a hora de achar registros! O jeito mais simples: abrir as gavetas **uma de cada vez**, da primeira em diante, até achar. Isso é a **busca linear** (ou sequencial).",
+    "en": "Time to find records! The simplest way: open the drawers **one at a time**, from the first onwards, until you find it. That's **linear search** (or sequential search)."
+   },
+   "titulo": {
+    "pt": "Gaveta por gaveta",
+    "en": "Drawer by drawer"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Busca linear",
+     "en": "Linear search"
+    },
+    "def": {
+     "pt": "Olhar os itens um a um até achar o procurado ou acabar a lista.",
+     "en": "Looking at items one by one until the target is found or the list runs out."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Ela para em dois casos: **achou**, ou **acabaram as gavetas** (e aí sabemos que não está lá). Pior caso: n aberturas, O(n).",
+    "en": "It stops in two cases: **found it**, or **the drawers ran out** (and then we know it isn't there). Worst case: n openings, O(n)."
+   },
+   "titulo": {
+    "pt": "Quando parar",
+    "en": "When to stop"
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para i de 0 até n − 1:",
+      "en": "for i from 0 to n − 1:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se gaveta[i] = alvo:",
+      "en": "if drawer[i] = target:"
+     }
+    },
+    {
+     "recuo": 2,
+     "texto": {
+      "pt": "devolva i",
+      "en": "return i"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "devolva “não está”",
+      "en": "return “not here”"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "A grande vantagem: funciona **com qualquer ordem**. As gavetas podem estar bagunçadas que a busca linear acha mesmo assim.",
+    "en": "The big advantage: it works **in any order**. The drawers can be jumbled and linear search still finds it."
+   },
+   "titulo": {
+    "pt": "Não exige ordem",
+    "en": "No order required"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "As gavetas estão fora de ordem. Ache o código **58**.",
+    "en": "The drawers are out of order. Find code **58**."
+   },
+   "bancada": {
+    "tipo": "busca",
+    "modo": "linear",
+    "valores": [
+     31,
+     7,
+     92,
+     15,
+     64,
+     58,
+     23,
+     80,
+     46,
+     12
+    ],
+    "alvo": 58
+   },
+   "pistas": [
+    {
+     "pt": "Sem ordem, nenhuma gaveta dá pista sobre as outras.",
+     "en": "Without order, no drawer gives a clue about the others."
+    },
+    {
+     "pt": "Abra da esquerda para a direita.",
+     "en": "Open from left to right."
+    },
+    {
+     "pt": "Exemplo resolvido: 31, 7, 92, 15, 64, **58**: achou na gaveta 5, com 6 aberturas.",
+     "en": "Worked example: 31, 7, 92, 15, 64, **58**: found in drawer 5, with 6 openings."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sem ordem, a busca linear é o melhor que dá para fazer: cada gaveta só fala de si mesma.",
+    "en": "Without order, linear search is the best you can do: each drawer only tells you about itself."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 10 gavetas fora de ordem, no **pior caso** quantas você abre?",
+     "en": "With 10 unsorted drawers, in the **worst case** how many do you open?"
+    },
+    "opcoes": [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "5",
+      "en": "5"
+     },
+     {
+      "pt": "10",
+      "en": "10"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Se o código estiver na última (ou não existir), abre as 10.",
+     "en": "If the code is in the last one (or doesn't exist), you open all 10."
+    }
+   },
+   "id": "busca-linear.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Um acervo tem **2.500** gavetas. No pior caso, quantas a busca linear abre para concluir que um código **não está lá**?",
+    "en": "An archive has **2,500** drawers. In the worst case, how many does linear search open to conclude a code **isn't there**?"
+   },
+   "valor": 2500,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1250,
+     "fb": {
+      "pt": "Isso é a média quando o código existe. Para provar que não está, é preciso abrir todas.",
+      "en": "That's the average when the code exists. To prove it isn't there, you must open all."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Dá para parar antes de abrir todas?",
+     "en": "Can you stop before opening them all?"
+    },
+    {
+     "pt": "Só abrindo a última você tem certeza.",
+     "en": "Only by opening the last one can you be sure."
+    },
+    {
+     "pt": "Exemplo resolvido: para dizer “não está”, abre as **2.500**.",
+     "en": "Worked example: to say “not here”, it opens all **2,500**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Provar ausência com busca linear exige olhar tudo: O(n).",
+    "en": "Proving absence with linear search requires looking at everything: O(n)."
+   },
+   "id": "busca-linear.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia parou a busca na gaveta 6 porque “estava cansada”, sem achar o código. Ela pode dizer que o código não está no acervo?",
+    "en": "Lia stopped the search at drawer 6 because she “was tired”, without finding the code. Can she say the code isn't in the archive?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, já olhou bastante",
+      "en": "Yes, she has looked enough"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O código pode estar na gaveta 7 ou em qualquer uma depois.",
+      "en": "The code could be in drawer 7 or any after it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: só dá para concluir isso depois de olhar todas",
+      "en": "No: she can only conclude that after looking at all of them"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "As duas paradas válidas são “achou” e “acabaram as gavetas”.",
+      "en": "The two valid stops are “found it” and “ran out of drawers”."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, se a gaveta 6 era a do meio",
+      "en": "Yes, if drawer 6 was the middle one"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem ordem, o meio não diz nada sobre o resto.",
+      "en": "Without order, the middle says nothing about the rest."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que pode estar nas gavetas que ela não abriu?",
+     "en": "What could be in the drawers she didn't open?"
+    },
+    {
+     "pt": "Quais são as duas condições de parada?",
+     "en": "What are the two stop conditions?"
+    },
+    {
+     "pt": "Exemplo resolvido: as gavetas 7 em diante não foram vistas; o código pode estar lá.",
+     "en": "Worked example: drawers 7 onwards weren't seen; the code may be there."
+    }
+   ],
+   "explicacao": {
+    "pt": "Busca correta para só quando acha ou quando não sobra nada para olhar.",
+    "en": "A correct search only stops when it finds the target or when there's nothing left to look at."
+   },
+   "quem": "lia",
+   "id": "busca-linear.3"
+  }
+ ],
+ "diario": {
+  "pt": "Busca linear: olha um por um; para ao achar ou ao acabar. Funciona sem ordem. Pior caso O(n).",
+  "en": "Linear search: look one by one; stop when found or when it runs out. Works without order. Worst case O(n)."
+ }
+}

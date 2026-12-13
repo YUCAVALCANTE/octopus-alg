@@ -1,0 +1,232 @@
+{
+ "id": "vetor-dinamico",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Vetor dinâmico: quando a prateleira enche",
+  "en": "Dynamic arrays: when the shelf fills up"
+ },
+ "seo": {
+  "slug": "vetor-dinamico",
+  "titulo": {
+   "pt": "Vetor dinâmico: como listas crescem e o custo amortizado (aula grátis)",
+   "en": "Dynamic arrays: how lists grow and amortized cost (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda como uma lista dinâmica (como a list do Python ou o ArrayList) cresce dobrando a capacidade, quanto custa copiar e por que inserir no fim continua O(1) em média.",
+   "en": "Understand how a dynamic list (like Python's list or ArrayList) grows by doubling its capacity, what copying costs and why appending stays O(1) on average."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Uma prateleira tem um número fixo de gavetas: a **capacidade**. E quando ela enche? Não dá para colar uma gaveta no fim, porque a parede do lado pode estar ocupada.",
+    "en": "A shelf has a fixed number of drawers: its **capacity**. And when it fills up? You can't glue a drawer on the end, because the wall next to it may be taken."
+   },
+   "titulo": {
+    "pt": "A prateleira encheu",
+    "en": "The shelf is full"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Capacidade",
+     "en": "Capacity"
+    },
+    "def": {
+     "pt": "Quantas posições o vetor tem reservadas, usadas ou não.",
+     "en": "How many slots the array has reserved, used or not."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O **vetor dinâmico** resolve assim: arruma uma prateleira nova com o **dobro** de gavetas, copia tudo para lá e só então guarda o novo registro. Copiar custa, mas acontece raramente.",
+    "en": "The **dynamic array** solves it like this: get a new shelf with **double** the drawers, copy everything over and only then store the new record. Copying costs, but it rarely happens."
+   },
+   "titulo": {
+    "pt": "Dobrar e copiar",
+    "en": "Double and copy"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Com o dobro, depois de copiar 8 registros você ganha 8 vagas livres. Somando tudo, cada inserção no fim custa, **em média**, uma quantidade constante: é o custo **amortizado** O(1).",
+    "en": "With doubling, after copying 8 records you gain 8 free slots. Adding it all up, each append costs, **on average**, a constant amount: the **amortized** O(1) cost."
+   },
+   "titulo": {
+    "pt": "Custo amortizado",
+    "en": "Amortized cost"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Custo amortizado",
+     "en": "Amortized cost"
+    },
+    "def": {
+     "pt": "Custo médio por operação numa longa sequência, contando as raras operações caras.",
+     "en": "Average cost per operation over a long sequence, counting the rare expensive ones."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A prateleira tem capacidade **4** e está cheia. Para guardar o 5º registro, quantos registros são **copiados** para a prateleira nova?",
+    "en": "The shelf has capacity **4** and is full. To store the 5th record, how many records are **copied** to the new shelf?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "O 5º não é copiado, ele é guardado na prateleira nova.",
+      "en": "The 5th isn't copied, it's stored on the new shelf."
+     }
+    },
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 é a capacidade nova, não quantos foram copiados.",
+      "en": "8 is the new capacity, not how many were copied."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem já estava na prateleira cheia?",
+     "en": "Who was already on the full shelf?"
+    },
+    {
+     "pt": "O novo não é copiado: ele é guardado depois.",
+     "en": "The new one isn't copied: it is stored afterwards."
+    },
+    {
+     "pt": "Exemplo resolvido: os **4** antigos vão para a prateleira de 8; depois o 5º entra.",
+     "en": "Worked example: the **4** old ones go to the 8-drawer shelf; then the 5th goes in."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ao encher, copia-se tudo o que existe: O(n) naquela inserção, rara.",
+    "en": "When full, everything is copied: O(n) on that one, rare insertion."
+   },
+   "id": "vetor-dinamico.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A capacidade começa em 1 e dobra sempre que enche: 1, 2, 4, 8… Depois de guardar **9** registros, qual é a capacidade?",
+    "en": "Capacity starts at 1 and doubles whenever it fills: 1, 2, 4, 8… After storing **9** records, what is the capacity?"
+   },
+   "valor": 16,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 9,
+     "fb": {
+      "pt": "A prateleira não cresce de um em um: ela dobra.",
+      "en": "The shelf doesn't grow one by one: it doubles."
+     }
+    },
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 enche com 8 registros; o 9º precisa de mais espaço.",
+      "en": "8 fills up with 8 records; the 9th needs more room."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Com 8 registros, a prateleira de 8 está cheia.",
+     "en": "With 8 records, the 8-drawer shelf is full."
+    },
+    {
+     "pt": "O 9º obriga a dobrar mais uma vez.",
+     "en": "The 9th forces one more doubling."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 → 2 → 4 → 8 → **16** (no 9º registro).",
+     "en": "Worked example: 1 → 2 → 4 → 8 → **16** (at the 9th record)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dobrando, a capacidade é sempre a menor potência de 2 que cabe os registros.",
+    "en": "By doubling, capacity is always the smallest power of 2 that fits the records."
+   },
+   "id": "vetor-dinamico.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia sugeriu: “quando encher, cria uma prateleira com **uma** gaveta a mais”. Qual é o problema?",
+    "en": "Lia suggested: “when it fills, make a shelf with **one** more drawer”. What's the problem?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nenhum, gasta menos memória",
+      "en": "None, it uses less memory"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Economiza memória, mas copia tudo a cada inserção.",
+      "en": "It saves memory, but copies everything on every insertion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Copiaria tudo a cada inserção: n inserções custariam perto de n²",
+      "en": "It would copy everything on every insertion: n insertions would cost close to n²"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "1 + 2 + 3 + … + n cópias: quadrático. Dobrar dilui a cópia.",
+      "en": "1 + 2 + 3 + … + n copies: quadratic. Doubling spreads the copying out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A prateleira ficaria grande demais",
+      "en": "The shelf would get too big"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: cresce devagar demais.",
+      "en": "It's the opposite: it grows too slowly."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas vezes copiaria tudo em 1.000 inserções?",
+     "en": "How many times would it copy everything in 1,000 insertions?"
+    },
+    {
+     "pt": "Lembre a soma 1 + 2 + … + n do mundo 01.",
+     "en": "Remember the sum 1 + 2 + … + n from world 01."
+    },
+    {
+     "pt": "Exemplo resolvido: +1 copia 1, 2, 3, …, 999 registros: ≈ 500.000 cópias. Dobrando: ≈ 1.000 cópias no total.",
+     "en": "Worked example: +1 copies 1, 2, 3, …, 999 records: ≈ 500,000 copies. Doubling: ≈ 1,000 copies in total."
+    }
+   ],
+   "explicacao": {
+    "pt": "Crescer em proporção (dobrar) mantém o custo médio constante; crescer de um em um vira O(n²).",
+    "en": "Growing proportionally (doubling) keeps the average cost constant; growing one by one becomes O(n²)."
+   },
+   "quem": "lia",
+   "id": "vetor-dinamico.3"
+  }
+ ],
+ "diario": {
+  "pt": "Vetor dinâmico: ao encher, prateleira nova com o dobro e copia tudo. Cópia rara → inserir no fim é O(1) amortizado.",
+  "en": "Dynamic array: when full, a new shelf with double the size and copy everything. Rare copying → appending is O(1) amortized."
+ }
+}

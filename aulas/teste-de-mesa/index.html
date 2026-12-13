@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Teste de mesa: como rastrear variáveis num algoritmo (aula grátis) · Octopus.alg</title>
+<meta name="description" content="Aprenda a fazer teste de mesa: acompanhar o valor de cada variável linha a linha, prever o resultado de um laço e achar erros como a troca de variáveis, com um rastreador interativo.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/teste-de-mesa/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teste de mesa: como rastrear variáveis num algoritmo (aula grátis)">
+<meta property="og:description" content="Aprenda a fazer teste de mesa: acompanhar o valor de cada variável linha a linha, prever o resultado de um laço e achar erros como a troca de variáveis, com um rastreador interativo.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/teste-de-mesa/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Teste de mesa: como rastrear variáveis num algoritmo (aula grátis)",
+  "description": "Aprenda a fazer teste de mesa: acompanhar o valor de cada variável linha a linha, prever o resultado de um laço e achar erros como a troca de variáveis, com um rastreador interativo.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/teste-de-mesa/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Variável",
+   "Teste de mesa"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Teste de mesa",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/teste-de-mesa/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/rastrear-estados">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Steps</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Passos</p>
+    <h1>Teste de mesa: como rastrear variáveis num algoritmo (aula grátis)</h1>
+    <p class="lead">Aprenda a fazer teste de mesa: acompanhar o valor de cada variável linha a linha, prever o resultado de um laço e achar erros como a troca de variáveis, com um rastreador interativo.</p>
+    <p><a class="cta" href="../../#/licao/rastrear-estados">Praticar esta aula jogando: “Rastrear estados com uma tabela”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Gavetas com etiqueta</h3>
+      <p>Uma <strong>variável</strong> é uma gaveta com etiqueta: guarda um valor que pode mudar. A seta <strong>←</strong> quer dizer “guarde”: `total ← 0` coloca 0 na gaveta total.</p>
+      <h3>Lendo da direita para a esquerda</h3>
+      <p>`total ← total + i` parece estranho, mas lê-se da direita para a esquerda: pegue o valor atual de total, some i e guarde o resultado de volta em total.</p>
+      <h3>Teste de mesa</h3>
+      <p>Para saber o que um algoritmo faz sem computador, faça um <strong>teste de mesa</strong>: uma tabela com uma coluna por variável e uma linha por passo. É o jeito mais confiável de prever (e de achar erros).</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Variável</dt><dd><p>Nome que guarda um valor; o valor pode mudar enquanto o algoritmo roda.</p></dd></div>
+        <div class="termo"><dt>Teste de mesa</dt><dd><p>Executar um algoritmo à mão, anotando o valor das variáveis a cada passo.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Rastreie o algoritmo passo a passo. Em alguns pontos, Octo vai pedir para você prever o valor antes de ver.</p>
+      <p>Exemplo resolvido: 0 → 1 → 3 → 6 → 10. O algoritmo mostra 10 = 1 + 2 + 3 + 4.</p>
+      <p class="conclusao">Rastrear é prever o futuro do algoritmo, uma linha de cada vez.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Teste de mesa: uma coluna por variável, uma linha por passo. ← guarda e apaga o valor antigo; leia da direita para a esquerda.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/rastrear-estados">Jogar “Rastrear estados com uma tabela”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Desk checking: how to trace variables in an algorithm (free lesson)</summary>
+      <div>
+        <p>Learn desk checking: follow each variable&#x27;s value line by line, predict a loop&#x27;s result and spot bugs like the variable swap, with an interactive tracer.</p>
+        <p>A <strong>variable</strong> is a labelled drawer: it holds a value that can change. The arrow <strong>←</strong> means “store”: `total ← 0` puts 0 in the drawer total.</p>
+        <p>`total ← total + i` looks odd, but read it right to left: take total&#x27;s current value, add i and store the result back in total.</p>
+        <p>To know what an algorithm does without a computer, do a <strong>desk check</strong>: a table with one column per variable and one row per step. It is the most reliable way to predict (and to find bugs).</p>
+        <p class="regra">Desk check: one column per variable, one row per step. ← stores and erases the old value; read right to left.</p>
+        <p><a href="../../?lang=en#/licao/rastrear-estados">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li aria-current="page"><span>Mundo 01 · Teste de mesa</span></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

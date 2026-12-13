@@ -1,0 +1,303 @@
+{
+ "id": "indices-comecam-em-zero",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Índices começam em zero",
+  "en": "Indices start at zero"
+ },
+ "seo": {
+  "slug": "vetor-array-indice",
+  "titulo": {
+   "pt": "Vetor (array) e índice: por que começa em zero e por que o acesso é O(1)",
+   "en": "Array and index: why it starts at zero and why access is O(1)"
+  },
+  "descricao": {
+   "pt": "Entenda o que é um vetor (array), por que os índices começam em zero, como o acesso direto custa O(1) e o que é acessar fora dos limites, com exercícios interativos.",
+   "en": "Understand what an array is, why indices start at zero, how direct access costs O(1) and what going out of bounds means, with interactive exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Um **vetor** (ou array) é uma prateleira de gavetas iguais, lado a lado. Cada gaveta tem um número, o **índice**, e na maioria das linguagens ele começa em **0**.",
+    "en": "An **array** is a shelf of identical drawers, side by side. Each drawer has a number, the **index**, and in most languages it starts at **0**."
+   },
+   "titulo": {
+    "pt": "A prateleira",
+    "en": "The shelf"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Vetor (array)",
+     "en": "Array"
+    },
+    "def": {
+     "pt": "Sequência de posições do mesmo tamanho, uma ao lado da outra, acessadas por índice.",
+     "en": "A sequence of same-sized slots, side by side, accessed by index."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Por que zero? O índice diz **quantas gavetas pular** a partir da primeira. A primeira está a 0 gavetas de distância. Num vetor de n gavetas, o último índice é **n − 1**.",
+    "en": "Why zero? The index says **how many drawers to skip** from the first. The first is 0 drawers away. In an array of n drawers, the last index is **n − 1**."
+   },
+   "titulo": {
+    "pt": "Por que começar do zero",
+    "en": "Why start at zero"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Índice",
+     "en": "Index"
+    },
+    "def": {
+     "pt": "Número da posição no vetor; diz quantas posições pular desde o começo.",
+     "en": "The slot's number in the array; how many slots to skip from the start."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Como as gavetas têm o mesmo tamanho, achar a gaveta 500 é uma conta: começo + 500 × tamanho. Nada de abrir as 499 antes. Isso é **acesso direto**, O(1).",
+    "en": "Because the drawers are the same size, finding drawer 500 is arithmetic: start + 500 × size. No opening the 499 before it. That's **direct access**, O(1)."
+   },
+   "titulo": {
+    "pt": "Acesso direto",
+    "en": "Direct access"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na prateleira **[K, M, P, S, T]**, o que está no **índice 2**?",
+    "en": "On the shelf **[K, M, P, S, T]**, what is at **index 2**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "M",
+      "en": "M"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "M está no índice 1. Lembre: o primeiro é o índice 0.",
+      "en": "M is at index 1. Remember: the first is index 0."
+     }
+    },
+    {
+     "texto": {
+      "pt": "P",
+      "en": "P"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "K é o 0, M é o 1, P é o 2.",
+      "en": "K is 0, M is 1, P is 2."
+     }
+    },
+    {
+     "texto": {
+      "pt": "S",
+      "en": "S"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "S está no índice 3.",
+      "en": "S is at index 3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual é o índice do K?",
+     "en": "What is K's index?"
+    },
+    {
+     "pt": "Conte a partir do zero: 0, 1, 2.",
+     "en": "Count from zero: 0, 1, 2."
+    },
+    {
+     "pt": "Exemplo resolvido: K→0, M→1, **P→2**.",
+     "en": "Worked example: K→0, M→1, **P→2**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Índice = quantas gavetas pular. Índice 2 = a terceira gaveta.",
+    "en": "Index = how many drawers to skip. Index 2 = the third drawer."
+   },
+   "id": "indices-comecam-em-zero.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma prateleira tem **8** gavetas. Qual é o índice da **última**?",
+    "en": "A shelf has **8** drawers. What is the index of the **last** one?"
+   },
+   "valor": 7,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 seria a nona gaveta, que não existe: começando do 0, a última é 7.",
+      "en": "8 would be the ninth drawer, which doesn't exist: starting at 0, the last is 7."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O primeiro índice é 0.",
+     "en": "The first index is 0."
+    },
+    {
+     "pt": "De 0 até ? são 8 números.",
+     "en": "From 0 to ? there are 8 numbers."
+    },
+    {
+     "pt": "Exemplo resolvido: 0, 1, 2, 3, 4, 5, 6, 7 → oito gavetas; a última é **7** (n − 1).",
+     "en": "Worked example: 0, 1, 2, 3, 4, 5, 6, 7 → eight drawers; the last is **7** (n − 1)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Último índice = n − 1. Pedir o índice n é sair da prateleira.",
+    "en": "Last index = n − 1. Asking for index n means falling off the shelf."
+   },
+   "id": "indices-comecam-em-zero.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quantas operações para ler a gaveta **900** de uma prateleira com 1.000 gavetas?",
+    "en": "How many operations to read drawer **900** on a 1,000-drawer shelf?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "900, uma para cada gaveta antes",
+      "en": "900, one for each drawer before it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é preciso abrir as anteriores: a posição é calculada.",
+      "en": "There's no need to open the previous ones: the position is calculated."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma só: a posição é calculada (O(1))",
+      "en": "Just one: the position is calculated (O(1))"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "começo + 900 × tamanho dá o endereço na hora.",
+      "en": "start + 900 × size gives the address right away."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1.000",
+      "en": "1,000"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nem de longe: o tamanho da prateleira não importa para o acesso.",
+      "en": "Not at all: the shelf's size doesn't matter for access."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "As gavetas têm o mesmo tamanho.",
+     "en": "The drawers are the same size."
+    },
+    {
+     "pt": "Dá para calcular onde a gaveta 900 começa?",
+     "en": "Can you calculate where drawer 900 starts?"
+    },
+    {
+     "pt": "Exemplo resolvido: se cada gaveta tem 4 cm e a prateleira começa em 0, a 900 está em 3.600 cm. Uma conta, um acesso.",
+     "en": "Worked example: if each drawer is 4 cm and the shelf starts at 0, drawer 900 is at 3,600 cm. One calculation, one access."
+    }
+   ],
+   "explicacao": {
+    "pt": "Vetor: acesso por índice é O(1). Essa é a grande vantagem dele.",
+    "en": "Array: access by index is O(1). That is its big advantage."
+   },
+   "id": "indices-comecam-em-zero.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia pediu a gaveta de **índice 5** numa prateleira de **5** gavetas. O que acontece?",
+    "en": "Lia asked for the drawer at **index 5** on a **5**-drawer shelf. What happens?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Recebe a última gaveta",
+      "en": "She gets the last drawer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A última é a de índice 4.",
+      "en": "The last one is index 4."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Erro: índice fora dos limites",
+      "en": "Error: index out of bounds"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Os índices válidos vão de 0 a 4. Esse é um dos erros mais comuns da programação.",
+      "en": "Valid indices go from 0 to 4. This is one of the most common bugs in programming."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Recebe a primeira gaveta de novo",
+      "en": "She gets the first drawer again"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A prateleira não dá a volta.",
+      "en": "The shelf doesn't wrap around."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quais são os índices válidos de 5 gavetas?",
+     "en": "Which indices are valid for 5 drawers?"
+    },
+    {
+     "pt": "Último índice = n − 1.",
+     "en": "Last index = n − 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 gavetas → 0 a 4. O índice 5 não existe: erro de limite.",
+     "en": "Worked example: 5 drawers → 0 to 4. Index 5 doesn't exist: bounds error."
+    }
+   ],
+   "explicacao": {
+    "pt": "Erro “de um a mais” (off-by-one): confira sempre se o índice vai até n − 1.",
+    "en": "The off-by-one error: always check the index goes up to n − 1."
+   },
+   "quem": "lia",
+   "id": "indices-comecam-em-zero.4"
+  }
+ ],
+ "diario": {
+  "pt": "Vetor: gavetas iguais lado a lado, índices de 0 a n − 1. Acesso por índice é O(1). Índice n é fora dos limites.",
+  "en": "Array: identical drawers side by side, indices 0 to n − 1. Access by index is O(1). Index n is out of bounds."
+ }
+}

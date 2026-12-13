@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Busca linear (sequencial): como funciona e quanto custa (aula grátis) · Octopus.alg</title>
+<meta name="description" content="Pratique a busca linear abrindo gavetas uma a uma, entenda quando ela para, por que custa O(n) no pior caso e por que ela funciona até em listas fora de ordem.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/busca-linear/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Busca linear (sequencial): como funciona e quanto custa (aula grátis)">
+<meta property="og:description" content="Pratique a busca linear abrindo gavetas uma a uma, entenda quando ela para, por que custa O(n) no pior caso e por que ela funciona até em listas fora de ordem.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/busca-linear/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Busca linear (sequencial): como funciona e quanto custa (aula grátis)",
+  "description": "Pratique a busca linear abrindo gavetas uma a uma, entenda quando ela para, por que custa O(n) no pior caso e por que ela funciona até em listas fora de ordem.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/busca-linear/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Busca linear"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Busca linear (sequencial)",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/busca-linear/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/busca-linear">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Search</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Busca</p>
+    <h1>Busca linear (sequencial): como funciona e quanto custa (aula grátis)</h1>
+    <p class="lead">Pratique a busca linear abrindo gavetas uma a uma, entenda quando ela para, por que custa O(n) no pior caso e por que ela funciona até em listas fora de ordem.</p>
+    <p><a class="cta" href="../../#/licao/busca-linear">Praticar esta aula jogando: “Busca linear: uma gaveta de cada vez”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Gaveta por gaveta</h3>
+      <p>Chegou a hora de achar registros! O jeito mais simples: abrir as gavetas <strong>uma de cada vez</strong>, da primeira em diante, até achar. Isso é a <strong>busca linear</strong> (ou sequencial).</p>
+      <h3>Quando parar</h3>
+      <p>Ela para em dois casos: <strong>achou</strong>, ou <strong>acabaram as gavetas</strong> (e aí sabemos que não está lá). Pior caso: n aberturas, O(n).</p>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>para i de 0 até n − 1:
+    se gaveta[i] = alvo:
+        devolva i
+devolva “não está”</code></pre>
+      <h3>Não exige ordem</h3>
+      <p>A grande vantagem: funciona <strong>com qualquer ordem</strong>. As gavetas podem estar bagunçadas que a busca linear acha mesmo assim.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Busca linear</dt><dd><p>Olhar os itens um a um até achar o procurado ou acabar a lista.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>As gavetas estão fora de ordem. Ache o código <strong>58</strong>.</p>
+      <p>Exemplo resolvido: 31, 7, 92, 15, 64, <strong>58</strong>: achou na gaveta 5, com 6 aberturas.</p>
+      <p class="conclusao">Sem ordem, a busca linear é o melhor que dá para fazer: cada gaveta só fala de si mesma.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Busca linear: olha um por um; para ao achar ou ao acabar. Funciona sem ordem. Pior caso O(n).</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/busca-linear">Jogar “Busca linear: uma gaveta de cada vez”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Linear (sequential) search: how it works and what it costs (free lesson)</summary>
+      <div>
+        <p>Practise linear search by opening drawers one by one, understand when it stops, why it costs O(n) in the worst case and why it works even on unsorted lists.</p>
+        <p>Time to find records! The simplest way: open the drawers <strong>one at a time</strong>, from the first onwards, until you find it. That&#x27;s <strong>linear search</strong> (or sequential search).</p>
+        <p>It stops in two cases: <strong>found it</strong>, or <strong>the drawers ran out</strong> (and then we know it isn&#x27;t there). Worst case: n openings, O(n).</p>
+        <p>The big advantage: it works <strong>in any order</strong>. The drawers can be jumbled and linear search still finds it.</p>
+        <p class="regra">Linear search: look one by one; stop when found or when it runs out. Works without order. Worst case O(n).</p>
+        <p><a href="../../?lang=en#/licao/busca-linear">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li aria-current="page"><span>Mundo 04 · Busca linear (sequencial)</span></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

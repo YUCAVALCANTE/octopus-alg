@@ -1,0 +1,443 @@
+{
+ "id": "rastrear-estados",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Rastrear estados com uma tabela",
+  "en": "Tracing states with a table"
+ },
+ "seo": {
+  "slug": "teste-de-mesa",
+  "titulo": {
+   "pt": "Teste de mesa: como rastrear variáveis num algoritmo (aula grátis)",
+   "en": "Desk checking: how to trace variables in an algorithm (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a fazer teste de mesa: acompanhar o valor de cada variável linha a linha, prever o resultado de um laço e achar erros como a troca de variáveis, com um rastreador interativo.",
+   "en": "Learn desk checking: follow each variable's value line by line, predict a loop's result and spot bugs like the variable swap, with an interactive tracer."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Uma **variável** é uma gaveta com etiqueta: guarda um valor que pode mudar. A seta **←** quer dizer “guarde”: `total ← 0` coloca 0 na gaveta total.",
+    "en": "A **variable** is a labelled drawer: it holds a value that can change. The arrow **←** means “store”: `total ← 0` puts 0 in the drawer total."
+   },
+   "titulo": {
+    "pt": "Gavetas com etiqueta",
+    "en": "Labelled drawers"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Variável",
+     "en": "Variable"
+    },
+    "def": {
+     "pt": "Nome que guarda um valor; o valor pode mudar enquanto o algoritmo roda.",
+     "en": "A name that holds a value; the value can change while the algorithm runs."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "`total ← total + i` parece estranho, mas lê-se da direita para a esquerda: pegue o valor atual de total, some i e guarde o resultado de volta em total.",
+    "en": "`total ← total + i` looks odd, but read it right to left: take total's current value, add i and store the result back in total."
+   },
+   "titulo": {
+    "pt": "Lendo da direita para a esquerda",
+    "en": "Reading right to left"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Para saber o que um algoritmo faz sem computador, faça um **teste de mesa**: uma tabela com uma coluna por variável e uma linha por passo. É o jeito mais confiável de prever (e de achar erros).",
+    "en": "To know what an algorithm does without a computer, do a **desk check**: a table with one column per variable and one row per step. It is the most reliable way to predict (and to find bugs)."
+   },
+   "titulo": {
+    "pt": "Teste de mesa",
+    "en": "Desk check"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Teste de mesa",
+     "en": "Desk check"
+    },
+    "def": {
+     "pt": "Executar um algoritmo à mão, anotando o valor das variáveis a cada passo.",
+     "en": "Running an algorithm by hand, writing down the variables' values at each step."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rastreie o algoritmo passo a passo. Em alguns pontos, Octo vai pedir para você prever o valor antes de ver.",
+    "en": "Trace the algorithm step by step. At some points, Octo will ask you to predict the value before seeing it."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "total ← 0",
+       "en": "total ← 0"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "para i de 1 até 4:",
+       "en": "for i from 1 to 4:"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "total ← total + i",
+       "en": "total ← total + i"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "mostre total",
+       "en": "show total"
+      }
+     }
+    ],
+    "variaveis": [
+     "total",
+     "i"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "total": 0,
+       "i": null
+      },
+      "nota": {
+       "pt": "total começa em 0.",
+       "en": "total starts at 0."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "total": 0,
+       "i": 1
+      },
+      "nota": {
+       "pt": "Volta com i = 1.",
+       "en": "Pass with i = 1."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "total": 1,
+       "i": 1
+      },
+      "nota": {
+       "pt": "total recebe total + i = 1.",
+       "en": "total gets total + i = 1."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "total": 1,
+       "i": 2
+      },
+      "nota": {
+       "pt": "Volta com i = 2.",
+       "en": "Pass with i = 2."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "total": 3,
+       "i": 2
+      },
+      "nota": {
+       "pt": "total recebe total + i = 3.",
+       "en": "total gets total + i = 3."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "total": 3,
+       "i": 3
+      },
+      "nota": {
+       "pt": "Volta com i = 3.",
+       "en": "Pass with i = 3."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "total": 6,
+       "i": 3
+      },
+      "nota": {
+       "pt": "total recebe total + i = 6.",
+       "en": "total gets total + i = 6."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "total": 6,
+       "i": 4
+      },
+      "nota": {
+       "pt": "Volta com i = 4.",
+       "en": "Pass with i = 4."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "total": 10,
+       "i": 4
+      },
+      "nota": {
+       "pt": "total recebe total + i = 10.",
+       "en": "total gets total + i = 10."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "total": 10,
+       "i": 4
+      },
+      "nota": {
+       "pt": "Mostra 10.",
+       "en": "Shows 10."
+      }
+     }
+    ],
+    "paradas": [
+     {
+      "passo": 4,
+      "var": "total",
+      "valor": 3,
+      "fb": {
+       "pt": "Na volta com i = 2, total era 1. Some: 1 + 2.",
+       "en": "On the pass with i = 2, total was 1. Add: 1 + 2."
+      }
+     },
+     {
+      "passo": 8,
+      "var": "total",
+      "valor": 10,
+      "fb": {
+       "pt": "total era 6 e i agora é 4: 6 + 4.",
+       "en": "total was 6 and i is now 4: 6 + 4."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Olhe a tabela: qual é o valor de total antes da linha 3?",
+     "en": "Look at the table: what is total before line 3?"
+    },
+    {
+     "pt": "Cada volta soma o i daquela volta.",
+     "en": "Each pass adds that pass's i."
+    },
+    {
+     "pt": "Exemplo resolvido: 0 → 1 → 3 → 6 → 10. O algoritmo mostra 10 = 1 + 2 + 3 + 4.",
+     "en": "Worked example: 0 → 1 → 3 → 6 → 10. The algorithm shows 10 = 1 + 2 + 3 + 4."
+    }
+   ],
+   "explicacao": {
+    "pt": "Rastrear é prever o futuro do algoritmo, uma linha de cada vez.",
+    "en": "Tracing is predicting the algorithm's future, one line at a time."
+   },
+   "id": "rastrear-estados.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Se o laço fosse **de 1 até 6**, o que o algoritmo mostraria?",
+    "en": "If the loop went **from 1 to 6**, what would the algorithm show?"
+   },
+   "valor": 21,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "15 é até 5. Falta a volta com i = 6.",
+      "en": "15 is up to 5. The pass with i = 6 is missing."
+     }
+    },
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "6 é o último i, não o total acumulado.",
+      "en": "6 is the last i, not the accumulated total."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Continue de onde parou: depois do 4, total era 10.",
+     "en": "Carry on from where it stopped: after 4, total was 10."
+    },
+    {
+     "pt": "Faltam as voltas com i = 5 e i = 6.",
+     "en": "The passes with i = 5 and i = 6 are left."
+    },
+    {
+     "pt": "Exemplo resolvido: 10 + 5 = 15; 15 + 6 = **21**.",
+     "en": "Worked example: 10 + 5 = 15; 15 + 6 = **21**."
+    }
+   ],
+   "explicacao": {
+    "pt": "1 + 2 + … + n tem um atalho: n × (n + 1) ÷ 2. Para n = 6: 6 × 7 ÷ 2 = 21.",
+    "en": "1 + 2 + … + n has a shortcut: n × (n + 1) ÷ 2. For n = 6: 6 × 7 ÷ 2 = 21."
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "total ← 0",
+      "en": "total ← 0"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para i de 1 até 6:",
+      "en": "for i from 1 to 6:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "total ← total + i",
+      "en": "total ← total + i"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "mostre total",
+      "en": "show total"
+     }
+    }
+   ],
+   "id": "rastrear-estados.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia quer **trocar** os valores de a e b. Depois destas linhas, quanto valem a e b?",
+    "en": "Lia wants to **swap** a and b. After these lines, what are a and b?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "a = 8 e b = 3",
+      "en": "a = 8 and b = 3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Era o que Lia queria, mas rastreie: quando b ← a roda, a já vale 8.",
+      "en": "That's what Lia wanted, but trace it: when b ← a runs, a is already 8."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a = 8 e b = 8",
+      "en": "a = 8 and b = 8"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O 3 se perdeu na linha 3. Para trocar, guarde uma cópia antes: aux ← a; a ← b; b ← aux.",
+      "en": "The 3 was lost on line 3. To swap, keep a copy first: aux ← a; a ← b; b ← aux."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a = 3 e b = 3",
+      "en": "a = 3 and b = 3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na linha 3, a recebe o valor de b, que é 8.",
+      "en": "On line 3, a gets b's value, which is 8."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Anote a e b depois de cada linha.",
+     "en": "Write down a and b after each line."
+    },
+    {
+     "pt": "Depois da linha 3, quanto vale a?",
+     "en": "After line 3, what is a?"
+    },
+    {
+     "pt": "Exemplo resolvido: a=3,b=8 → (a ← b) a=8,b=8 → (b ← a) a=8,b=8. O 3 sumiu.",
+     "en": "Worked example: a=3,b=8 → (a ← b) a=8,b=8 → (b ← a) a=8,b=8. The 3 is gone."
+    }
+   ],
+   "explicacao": {
+    "pt": "Guardar um valor apaga o anterior. O teste de mesa pega esse tipo de erro antes do computador.",
+    "en": "Storing a value erases the previous one. A desk check catches this kind of bug before the computer does."
+   },
+   "quem": "lia",
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "a ← 3",
+      "en": "a ← 3"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "b ← 8",
+      "en": "b ← 8"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "a ← b",
+      "en": "a ← b"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "b ← a",
+      "en": "b ← a"
+     }
+    }
+   ],
+   "id": "rastrear-estados.3"
+  }
+ ],
+ "diario": {
+  "pt": "Teste de mesa: uma coluna por variável, uma linha por passo. ← guarda e apaga o valor antigo; leia da direita para a esquerda.",
+  "en": "Desk check: one column per variable, one row per step. ← stores and erases the old value; read right to left."
+ }
+}

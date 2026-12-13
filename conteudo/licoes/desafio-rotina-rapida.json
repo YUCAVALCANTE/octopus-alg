@@ -1,0 +1,187 @@
+{
+ "id": "desafio-rotina-rapida",
+ "mundo": "02",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a rotina que parecia rápida",
+  "en": "Challenge: the routine that looked fast"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Duas rotinas procuram registros repetidos. Rode as duas para 8, 16 e 32 registros.",
+    "en": "Two routines look for duplicate records. Run both for 8, 16 and 32 records."
+   },
+   "bancada": {
+    "tipo": "contar",
+    "ns": [
+     8,
+     16,
+     32
+    ],
+    "codigo": [
+     {
+      "nome": {
+       "pt": "Rotina 1: comparar cada par",
+       "en": "Routine 1: compare every pair"
+      },
+      "cor": "rosa",
+      "texto": {
+       "pt": "para cada a:\n    para cada b depois de a:\n        se a = b: achou",
+       "en": "for each a:\n    for each b after a:\n        if a = b: found"
+      }
+     },
+     {
+      "nome": {
+       "pt": "Rotina 2: marcar num índice",
+       "en": "Routine 2: mark in an index"
+      },
+      "cor": "turq",
+      "texto": {
+       "pt": "para cada a:\n    se a já está marcado: achou\n    marcar a",
+       "en": "for each a:\n    if a is already marked: found\n    mark a"
+      }
+     }
+    ],
+    "rotinas": [
+     {
+      "nome": {
+       "pt": "Rotina 1",
+       "en": "Routine 1"
+      },
+      "formula": "npares",
+      "cor": "rosa"
+     },
+     {
+      "nome": {
+       "pt": "Rotina 2",
+       "en": "Routine 2"
+      },
+      "formula": "n",
+      "cor": "turq"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare o crescimento quando n dobra.",
+     "en": "Compare the growth when n doubles."
+    },
+    {
+     "pt": "A rotina 1 compara cada par uma vez só: n × (n − 1) ÷ 2.",
+     "en": "Routine 1 compares each pair only once: n × (n − 1) ÷ 2."
+    },
+    {
+     "pt": "Exemplo resolvido: n = 32 → rotina 1: 496; rotina 2: 32.",
+     "en": "Worked example: n = 32 → routine 1: 496; routine 2: 32."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mesmo comparando cada par uma vez só (metade do n²), continua O(n²). A rotina 2 troca memória (o índice) por tempo: O(n).",
+    "en": "Even comparing each pair just once (half of n²), it's still O(n²). Routine 2 trades memory (the index) for time: O(n)."
+   },
+   "id": "desafio-rotina-rapida.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o Big O da **rotina 1**, que faz n × (n − 1) ÷ 2 comparações?",
+    "en": "What is the Big O of **routine 1**, which does n × (n − 1) ÷ 2 comparisons?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O(n)",
+      "en": "O(n)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dobrar n quase quadruplica as comparações: não é linear.",
+      "en": "Doubling n almost quadruples the comparisons: it isn't linear."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(n²)",
+      "en": "O(n²)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "n × (n − 1) ÷ 2 = n²/2 − n/2: a forma é n².",
+      "en": "n × (n − 1) ÷ 2 = n²/2 − n/2: the shape is n²."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(log n)",
+      "en": "O(log n)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada é dividido ao meio aqui.",
+      "en": "Nothing is halved here."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Abra a conta: n × (n − 1) ÷ 2.",
+     "en": "Expand it: n × (n − 1) ÷ 2."
+    },
+    {
+     "pt": "Tire constantes e termos menores.",
+     "en": "Drop constants and smaller terms."
+    },
+    {
+     "pt": "Exemplo resolvido: n²/2 − n/2 → fica n² → O(n²).",
+     "en": "Worked example: n²/2 − n/2 → keep n² → O(n²)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Metade de n² ainda é n²: a constante ½ não muda a forma.",
+    "en": "Half of n² is still n²: the constant ½ doesn't change the shape."
+   },
+   "id": "desafio-rotina-rapida.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A rotina 2 usa um índice com uma marca por registro. Com **5.000** registros, quantas marcas no máximo?",
+    "en": "Routine 2 uses an index with one mark per record. With **5,000** records, at most how many marks?"
+   },
+   "valor": 5000,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "1 seria se guardasse um valor só; aqui é uma marca por registro.",
+      "en": "1 would be keeping a single value; here it's one mark per record."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada registro novo ganha uma marca.",
+     "en": "Each new record gets one mark."
+    },
+    {
+     "pt": "No pior caso não há repetidos e todos são marcados.",
+     "en": "In the worst case there are no duplicates and all are marked."
+    },
+    {
+     "pt": "Exemplo resolvido: **5.000** marcas: espaço extra O(n).",
+     "en": "Worked example: **5,000** marks: extra space O(n)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ganhar tempo (O(n²) → O(n)) custou memória (O(1) → O(n)). Saber o preço é parte da escolha.",
+    "en": "Gaining time (O(n²) → O(n)) cost memory (O(1) → O(n)). Knowing the price is part of the choice."
+   },
+   "id": "desafio-rotina-rapida.3"
+  }
+ ]
+}

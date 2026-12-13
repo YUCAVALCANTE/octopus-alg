@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Notação Big O explicada do zero: O(1), O(log n), O(n) e O(n²) (aula grátis) · Octopus.alg</title>
+<meta name="description" content="Entenda a notação Big O sem fórmulas difíceis: por que ignorar constantes e termos menores, como reconhecer O(1), O(log n), O(n) e O(n²) e o que é complexidade de espaço.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/notacao-big-o/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notação Big O explicada do zero: O(1), O(log n), O(n) e O(n²) (aula grátis)">
+<meta property="og:description" content="Entenda a notação Big O sem fórmulas difíceis: por que ignorar constantes e termos menores, como reconhecer O(1), O(log n), O(n) e O(n²) e o que é complexidade de espaço.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/notacao-big-o/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Notação Big O explicada do zero: O(1), O(log n), O(n) e O(n²) (aula grátis)",
+  "description": "Entenda a notação Big O sem fórmulas difíceis: por que ignorar constantes e termos menores, como reconhecer O(1), O(log n), O(n) e O(n²) e o que é complexidade de espaço.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/notacao-big-o/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Big O"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Notação Big O explicada do zero",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/notacao-big-o/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/big-o">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">Cost</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Custo</p>
+    <h1>Notação Big O explicada do zero: O(1), O(log n), O(n) e O(n²) (aula grátis)</h1>
+    <p class="lead">Entenda a notação Big O sem fórmulas difíceis: por que ignorar constantes e termos menores, como reconhecer O(1), O(log n), O(n) e O(n²) e o que é complexidade de espaço.</p>
+    <p><a class="cta" href="../../#/licao/big-o">Praticar esta aula jogando: “Big O: a forma do crescimento”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Um nome para a forma</h3>
+      <p>A <strong>notação Big O</strong> dá nome à forma do crescimento. Ela ignora constantes e termos menores, porque para n grande eles não mudam a forma: 3n² + 100n + 5 é <strong>O(n²)</strong>.</p>
+      <h3>As quatro mais comuns</h3>
+      <p><strong>O(1)</strong>: não depende de n (pegar a gaveta 500 pelo índice). <strong>O(log n)</strong>: divide o problema ao meio a cada passo. <strong>O(n)</strong>: olha cada item uma vez. <strong>O(n²)</strong>: para cada item, olha todos os outros.</p>
+      <h3>Tempo e espaço</h3>
+      <p>Big O também mede <strong>memória</strong>. Uma rotina que só guarda um contador usa O(1) de espaço; uma que copia a lista inteira usa O(n). Às vezes se troca memória por tempo, e é bom saber o preço.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Big O</dt><dd><p>Notação que descreve como o custo cresce com n, ignorando constantes e termos menores.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Classifique cada rotina do arquivo pela forma do crescimento.</p>
+      <p>Exemplo resolvido: índice → O(1); mais antigo → O(n); adivinhar → O(log n); distâncias e repetidos → O(n²).</p>
+      <p class="conclusao">Reconhecer a forma pelo desenho do algoritmo é o superpoder deste mundo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Big O = forma do crescimento, sem constantes nem termos menores. O(1) &lt; O(log n) &lt; O(n) &lt; O(n²). Vale para tempo e para memória.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/big-o">Jogar “Big O: a forma do crescimento”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Big O notation explained from zero: O(1), O(log n), O(n) and O(n²) (free lesson)</summary>
+      <div>
+        <p>Understand Big O notation without hard formulas: why constants and smaller terms are dropped, how to recognise O(1), O(log n), O(n) and O(n²) and what space complexity is.</p>
+        <p><strong>Big O notation</strong> names the shape of growth. It drops constants and smaller terms, because for large n they don&#x27;t change the shape: 3n² + 100n + 5 is <strong>O(n²)</strong>.</p>
+        <p><strong>O(1)</strong>: doesn&#x27;t depend on n (grab drawer 500 by its index). <strong>O(log n)</strong>: halves the problem at every step. <strong>O(n)</strong>: looks at each item once. <strong>O(n²)</strong>: for each item, looks at all the others.</p>
+        <p>Big O also measures <strong>memory</strong>. A routine that only keeps a counter uses O(1) space; one that copies the whole list uses O(n). Sometimes memory is traded for time, and it&#x27;s good to know the price.</p>
+        <p class="regra">Big O = shape of growth, without constants or smaller terms. O(1) &lt; O(log n) &lt; O(n) &lt; O(n²). It applies to time and memory.</p>
+        <p><a href="../../?lang=en#/licao/big-o">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li aria-current="page"><span>Mundo 02 · Notação Big O explicada do zero</span></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

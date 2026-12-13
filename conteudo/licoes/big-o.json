@@ -1,0 +1,373 @@
+{
+ "id": "big-o",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Big O: a forma do crescimento",
+  "en": "Big O: the shape of growth"
+ },
+ "seo": {
+  "slug": "notacao-big-o",
+  "titulo": {
+   "pt": "Notação Big O explicada do zero: O(1), O(log n), O(n) e O(n²) (aula grátis)",
+   "en": "Big O notation explained from zero: O(1), O(log n), O(n) and O(n²) (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda a notação Big O sem fórmulas difíceis: por que ignorar constantes e termos menores, como reconhecer O(1), O(log n), O(n) e O(n²) e o que é complexidade de espaço.",
+   "en": "Understand Big O notation without hard formulas: why constants and smaller terms are dropped, how to recognise O(1), O(log n), O(n) and O(n²) and what space complexity is."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A **notação Big O** dá nome à forma do crescimento. Ela ignora constantes e termos menores, porque para n grande eles não mudam a forma: 3n² + 100n + 5 é **O(n²)**.",
+    "en": "**Big O notation** names the shape of growth. It drops constants and smaller terms, because for large n they don't change the shape: 3n² + 100n + 5 is **O(n²)**."
+   },
+   "titulo": {
+    "pt": "Um nome para a forma",
+    "en": "A name for the shape"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Big O",
+     "en": "Big O"
+    },
+    "def": {
+     "pt": "Notação que descreve como o custo cresce com n, ignorando constantes e termos menores.",
+     "en": "Notation describing how cost grows with n, ignoring constants and smaller terms."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**O(1)**: não depende de n (pegar a gaveta 500 pelo índice). **O(log n)**: divide o problema ao meio a cada passo. **O(n)**: olha cada item uma vez. **O(n²)**: para cada item, olha todos os outros.",
+    "en": "**O(1)**: doesn't depend on n (grab drawer 500 by its index). **O(log n)**: halves the problem at every step. **O(n)**: looks at each item once. **O(n²)**: for each item, looks at all the others."
+   },
+   "titulo": {
+    "pt": "As quatro mais comuns",
+    "en": "The four most common"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Big O também mede **memória**. Uma rotina que só guarda um contador usa O(1) de espaço; uma que copia a lista inteira usa O(n). Às vezes se troca memória por tempo, e é bom saber o preço.",
+    "en": "Big O also measures **memory**. A routine that only keeps a counter uses O(1) space; one that copies the whole list uses O(n). Sometimes memory is traded for time, and it's good to know the price."
+   },
+   "titulo": {
+    "pt": "Tempo e espaço",
+    "en": "Time and space"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada rotina do arquivo pela forma do crescimento.",
+    "en": "Classify each archive routine by the shape of its growth."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "o1",
+      "texto": {
+       "pt": "O(1) · constante",
+       "en": "O(1) · constant"
+      }
+     },
+     {
+      "id": "olog",
+      "texto": {
+       "pt": "O(log n) · logarítmico",
+       "en": "O(log n) · logarithmic"
+      }
+     },
+     {
+      "id": "on",
+      "texto": {
+       "pt": "O(n) · linear",
+       "en": "O(n) · linear"
+      }
+     },
+     {
+      "id": "on2",
+      "texto": {
+       "pt": "O(n²) · quadrático",
+       "en": "O(n²) · quadratic"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Pegar o registro da gaveta **500** sabendo o índice",
+       "en": "Get the record in drawer **500** knowing its index"
+      },
+      "certa": "o1",
+      "fb": {
+       "pt": "Acesso direto pelo índice não depende de quantas gavetas existem.",
+       "en": "Direct access by index doesn't depend on how many drawers there are."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Achar o registro **mais antigo** olhando todos",
+       "en": "Find the **oldest** record by looking at all of them"
+      },
+      "certa": "on",
+      "fb": {
+       "pt": "Uma passada por todos: n operações.",
+       "en": "One pass over all of them: n operations."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Adivinhar um número de 1 a n com dicas “maior/menor”",
+       "en": "Guess a number from 1 to n with “higher/lower” hints"
+      },
+      "certa": "olog",
+      "fb": {
+       "pt": "Cada dica corta as possibilidades pela metade.",
+       "en": "Each hint cuts the possibilities in half."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Montar a tabela de distâncias entre **todas** as salas",
+       "en": "Build the distance table between **all** rooms"
+      },
+      "certa": "on2",
+      "fb": {
+       "pt": "Para cada sala, todas as outras: n × n.",
+       "en": "For each room, all the others: n × n."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Conferir se há algum registro **repetido** comparando cada par",
+       "en": "Check for any **duplicate** record by comparing every pair"
+      },
+      "certa": "on2",
+      "fb": {
+       "pt": "Comparar cada par é laço dentro de laço.",
+       "en": "Comparing every pair is a loop inside a loop."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: quantas vezes cada item é olhado?",
+     "en": "Ask: how many times is each item looked at?"
+    },
+    {
+     "pt": "Dividir ao meio a cada passo é logarítmico.",
+     "en": "Halving at every step is logarithmic."
+    },
+    {
+     "pt": "Exemplo resolvido: índice → O(1); mais antigo → O(n); adivinhar → O(log n); distâncias e repetidos → O(n²).",
+     "en": "Worked example: index → O(1); oldest → O(n); guessing → O(log n); distances and duplicates → O(n²)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Reconhecer a forma pelo desenho do algoritmo é o superpoder deste mundo.",
+    "en": "Recognising the shape from the algorithm's design is this world's superpower."
+   },
+   "id": "big-o.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Uma rotina faz **3n² + 100n + 5** operações. Qual é o Big O?",
+    "en": "A routine does **3n² + 100n + 5** operations. What is its Big O?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O(3n² + 100n + 5)",
+      "en": "O(3n² + 100n + 5)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Big O guarda só a forma: some com as constantes e os termos menores.",
+      "en": "Big O keeps only the shape: drop the constants and smaller terms."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(n²)",
+      "en": "O(n²)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Para n grande, o n² domina; o 3 e o 100n não mudam a forma.",
+      "en": "For large n, n² dominates; the 3 and the 100n don't change the shape."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(n)",
+      "en": "O(n)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O termo 100n parece grande, mas n² passa dele a partir de n = 34.",
+      "en": "The 100n term looks big, but n² overtakes it from n = 34."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual termo cresce mais rápido?",
+     "en": "Which term grows fastest?"
+    },
+    {
+     "pt": "Constantes multiplicando não contam.",
+     "en": "Multiplying constants don't count."
+    },
+    {
+     "pt": "Exemplo resolvido: com n = 1.000, 3n² = 3.000.000 e 100n = 100.000. O n² manda: O(n²).",
+     "en": "Worked example: with n = 1,000, 3n² = 3,000,000 and 100n = 100,000. n² rules: O(n²)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Big O: fique com o termo que cresce mais rápido e tire a constante.",
+    "en": "Big O: keep the fastest-growing term and drop the constant."
+   },
+   "id": "big-o.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia: “1.000·n é pior que n², olha o tamanho desse 1.000!”. Para n = 1 milhão, quem tem razão?",
+    "en": "Lia: “1,000·n is worse than n², look at the size of that 1,000!”. For n = 1 million, who is right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lia: 1.000·n é maior",
+      "en": "Lia: 1,000·n is bigger"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "1.000 × 1 milhão = 1 bilhão; 1 milhão² = 1 trilhão.",
+      "en": "1,000 × 1 million = 1 billion; 1 million² = 1 trillion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "n² é mil vezes maior: a forma vence a constante",
+      "en": "n² is a thousand times bigger: the shape beats the constant"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Para n acima de 1.000, n² passa de 1.000·n e nunca mais volta.",
+      "en": "For n above 1,000, n² overtakes 1,000·n and never looks back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "São iguais",
+      "en": "They're equal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só são iguais exatamente em n = 1.000.",
+      "en": "They are only equal exactly at n = 1,000."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Calcule os dois para n = 1.000.000.",
+     "en": "Work out both for n = 1,000,000."
+    },
+    {
+     "pt": "1.000.000² = 1.000.000 × 1.000.000.",
+     "en": "1,000,000² = 1,000,000 × 1,000,000."
+    },
+    {
+     "pt": "Exemplo resolvido: 1.000·n = 10⁹; n² = 10¹². O(n) vence O(n²) para n grande.",
+     "en": "Worked example: 1,000·n = 10⁹; n² = 10¹². O(n) beats O(n²) for large n."
+    }
+   ],
+   "explicacao": {
+    "pt": "Constantes importam para n pequeno; para n grande, a forma decide.",
+    "en": "Constants matter for small n; for large n, the shape decides."
+   },
+   "quem": "lia",
+   "id": "big-o.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para achar o maior registro, a rotina guarda **só uma variável** (maior). Quanto de memória extra ela usa?",
+    "en": "To find the largest record, the routine keeps **just one variable** (maior). How much extra memory does it use?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O(1): uma variável, não importa quantos registros",
+      "en": "O(1): one variable, no matter how many records"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A memória extra não cresce com n.",
+      "en": "The extra memory doesn't grow with n."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(n): uma variável por registro",
+      "en": "O(n): one variable per record"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela não guarda cópia dos registros, só o maior até agora.",
+      "en": "It keeps no copy of the records, just the largest so far."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(n²)",
+      "en": "O(n²)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada aqui cresce ao quadrado.",
+      "en": "Nothing here grows quadratically."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas variáveis existem com 10 registros? E com 10 mil?",
+     "en": "How many variables exist with 10 records? And with 10 thousand?"
+    },
+    {
+     "pt": "Os registros já existiam; conte só o que a rotina cria.",
+     "en": "The records already existed; count only what the routine creates."
+    },
+    {
+     "pt": "Exemplo resolvido: com 10 ou 10.000 registros, só existe maior (e x). Espaço extra O(1).",
+     "en": "Worked example: with 10 or 10,000 records, there's only maior (and x). Extra space O(1)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Espaço extra conta o que o algoritmo cria além da entrada.",
+    "en": "Extra space counts what the algorithm creates beyond the input."
+   },
+   "quem": "mora",
+   "id": "big-o.4"
+  }
+ ],
+ "diario": {
+  "pt": "Big O = forma do crescimento, sem constantes nem termos menores. O(1) < O(log n) < O(n) < O(n²). Vale para tempo e para memória.",
+  "en": "Big O = shape of growth, without constants or smaller terms. O(1) < O(log n) < O(n) < O(n²). It applies to time and memory."
+ }
+}
