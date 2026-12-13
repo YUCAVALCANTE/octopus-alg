@@ -10,49 +10,110 @@ ROSA = "#F08FB0"
 ROSA_SOMBRA = "#D9668F"
 ROSA_CLARO = "#FFD6E4"
 
-# Braços do Octo: (caminho, fundo?) — os do meio ficam atrás, um tom mais escuro, para dar profundidade.
+import math
+
+ROSA_FUNDO = "#C9557F"
+ROSA_VENTOSA = "#FFE6EE"
+
+
+def _braco(base, ang, comp, onda, fase, enrola, w0, n=26):
+    """Contorno de um braço que afina até a ponta (mesmo número de pontos em toda variação, para animar o 'd')
+    e a linha das ventosas, no lado de dentro da curva da ponta."""
+    pts = [base]
+    a = math.radians(ang)
+    for i in range(1, n + 1):
+        f = i / n
+        a += math.radians(onda) * math.cos(f * math.pi * 1.3 + fase) / n * 2.4 + math.radians(enrola) * max(0.0, f - .5) ** 2 / n * 18
+        x, y = pts[-1]
+        passo = comp / n * (1 - .4 * f)
+        pts.append((x + math.cos(a) * passo, y + math.sin(a) * passo))
+    l1, l2, vent = [], [], []
+    for i, (x, y) in enumerate(pts):
+        j = min(i, n - 1)
+        dx, dy = pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        w = w0 * (1 - i / n) ** .8 + .9
+        l1.append((x + nx * w, y + ny * w)); l2.append((x - nx * w, y - ny * w))
+        lado = -1 if enrola > 0 else 1
+        k = w * .45
+        vent.append((x + nx * k * lado, y + ny * k * lado))
+    contorno = l1 + l2[::-1]
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in contorno) + "Z"
+    dv = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in vent[5:n - 1])
+    return d, dv
+
+
+# Braços do Octo: base, ângulo, comprimento, onda, fase, enrolar a ponta, largura, fica atrás?
+# Cada braço tem duas poses; o SVG anima o contorno entre elas (ondulação suave, sem girar o braço inteiro).
 BRACOS = [
-    ("M80 136C62 156 40 166 30 192C24 208 38 218 47 207", False),
-    ("M92 143C84 168 70 188 72 212C74 227 89 226 88 213", False),
-    ("M106 147C103 174 98 196 105 220", True),
-    ("M117 149C119 177 116 200 122 224", True),
-    ("M128 149C132 176 139 198 134 222", True),
-    ("M141 147C147 171 155 193 151 215C149 228 164 228 165 214", False),
-    ("M153 143C163 165 179 183 187 205C191 219 205 214 201 201", False),
-    ("M163 136C184 154 205 164 212 189C216 203 204 210 197 200", False),
+    ((84, 124), 158, 104, 30, .4, 250, 12, False),
+    ((94, 132), 122, 104, 34, 2.2, -280, 12.5, False),
+    ((104, 134), 132, 96, 26, 1.2, 300, 11, True),
+    ((126, 138), 96, 98, 30, .2, -300, 11, True),
+    ((140, 134), 50, 96, 26, 2.8, 300, 11, True),
+    ((148, 132), 58, 104, 34, 1.6, 280, 12.5, False),
+    ((158, 124), 22, 104, 30, .9, -250, 12, False),
+    ((114, 138), 80, 84, 28, 2.0, -300, 10, True),
 ]
 
 
+def _pose(b, alt):
+    base, ang, comp, onda, fase, enr, w0, _ = b
+    if alt:  # segunda pose: a onda corre pelo braço e a ponta enrola um pouco mais
+        return _braco(base, ang + 5, comp * .98, onda * .7, fase + 1.4, enr * 1.25, w0)
+    return _braco(base, ang, comp, onda, fase, enr, w0)
+
+
 def octo(classe="octo", com_id=""):
-    """O polvo inteiro (viewBox 0 0 240 240). Cada braço tem a classe b1..b8 para animar."""
-    bracos = []
-    for k, (d, fundo) in enumerate(BRACOS, 1):
-        cor = ROSA_SOMBRA if fundo else ROSA
-        bracos.append(
-            f'<g class="braco b{k}"><path d="{d}" stroke="{cor}" stroke-width="15" stroke-linecap="round" fill="none"/>'
-            f'<path d="{d}" stroke="{ROSA_CLARO}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9.5" fill="none" opacity=".85"/></g>')
-    atras = "".join(b for b, (_, f) in zip(bracos, BRACOS) if f)
-    frente = "".join(b for b, (_, f) in zip(bracos, BRACOS) if not f)
+    """O polvo inteiro (viewBox 0 0 240 240). Braços b1..b8 ondulam (animação do contorno); olhos, pálpebras e
+    bocas trocam com a reação (feliz, festa, erro, pensa)."""
+    bracos_atras, bracos_frente = [], []
+    for k, b in enumerate(BRACOS, 1):
+        d1, v1 = _pose(b, False)
+        d2, v2 = _pose(b, True)
+        dur = 3.4 + (k % 3) * .45
+        anim = lambda a, c: (f'<animate attributeName="d" dur="{dur:.2f}s" repeatCount="indefinite" calcMode="spline" '
+                             f'keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="{a};{c};{a}" begin="-{k * .37:.2f}s"/>')
+        fundo = b[7]
+        cor = "url(#octo-braco-atras)" if fundo else "url(#octo-braco)"
+        g = (f'<g class="braco b{k}"><path d="{d1}" fill="{cor}" stroke="{ROSA_FUNDO}" stroke-width="1.2" stroke-linejoin="round">{anim(d1, d2)}</path>'
+             f'<path d="{v1}" fill="none" stroke="{ROSA_VENTOSA}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".1 6.2" opacity="{.6 if fundo else .95}">{anim(v1, v2)}</path></g>')
+        (bracos_atras if fundo else bracos_frente).append(g)
     ident = f' id="{com_id}"' if com_id else ""
     return f'''<g class="{classe}"{ident}>
-  <ellipse class="sombra-chao" cx="120" cy="230" rx="70" ry="6" fill="{AMEIXA}" opacity=".12"/>
-  <g class="bracos-atras">{atras}</g>
+  <ellipse class="sombra-chao" cx="120" cy="232" rx="66" ry="5" fill="#120818" opacity=".25"/>
+  <g class="bracos-atras">{"".join(bracos_atras)}</g>
+  <g class="bracos-frente">{"".join(bracos_frente)}</g>
   <g class="corpo-octo">
-    <path d="M58 106C58 58 88 26 120 26S182 58 182 106C182 134 160 150 120 150S58 134 58 106Z" fill="{ROSA}"/>
-    <path d="M150 38C170 52 182 76 182 106C182 128 168 143 142 148C162 132 170 108 166 84C163 64 158 50 150 38Z" fill="{ROSA_SOMBRA}" opacity=".55"/>
-    <path d="M84 52C92 42 104 36 116 35" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>
-    <circle cx="146" cy="58" r="5" fill="{ROSA_CLARO}"/><circle cx="160" cy="74" r="3.4" fill="{ROSA_CLARO}"/><circle cx="82" cy="78" r="3.6" fill="{ROSA_CLARO}"/>
+    <path d="M60 104C56 58 86 22 122 22S186 60 182 104C179 134 156 150 121 150S63 134 60 104Z" fill="url(#octo-manto)" stroke="{ROSA_FUNDO}" stroke-width="1.4"/>
+    <path d="M80 50C88 36 104 29 118 29" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45"/>
+    <ellipse cx="96" cy="60" rx="6" ry="3.4" fill="#fff" opacity=".35" transform="rotate(-30 96 60)"/>
+    <g fill="{ROSA_FUNDO}" opacity=".45"><ellipse cx="150" cy="50" rx="4.6" ry="3.2"/><ellipse cx="164" cy="70" rx="3.4" ry="2.4"/><ellipse cx="140" cy="36" rx="2.6" ry="1.8"/><ellipse cx="78" cy="82" rx="3.2" ry="2.2"/><ellipse cx="170" cy="92" rx="2.6" ry="1.8"/></g>
+    <g fill="#FFD3E1" opacity=".8"><circle cx="156" cy="60" r="1.8"/><circle cx="72" cy="96" r="1.6"/><circle cx="132" cy="44" r="1.4"/></g>
     <g class="olhos">
-      <ellipse cx="100" cy="104" rx="15" ry="16" fill="#fff"/><ellipse cx="140" cy="104" rx="15" ry="16" fill="#fff"/>
-      <g class="pupilas"><circle cx="102" cy="107" r="8" fill="{AMEIXA}"/><circle cx="142" cy="107" r="8" fill="{AMEIXA}"/>
-      <circle cx="105" cy="103" r="2.8" fill="#fff"/><circle cx="145" cy="103" r="2.8" fill="#fff"/></g>
-      <g class="palpebras" fill="{ROSA}"><rect x="84" y="86" width="32" height="0" class="palp"/><rect x="124" y="86" width="32" height="0" class="palp"/></g>
+      <ellipse cx="99" cy="102" rx="16" ry="17.5" fill="#fff" stroke="{ROSA_FUNDO}" stroke-width="1.2"/><ellipse cx="143" cy="102" rx="16" ry="17.5" fill="#fff" stroke="{ROSA_FUNDO}" stroke-width="1.2"/>
+      <g class="pupilas"><circle cx="101" cy="105" r="9.5" fill="{AMEIXA}"/><circle cx="145" cy="105" r="9.5" fill="{AMEIXA}"/>
+      <circle cx="101" cy="105" r="6.6" fill="#5B2E6E"/><circle cx="145" cy="105" r="6.6" fill="#5B2E6E"/>
+      <circle cx="101" cy="105" r="4.2" fill="#160A1F"/><circle cx="145" cy="105" r="4.2" fill="#160A1F"/>
+      <circle cx="105" cy="100" r="3.2" fill="#fff"/><circle cx="149" cy="100" r="3.2" fill="#fff"/><circle cx="98" cy="109" r="1.4" fill="#fff" opacity=".8"/><circle cx="142" cy="109" r="1.4" fill="#fff" opacity=".8"/></g>
+      <g class="palpebras" fill="url(#octo-manto)"><rect x="82" y="84" width="34" height="0" class="palp"/><rect x="126" y="84" width="34" height="0" class="palp"/></g>
+      <g class="olhos-felizes" opacity="0" fill="none" stroke="{AMEIXA}" stroke-width="3.4" stroke-linecap="round"><path d="M88 104Q99 92 110 104"/><path d="M132 104Q143 92 154 104"/></g>
     </g>
-    <ellipse cx="86" cy="124" rx="7" ry="4" fill="{ROSA_SOMBRA}" opacity=".5"/><ellipse cx="154" cy="124" rx="7" ry="4" fill="{ROSA_SOMBRA}" opacity=".5"/>
-    <path d="M113 126Q120 133 127 126" stroke="{AMEIXA}" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path class="sobrancelha" d="M86 80Q97 74 108 79M134 79Q145 74 156 80" stroke="{ROSA_FUNDO}" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".7"/>
+    <ellipse cx="82" cy="124" rx="8" ry="4.4" fill="#FF7FA6" opacity=".45"/><ellipse cx="160" cy="124" rx="8" ry="4.4" fill="#FF7FA6" opacity=".45"/>
+    <path class="boca boca-calma" d="M113 127Q121 133 129 127" stroke="{AMEIXA}" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path class="boca boca-feliz" opacity="0" d="M110 125Q121 138 132 125Z" fill="{AMEIXA}" stroke="{AMEIXA}" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse class="boca boca-o" opacity="0" cx="121" cy="129" rx="4" ry="5" fill="{AMEIXA}"/>
   </g>
-  <g class="bracos-frente">{frente}</g>
 </g>'''
+
+
+DEFS_OCTO = f'''<defs>
+  <radialGradient id="octo-manto" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#FFC2D5"/><stop offset=".45" stop-color="{ROSA}"/><stop offset="1" stop-color="#D45A86"/></radialGradient>
+  <linearGradient id="octo-braco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ROSA}"/><stop offset="1" stop-color="#E77AA0"/></linearGradient>
+  <linearGradient id="octo-braco-atras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9668F"/><stop offset="1" stop-color="#B94A74"/></linearGradient>
+</defs>'''
 
 
 def lia():
@@ -89,7 +150,7 @@ def mora():
 
 def simbolos():
     """Símbolos <symbol> para reutilizar com <use>: o Octo, e retratos redondos dos três."""
-    return f'''<symbol id="octo" viewBox="0 0 240 240">{octo()}</symbol>
+    return f'''{DEFS_OCTO}<symbol id="octo" viewBox="0 0 240 240">{octo()}</symbol>
     <symbol id="retrato-octo" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#FBEEF3" stroke="{ROSA_SOMBRA}" stroke-width="2.5"/><clipPath id="corte-retrato-octo"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-octo)"><svg x="5" y="5" width="110" height="110" viewBox="30 22 180 180"><use href="#octo" x="0" y="0" width="240" height="240"/></svg></g></symbol>
     <symbol id="retrato-lia" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#E2F5F3" stroke="#2E9C94" stroke-width="2.5"/><svg x="8" y="6" width="104" height="104" viewBox="0 0 120 120">{lia()}</svg></symbol>
     <symbol id="retrato-mora" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#FDF0DA" stroke="#C98A2E" stroke-width="2.5"/><svg x="8" y="8" width="104" height="104" viewBox="0 0 120 120">{mora()}</svg></symbol>'''

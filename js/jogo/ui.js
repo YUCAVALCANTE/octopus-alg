@@ -60,6 +60,14 @@ export function octoVivo(classe = '') {
   el.setAttribute('class', `octo-vivo ${classe}`); el.setAttribute('aria-hidden', 'true');
   return el;
 }
+// Movimento reduzido: tira as animações do contorno (SMIL) do polvo-modelo e do símbolo; guarda o original para voltar.
+const originais = new Map();
+export function movimentoOcto(ligado) {
+  for (const el of [document.getElementById('tpl-octo')?.content, document.getElementById('octo')].filter(Boolean)) {
+    if (!originais.has(el)) originais.set(el, [...el.querySelectorAll('animate')].map(a => [a, a.parentNode]));
+    for (const [a, pai] of originais.get(el)) { if (ligado && !a.isConnected) pai.append(a); else if (!ligado) a.remove(); }
+  }
+}
 // Reação momentânea do Octo: feliz (pula e acena), pensa (inclina), erro (encolhe), festa (gira os braços)
 export function reagir(el, tipo) {
   if (!el) return;

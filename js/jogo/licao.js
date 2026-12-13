@@ -305,6 +305,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         h('li', {}, h('b', {}, `+${ganho}`), h('span', {}, 'XP')),
         h('li', {}, h('b', {}, `${acertosDePrimeira}/${perguntas}`), h('span', {}, L('de primeira', 'first try'))),
         h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, L('dias seguidos', 'day streak')))),
+      def.tipo === 'desafio' && primeira ? h('p', { class: 'fim-camara', role: 'status' }, L(`A câmara ${String(def.mundo).padStart(2, '0')} do arquivo submerso acendeu. Mais fundo, a próxima comporta se abre.`, `Chamber ${String(def.mundo).padStart(2, '0')} of the sunken archive is lit. Deeper down, the next floodgate opens.`)) : null,
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
