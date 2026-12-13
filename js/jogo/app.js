@@ -3,7 +3,7 @@
 // com os 12 mundos (os que ainda não chegaram aparecem travados, com as aulas previstas).
 // Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, s, anunciar, limpar, rico, octoVivo, reagir } from './ui.js';
+import { h, s, anunciar, limpar, rico, octoVivo, reagir, movimentoOcto } from './ui.js';
 import * as E from './estado.js';
 import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
@@ -13,6 +13,7 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { ZONAS, metros, oceano, cenaArquivo, decorZona } from './mar.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -33,8 +34,11 @@ function aplicarAjustes() {
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
-  document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
+  const parado = a.animacoes === false || (a.animacoes == null && reduz);
+  document.documentElement.classList.toggle('sem-movimento', parado);
   ligarSom(a.sons !== false);
+  oceano(!parado);
+  movimentoOcto(!parado);
 }
 
 function idiomaInicial() {
@@ -114,42 +118,22 @@ function abrirAjustes() {
   dlg.showModal();
 }
 
-// ---------- cena do início: o recife-labirinto com os 12 mundos ----------
-// Cada mundo é um nó da rede; os nós acendem conforme os mundos são concluídos e o Octo nada até o mundo atual.
-const NOS = [[70, 300], [150, 236], [236, 286], [300, 200], [392, 250], [452, 160], [372, 98], [270, 128], [176, 120], [104, 170], [36, 96], [130, 44]];
+// ---------- cena do início: o Arquivo submerso ----------
+// Cada mundo é uma câmara do arquivo: acende quando o mundo é concluído; a do mundo atual pulsa.
+const idsMundo = m => (m.jogavel ? [...m.licoes, m.desafio] : []);
+const completo = m => m.jogavel && idsMundo(m).every(feita);
 function cenaInicio() {
   const atual = proxima();
-  const mAtual = atual ? mundoDe(atual) : C.mundos.filter(m => m.jogavel).pop();
-  const kAtual = C.mundos.indexOf(mAtual);
-  const svg = s('svg', { viewBox: '0 0 500 360', class: 'cena-rede', 'aria-hidden': 'true' });
-  const defs = s('defs', {}, s('radialGradient', { id: 'luz-no' }, s('stop', { offset: '0', 'stop-color': '#FBEEF3' }), s('stop', { offset: '1', 'stop-color': '#F08FB0', 'stop-opacity': '0' })));
-  svg.append(defs);
-  // algas e areia
-  svg.append(s('path', { d: 'M0 330C80 312 160 340 250 326S420 300 500 320V360H0Z', fill: '#3A1F4A' }),
-    ...[[20, 340], [470, 330], [430, 345], [60, 350]].map(([x, y], k) => s('path', { class: `alga a${k}`, d: `M${x} ${y}c-10-30 12-50 0-80 -8-20 6-34 4-50`, fill: 'none', stroke: k % 2 ? '#3FB8AF' : '#2E8F88', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: 0.7 })));
-  // caminhos entre os mundos
-  for (let k = 0; k < NOS.length - 1; k++) {
-    const [x1, y1] = NOS[k], [x2, y2] = NOS[k + 1];
-    const m = C.mundos[k];
-    const feito = m.jogavel && [...m.licoes, m.desafio].every(feita);
-    svg.append(s('line', { x1, y1, x2, y2, class: `rede-fio ${feito ? 'aceso' : ''} ${k >= 3 ? 'futuro' : ''}` }));
-  }
-  C.mundos.forEach((m, k) => {
-    const [x, y] = NOS[k];
-    const ids = m.jogavel ? [...m.licoes, m.desafio] : [];
-    const n = ids.filter(feita).length;
-    const completo = m.jogavel && n === ids.length;
-    const g = s('g', { class: `rede-no ${completo ? 'completo' : ''} ${k === kAtual ? 'atual' : ''} ${m.jogavel ? '' : 'travado'}`, transform: `translate(${x} ${y})` });
-    if (k === kAtual) g.append(s('circle', { r: 30, fill: 'url(#luz-no)', class: 'halo' }));
-    g.append(s('circle', { r: 17 }), s('use', { href: `#g${m.numero}`, x: -10, y: -10, width: 20, height: 20 }));
-    if (m.jogavel && !completo && n) g.append(s('circle', { r: 21, class: 'anel', 'stroke-dasharray': `${(n / ids.length) * 132} 132`, transform: 'rotate(-90)' }));
-    svg.append(g);
-  });
+  const mAtual = atual ? mundoDe(atual) : null;
+  const estados = C.mundos.map(m => completo(m) ? 'acesa' : m === mAtual ? 'atual' : m.jogavel ? 'aberta' : 'fechada');
+  const acesas = estados.filter(e => e === 'acesa').length;
   const octo = octoVivo('cena-octo');
-  const [ox, oy] = NOS[Math.max(0, kAtual)];
-  const caixa = h('div', { class: 'cena', 'aria-hidden': 'true' }, svg,
-    h('div', { class: 'cena-octo-pos', style: `--x:${(ox / 500) * 100}%;--y:${(oy / 360) * 100}%` }, octo),
-    ...Array.from({ length: 8 }, (_, k) => h('i', { class: `bolha b${k}` })));
+  const caixa = h('figure', { class: 'cena' },
+    h('div', { class: 'cena-quadro', 'aria-hidden': 'true' }, cenaArquivo(estados),
+      h('div', { class: 'cena-octo-pos' }, octo),
+      ...Array.from({ length: 8 }, (_, k) => h('i', { class: `bolha b${k}` }))),
+    h('figcaption', { class: 'cena-legenda' }, h('b', {}, L('Arquivo submerso', 'Sunken archive')), ' · ',
+      L(`${acesas} de 12 câmaras acesas`, `${acesas} of 12 chambers lit`)));
   caixa.addEventListener('pointerenter', () => reagir(octo, 'feliz'));
   return caixa;
 }
@@ -188,41 +172,55 @@ function telaInicio() {
     h('div', { class: 'envelope' }, cartaoRevisao(C)),
     secaoMundos(),
     rodape());
+  raiz.querySelector('.zona.aqui')?.classList.add('chegou');
 }
 
+// ---------- o mapa: a descida em 12 zonas ----------
 function secaoMundos() {
   const prox = proxima();
-  return h('section', { class: 'mundos envelope', 'aria-labelledby': 'mundos-t' },
-    h('h2', { id: 'mundos-t' }, L('Os 12 mundos do arquivo', 'The archive\'s 12 worlds')),
-    h('p', { class: 'mundos-lead' }, L('Os quatro primeiros já estão no ar. Os outros chegam aos poucos: dá para ver o que cada um vai ensinar.', 'The first four are live. The others arrive gradually: you can see what each one will teach.')),
-    h('ol', { class: 'lista-mundos' }, C.mundos.map(m => {
+  const fundo = C.mundos.findIndex(m => !completo(m));
+  const profAtual = ZONAS[Math.max(0, fundo === -1 ? 11 : fundo)].prof;
+  return h('section', { class: 'mundos descida-sec', 'aria-labelledby': 'mundos-t' },
+    h('div', { class: 'envelope' },
+      h('p', { class: 'kicker' }, L('A descida', 'The descent')),
+      h('h2', { id: 'mundos-t' }, L('Os 12 mundos do arquivo, do recife à fossa', 'The archive\'s 12 worlds, from reef to trench')),
+      h('p', { class: 'mundos-lead' }, L(`Cada mundo fica mais fundo. Os quatro primeiros já estão no ar; os outros chegam aos poucos, e dá para ver o que cada um vai ensinar. Você está a ${metros(profAtual)}.`,
+        `Each world lies deeper. The first four are live; the others arrive gradually, and you can see what each one will teach. You are at ${metros(profAtual)}.`))),
+    h('ol', { class: 'lista-mundos descida' }, C.mundos.map((m, k) => {
+      const z = ZONAS[k];
+      const cab = h('div', { class: 'zona-cab' },
+        h('div', { class: 'zona-prof', 'aria-hidden': 'true' }, metros(z.prof)),
+        h('span', { class: 'vigia', 'aria-hidden': 'true' }, glifo(m)),
+        h('div', { class: 'zona-nome' },
+          h('h3', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero }), ' · ', z.nome[L(0, 1)], h('span', { class: 'visualmente-oculto' }, `, ${metros(z.prof)}`)),
+            h('b', { lang: m.jogavel ? null : 'en' }, m.jogavel ? tx(m.titulo) : m.nome)),
+          m.jogavel ? h('span', { class: 'mundo-prog' }, `${idsMundo(m).filter(feita).length}/${idsMundo(m).length}`) : h('span', { class: 'selo-breve' }, t('emBreve'))),
+        decorZona(k));
       if (!m.jogavel) {
-        return h('li', { class: 'mundo travado' }, h('details', {},
-          h('summary', {}, glifo(m), h('span', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), h('b', { lang: 'en' }, m.nome)), h('span', { class: 'selo-breve' }, t('emBreve'))),
-          h('div', { class: 'mundo-corpo' }, h('p', {}, tx(m.competencia)),
-            h('ul', { class: 'aulas-futuras' }, (m.aulas || []).map(a => h('li', {}, tx(a)))))));
+        return h('li', { class: 'mundo zona travado', style: `--agua:${z.agua}` }, cab,
+          h('details', { class: 'zona-futura' }, h('summary', {}, L('O que este mundo vai ensinar', 'What this world will teach')),
+            h('p', {}, tx(m.competencia)), h('ul', { class: 'aulas-futuras' }, (m.aulas || []).map(a => h('li', {}, tx(a))))));
       }
-      const ids = [...m.licoes, m.desafio];
-      const n = ids.filter(feita).length;
-      const aberto = ids.includes(prox);
-      return h('li', { class: `mundo ${n === ids.length ? 'completo' : ''}`, style: `--cor-mundo:${m.cor}` }, h('details', { open: aberto || null },
-        h('summary', {}, glifo(m), h('span', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), h('b', {}, tx(m.titulo))),
-          h('span', { class: 'mundo-prog' }, `${n}/${ids.length}`)),
-        h('div', { class: 'mundo-corpo' }, h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
-          h('ol', { class: 'trilha' }, ids.map(id => itemLicao(id, id === prox))))));
-    })));
+      const ids = idsMundo(m);
+      return h('li', { class: `mundo zona ${completo(m) ? 'completo' : ''} ${ids.includes(prox) ? 'aqui' : ''}`, style: `--agua:${z.agua};--cor-mundo:${m.cor}` }, cab,
+        h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
+        h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
+    })),
+    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada lição concluída acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.')));
 }
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));
 
-function itemLicao(id, atual) {
+function itemLicao(id, atual, i = 0) {
   const def = C.licoes[id];
   const ok = feita(id), livre = liberada(id);
   const desafio = def.tipo === 'desafio';
   const estado = ok ? L('Concluída', 'Completed') : atual ? L('Próxima', 'Up next') : livre ? L('Liberada', 'Unlocked') : L('Conclua a anterior para abrir', 'Complete the previous one to unlock');
-  const icone = h('span', { class: 'trilha-ic', 'aria-hidden': 'true' }, ok ? '✓' : livre ? (desafio ? '★' : '▶') : '🔒');
+  const cadeado = s('svg', { viewBox: '0 0 24 24', class: 'ic-cadeado' }, s('path', { d: 'M7 11V8a5 5 0 0 1 10 0v3', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round' }), s('rect', { x: 5, y: 11, width: 14, height: 10, rx: 2.5, fill: 'currentColor' }));
+  const icone = h('span', { class: 'trilha-ic', 'aria-hidden': 'true' }, ok ? '✓' : livre ? (desafio ? '★' : '▶') : cadeado);
   const corpo = [icone, h('span', { class: 'trilha-txt' }, desafio ? h('span', { class: 'trilha-tag' }, L('Desafio', 'Challenge')) : null, h('b', {}, tx(def.titulo)),
     h('span', { class: 'trilha-estado' }, estado, ok && E.estado().licoes[id]?.diagnostico ? L(' · pelo diagnóstico', ' · via placement test') : '', !ok && livre ? ` · ${L(`${def.minutos} min`, `${def.minutos} min`)}` : ''))];
-  return h('li', { class: `trilha-item ${ok ? 'feita' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancada'} ${desafio ? 'desafio' : ''}` },
+  return h('li', { class: `trilha-item onda-${i % 4} ${ok ? 'feita' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancada'} ${desafio ? 'desafio' : ''}` },
+    atual ? h('span', { class: 'aqui-octo', 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 120 120' }, s('use', { href: '#retrato-octo' }))) : null,
     livre ? h('a', { href: `#/licao/${id}` }, ...corpo) : h('span', { class: 'trilha-trancada', 'aria-disabled': 'true' }, ...corpo));
 }
 
@@ -318,15 +316,27 @@ function telaDiagnostico(alvo) {
   });
 }
 
+// Transição de mergulho: bolhas sobem pela tela ao entrar numa lição (some com movimento reduzido)
+function mergulho() {
+  if (document.documentElement.classList.contains('sem-movimento')) return;
+  const el = h('div', { class: 'mergulho', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, k) => h('i', { class: `mb mb${k}` })));
+  document.body.append(el);
+  setTimeout(() => el.remove(), 1100);
+}
+
 // ---------- rotas ----------
+let telaAnterior = '';
 function rota() {
   encerrarTela?.(); encerrarTela = null;
   document.body.classList.remove('em-foco');
   const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
   document.title = t('titulo');
   const voltar = () => { location.hash = '#/'; };
+  const entrouFoco = ['licao', 'revisao', 'diagnostico'].includes(tela) && !['licao', 'revisao', 'diagnostico'].includes(telaAnterior);
+  telaAnterior = tela || '';
   if (tela === 'licao' && C.licoes[id]) {
     if (!liberada(id)) { location.replace('#/'); return; }
+    if (entrouFoco) mergulho();
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Octopus.alg`;

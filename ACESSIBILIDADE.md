@@ -49,6 +49,17 @@ A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2
 
 **Textos PT/EN:** toda a interface e todo o conteúdo existem nos dois idiomas; o teste de ponta a ponta confere a versão em inglês do mapa.
 
+## Fundo do mar (redesenho de 13/12/2026)
+
+O jogo passou a acontecer embaixo d'água: tema escuro de água profunda (css/mar.css), cena do Arquivo submerso na tela inicial, mapa como descida de 12 zonas (do recife a 10 m até a fossa a 10.900 m), plâncton e bolhas ao fundo (js/jogo/mar.js) e um Octo novo, com tentáculos de verdade e ventosas.
+
+- Contraste: todas as cores de texto foram refeitas para fundo escuro (texto #F6EAF1 e #D4C2DE, rosa #F9AFC9, turquesa #8BE3DB, âmbar #F7CD82). O axe (WCAG 2.2 AA) passou com 0 problemas nas 36 telas, computador e celular.
+- Reduzir movimento: com a preferência do sistema ou o ajuste do jogo, o plâncton vira um quadro parado, as animações SMIL dos tentáculos são retiradas do SVG e as animações de CSS (peixes, raios de luz, algas, transição de mergulho) ficam desligadas.
+- A cena e as silhuetas de cada zona são decorativas (aria-hidden); o estado real (quantas câmaras acesas, profundidade, lições abertas) está em texto na legenda e no mapa.
+- Cadeados viraram ícones SVG em vez de emoji, para ficarem iguais em todo sistema; o estado "Conclua a anterior para abrir" continua escrito.
+- Profundidade de cada zona aparece no cabo de descida e também em texto oculto para leitor de tela dentro do título do mundo.
+- Alto contraste: o ajuste continua valendo no tema escuro (tinta secundária vira a principal, bordas mais claras).
+
 ## O que ainda falta
 
 1. **Leitor de tela de verdade:** testar com NVDA, VoiceOver e TalkBack, principalmente as bancadas de rastreio e de lista encadeada.
