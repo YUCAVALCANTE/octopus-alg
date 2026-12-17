@@ -187,7 +187,6 @@ def pagina():
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 {cabeca_comum()}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
@@ -417,7 +416,6 @@ def ementa():
     pg = prefixar(pagina())
     pg = pg.replace(f'<link rel="canonical" href="{URL}">', f'<link rel="canonical" href="{URL}ementa/">')
     pg = pg.replace(f'<link rel="alternate" hreflang="pt-BR" href="{URL}">', f'<link rel="alternate" hreflang="pt-BR" href="{URL}ementa/">')
-    pg = pg.replace(f'<link rel="alternate" hreflang="en" href="{URL}?lang=en">', f'<link rel="alternate" hreflang="en" href="{URL}ementa/?lang=en">')
     pg = pg.replace(f'<meta property="og:url" content="{URL}">', f'<meta property="og:url" content="{URL}ementa/">')
     pg = pg.replace(f"<title>{TITULO}</title>", "<title>Ementa do Octopus.alg · curso de algoritmos e estruturas de dados grátis</title>")
     return pg
@@ -437,7 +435,6 @@ def jogo():
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 {cabeca_comum()}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
