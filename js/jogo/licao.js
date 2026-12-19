@@ -147,10 +147,12 @@ export function abrirLicao(def, raiz, opts = {}) {
     const corpo = h('div', { class: 'ex-corpo' });
     limpar(palco).append(h('section', { class: `exercicio ex-${ex.tipo}`, 'data-ex': ex.id || '' }, ...cab, corpo, pistasEl));
 
-    const registrar = ok => {
+    // detalhe = em que ponto a pessoa errou (ex.: "ordenar:3/5"); vai junto da resposta errada,
+    // nunca como tipo 'erro', que é reservado a falhas do jogo e soa o alarme da checagem diária
+    const registrar = (ok, detalhe) => {
       perguntas += passo.repetida ? 0 : 1;
       if (!passo.repetida && ok && !errouAqui) acertosDePrimeira++;
-      ev('resposta', { licao: def.id, exercicio: ex.id, acertou: ok });
+      ev('resposta', { licao: def.id, exercicio: ex.id, acertou: ok, detalhe: ok ? undefined : detalhe || 'resposta' });
       opts.revisao?.aoResponder?.(ex, ok && !errouAqui && !passo.repetida);
     };
     const acertou = fb => {
@@ -164,9 +166,8 @@ export function abrirLicao(def, raiz, opts = {}) {
     };
     const errou = (fb, detalhe) => {
       erros++;
-      if (!errouAqui) { errouAqui = true; registrar(false); }
+      if (!errouAqui) { errouAqui = true; registrar(false, detalhe); }
       som('erro');
-      ev('erro', { licao: def.id, exercicio: ex.id, detalhe: detalhe || 'resposta' });
       return fb;
     };
 

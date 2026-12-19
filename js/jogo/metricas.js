@@ -18,6 +18,7 @@ export function metricasPermitidas() {
 
 let fila = [], timer = null;
 // tipo: inicio | licao_inicio | licao_fim | resposta | treino | erro (os mesmos da tabela)
+// 'erro' é só para falha do jogo (exceção de JavaScript); tentativa errada do aluno vai em 'resposta' com acertou = false
 // licao = id da lição; exercicio = "<lição>.<k>"; detalhe = motivo do erro, nunca o que foi digitado
 export function ev(tipo, dados = {}) {
   if (!metricasPermitidas()) return;
