@@ -116,17 +116,23 @@ export function desenharTentaculo(lista) {
     const onda = y => cx + Math.sin(y / alt * Math.PI * 4) * (estreito ? 5 : 20);
     const limite = z.classList.contains('completo') ? alt : z.classList.contains('aqui') ? Math.max(...alvos.filter(a => a.vivo).map(a => a.y)) - 24 : 0;
     const tronco = (de, ate) => { const p = []; for (let y = de; y < ate; y += 14) p.push([onda(y), y]); p.push([onda(ate), ate]); return p; };
+    // o tronco passa um pouco da borda da zona e o svg corta reto: a emenda com a zona vizinha some
+    const FOLGA = 16, ate = y => (y >= alt && !fim ? alt + FOLGA : y);
     let o = '';
-    if (limite < alt) o += pele(braco(tronco(Math.max(0, limite), alt), grosso, fim ? 3 : grosso), false, grosso * .55);
+    const troncoApagado = limite < alt ? pele(braco(tronco(limite || -FOLGA, ate(alt)), grosso, fim ? 3 : grosso), false, grosso * .55) : '';
+    let mortos = '', vivos = '';
     // o ramo nasce antes, curva até a pérola e se enrola em volta dela
-    alvos.map((a, i) => [a, i]).sort((p, q) => p[0].vivo - q[0].vivo).forEach(([a]) => {
+    alvos.forEach(a => {
       const y0 = Math.max(4, a.y - (estreito ? 34 : 62)), x0 = onda(y0), lado = Math.sign(a.x - x0) || 1, R = a.r + (estreito ? 4 : 7), pts = [];
       const ini = [a.x - lado * R * .2, a.y - R];
       for (let t = 0; t <= 1; t += .06) pts.push(bez([[x0, y0], [x0 + lado * (estreito ? 2 : 14), y0 + (estreito ? 18 : 44)], [a.x - lado * (estreito ? 18 : 74), a.y - R - (estreito ? 6 : 4)], ini], t));
       for (let g = 6; g <= 250; g += 12) { const an = (-90 - lado * 12 + lado * g) * Math.PI / 180; pts.push([a.x + Math.cos(an) * R, a.y + Math.sin(an) * R]); }
-      o += pele(braco(pts, grosso * .72, 1.6), a.vivo, grosso * .4);
+      const ramo = pele(braco(pts, grosso * .72, 1.6), a.vivo, grosso * .4);
+      if (a.vivo) vivos += ramo; else mortos += ramo;
     });
-    if (limite > 0) o += pele(braco(tronco(0, limite), grosso, limite < alt ? grosso * .9 : grosso), true, grosso * .55);
+    // cada tronco cobre a raiz dos próprios ramos
+    o = mortos + troncoApagado + vivos;
+    if (limite > 0) o += pele(braco(tronco(-FOLGA, ate(limite)), grosso, limite < alt ? grosso * .9 : grosso), true, grosso * .55);
     const svg = s('svg', { class: 'tentaculo', 'aria-hidden': 'true', width: base.width, height: base.height, viewBox: `0 0 ${base.width} ${base.height}` });
     svg.innerHTML = o;
     z.querySelector('.lugar').after(svg);
