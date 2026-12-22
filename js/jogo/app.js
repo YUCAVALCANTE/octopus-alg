@@ -13,7 +13,8 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
-import { ZONAS, metros, oceano, cenaArquivo, decorZona } from './mar.js';
+import { ZONAS, metros, oceano, cenaArquivo } from './mar.js';
+import { cenaLugar, desenharTentaculo } from './cenas.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -173,7 +174,18 @@ function telaInicio() {
     secaoMundos(),
     rodape());
   raiz.querySelector('.zona.aqui')?.classList.add('chegou');
+  tentaculo();
 }
+
+// O tentáculo do Octo é redesenhado quando a tela muda de tamanho ou as fontes chegam
+let medida = 0;
+function tentaculo() {
+  const lista = raiz.querySelector('.descida');
+  if (lista) desenharTentaculo(lista);
+}
+const remedir = () => { cancelAnimationFrame(medida); medida = requestAnimationFrame(tentaculo); };
+addEventListener('resize', remedir);
+document.fonts?.ready.then(remedir);
 
 // ---------- o mapa: a descida em 12 zonas ----------
 function secaoMundos() {
@@ -186,6 +198,7 @@ function secaoMundos() {
       h('h2', { id: 'mundos-t' }, L('Os 12 mundos do arquivo, do recife à fossa', 'The archive\'s 12 worlds, from reef to trench')),
       h('p', { class: 'mundos-lead' }, L(`Cada mundo fica mais fundo: do recife raso, a 10 m, até a fossa, a 10.900 m. Os mundos abrem em ordem, e o diagnóstico deixa pular os que você já sabe. Você está a ${metros(profAtual)}.`,
         `Each world lies deeper: from the shallow reef at 10 m down to the trench at 10,900 m. Worlds open in order, and the placement test lets you skip the ones you already know. You are at ${metros(profAtual)}.`))),
+    h('div', { class: 'descida-octo', 'aria-hidden': 'true' }, octoVivo()),
     h('ol', { class: 'lista-mundos descida' }, C.mundos.map((m, k) => {
       const z = ZONAS[k];
       const cab = h('div', { class: 'zona-cab' },
@@ -194,15 +207,14 @@ function secaoMundos() {
         h('div', { class: 'zona-nome' },
           h('h3', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero }), ' · ', z.nome[L(0, 1)], h('span', { class: 'visualmente-oculto' }, `, ${metros(z.prof)}`)),
             h('b', { lang: m.jogavel ? null : 'en' }, m.jogavel ? tx(m.titulo) : m.nome)),
-          m.jogavel ? h('span', { class: 'mundo-prog' }, `${idsMundo(m).filter(feita).length}/${idsMundo(m).length}`) : h('span', { class: 'selo-breve' }, t('emBreve'))),
-        decorZona(k));
+          m.jogavel ? h('span', { class: 'mundo-prog' }, `${idsMundo(m).filter(feita).length}/${idsMundo(m).length}`) : h('span', { class: 'selo-breve' }, t('emBreve'))));
       if (!m.jogavel) {
-        return h('li', { class: 'mundo zona travado', style: `--agua:${z.agua}` }, cab,
+        return h('li', { class: 'mundo zona travado', style: `--agua:${z.agua};--agua2:${(ZONAS[k + 1] || z).agua}` }, cenaLugar(k), cab,
           h('details', { class: 'zona-futura' }, h('summary', {}, L('O que este mundo vai ensinar', 'What this world will teach')),
             h('p', {}, tx(m.competencia)), h('ul', { class: 'aulas-futuras' }, (m.aulas || []).map(a => h('li', {}, tx(a))))));
       }
       const ids = idsMundo(m);
-      return h('li', { class: `mundo zona ${completo(m) ? 'completo' : ''} ${ids.includes(prox) ? 'aqui' : ''}`, style: `--agua:${z.agua};--cor-mundo:${m.cor}` }, cab,
+      return h('li', { class: `mundo zona ${completo(m) ? 'completo' : ''} ${ids.includes(prox) ? 'aqui' : ''}`, style: `--agua:${z.agua};--agua2:${(ZONAS[k + 1] || z).agua};--cor-mundo:${m.cor}` }, cenaLugar(k), cab,
         h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
         h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
     })),
@@ -340,7 +352,7 @@ function rota() {
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Octopus.alg`;
-    encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
+    encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), zona: Math.max(0, C.mundos.indexOf(m)), aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Octopus.alg`;
     encerrarTela = telaRevisao(C, raiz, { aoSair: () => { montarTopo(); voltar(); } });
