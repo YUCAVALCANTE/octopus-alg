@@ -1,0 +1,179 @@
+{
+ "id": "desafio-torres-de-coral",
+ "mundo": "05",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: as torres de coral",
+  "en": "Challenge: the coral towers"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Os carrinhos A, B, C, D, E chegam ao desvio da torre. Faça saírem como **C, B, D, E, A** usando o desvio como pilha.",
+    "en": "Carts A, B, C, D, E reach the tower's siding. Make them leave as **C, B, D, E, A** using the siding as a stack."
+   },
+   "bancada": {
+    "tipo": "pilha",
+    "modo": "pilha",
+    "chegada": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "meta": [
+     "C",
+     "B",
+     "D",
+     "E",
+     "A"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "C sai primeiro: A e B esperam empilhados embaixo dele.",
+     "en": "C leaves first: A and B wait stacked under it."
+    },
+    {
+     "pt": "Depois de C e B, o D entra e já sai; o E também.",
+     "en": "After C and B, D goes in and leaves right away; so does E."
+    },
+    {
+     "pt": "Exemplo resolvido: empilhar A, B, C; desempilhar C, B; empilhar D, desempilhar D; empilhar E, desempilhar E; desempilhar A.",
+     "en": "Worked example: push A, B, C; pop C, B; push D, pop D; push E, pop E; pop A."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma pilha só consegue certas ordens de saída: as que nunca precisam tirar algo de baixo.",
+    "en": "A stack can only produce certain output orders: those that never need to take something from underneath."
+   },
+   "id": "desafio-torres-de-coral.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O arquivo recebe pedidos de consulta de várias salas e deve responder na ordem em que chegaram, mas às vezes um pedido urgente fura a fila pela frente. Qual estrutura?",
+    "en": "The archive receives lookup requests from many rooms and must answer in arrival order, but sometimes an urgent request jumps to the front. Which structure?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Pilha",
+      "en": "Stack"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pilha responderia o último pedido primeiro, sempre.",
+      "en": "A stack would always answer the last request first."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fila simples",
+      "en": "Plain queue"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A fila simples não deixa entrar pela frente.",
+      "en": "A plain queue doesn't let anyone in at the front."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Deque: normais entram no fim, urgentes na frente",
+      "en": "Deque: normal ones at the back, urgent ones at the front"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Duas pontas, cada uma com seu uso.",
+      "en": "Two ends, each with its own use."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A regra geral é a de uma fila.",
+     "en": "The general rule is a queue's."
+    },
+    {
+     "pt": "O urgente entra por qual ponta?",
+     "en": "Which end does the urgent one enter?"
+    },
+    {
+     "pt": "Exemplo resolvido: atende da frente; normal entra no fim; urgente entra na frente. Deque.",
+     "en": "Worked example: serve from the front; normal joins the back; urgent joins the front. Deque."
+    }
+   ],
+   "explicacao": {
+    "pt": "Escolha pela regra de entrada e saída, não pelo nome.",
+    "en": "Choose by the in-and-out rule, not by the name."
+   },
+   "id": "desafio-torres-de-coral.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A conferência de `{ [ ( ] ) }` para em qual símbolo?",
+    "en": "Checking `{ [ ( ] ) }` stops at which symbol?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "No `]`: o topo é `(`",
+      "en": "At `]`: the top is `(`"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Abriu { [ ( ; o `]` encontra `(` no topo.",
+      "en": "Opened { [ ( ; the `]` finds `(` on top."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No `)`",
+      "en": "At `)`"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Antes dele, o `]` já falhou.",
+      "en": "Before it, the `]` already failed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não para: está balanceado",
+      "en": "It doesn't stop: it's balanced"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "`(` foi aberto depois do `[` e precisa fechar antes.",
+      "en": "`(` opened after `[` and must close first."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Empilhe os três que abrem.",
+     "en": "Push the three that open."
+    },
+    {
+     "pt": "O primeiro que fecha é `]`. Quem está no topo?",
+     "en": "The first closing one is `]`. Who's on top?"
+    },
+    {
+     "pt": "Exemplo resolvido: pilha { [ ( ; `]` ≠ par de `(` → erro no `]`.",
+     "en": "Worked example: stack { [ ( ; `]` ≠ pair of `(` → error at `]`."
+    }
+   ],
+   "explicacao": {
+    "pt": "A pilha acusa o primeiro fechamento fora de ordem.",
+    "en": "The stack flags the first out-of-order close."
+   },
+   "id": "desafio-torres-de-coral.3"
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "id": "casos-de-borda-e-testes",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Casos de borda e testes por propriedade",
+  "en": "Edge cases and property-based tests"
+ },
+ "seo": {
+  "slug": "casos-de-borda-testes-por-propriedade",
+  "titulo": {
+   "pt": "Casos de borda e testes por propriedade em algoritmos (aula grátis)",
+   "en": "Edge cases and property-based testing for algorithms (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a escolher casos de borda (vazio, um item, repetidos, extremos) e a testar propriedades que valem para qualquer entrada, como “a saída está ordenada e tem os mesmos itens”.",
+   "en": "Learn to pick edge cases (empty, one item, duplicates, extremes) and to test properties that hold for any input, such as “the output is sorted and has the same items”."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Bugs moram nas **bordas**: lista vazia, um item só, todos iguais, já ordenada, invertida, números negativos, o maior valor possível. Antes de confiar, teste esses casos de propósito.",
+    "en": "Bugs live at the **edges**: empty list, a single item, all equal, already sorted, reversed, negative numbers, the largest possible value. Before trusting, test those cases on purpose."
+   },
+   "titulo": {
+    "pt": "Onde moram os bugs",
+    "en": "Where bugs live"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "Caso de borda",
+     "en": "Edge case"
+    },
+    "def": {
+     "pt": "Entrada nos limites do que o algoritmo aceita (vazia, um item, extremos, repetidos), onde os erros costumam aparecer.",
+     "en": "Input at the limits of what the algorithm accepts (empty, one item, extremes, duplicates), where errors usually show up."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**Teste por propriedade**: em vez de escrever a resposta de cada exemplo, diga o que vale **sempre**. Para uma ordenação: a saída está em ordem e tem exatamente os mesmos itens da entrada. Depois, gere milhares de entradas aleatórias e confira.",
+    "en": "**Property-based test**: instead of writing the answer to each example, state what **always** holds. For a sort: the output is in order and has exactly the same items as the input. Then generate thousands of random inputs and check."
+   },
+   "titulo": {
+    "pt": "Propriedades",
+    "en": "Properties"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Outra propriedade poderosa: compare com uma versão **simples e lenta** que você confia. Busca binária contra busca linear, por exemplo, em mil listas aleatórias.",
+    "en": "Another powerful property: compare against a **simple, slow** version you trust. Binary search against linear search, for example, over a thousand random lists."
+   },
+   "titulo": {
+    "pt": "O oráculo lento",
+    "en": "The slow oracle"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Para testar uma função que acha o **maior** de uma lista, classifique cada entrada.",
+    "en": "To test a function that finds the **largest** in a list, classify each input."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "borda",
+      "texto": {
+       "pt": "Caso de borda",
+       "en": "Edge case"
+      }
+     },
+     {
+      "id": "comum",
+      "texto": {
+       "pt": "Caso comum",
+       "en": "Ordinary case"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "[]  (lista vazia)",
+       "en": "[]  (empty list)"
+      },
+      "certa": "borda",
+      "fb": {
+       "pt": "Qual é o maior de nada? A função precisa decidir.",
+       "en": "What's the largest of nothing? The function has to decide."
+      }
+     },
+     {
+      "texto": {
+       "pt": "[−5, −2, −9]  (todos negativos)",
+       "en": "[−5, −2, −9]  (all negative)"
+      },
+      "certa": "borda",
+      "fb": {
+       "pt": "Pega quem começa “maior ← 0”.",
+       "en": "It catches anyone who starts with “largest ← 0”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "[3, 8, 5, 1]",
+       "en": "[3, 8, 5, 1]"
+      },
+      "certa": "comum",
+      "fb": {
+       "pt": "Lista comum, valores variados.",
+       "en": "An ordinary list, varied values."
+      }
+     },
+     {
+      "texto": {
+       "pt": "[7]  (um item)",
+       "en": "[7]  (one item)"
+      },
+      "certa": "borda",
+      "fb": {
+       "pt": "O laço nem roda.",
+       "en": "The loop doesn't even run."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Borda = nos limites: vazio, um, extremos.",
+     "en": "Edge = at the limits: empty, one, extremes."
+    },
+    {
+     "pt": "Negativos quebram quem começa com 0.",
+     "en": "Negatives break anyone starting from 0."
+    },
+    {
+     "pt": "Exemplo resolvido: vazia, negativos e um item são bordas; [3, 8, 5, 1] é comum.",
+     "en": "Worked example: empty, negatives and one item are edges; [3, 8, 5, 1] is ordinary."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um teste de borda vale por dez testes comuns.",
+    "en": "One edge test is worth ten ordinary ones."
+   },
+   "id": "casos-de-borda-e-testes.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é uma boa **propriedade** para testar uma função `ordenar(lista)`?",
+    "en": "Which is a good **property** for testing a `sort(list)` function?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "ordenar([3, 1, 2]) devolve [1, 2, 3]",
+      "en": "sort([3, 1, 2]) returns [1, 2, 3]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é um exemplo, não uma propriedade geral.",
+      "en": "That's an example, not a general property."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para qualquer lista: a saída está em ordem e é uma permutação da entrada",
+      "en": "For any list: the output is in order and is a permutation of the input"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Vale sempre e pega muitos bugs (inclusive itens sumindo).",
+      "en": "It always holds and catches many bugs (including items vanishing)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A saída tem o mesmo tamanho",
+      "en": "The output has the same size"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Necessário, mas fraco: [9, 9, 9] passaria.",
+      "en": "Necessary, but weak: [9, 9, 9] would pass."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Propriedade = algo que vale para toda entrada.",
+     "en": "Property = something true for every input."
+    },
+    {
+     "pt": "Só “em ordem” bastaria? E se a função devolvesse []?",
+     "en": "Would “in order” alone be enough? What if the function returned []?"
+    },
+    {
+     "pt": "Exemplo resolvido: “em ordem” + “mesmos itens” juntos definem ordenar.",
+     "en": "Worked example: “in order” + “same items” together define sorting."
+    }
+   ],
+   "explicacao": {
+    "pt": "Boas propriedades descrevem o que a função é, não um exemplo do que ela faz.",
+    "en": "Good properties describe what the function is, not one example of what it does."
+   },
+   "id": "casos-de-borda-e-testes.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A busca binária de Lia passou em 5 testes. Mora sugere comparar com a busca linear em 10.000 listas ordenadas aleatórias. Por quê?",
+    "en": "Lia's binary search passed 5 tests. Mora suggests comparing it with linear search on 10,000 random sorted lists. Why?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque a linear é mais rápida",
+      "en": "Because linear is faster"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é; ela é simples, por isso confiável.",
+      "en": "It isn't; it's simple, which is why it's trustworthy."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a linear é simples o bastante para servir de referência, e milhares de casos aleatórios acham as bordas que ninguém pensou",
+      "en": "Because linear is simple enough to serve as a reference, and thousands of random cases find the edges nobody thought of"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Oráculo confiável + muitos casos = bugs aparecem.",
+      "en": "Trustworthy oracle + many cases = bugs show up."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para medir qual das duas é mais rápida",
+      "en": "To measure which of the two is faster"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A velocidade já se sabe; o objetivo é achar respostas diferentes.",
+      "en": "Speed is already known; the goal is to find different answers."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual das duas é mais difícil de errar?",
+     "en": "Which of the two is harder to get wrong?"
+    },
+    {
+     "pt": "5 testes cobrem quantas bordas?",
+     "en": "How many edges do 5 tests cover?"
+    },
+    {
+     "pt": "Exemplo resolvido: se as duas discordarem em algum caso, a binária tem um bug, e o caso mostra qual.",
+     "en": "Worked example: if the two disagree on any case, the binary one has a bug, and the case shows which."
+    }
+   ],
+   "explicacao": {
+    "pt": "Teste contra um oráculo simples: é como os profissionais testam algoritmos espertos.",
+    "en": "Test against a simple oracle: that's how professionals test clever algorithms."
+   },
+   "quem": "mora",
+   "id": "casos-de-borda-e-testes.3"
+  }
+ ],
+ "diario": {
+  "pt": "Bordas: vazio, um, repetidos, ordenado, invertido, negativos, extremos. Propriedades valem para qualquer entrada; compare com um oráculo simples.",
+  "en": "Edges: empty, one, duplicates, sorted, reversed, negatives, extremes. Properties hold for any input; compare against a simple oracle."
+ }
+}

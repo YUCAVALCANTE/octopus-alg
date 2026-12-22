@@ -1,0 +1,200 @@
+{
+ "id": "desafio-correnteza",
+ "mundo": "07",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a correnteza",
+  "en": "Challenge: the current"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A correnteza deixou 6 boias fora de ordem. Ordene com no máximo **2** trocas.",
+    "en": "The current left 6 buoys out of order. Sort them with at most **2** swaps."
+   },
+   "bancada": {
+    "tipo": "barras",
+    "valores": [
+     4,
+     8,
+     1,
+     6,
+     2,
+     9
+    ],
+    "limite": 2
+   },
+   "pistas": [
+    {
+     "pt": "Seleção: leve o menor para a posição 0.",
+     "en": "Selection: move the smallest to position 0."
+    },
+    {
+     "pt": "1 ↔ 4, depois o 2 vai para a posição 1…",
+     "en": "1 ↔ 4, then 2 goes to position 1…"
+    },
+    {
+     "pt": "Exemplo resolvido: 0↔2 (1,8,4,6,2,9), 1↔4 (1,2,4,6,8,9). Duas trocas.",
+     "en": "Worked example: 0↔2 (1,8,4,6,2,9), 1↔4 (1,2,4,6,8,9). Two swaps."
+    }
+   ],
+   "explicacao": {
+    "pt": "Poucas trocas não significa poucas comparações: a seleção olhou tudo.",
+    "en": "Few swaps doesn't mean few comparisons: selection looked at everything."
+   },
+   "id": "desafio-correnteza.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Associe cada situação ao algoritmo que Mora recomendaria.",
+    "en": "Match each situation to the algorithm Mora would recommend."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "ins",
+      "texto": {
+       "pt": "Inserção",
+       "en": "Insertion"
+      }
+     },
+     {
+      "id": "merge",
+      "texto": {
+       "pt": "Merge sort",
+       "en": "Merge sort"
+      }
+     },
+     {
+      "id": "quick",
+      "texto": {
+       "pt": "Quicksort com pivô aleatório",
+       "en": "Quicksort with random pivot"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "20 registros que chegam quase em ordem",
+       "en": "20 records arriving almost in order"
+      },
+      "certa": "ins",
+      "fb": {
+       "pt": "Pequena e quase ordenada: inserção é quase O(n).",
+       "en": "Small and nearly sorted: insertion is almost O(n)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Milhões de registros; empates precisam manter a ordem",
+       "en": "Millions of records; ties must keep their order"
+      },
+      "certa": "merge",
+      "fb": {
+       "pt": "O(n log n) garantido e estável.",
+       "en": "Guaranteed O(n log n) and stable."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Milhões de números, pouca memória sobrando, estabilidade não importa",
+       "en": "Millions of numbers, little spare memory, stability doesn't matter"
+      },
+      "certa": "quick",
+      "fb": {
+       "pt": "Rápido na média e ordena no lugar.",
+       "en": "Fast on average and sorts in place."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Tamanho, ordem prévia, estabilidade e memória.",
+     "en": "Size, existing order, stability and memory."
+    },
+    {
+     "pt": "Merge precisa de memória extra; quick não é estável.",
+     "en": "Merge needs extra memory; quick isn't stable."
+    },
+    {
+     "pt": "Exemplo resolvido: quase em ordem → inserção; estável e grande → merge; pouca memória → quick.",
+     "en": "Worked example: nearly sorted → insertion; stable and large → merge; little memory → quick."
+    }
+   ],
+   "explicacao": {
+    "pt": "Não existe “o melhor” algoritmo de ordenação: existe o melhor para os dados e as restrições.",
+    "en": "There's no single “best” sort: there's the best one for the data and the constraints."
+   },
+   "id": "desafio-correnteza.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que nenhum algoritmo que só **compara** pares consegue ordenar em menos que n log n no pior caso?",
+    "en": "Why can't any algorithm that only **compares** pairs sort in less than n log n in the worst case?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque os computadores são lentos",
+      "en": "Because computers are slow"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É um limite matemático, não de máquina.",
+      "en": "It's a mathematical limit, not a hardware one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Há n! ordens possíveis e cada comparação só divide as possibilidades em duas: são precisas cerca de log₂(n!) ≈ n log n perguntas",
+      "en": "There are n! possible orders and each comparison only splits the possibilities in two: you need about log₂(n!) ≈ n log n questions"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Como na busca binária: cada pergunta de sim ou não corta no máximo metade.",
+      "en": "Like binary search: each yes-or-no question cuts at most half."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o merge sort é o mais rápido possível",
+      "en": "Because merge sort is the fastest possible"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele atinge o limite, mas não é o motivo do limite.",
+      "en": "It hits the limit, but isn't the reason for it."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas ordens diferentes n itens podem ter?",
+     "en": "How many different orders can n items have?"
+    },
+    {
+     "pt": "Cada comparação é uma pergunta de sim ou não.",
+     "en": "Each comparison is a yes-or-no question."
+    },
+    {
+     "pt": "Exemplo resolvido: 3 itens têm 6 ordens; 2 perguntas separam só 4 casos, então são precisas 3. Em geral, log₂(n!) ≈ n log n.",
+     "en": "Worked example: 3 items have 6 orders; 2 questions separate only 4 cases, so 3 are needed. In general, log₂(n!) ≈ n log n."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para passar desse limite, é preciso não comparar: a ordenação por contagem usa os valores como índices (quando são inteiros pequenos).",
+    "en": "To beat that limit you must not compare: counting sort uses the values as indices (when they're small integers)."
+   },
+   "quem": "mora",
+   "id": "desafio-correnteza.3"
+  }
+ ]
+}

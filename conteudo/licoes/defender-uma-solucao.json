@@ -1,0 +1,262 @@
+{
+ "id": "defender-uma-solucao",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Defender uma solução com evidências",
+  "en": "Defending a solution with evidence"
+ },
+ "seo": {
+  "slug": "como-explicar-um-algoritmo",
+  "titulo": {
+   "pt": "Como explicar e defender um algoritmo: correção, custo e limites",
+   "en": "How to explain and defend an algorithm: correctness, cost and limits"
+  },
+  "descricao": {
+   "pt": "Aprenda a defender uma solução como em entrevistas e revisões de código: ideia, por que está certa, quanto custa, casos de borda testados, alternativas comparadas e limites assumidos.",
+   "en": "Learn to defend a solution as in interviews and code reviews: the idea, why it's correct, what it costs, edge cases tested, alternatives compared and stated limits."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O Conselho do arquivo quer saber qual algoritmo usar nas consultas. Uma boa defesa tem cinco partes: **ideia** em uma frase, **por que está certa** (invariante, terminação), **custo** (tempo e memória), **evidências** (testes de borda, propriedade) e **alternativa** comparada.",
+    "en": "The archive's Council wants to know which algorithm to use for lookups. A good defence has five parts: the **idea** in one sentence, **why it's correct** (invariant, termination), **cost** (time and memory), **evidence** (edge tests, properties) and an **alternative** compared."
+   },
+   "titulo": {
+    "pt": "As cinco partes",
+    "en": "The five parts"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "E diga os **limites**: “exige lista ordenada”, “pesos não podem ser negativos”, “O(1) é média, não garantia”. Assumir limites não enfraquece a defesa; esconder, sim.",
+    "en": "And state the **limits**: “requires a sorted list”, “weights can't be negative”, “O(1) is an average, not a guarantee”. Stating limits doesn't weaken the defence; hiding them does."
+   },
+   "titulo": {
+    "pt": "Limites à vista",
+    "en": "Limits in the open"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a defesa da busca binária para o Conselho, na ordem das cinco partes.",
+    "en": "Build the defence of binary search for the Council, in the order of the five parts."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "embaralho": [
+     3,
+     0,
+     4,
+     1,
+     2
+    ],
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Ideia: abrir a gaveta do meio e descartar a metade que não pode ter o código.",
+       "en": "Idea: open the middle drawer and discard the half that can't hold the code."
+      },
+      "fb": {
+       "pt": "Comece pela ideia em uma frase.",
+       "en": "Start with the idea in one sentence."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Correção: invariante “se o código existe, está entre ini e fim”; termina porque fim − ini diminui.",
+       "en": "Correctness: invariant “if the code exists, it's between start and end”; terminates because end − start decreases."
+      },
+      "fb": {
+       "pt": "Depois da ideia, por que ela está certa.",
+       "en": "After the idea, why it's correct."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Custo: O(log n) aberturas, O(1) de memória extra.",
+       "en": "Cost: O(log n) openings, O(1) extra memory."
+      },
+      "fb": {
+       "pt": "Custo vem depois da correção.",
+       "en": "Cost comes after correctness."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Evidência: igual à busca linear em 10.000 listas aleatórias, incluindo vazia e um item.",
+       "en": "Evidence: matches linear search on 10,000 random lists, including empty and one item."
+      },
+      "fb": {
+       "pt": "Evidências sustentam o que foi dito antes.",
+       "en": "Evidence backs up what was said before."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Alternativa e limite: hash seria O(1) em média, mas não lista faixas; a binária exige o índice ordenado.",
+       "en": "Alternative and limit: hashing would be O(1) on average, but can't list ranges; binary search requires a sorted index."
+      },
+      "fb": {
+       "pt": "Feche comparando e assumindo os limites.",
+       "en": "Close by comparing and stating the limits."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Ideia, correção, custo, evidência, alternativa.",
+     "en": "Idea, correctness, cost, evidence, alternative."
+    },
+    {
+     "pt": "O limite vai junto com a alternativa, no fim.",
+     "en": "The limit goes with the alternative, at the end."
+    },
+    {
+     "pt": "Exemplo resolvido: ideia → invariante e terminação → O(log n) → testes contra a linear → hash e o limite da ordem.",
+     "en": "Worked example: idea → invariant and termination → O(log n) → tests against linear → hashing and the order limit."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma defesa clara é o que separa “funciona na minha máquina” de engenharia.",
+    "en": "A clear defence is what separates “works on my machine” from engineering."
+   },
+   "id": "defender-uma-solucao.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual frase **enfraquece** uma defesa?",
+    "en": "Which sentence **weakens** a defence?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Testei com lista vazia, um item e 10 mil casos aleatórios.”",
+      "en": "“I tested with an empty list, one item and 10 thousand random cases.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é evidência concreta.",
+      "en": "That's concrete evidence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“É O(1), sempre.” (sobre uma tabela hash)",
+      "en": "“It's O(1), always.” (about a hash table)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É O(1) em média; com muitas colisões, O(n). Exagerar o custo derruba a confiança.",
+      "en": "It's O(1) on average; with many collisions, O(n). Overstating it destroys trust."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Exige pesos não negativos.” (sobre Dijkstra)",
+      "en": "“It requires non-negative weights.” (about Dijkstra)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Assumir o limite fortalece.",
+      "en": "Stating the limit strengthens it."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual delas promete mais do que o algoritmo entrega?",
+     "en": "Which one promises more than the algorithm delivers?"
+    },
+    {
+     "pt": "Lembre do pior caso do hash.",
+     "en": "Remember the hash's worst case."
+    },
+    {
+     "pt": "Exemplo resolvido: “O(1) sempre” é falso; o certo é “O(1) em média”.",
+     "en": "Worked example: “O(1) always” is false; the right claim is “O(1) on average”."
+    }
+   ],
+   "explicacao": {
+    "pt": "Precisão vale mais que entusiasmo.",
+    "en": "Precision is worth more than enthusiasm."
+   },
+   "id": "defender-uma-solucao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O Conselho pergunta: “e se o índice não estiver ordenado?”. Qual a melhor resposta?",
+    "en": "The Council asks: “what if the index isn't sorted?”. What's the best answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Isso nunca acontece.”",
+      "en": "“That never happens.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem garantia, é aposta.",
+      "en": "Without a guarantee, it's a bet."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Então a binária pode errar sem aviso. Garantimos a ordem na inserção (ou usamos uma árvore balanceada) e testamos essa propriedade.”",
+      "en": "“Then binary search can fail silently. We guarantee order on insertion (or use a balanced tree) and test that property.”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Reconhece o limite, mostra a proteção e a evidência.",
+      "en": "It acknowledges the limit, shows the safeguard and the evidence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Aí troca para a linear e pronto.”",
+      "en": "“Then we switch to linear and that's it.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Possível, mas joga fora o ganho sem discutir a causa.",
+      "en": "Possible, but throws away the gain without addressing the cause."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Uma boa resposta reconhece o problema.",
+     "en": "A good answer acknowledges the problem."
+    },
+    {
+     "pt": "E propõe como garantir a pré-condição.",
+     "en": "And proposes how to guarantee the precondition."
+    },
+    {
+     "pt": "Exemplo resolvido: pré-condição falsa → resposta errada; garanta a ordem e teste.",
+     "en": "Worked example: false precondition → wrong answer; guarantee order and test it."
+    }
+   ],
+   "explicacao": {
+    "pt": "Defender bem é saber onde a solução quebra e como protegê-la.",
+    "en": "Defending well is knowing where the solution breaks and how to protect it."
+   },
+   "quem": "mora",
+   "id": "defender-uma-solucao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Defesa: ideia, correção (invariante + terminação), custo, evidências (bordas, propriedades, oráculo), alternativa e limites assumidos.",
+  "en": "Defence: idea, correctness (invariant + termination), cost, evidence (edges, properties, oracle), alternative and stated limits."
+ }
+}

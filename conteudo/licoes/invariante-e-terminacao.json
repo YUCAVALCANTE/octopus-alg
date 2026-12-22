@@ -1,0 +1,411 @@
+{
+ "id": "invariante-e-terminacao",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Por que funciona: invariante e terminação",
+  "en": "Why it works: invariant and termination"
+ },
+ "seo": {
+  "slug": "corretude-de-algoritmos-invariante",
+  "titulo": {
+   "pt": "Como provar que um algoritmo está certo: invariante de laço e terminação",
+   "en": "How to prove an algorithm is correct: loop invariant and termination"
+  },
+  "descricao": {
+   "pt": "Aprenda a provar a correção de um algoritmo: invariante de laço (vale no início, se mantém e dá a resposta no fim) e terminação (uma medida que diminui sempre), com exemplos rastreados.",
+   "en": "Learn to prove an algorithm correct: loop invariant (holds at the start, is maintained and gives the answer at the end) and termination (a measure that always decreases), with traced examples."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Chegamos à Fossa, o ponto mais fundo. Aqui não basta funcionar nos testes: é preciso **mostrar por que** funciona sempre. Duas perguntas: a resposta está certa quando para? E ele **para**?",
+    "en": "We've reached the Trench, the deepest point. Here it's not enough to pass the tests: you have to **show why** it always works. Two questions: is the answer right when it stops? And does it **stop**?"
+   },
+   "titulo": {
+    "pt": "O fundo do mar",
+    "en": "The bottom of the sea"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "Para a primeira, use um **invariante** (Mundo 01): uma frase que (1) vale antes do laço, (2) continua valendo depois de cada volta e (3) no fim, junto com a condição de parada, dá exatamente a resposta.",
+    "en": "For the first, use an **invariant** (World 01): a statement that (1) holds before the loop, (2) keeps holding after each pass and (3) at the end, together with the stop condition, gives exactly the answer."
+   },
+   "titulo": {
+    "pt": "Correção",
+    "en": "Correctness"
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "menor ← lista[0]",
+      "en": "smallest ← list[0]"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para i de 1 até n − 1:",
+      "en": "for i from 1 to n − 1:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se lista[i] < menor: menor ← lista[i]",
+      "en": "if list[i] < smallest: smallest ← list[i]"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "devolva menor",
+      "en": "return smallest"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "Para a segunda, ache uma **medida** que é um inteiro ≥ 0 e **diminui** a cada volta (quantos itens faltam, fim − ini, n na recursão). Inteiro que sempre diminui e não fica negativo: uma hora acaba.",
+    "en": "For the second, find a **measure** that's an integer ≥ 0 and **decreases** every pass (items left, end − start, n in recursion). An integer that always decreases and never goes negative: eventually it stops."
+   },
+   "titulo": {
+    "pt": "Terminação",
+    "en": "Termination"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Terminação",
+     "en": "Termination"
+    },
+    "def": {
+     "pt": "Garantia de que o algoritmo para; mostra-se com uma medida inteira, nunca negativa, que diminui a cada passo.",
+     "en": "A guarantee that the algorithm stops; shown with an integer measure, never negative, that decreases at each step."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rastreie o “menor da lista” e acompanhe o invariante. Octo vai pedir uma previsão.",
+    "en": "Trace “smallest in the list” and follow the invariant. Octo will ask for a prediction."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "menor ← lista[0]",
+       "en": "smallest ← list[0]"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "para i de 1 até n − 1:",
+       "en": "for i from 1 to n − 1:"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se lista[i] < menor: menor ← lista[i]",
+       "en": "if list[i] < smallest: smallest ← list[i]"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "devolva menor",
+       "en": "return smallest"
+      }
+     }
+    ],
+    "variaveis": [
+     "i",
+     "menor"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "i": null,
+       "menor": 7
+      },
+      "nota": {
+       "pt": "menor começa com 7: é o menor de lista[0..0].",
+       "en": "smallest starts at 7: it's the smallest of list[0..0]."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "i": 1,
+       "menor": 7
+      },
+      "nota": {
+       "pt": "Volta com i = 1. Invariante: menor é o menor de lista[0..0].",
+       "en": "Pass with i = 1. Invariant: smallest is the smallest of list[0..0]."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "i": 1,
+       "menor": 4
+      },
+      "nota": {
+       "pt": "Agora menor é o menor de lista[0..1] = 4.",
+       "en": "Now smallest is the smallest of list[0..1] = 4."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "i": 2,
+       "menor": 4
+      },
+      "nota": {
+       "pt": "Volta com i = 2. Invariante: menor é o menor de lista[0..1].",
+       "en": "Pass with i = 2. Invariant: smallest is the smallest of list[0..1]."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "i": 2,
+       "menor": 4
+      },
+      "nota": {
+       "pt": "Agora menor é o menor de lista[0..2] = 4.",
+       "en": "Now smallest is the smallest of list[0..2] = 4."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "i": 3,
+       "menor": 4
+      },
+      "nota": {
+       "pt": "Volta com i = 3. Invariante: menor é o menor de lista[0..2].",
+       "en": "Pass with i = 3. Invariant: smallest is the smallest of list[0..2]."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "i": 3,
+       "menor": 2
+      },
+      "nota": {
+       "pt": "Agora menor é o menor de lista[0..3] = 2.",
+       "en": "Now smallest is the smallest of list[0..3] = 2."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "i": 4,
+       "menor": 2
+      },
+      "nota": {
+       "pt": "Volta com i = 4. Invariante: menor é o menor de lista[0..3].",
+       "en": "Pass with i = 4. Invariant: smallest is the smallest of list[0..3]."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "i": 4,
+       "menor": 2
+      },
+      "nota": {
+       "pt": "Agora menor é o menor de lista[0..4] = 2.",
+       "en": "Now smallest is the smallest of list[0..4] = 2."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "i": 4,
+       "menor": 2
+      },
+      "nota": {
+       "pt": "Fim do laço: o invariante vale para a lista toda. Devolve 2.",
+       "en": "Loop ended: the invariant holds for the whole list. Returns 2."
+      }
+     }
+    ],
+    "paradas": [
+     {
+      "passo": 6,
+      "var": "menor",
+      "valor": 2,
+      "fb": {
+       "pt": "lista[3] = 2 é menor que 4.",
+       "en": "list[3] = 2 is smaller than 4."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Invariante: menor é o menor dos que já foram vistos.",
+     "en": "Invariant: smallest is the smallest of those seen so far."
+    },
+    {
+     "pt": "Na volta i = 3, lista[3] = 2.",
+     "en": "On pass i = 3, list[3] = 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 7 → 4 → 4 → 2 → 2. Devolve 2.",
+     "en": "Worked example: 7 → 4 → 4 → 2 → 2. Returns 2."
+    }
+   ],
+   "explicacao": {
+    "pt": "O invariante explica cada linha: é a prova embutida no código.",
+    "en": "The invariant explains every line: it's the proof built into the code."
+   },
+   "id": "invariante-e-terminacao.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na busca binária (Mundo 04), qual medida prova que ela termina?",
+    "en": "In binary search (World 04), which measure proves it terminates?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O valor procurado",
+      "en": "The value being searched for"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele não muda.",
+      "en": "It doesn't change."
+     }
+    },
+    {
+     "texto": {
+      "pt": "fim − ini + 1, o tamanho do trecho que ainda pode ter o alvo",
+      "en": "end − start + 1, the size of the range that could still hold the target"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada volta corta pelo menos o meio: diminui sempre, e para em 0.",
+      "en": "Each pass cuts at least the middle: it always decreases, and stops at 0."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O número de gavetas do arquivo",
+      "en": "The number of drawers in the archive"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É fixo.",
+      "en": "It's fixed."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que diminui a cada volta?",
+     "en": "What decreases every pass?"
+    },
+    {
+     "pt": "ini sobe ou fim desce.",
+     "en": "start goes up or end goes down."
+    },
+    {
+     "pt": "Exemplo resolvido: tamanho 15 → 7 → 3 → 1 → 0. Inteiro ≥ 0 que diminui: termina.",
+     "en": "Worked example: size 15 → 7 → 3 → 1 → 0. A non-negative integer that decreases: it stops."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ache o que encolhe: é a prova de que o laço para.",
+    "en": "Find what shrinks: that's the proof the loop stops."
+   },
+   "id": "invariante-e-terminacao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia escreveu `enquanto ini < fim: meio ← (ini + fim) div 2; se alvo > lista[meio]: ini ← meio; senão: fim ← meio`. O que pode dar errado?",
+    "en": "Lia wrote `while start < end: mid ← (start + end) div 2; if target > list[mid]: start ← mid; else: end ← mid`. What can go wrong?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada",
+      "en": "Nothing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Teste com ini = 3, fim = 4 e alvo grande.",
+      "en": "Test with start = 3, end = 4 and a large target."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pode nunca terminar: com ini = 3 e fim = 4, meio = 3 e ini ← 3 de novo",
+      "en": "It may never stop: with start = 3 and end = 4, mid = 3 and start ← 3 again"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A medida fim − ini não diminuiu: laço infinito. Use ini ← meio + 1.",
+      "en": "The measure end − start didn't decrease: infinite loop. Use start ← mid + 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fica rápido demais",
+      "en": "It gets too fast"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema é não parar.",
+      "en": "The problem is not stopping."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Simule com um trecho de 2 gavetas.",
+     "en": "Simulate with a 2-drawer range."
+    },
+    {
+     "pt": "meio = (3 + 4) div 2 = 3.",
+     "en": "mid = (3 + 4) div 2 = 3."
+    },
+    {
+     "pt": "Exemplo resolvido: ini fica 3 para sempre. A medida precisa diminuir em toda volta.",
+     "en": "Worked example: start stays 3 forever. The measure must decrease on every pass."
+    }
+   ],
+   "explicacao": {
+    "pt": "Checar a terminação acha bugs que os testes felizes não pegam.",
+    "en": "Checking termination finds bugs that happy-path tests miss."
+   },
+   "quem": "lia",
+   "id": "invariante-e-terminacao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Correção: invariante (vale antes, se mantém, dá a resposta no fim). Terminação: medida inteira ≥ 0 que diminui a cada volta.",
+  "en": "Correctness: invariant (holds before, is maintained, gives the answer at the end). Termination: an integer measure ≥ 0 that decreases every pass."
+ }
+}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Grafos em estrutura de dados: vértices, arestas, matriz e lista de adjacência · Octopus.alg</title>
+<meta name="description" content="Entenda o que é um grafo (vértices e arestas, dirigido ou não, com pesos) e as duas formas de guardá-lo, matriz de adjacência e lista de adjacência, e quando usar cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/grafos-matriz-e-lista-de-adjacencia/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grafos em estrutura de dados: vértices, arestas, matriz e lista de adjacência">
+<meta property="og:description" content="Entenda o que é um grafo (vértices e arestas, dirigido ou não, com pesos) e as duas formas de guardá-lo, matriz de adjacência e lista de adjacência, e quando usar cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/grafos-matriz-e-lista-de-adjacencia/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Grafos em estrutura de dados: vértices, arestas, matriz e lista de adjacência",
+  "description": "Entenda o que é um grafo (vértices e arestas, dirigido ou não, com pesos) e as duas formas de guardá-lo, matriz de adjacência e lista de adjacência, e quando usar cada uma.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/grafos-matriz-e-lista-de-adjacencia/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Grafo",
+   "Lista de adjacência"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Grafos em estrutura de dados",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/grafos-matriz-e-lista-de-adjacencia/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/grafos-representacao">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 10 · <span lang="en">Graphs</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · Grafos</p>
+    <h1>Grafos em estrutura de dados: vértices, arestas, matriz e lista de adjacência</h1>
+    <p class="lead">Entenda o que é um grafo (vértices e arestas, dirigido ou não, com pesos) e as duas formas de guardá-lo, matriz de adjacência e lista de adjacência, e quando usar cada uma.</p>
+    <p><a class="cta" href="../../#/licao/grafos-representacao">Praticar esta aula jogando: “Grafos: pontos, ligações e como guardá-los”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>A rede de fontes</h3>
+      <p>As Fontes termais formam uma rede: cada fonte é um <strong>vértice</strong>; cada túnel entre duas fontes é uma <strong>aresta</strong>. Isso é um <strong>grafo</strong>. Diferente da árvore, pode ter ciclos e mais de um caminho.</p>
+      <h3>Tipos de grafo</h3>
+      <p>Variações: <strong>dirigido</strong> (túnel de mão única), <strong>com pesos</strong> (cada túnel tem um custo, como tempo ou distância). Mapas, redes sociais, a internet e dependências de tarefas são grafos.</p>
+      <h3>Matriz ou lista</h3>
+      <p>Como guardar? <strong>Matriz de adjacência</strong>: uma tabela n × n com 1 onde há aresta; responde “A liga com B?” em O(1), mas gasta n² de memória. <strong>Lista de adjacência</strong>: cada vértice guarda a lista de vizinhos; gasta só o que existe.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Grafo</dt><dd><p>Conjunto de vértices (pontos) ligados por arestas; pode ser dirigido (mão única) e ter pesos.</p></dd></div>
+        <div class="termo"><dt>Lista de adjacência</dt><dd><p>Para cada vértice, a lista dos vizinhos ligados a ele.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Toque os <strong>vizinhos</strong> da fonte D (os ligados a ela por um túnel), em ordem alfabética.</p>
+      <p>Exemplo resolvido: B, C, F.</p>
+      <p class="conclusao">A lista de adjacência guarda exatamente isso: D → B, C, F.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Grafo: vértices + arestas (dirigidas ou não, com ou sem peso). Matriz: O(1) para “liga?”, n² de memória. Lista: só os vizinhos, ideal para grafos esparsos.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/grafos-representacao">Jogar “Grafos: pontos, ligações e como guardá-los”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Graphs in data structures: vertices, edges, adjacency matrix and list</summary>
+      <div>
+        <p>Understand what a graph is (vertices and edges, directed or not, weighted) and the two ways to store it, adjacency matrix and adjacency list, and when to use each.</p>
+        <p>The Hot springs form a network: each spring is a <strong>vertex</strong>; each tunnel between two springs is an <strong>edge</strong>. That&#x27;s a <strong>graph</strong>. Unlike a tree, it can have cycles and more than one path.</p>
+        <p>Variations: <strong>directed</strong> (one-way tunnel), <strong>weighted</strong> (each tunnel has a cost, like time or distance). Maps, social networks, the internet and task dependencies are graphs.</p>
+        <p>How to store it? <strong>Adjacency matrix</strong>: an n × n table with 1 where there&#x27;s an edge; answers “is A linked to B?” in O(1), but uses n² memory. <strong>Adjacency list</strong>: each vertex keeps its list of neighbours; uses only what exists.</p>
+        <p class="regra">Graph: vertices + edges (directed or not, weighted or not). Matrix: O(1) for “linked?”, n² memory. List: only the neighbours, ideal for sparse graphs.</p>
+        <p><a href="../../?lang=en#/licao/grafos-representacao">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+        <li><a href="../pilha-estrutura-de-dados/">Mundo 05 · Pilha (LIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-estrutura-de-dados/">Mundo 05 · Fila (FIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-circular-e-deque/">Mundo 05 · Fila circular e deque</a></li>
+        <li><a href="../parenteses-balanceados-pilha/">Mundo 05 · Parênteses balanceados com pilha</a></li>
+        <li><a href="../tabela-hash/">Mundo 06 · Tabela hash e função hash</a></li>
+        <li><a href="../colisoes-em-tabela-hash/">Mundo 06 · Colisões em tabela hash</a></li>
+        <li><a href="../conjunto-e-mapa-dicionario/">Mundo 06 · Conjunto (set) e mapa (dicionário)</a></li>
+        <li><a href="../fator-de-carga-hash/">Mundo 06 · Fator de carga e redimensionamento da tabela hash (aula grátis)</a></li>
+        <li><a href="../selection-sort-insertion-sort/">Mundo 07 · Selection sort e insertion sort</a></li>
+        <li><a href="../ordenacao-estavel/">Mundo 07 · Ordenação estável</a></li>
+        <li><a href="../merge-sort/">Mundo 07 · Merge sort explicado</a></li>
+        <li><a href="../quicksort/">Mundo 07 · Quicksort explicado</a></li>
+        <li><a href="../recursao-caso-base/">Mundo 08 · Recursão e caso base</a></li>
+        <li><a href="../pilha-de-chamadas-recursao/">Mundo 08 · Pilha de chamadas</a></li>
+        <li><a href="../dividir-e-conquistar/">Mundo 08 · Dividir e conquistar</a></li>
+        <li><a href="../memoizacao-recursao/">Mundo 08 · Recursão x laço e memoização</a></li>
+        <li><a href="../arvore-estrutura-de-dados/">Mundo 09 · Árvore em estrutura de dados</a></li>
+        <li><a href="../percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/">Mundo 09 · Percursos em árvore</a></li>
+        <li><a href="../arvore-binaria-de-busca/">Mundo 09 · Árvore binária de busca (BST)</a></li>
+        <li><a href="../heap-fila-de-prioridade/">Mundo 09 · Heap e fila de prioridade</a></li>
+        <li aria-current="page"><span>Mundo 10 · Grafos em estrutura de dados</span></li>
+        <li><a href="../busca-em-largura-bfs/">Mundo 10 · Busca em largura (BFS)</a></li>
+        <li><a href="../busca-em-profundidade-dfs/">Mundo 10 · Busca em profundidade (DFS), ciclos e ordenação topológica</a></li>
+        <li><a href="../algoritmo-de-dijkstra/">Mundo 10 · Algoritmo de Dijkstra explicado</a></li>
+        <li><a href="../algoritmo-guloso/">Mundo 11 · Algoritmo guloso</a></li>
+        <li><a href="../quando-o-algoritmo-guloso-falha/">Mundo 11 · Quando o algoritmo guloso falha</a></li>
+        <li><a href="../programacao-dinamica/">Mundo 11 · Programação dinâmica explicada</a></li>
+        <li><a href="../backtracking/">Mundo 11 · Backtracking explicado</a></li>
+        <li><a href="../corretude-de-algoritmos-invariante/">Mundo 12 · Como provar que um algoritmo está certo</a></li>
+        <li><a href="../casos-de-borda-testes-por-propriedade/">Mundo 12 · Casos de borda e testes por propriedade em algoritmos (aula grátis)</a></li>
+        <li><a href="../tempo-memoria-trade-offs-algoritmos/">Mundo 12 · Trade-offs em algoritmos</a></li>
+        <li><a href="../como-explicar-um-algoritmo/">Mundo 12 · Como explicar e defender um algoritmo</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

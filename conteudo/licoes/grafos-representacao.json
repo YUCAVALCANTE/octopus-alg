@@ -1,0 +1,302 @@
+{
+ "id": "grafos-representacao",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Grafos: pontos, ligações e como guardá-los",
+  "en": "Graphs: points, links and how to store them"
+ },
+ "seo": {
+  "slug": "grafos-matriz-e-lista-de-adjacencia",
+  "titulo": {
+   "pt": "Grafos em estrutura de dados: vértices, arestas, matriz e lista de adjacência",
+   "en": "Graphs in data structures: vertices, edges, adjacency matrix and list"
+  },
+  "descricao": {
+   "pt": "Entenda o que é um grafo (vértices e arestas, dirigido ou não, com pesos) e as duas formas de guardá-lo, matriz de adjacência e lista de adjacência, e quando usar cada uma.",
+   "en": "Understand what a graph is (vertices and edges, directed or not, weighted) and the two ways to store it, adjacency matrix and adjacency list, and when to use each."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "As Fontes termais formam uma rede: cada fonte é um **vértice**; cada túnel entre duas fontes é uma **aresta**. Isso é um **grafo**. Diferente da árvore, pode ter ciclos e mais de um caminho.",
+    "en": "The Hot springs form a network: each spring is a **vertex**; each tunnel between two springs is an **edge**. That's a **graph**. Unlike a tree, it can have cycles and more than one path."
+   },
+   "titulo": {
+    "pt": "A rede de fontes",
+    "en": "The spring network"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Grafo",
+     "en": "Graph"
+    },
+    "def": {
+     "pt": "Conjunto de vértices (pontos) ligados por arestas; pode ser dirigido (mão única) e ter pesos.",
+     "en": "A set of vertices (points) joined by edges; it can be directed (one-way) and weighted."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Variações: **dirigido** (túnel de mão única), **com pesos** (cada túnel tem um custo, como tempo ou distância). Mapas, redes sociais, a internet e dependências de tarefas são grafos.",
+    "en": "Variations: **directed** (one-way tunnel), **weighted** (each tunnel has a cost, like time or distance). Maps, social networks, the internet and task dependencies are graphs."
+   },
+   "titulo": {
+    "pt": "Tipos de grafo",
+    "en": "Kinds of graph"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Como guardar? **Matriz de adjacência**: uma tabela n × n com 1 onde há aresta; responde “A liga com B?” em O(1), mas gasta n² de memória. **Lista de adjacência**: cada vértice guarda a lista de vizinhos; gasta só o que existe.",
+    "en": "How to store it? **Adjacency matrix**: an n × n table with 1 where there's an edge; answers “is A linked to B?” in O(1), but uses n² memory. **Adjacency list**: each vertex keeps its list of neighbours; uses only what exists."
+   },
+   "titulo": {
+    "pt": "Matriz ou lista",
+    "en": "Matrix or list"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Lista de adjacência",
+     "en": "Adjacency list"
+    },
+    "def": {
+     "pt": "Para cada vértice, a lista dos vizinhos ligados a ele.",
+     "en": "For each vertex, the list of neighbours linked to it."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque os **vizinhos** da fonte D (os ligados a ela por um túnel), em ordem alfabética.",
+    "en": "Tap the **neighbours** of spring D (those linked to it by a tunnel), in alphabetical order."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 10,
+      "y": 50
+     },
+     {
+      "id": "B",
+      "x": 36,
+      "y": 18
+     },
+     {
+      "id": "C",
+      "x": 36,
+      "y": 82
+     },
+     {
+      "id": "D",
+      "x": 62,
+      "y": 50
+     },
+     {
+      "id": "E",
+      "x": 64,
+      "y": 88
+     },
+     {
+      "id": "F",
+      "x": 90,
+      "y": 50
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "E",
+      "F"
+     ]
+    ],
+    "ordem": [
+     "B",
+     "C",
+     "F"
+    ],
+    "fb": {
+     "A": {
+      "pt": "A não tem túnel direto com D.",
+      "en": "A has no direct tunnel to D."
+     },
+     "E": {
+      "pt": "E liga com C e F, não com D.",
+      "en": "E links to C and F, not to D."
+     },
+     "D": {
+      "pt": "D é a própria fonte.",
+      "en": "D is the spring itself."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Siga as linhas que saem de D.",
+     "en": "Follow the lines leaving D."
+    },
+    {
+     "pt": "Também dá para abrir “Ligações em texto”.",
+     "en": "You can also open “Links as text”."
+    },
+    {
+     "pt": "Exemplo resolvido: B, C, F.",
+     "en": "Worked example: B, C, F."
+    }
+   ],
+   "explicacao": {
+    "pt": "A lista de adjacência guarda exatamente isso: D → B, C, F.",
+    "en": "The adjacency list stores exactly this: D → B, C, F."
+   },
+   "id": "grafos-representacao.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma rede social tem 1.000.000 de pessoas, cada uma com uns 200 amigos. A matriz de adjacência teria quantos **bilhões** de células? (n²)",
+    "en": "A social network has 1,000,000 people, each with about 200 friends. The adjacency matrix would have how many **billion** cells? (n²)"
+   },
+   "valor": 1000,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "1 bilhão seria 10⁹ células; n² é 10¹², mil vezes mais.",
+      "en": "1 billion would be 10⁹ cells; n² is 10¹², a thousand times more."
+     }
+    },
+    {
+     "valor": 200,
+     "fb": {
+      "pt": "200 é o número de amigos; a matriz guarda todos os pares possíveis, n².",
+      "en": "200 is the number of friends; the matrix stores every possible pair, n²."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "n² = 10⁶ × 10⁶ = 10¹².",
+     "en": "n² = 10⁶ × 10⁶ = 10¹²."
+    },
+    {
+     "pt": "Um bilhão é 10⁹.",
+     "en": "A billion is 10⁹."
+    },
+    {
+     "pt": "Exemplo resolvido: 10¹² ÷ 10⁹ = **1.000** bilhões (um trilhão de células). A lista guardaria só 200 milhões de ligações.",
+     "en": "Worked example: 10¹² ÷ 10⁹ = **1,000** billion (a trillion cells). The list would store only 200 million links."
+    }
+   ],
+   "explicacao": {
+    "pt": "Grafo esparso (poucas arestas por vértice): lista. Denso: matriz pode valer.",
+    "en": "Sparse graph (few edges per vertex): list. Dense: a matrix may be worth it."
+   },
+   "unidade": {
+    "pt": "bilhões",
+    "en": "billion"
+   },
+   "id": "grafos-representacao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que **não** é naturalmente um grafo?",
+    "en": "What is **not** naturally a graph?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mapa de ruas com cruzamentos",
+      "en": "A street map with intersections"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cruzamentos são vértices, ruas são arestas.",
+      "en": "Intersections are vertices, streets are edges."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quem segue quem numa rede social",
+      "en": "Who follows whom on a social network"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pessoas e “segue”: grafo dirigido.",
+      "en": "People and “follows”: a directed graph."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A temperatura de cada dia do ano",
+      "en": "Each day's temperature over a year"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É uma lista de valores, sem ligações entre pares.",
+      "en": "It's a list of values, with no links between pairs."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure pares de coisas ligadas.",
+     "en": "Look for pairs of linked things."
+    },
+    {
+     "pt": "Qual deles não tem ligação entre itens?",
+     "en": "Which one has no links between items?"
+    },
+    {
+     "pt": "Exemplo resolvido: temperaturas formam um vetor, não uma rede.",
+     "en": "Worked example: temperatures form an array, not a network."
+    }
+   ],
+   "explicacao": {
+    "pt": "Grafo modela relações: quem liga com quem.",
+    "en": "A graph models relationships: who connects to whom."
+   },
+   "id": "grafos-representacao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Grafo: vértices + arestas (dirigidas ou não, com ou sem peso). Matriz: O(1) para “liga?”, n² de memória. Lista: só os vizinhos, ideal para grafos esparsos.",
+  "en": "Graph: vertices + edges (directed or not, weighted or not). Matrix: O(1) for “linked?”, n² memory. List: only the neighbours, ideal for sparse graphs."
+ }
+}

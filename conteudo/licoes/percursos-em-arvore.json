@@ -1,0 +1,378 @@
+{
+ "id": "percursos-em-arvore",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Quatro jeitos de percorrer",
+  "en": "Four ways to walk a tree"
+ },
+ "seo": {
+  "slug": "percurso-em-arvore-pre-ordem-em-ordem-pos-ordem",
+  "titulo": {
+   "pt": "Percursos em árvore: pré-ordem, em ordem, pós-ordem e por nível",
+   "en": "Tree traversals: pre-order, in-order, post-order and level order"
+  },
+  "descricao": {
+   "pt": "Aprenda os quatro percursos de uma árvore binária (pré-ordem, em ordem, pós-ordem e por nível), quando usar cada um e pratique tocando os nós na ordem certa.",
+   "en": "Learn the four traversals of a binary tree (pre-order, in-order, post-order and level order), when to use each one, and practise by tapping the nodes in the right order."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Para visitar todos os corais, há três percursos recursivos. A diferença é **quando** você anota o nó: **pré-ordem** (nó, esquerda, direita), **em ordem** (esquerda, nó, direita) e **pós-ordem** (esquerda, direita, nó).",
+    "en": "To visit every coral, there are three recursive walks. The difference is **when** you write the node down: **pre-order** (node, left, right), **in-order** (left, node, right) and **post-order** (left, right, node)."
+   },
+   "titulo": {
+    "pt": "Pré, em e pós",
+    "en": "Pre, in and post"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "Percurso",
+     "en": "Traversal"
+    },
+    "def": {
+     "pt": "Um jeito de visitar todos os nós de uma árvore uma vez cada, numa ordem definida.",
+     "en": "A way of visiting every node of a tree once each, in a set order."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O quarto é **por nível**: a raiz, depois todos os filhos dela, depois os netos… da esquerda para a direita. Ele usa uma **fila** (Mundo 05), não recursão.",
+    "en": "The fourth is **level order**: the root, then all its children, then the grandchildren… left to right. It uses a **queue** (World 05), not recursion."
+   },
+   "titulo": {
+    "pt": "Por nível",
+    "en": "Level order"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Usos: pré-ordem copia uma árvore; pós-ordem apaga (filhos antes do pai) ou soma tamanhos de pastas; em ordem, numa árvore de busca, lista tudo **em ordem crescente**.",
+    "en": "Uses: pre-order copies a tree; post-order deletes (children before parent) or adds up folder sizes; in-order, on a search tree, lists everything **in ascending order**."
+   },
+   "titulo": {
+    "pt": "Para que serve cada um",
+    "en": "What each one is for"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque os corais em **pré-ordem** (nó, esquerda, direita).",
+    "en": "Tap the corals in **pre-order** (node, left, right)."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 50,
+      "y": 14
+     },
+     {
+      "id": "B",
+      "x": 28,
+      "y": 46
+     },
+     {
+      "id": "C",
+      "x": 72,
+      "y": 46
+     },
+     {
+      "id": "D",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "E",
+      "x": 40,
+      "y": 82
+     },
+     {
+      "id": "F",
+      "x": 84,
+      "y": 82
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "F"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "A",
+     "B",
+     "D",
+     "E",
+     "C",
+     "F"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Comece pela raiz.",
+     "en": "Start at the root."
+    },
+    {
+     "pt": "Depois desça toda a esquerda antes de ir para a direita.",
+     "en": "Then go all the way down the left before going right."
+    },
+    {
+     "pt": "Exemplo resolvido: A → B → D → E → C → F.",
+     "en": "Worked example: A → B → D → E → C → F."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pré-ordem: o nó vem antes dos filhos.",
+    "en": "Pre-order: the node comes before its children."
+   },
+   "id": "percursos-em-arvore.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora em **pós-ordem** (esquerda, direita, nó).",
+    "en": "Now in **post-order** (left, right, node)."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 50,
+      "y": 14
+     },
+     {
+      "id": "B",
+      "x": 28,
+      "y": 46
+     },
+     {
+      "id": "C",
+      "x": 72,
+      "y": 46
+     },
+     {
+      "id": "D",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "E",
+      "x": 40,
+      "y": 82
+     },
+     {
+      "id": "F",
+      "x": 84,
+      "y": 82
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "F"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "D",
+     "E",
+     "B",
+     "F",
+     "C",
+     "A"
+    ],
+    "fb": {
+     "A": {
+      "pt": "Na pós-ordem, a raiz é a última.",
+      "en": "In post-order, the root is last."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Um nó só é anotado depois de todos os filhos.",
+     "en": "A node is only written down after all its children."
+    },
+    {
+     "pt": "Quem não tem filhos pode sair primeiro.",
+     "en": "Those without children can go first."
+    },
+    {
+     "pt": "Exemplo resolvido: D → E → B → F → C → A.",
+     "en": "Worked example: D → E → B → F → C → A."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pós-ordem: filhos antes do pai. É a ordem certa para apagar uma pasta com tudo dentro.",
+    "en": "Post-order: children before parent. It's the right order to delete a folder with everything inside."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Na pós-ordem, qual nó é sempre o último?",
+     "en": "In post-order, which node is always last?"
+    },
+    "opcoes": [
+     {
+      "pt": "A raiz",
+      "en": "The root"
+     },
+     {
+      "pt": "A folha mais à direita",
+      "en": "The rightmost leaf"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "A raiz espera todos os descendentes.",
+     "en": "The root waits for all its descendants."
+    }
+   },
+   "id": "percursos-em-arvore.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "E **por nível** (camada por camada).",
+    "en": "And **level order** (layer by layer)."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 50,
+      "y": 14
+     },
+     {
+      "id": "B",
+      "x": 28,
+      "y": 46
+     },
+     {
+      "id": "C",
+      "x": 72,
+      "y": 46
+     },
+     {
+      "id": "D",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "E",
+      "x": 40,
+      "y": 82
+     },
+     {
+      "id": "F",
+      "x": 84,
+      "y": 82
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "F"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Raiz primeiro.",
+     "en": "Root first."
+    },
+    {
+     "pt": "Depois todos do segundo nível, da esquerda para a direita.",
+     "en": "Then everyone on the second level, left to right."
+    },
+    {
+     "pt": "Exemplo resolvido: A → B → C → D → E → F.",
+     "en": "Worked example: A → B → C → D → E → F."
+    }
+   ],
+   "explicacao": {
+    "pt": "Por nível usa uma fila: tira um, põe os filhos dele no fim.",
+    "en": "Level order uses a queue: take one out, put its children at the back."
+   },
+   "id": "percursos-em-arvore.3"
+  }
+ ],
+ "diario": {
+  "pt": "Pré: nó, esq, dir. Em: esq, nó, dir. Pós: esq, dir, nó. Por nível: fila, camada por camada.",
+  "en": "Pre: node, left, right. In: left, node, right. Post: left, right, node. Level: queue, layer by layer."
+ }
+}

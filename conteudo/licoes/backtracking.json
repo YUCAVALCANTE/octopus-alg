@@ -1,0 +1,283 @@
+{
+ "id": "backtracking",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Backtracking: tentar, podar e voltar",
+  "en": "Backtracking: try, prune and back up"
+ },
+ "seo": {
+  "slug": "backtracking",
+  "titulo": {
+   "pt": "Backtracking explicado: tentar, podar e voltar (aula grátis)",
+   "en": "Backtracking explained: try, prune and back up (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o backtracking: montar uma solução escolha por escolha, desistir assim que ela não pode dar certo (poda) e voltar para tentar outra opção, com labirintos e combinações.",
+   "en": "Understand backtracking: build a solution choice by choice, give up as soon as it can't work (pruning) and back up to try another option, with mazes and combinations."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Alguns problemas não têm atalho: é preciso **tentar**. O backtracking monta a solução uma escolha por vez; se chegar a um beco, **volta** à última escolha e tenta outra. É a DFS (Mundo 10) aplicada às escolhas.",
+    "en": "Some problems have no shortcut: you have to **try**. Backtracking builds the solution one choice at a time; if it hits a dead end, it **backs up** to the last choice and tries another. It's DFS (World 10) applied to choices."
+   },
+   "titulo": {
+    "pt": "Tentar e voltar",
+    "en": "Try and back up"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Backtracking",
+     "en": "Backtracking"
+    },
+    "def": {
+     "pt": "Busca que monta a solução escolha por escolha e volta atrás quando o caminho não pode dar certo.",
+     "en": "A search that builds the solution choice by choice and backs up when the path can't work."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O segredo é a **poda**: assim que uma solução parcial já não pode dar certo (passou do peso, bateu na parede), abandone esse ramo inteiro sem explorar o resto.",
+    "en": "The secret is **pruning**: as soon as a partial solution can no longer work (over the weight, hit a wall), abandon that entire branch without exploring the rest."
+   },
+   "titulo": {
+    "pt": "Podar",
+    "en": "Pruning"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Sem poda, testar todas as combinações de n itens custa 2ⁿ. A poda não muda o pior caso, mas na prática corta a maior parte da árvore de escolhas.",
+    "en": "Without pruning, testing every combination of n items costs 2ⁿ. Pruning doesn't change the worst case, but in practice it cuts away most of the choice tree."
+   },
+   "titulo": {
+    "pt": "O custo",
+    "en": "The cost"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O labirinto dos oito braços: Octo sai de S e quer chegar a F. A DFS tenta os túneis em ordem alfabética e volta dos becos. Toque as câmaras na ordem em que ele **entra** nelas pela primeira vez.",
+    "en": "The eight-arm labyrinth: Octo leaves S and wants to reach F. DFS tries tunnels in alphabetical order and backs out of dead ends. Tap the chambers in the order he first **enters** them."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "S",
+      "x": 8,
+      "y": 50
+     },
+     {
+      "id": "A",
+      "x": 32,
+      "y": 18
+     },
+     {
+      "id": "B",
+      "x": 32,
+      "y": 82
+     },
+     {
+      "id": "C",
+      "x": 58,
+      "y": 18
+     },
+     {
+      "id": "D",
+      "x": 58,
+      "y": 82
+     },
+     {
+      "id": "F",
+      "x": 90,
+      "y": 50
+     }
+    ],
+    "arestas": [
+     [
+      "S",
+      "A"
+     ],
+     [
+      "S",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "D",
+      "F"
+     ]
+    ],
+    "ordem": [
+     "S",
+     "A",
+     "C",
+     "B",
+     "D",
+     "F"
+    ],
+    "fb": {
+     "B": {
+      "pt": "Antes, o braço A precisa ser explorado até o beco.",
+      "en": "First, arm A must be explored to its dead end."
+     },
+     "F": {
+      "pt": "F ainda não está alcançável pelo caminho atual.",
+      "en": "F isn't reachable on the current path yet."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "De S, o primeiro túnel em ordem alfabética é A.",
+     "en": "From S, the first tunnel alphabetically is A."
+    },
+    {
+     "pt": "A → C é beco. Volta até S e tenta B.",
+     "en": "A → C is a dead end. Back to S and try B."
+    },
+    {
+     "pt": "Exemplo resolvido: S, A, C (beco, volta), B, D, F.",
+     "en": "Worked example: S, A, C (dead end, back), B, D, F."
+    }
+   ],
+   "explicacao": {
+    "pt": "Voltar é parte do algoritmo, não um erro.",
+    "en": "Backing up is part of the algorithm, not a mistake."
+   },
+   "id": "backtracking.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Testando todas as escolhas “levo ou não levo” para 20 equipamentos, sem poda, quantas combinações há? (2²⁰, aproximadamente, em milhões)",
+    "en": "Testing every “take it or not” choice for 20 pieces of equipment, without pruning, how many combinations are there? (2²⁰, roughly, in millions)"
+   },
+   "valor": 1,
+   "tol": 0.1,
+   "erros": [
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "20 é o número de itens; cada um dobra as possibilidades.",
+      "en": "20 is the number of items; each one doubles the possibilities."
+     }
+    },
+    {
+     "valor": 400,
+     "fb": {
+      "pt": "Isso é 20²; aqui é 2²⁰.",
+      "en": "That's 20²; here it's 2²⁰."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "2¹⁰ ≈ 1.000.",
+     "en": "2¹⁰ ≈ 1,000."
+    },
+    {
+     "pt": "2²⁰ = 2¹⁰ × 2¹⁰.",
+     "en": "2²⁰ = 2¹⁰ × 2¹⁰."
+    },
+    {
+     "pt": "Exemplo resolvido: ≈ 1.000 × 1.000 = **1** milhão (1.048.576).",
+     "en": "Worked example: ≈ 1,000 × 1,000 = **1** million (1,048,576)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com 40 equipamentos seria 1 trilhão: a poda (ou a PD) vira obrigatória.",
+    "en": "With 40 pieces it'd be a trillion: pruning (or DP) becomes mandatory."
+   },
+   "unidade": {
+    "pt": "milhões",
+    "en": "million"
+   },
+   "id": "backtracking.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Montando a carga do bote (10 kg), a solução parcial já pesa 11 kg. O que o backtracking faz?",
+    "en": "Building the boat's load (10 kg), the partial solution already weighs 11 kg. What does backtracking do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Continua acrescentando para ver se melhora",
+      "en": "Keeps adding to see if it improves"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Acrescentar só pesa mais: nunca vai caber.",
+      "en": "Adding only weighs more: it'll never fit."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Poda: abandona esse ramo e volta à última escolha",
+      "en": "Prunes: abandons this branch and goes back to the last choice"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Nenhuma continuação desse ramo é válida.",
+      "en": "No continuation of this branch is valid."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Recomeça do zero",
+      "en": "Starts over from scratch"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Basta voltar uma escolha, não tudo.",
+      "en": "Backing up one choice is enough, not everything."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Acrescentar itens pode reduzir o peso?",
+     "en": "Can adding items reduce the weight?"
+    },
+    {
+     "pt": "Então esse ramo pode dar certo?",
+     "en": "So can this branch work?"
+    },
+    {
+     "pt": "Exemplo resolvido: 11 > 10 e só pode aumentar: poda e volta.",
+     "en": "Worked example: 11 > 10 and it can only go up: prune and back up."
+    }
+   ],
+   "explicacao": {
+    "pt": "Poda = parar cedo quando o fracasso já é certo.",
+    "en": "Pruning = stopping early when failure is already certain."
+   },
+   "id": "backtracking.3"
+  }
+ ],
+ "diario": {
+  "pt": "Backtracking: escolha por escolha, volta nos becos (DFS nas escolhas). Poda corta ramos impossíveis. Sem poda: 2ⁿ.",
+  "en": "Backtracking: choice by choice, back up at dead ends (DFS over choices). Pruning cuts impossible branches. Without pruning: 2ⁿ."
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "id": "heaps-fila-de-prioridade",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Heaps e fila de prioridade",
+  "en": "Heaps and priority queues"
+ },
+ "seo": {
+  "slug": "heap-fila-de-prioridade",
+  "titulo": {
+   "pt": "Heap e fila de prioridade: o que são e como funcionam (aula grátis)",
+   "en": "Heap and priority queue: what they are and how they work (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda a fila de prioridade (sempre sai o mais urgente) e o heap, a árvore que a implementa com inserir e tirar o mínimo em O(log n), guardada num simples vetor.",
+   "en": "Understand the priority queue (the most urgent always leaves first) and the heap, the tree that implements it with insert and remove-min in O(log n), stored in a plain array."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Os reparos do arquivo não podem esperar em fila comum: um vazamento grave passa na frente de uma lâmpada queimada. Isso é uma **fila de prioridade**: sempre sai o mais urgente.",
+    "en": "The archive's repairs can't wait in an ordinary queue: a serious leak jumps ahead of a burnt-out bulb. That's a **priority queue**: the most urgent always leaves first."
+   },
+   "titulo": {
+    "pt": "O mais urgente primeiro",
+    "en": "Most urgent first"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Fila de prioridade",
+     "en": "Priority queue"
+    },
+    "def": {
+     "pt": "Estrutura em que sai sempre o item de maior prioridade (ou menor valor), não o mais antigo.",
+     "en": "A structure where the item with the highest priority (or lowest value) always leaves, not the oldest."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Um **heap** de mínimo é uma árvore binária quase cheia em que todo pai é **menor ou igual** aos filhos. O menor de todos está sempre na raiz.",
+    "en": "A min-**heap** is an almost full binary tree where every parent is **less than or equal to** its children. The smallest of all is always at the root."
+   },
+   "titulo": {
+    "pt": "Heap",
+    "en": "Heap"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Heap",
+     "en": "Heap"
+    },
+    "def": {
+     "pt": "Árvore quase cheia em que cada pai é menor (ou maior) que os filhos; a raiz guarda o mínimo (ou máximo).",
+     "en": "An almost full tree where each parent is smaller (or larger) than its children; the root holds the minimum (or maximum)."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Inserir: põe no fim e **sobe** trocando com o pai enquanto for menor. Tirar o mínimo: leva o último para a raiz e **desce** trocando com o filho menor. Cada um anda no máximo a altura: **O(log n)**. E o heap cabe num vetor: filhos de i ficam em 2i + 1 e 2i + 2.",
+    "en": "Insert: put it at the end and **sift up**, swapping with the parent while smaller. Remove-min: move the last one to the root and **sift down**, swapping with the smaller child. Each walks at most the height: **O(log n)**. And the heap fits in an array: i's children are at 2i + 1 and 2i + 2."
+   },
+   "titulo": {
+    "pt": "Subir e descer",
+    "en": "Sift up and down"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes vetores é um heap de mínimo? (filhos de i em 2i + 1 e 2i + 2)",
+    "en": "Which of these arrays is a min-heap? (i's children at 2i + 1 and 2i + 2)"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "[2, 5, 3, 9, 6, 4]",
+      "en": "[2, 5, 3, 9, 6, 4]"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "2 ≤ 5 e 3; 5 ≤ 9 e 6; 3 ≤ 4. Todo pai menor que os filhos.",
+      "en": "2 ≤ 5 and 3; 5 ≤ 9 and 6; 3 ≤ 4. Every parent smaller than its children."
+     }
+    },
+    {
+     "texto": {
+      "pt": "[2, 5, 3, 1, 6, 4]",
+      "en": "[2, 5, 3, 1, 6, 4]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O 1 (posição 3) é filho do 5 e é menor que ele.",
+      "en": "1 (position 3) is 5's child and smaller than it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "[5, 2, 3, 9, 6, 4]",
+      "en": "[5, 2, 3, 9, 6, 4]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A raiz 5 é maior que o filho 2.",
+      "en": "The root 5 is larger than its child 2."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Confira cada pai: posição 0 com 1 e 2; posição 1 com 3 e 4; posição 2 com 5.",
+     "en": "Check each parent: position 0 against 1 and 2; position 1 against 3 and 4; position 2 against 5."
+    },
+    {
+     "pt": "O mínimo precisa estar na raiz.",
+     "en": "The minimum must be at the root."
+    },
+    {
+     "pt": "Exemplo resolvido: [2, 5, 3, 9, 6, 4] passa em todas as checagens.",
+     "en": "Worked example: [2, 5, 3, 9, 6, 4] passes every check."
+    }
+   ],
+   "explicacao": {
+    "pt": "Heap não é vetor ordenado: só exige pai ≤ filhos.",
+    "en": "A heap isn't a sorted array: it only requires parent ≤ children."
+   },
+   "id": "heaps-fila-de-prioridade.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Um heap tem 1.000.000 de reparos. No máximo quantas trocas um novo reparo faz ao subir? (altura ≈ log₂ n)",
+    "en": "A heap holds 1,000,000 repairs. At most how many swaps does a new repair make when sifting up? (height ≈ log₂ n)"
+   },
+   "valor": 19,
+   "tol": 1,
+   "erros": [
+    {
+     "valor": 1000000,
+     "fb": {
+      "pt": "Isso seria percorrer tudo; o heap só sobe um caminho.",
+      "en": "That would be walking through everything; the heap only climbs one path."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "2²⁰ ≈ 1.048.576.",
+     "en": "2²⁰ ≈ 1,048,576."
+    },
+    {
+     "pt": "Um milhão de nós ocupa 20 níveis: altura 19.",
+     "en": "A million nodes fill 20 levels: height 19."
+    },
+    {
+     "pt": "Exemplo resolvido: do fundo à raiz são **19** trocas no máximo.",
+     "en": "Worked example: from the bottom to the root is at most **19** swaps."
+    }
+   ],
+   "explicacao": {
+    "pt": "Inserir e tirar o mínimo: O(log n). Olhar o mínimo: O(1).",
+    "en": "Insert and remove-min: O(log n). Peek at the minimum: O(1)."
+   },
+   "id": "heaps-fila-de-prioridade.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para os reparos, por que não um vetor ordenado por urgência?",
+    "en": "For the repairs, why not an array sorted by urgency?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque inserir no meio desloca muitos: O(n). O heap insere em O(log n)",
+      "en": "Because inserting in the middle shifts many: O(n). The heap inserts in O(log n)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Chegam reparos o tempo todo; inserir precisa ser barato.",
+      "en": "Repairs arrive all the time; inserting must be cheap."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque vetor não guarda números",
+      "en": "Because arrays don't store numbers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Guardam, sim.",
+      "en": "They do."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o heap é sempre ordenado",
+      "en": "Because the heap is always sorted"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O heap não é ordenado; só garante o mínimo na raiz.",
+      "en": "The heap isn't sorted; it only guarantees the minimum at the root."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembre do Mundo 03: inserir no meio de um vetor.",
+     "en": "Remember World 03: inserting in the middle of an array."
+    },
+    {
+     "pt": "Quantas inserções a fila de reparos recebe?",
+     "en": "How many insertions does the repair queue get?"
+    },
+    {
+     "pt": "Exemplo resolvido: vetor ordenado: tirar O(1), inserir O(n). Heap: os dois O(log n). Com muitas inserções, heap vence.",
+     "en": "Worked example: sorted array: remove O(1), insert O(n). Heap: both O(log n). With many insertions, the heap wins."
+    }
+   ],
+   "explicacao": {
+    "pt": "Heap é o meio-termo certo quando entra e sai muita coisa.",
+    "en": "A heap is the right middle ground when lots goes in and out."
+   },
+   "id": "heaps-fila-de-prioridade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Fila de prioridade: sai o mais urgente. Heap: pai ≤ filhos, mínimo na raiz, cabe num vetor (2i+1, 2i+2). Inserir e tirar: O(log n).",
+  "en": "Priority queue: the most urgent leaves. Heap: parent ≤ children, minimum at the root, fits in an array (2i+1, 2i+2). Insert and remove: O(log n)."
+ }
+}

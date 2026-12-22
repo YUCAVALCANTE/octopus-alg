@@ -151,8 +151,8 @@ function telaInicio() {
   const conq = calcularConquistas(C, st);
 
   const cartao = h('section', { class: 'cartao-jornada', 'aria-labelledby': 'jr-t' },
-    def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`) : h('p', { class: 'kicker' }, L('Mundos 01 a 04 concluídos', 'Worlds 01 to 04 complete')),
-    h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('Você chegou ao fim do que já está no ar!', 'You reached the end of what is live!')),
+    def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`) : h('p', { class: 'kicker' }, L('Os 12 mundos concluídos', 'All 12 worlds complete')),
+    h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('O arquivo submerso está todo aceso!', 'The sunken archive is fully lit!')),
     def ? h('a', { class: 'btn primario grande', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
       : h('a', { class: 'btn primario grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
     h('div', { class: 'nivel-linha' },
@@ -168,7 +168,7 @@ function telaInicio() {
   limpar(raiz).append(
     h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Octopus.alg: algoritmos e estruturas de dados', 'Octopus.alg: algorithms and data structures')),
     h('section', { class: 'inicio envelope' }, cenaInicio(), cartao),
-    cursoCompleto(C) ? h('div', { class: 'envelope' }, h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os quatro mundos! Ver e emitir o certificado', 'You completed all four worlds! View and issue the certificate'))) : null,
+    cursoCompleto(C) ? h('div', { class: 'envelope' }, h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os 12 mundos! Ver e emitir o certificado', 'You completed all 12 worlds! View and issue the certificate'))) : null,
     h('div', { class: 'envelope' }, cartaoRevisao(C)),
     secaoMundos(),
     rodape());
@@ -184,8 +184,8 @@ function secaoMundos() {
     h('div', { class: 'envelope' },
       h('p', { class: 'kicker' }, L('A descida', 'The descent')),
       h('h2', { id: 'mundos-t' }, L('Os 12 mundos do arquivo, do recife à fossa', 'The archive\'s 12 worlds, from reef to trench')),
-      h('p', { class: 'mundos-lead' }, L(`Cada mundo fica mais fundo. Os quatro primeiros já estão no ar; os outros chegam aos poucos, e dá para ver o que cada um vai ensinar. Você está a ${metros(profAtual)}.`,
-        `Each world lies deeper. The first four are live; the others arrive gradually, and you can see what each one will teach. You are at ${metros(profAtual)}.`))),
+      h('p', { class: 'mundos-lead' }, L(`Cada mundo fica mais fundo: do recife raso, a 10 m, até a fossa, a 10.900 m. Os mundos abrem em ordem, e o diagnóstico deixa pular os que você já sabe. Você está a ${metros(profAtual)}.`,
+        `Each world lies deeper: from the shallow reef at 10 m down to the trench at 10,900 m. Worlds open in order, and the placement test lets you skip the ones you already know. You are at ${metros(profAtual)}.`))),
     h('ol', { class: 'lista-mundos descida' }, C.mundos.map((m, k) => {
       const z = ZONAS[k];
       const cab = h('div', { class: 'zona-cab' },

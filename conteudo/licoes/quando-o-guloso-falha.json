@@ -1,0 +1,246 @@
+{
+ "id": "quando-o-guloso-falha",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Quando o guloso falha",
+  "en": "When greedy fails"
+ },
+ "seo": {
+  "slug": "quando-o-algoritmo-guloso-falha",
+  "titulo": {
+   "pt": "Quando o algoritmo guloso falha: troco e problema da mochila",
+   "en": "When the greedy algorithm fails: coin change and the knapsack problem"
+  },
+  "descricao": {
+   "pt": "Veja exemplos em que a escolha gulosa dá resposta errada, como o troco com moedas incomuns e o problema da mochila, e aprenda a procurar contraexemplos antes de confiar numa estratégia.",
+   "en": "See examples where the greedy choice gives the wrong answer, such as coin change with unusual coins and the knapsack problem, and learn to look for counterexamples before trusting a strategy."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Num reino abissal, as moedas valem 1, 3 e 4. Troco de 6: o guloso pega 4 + 1 + 1 = **3 moedas**. Mas 3 + 3 = **2 moedas**. A escolha boa agora estragou o resultado.",
+    "en": "In an abyssal kingdom, coins are worth 1, 3 and 4. Change for 6: greedy takes 4 + 1 + 1 = **3 coins**. But 3 + 3 = **2 coins**. The good choice now ruined the result."
+   },
+   "titulo": {
+    "pt": "Moedas estranhas",
+    "en": "Strange coins"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "A **mochila**: um bote aguenta 10 kg; cada equipamento tem peso e valor. O guloso “melhor valor por kg primeiro” parece esperto, mas pode deixar espaço sobrando que um item menor preencheria melhor.",
+    "en": "The **knapsack**: a boat holds 10 kg; each piece of equipment has a weight and a value. The greedy “best value per kg first” looks clever, but it can leave spare room that a smaller item would fill better."
+   },
+   "titulo": {
+    "pt": "A mochila",
+    "en": "The knapsack"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Problema da mochila",
+     "en": "Knapsack problem"
+    },
+    "def": {
+     "pt": "Escolher itens com peso e valor para levar o maior valor sem passar da capacidade.",
+     "en": "Choosing items with weight and value to carry the most value without exceeding the capacity."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com moedas de 1, 3 e 4, qual o **mínimo** de moedas para dar troco de 6?",
+    "en": "With 1, 3 and 4 coins, what's the **minimum** number of coins for change of 6?"
+   },
+   "valor": 2,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Essa é a resposta gulosa (4 + 1 + 1). Dá para fazer com menos.",
+      "en": "That's the greedy answer (4 + 1 + 1). You can use fewer."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Não confie no guloso aqui.",
+     "en": "Don't trust greedy here."
+    },
+    {
+     "pt": "Tente combinações com duas moedas.",
+     "en": "Try two-coin combinations."
+    },
+    {
+     "pt": "Exemplo resolvido: 3 + 3 = 6: **2** moedas.",
+     "en": "Worked example: 3 + 3 = 6: **2** coins."
+    }
+   ],
+   "explicacao": {
+    "pt": "O guloso dá 3; o ótimo é 2. Um contraexemplo basta.",
+    "en": "Greedy gives 3; the optimum is 2. One counterexample is enough."
+   },
+   "id": "quando-o-guloso-falha.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Carregue o bote de 10 kg com o maior valor possível.",
+    "en": "Load the 10 kg boat with the greatest possible value."
+   },
+   "bancada": {
+    "tipo": "mochila",
+    "capacidade": 10,
+    "itens": [
+     {
+      "nome": {
+       "pt": "Sonda grande",
+       "en": "Large probe"
+      },
+      "peso": 6,
+      "valor": 30
+     },
+     {
+      "nome": {
+       "pt": "Câmera",
+       "en": "Camera"
+      },
+      "peso": 3,
+      "valor": 14
+     },
+     {
+      "nome": {
+       "pt": "Amostrador",
+       "en": "Sampler"
+      },
+      "peso": 4,
+      "valor": 16
+     },
+     {
+      "nome": {
+       "pt": "Lanterna",
+       "en": "Lantern"
+      },
+      "peso": 2,
+      "valor": 9
+     }
+    ],
+    "meta": 46
+   },
+   "pistas": [
+    {
+     "pt": "O guloso por valor/kg pega sonda (5/kg) e depois… veja quanto vale (dá 44).",
+     "en": "Greedy by value/kg takes the probe (5/kg) and then… see what it's worth (it gets 44)."
+    },
+    {
+     "pt": "Teste a sonda com o amostrador.",
+     "en": "Try the probe with the sampler."
+    },
+    {
+     "pt": "Exemplo resolvido: sonda + amostrador = 10 kg, valor **46**.",
+     "en": "Worked example: probe + sampler = 10 kg, value **46**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para garantir o ótimo, é preciso considerar combinações, não só a melhor peça da vez.",
+    "en": "To guarantee the optimum, you must consider combinations, not just the best piece each time."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O guloso “mais valor por kg primeiro” acerta aqui?",
+     "en": "Does the greedy “most value per kg first” get it right here?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     {
+      "pt": "Não",
+      "en": "No"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Guloso: 44. Ótimo: 46.",
+     "en": "Greedy: 44. Optimum: 46."
+    }
+   },
+   "id": "quando-o-guloso-falha.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a melhor atitude diante de uma ideia gulosa nova?",
+    "en": "What's the best attitude towards a new greedy idea?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Confiar se funcionou em três exemplos",
+      "en": "Trust it if it worked on three examples"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Exemplos que funcionam não provam nada; um que falha derruba.",
+      "en": "Examples that work prove nothing; one that fails knocks it down."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Procurar um contraexemplo; se não achar, tentar provar",
+      "en": "Look for a counterexample; if you can't find one, try to prove it"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É assim que se separa guloso certo de guloso sortudo.",
+      "en": "That's how you tell correct greedy from lucky greedy."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nunca usar guloso",
+      "en": "Never use greedy"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Muitos gulosos são ótimos e rápidos (Dijkstra, palestras).",
+      "en": "Many greedy algorithms are optimal and fast (Dijkstra, talks)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que o caso das moedas 1, 3, 4 ensina?",
+     "en": "What does the 1, 3, 4 coin case teach?"
+    },
+    {
+     "pt": "Um caso pequeno basta para quebrar.",
+     "en": "One small case is enough to break it."
+    },
+    {
+     "pt": "Exemplo resolvido: teste casos pequenos e estranhos; sem contraexemplo, busque a prova.",
+     "en": "Worked example: test small, odd cases; with no counterexample, look for the proof."
+    }
+   ],
+   "explicacao": {
+    "pt": "Desconfie do guloso até provar.",
+    "en": "Distrust greedy until proven."
+   },
+   "quem": "mora",
+   "id": "quando-o-guloso-falha.3"
+  }
+ ],
+ "diario": {
+  "pt": "Guloso falha em moedas 1, 3, 4 (troco de 6) e na mochila. Um contraexemplo basta; para confiar, prove.",
+  "en": "Greedy fails with 1, 3, 4 coins (change for 6) and the knapsack. One counterexample suffices; to trust it, prove it."
+ }
+}

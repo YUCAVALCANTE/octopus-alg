@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Recursão e caso base: aula grátis com exemplos · Octopus.alg</title>
+<meta name="description" content="Entenda a recursão: uma função que resolve um problema chamando a si mesma num problema menor, por que todo algoritmo recursivo precisa de um caso base e como evitar a recursão infinita.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/recursao-caso-base/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Recursão e caso base: aula grátis com exemplos">
+<meta property="og:description" content="Entenda a recursão: uma função que resolve um problema chamando a si mesma num problema menor, por que todo algoritmo recursivo precisa de um caso base e como evitar a recursão infinita.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/recursao-caso-base/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Recursão e caso base: aula grátis com exemplos",
+  "description": "Entenda a recursão: uma função que resolve um problema chamando a si mesma num problema menor, por que todo algoritmo recursivo precisa de um caso base e como evitar a recursão infinita.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/recursao-caso-base/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Recursão",
+   "Caso base"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Recursão e caso base",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/recursao-caso-base/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/caso-base">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Recursion</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Recursão</p>
+    <h1>Recursão e caso base: aula grátis com exemplos</h1>
+    <p class="lead">Entenda a recursão: uma função que resolve um problema chamando a si mesma num problema menor, por que todo algoritmo recursivo precisa de um caso base e como evitar a recursão infinita.</p>
+    <p><a class="cta" href="../../#/licao/caso-base">Praticar esta aula jogando: “Caso base: onde a recursão para”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Câmaras dentro de câmaras</h3>
+      <p>Dentro da Concha espiral há uma câmara; dentro dela, uma câmara menor, igual; dentro dessa, outra… Para abrir a de fora, é preciso abrir a de dentro. Isso é <strong>recursão</strong>: resolver um problema usando o mesmo problema, menor.</p>
+      <h3>Duas partes</h3>
+      <p>Toda recursão tem duas partes: o <strong>caso base</strong>, tão pequeno que se resolve direto (a câmara mais de dentro abre sozinha), e o <strong>passo recursivo</strong>, que reduz o problema e chama de novo.</p>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>função fat(n):
+    se n ≤ 1: devolva 1
+    senão: devolva n × fat(n − 1)</code></pre>
+      <h3>Sem fundo</h3>
+      <p>Sem caso base, ou com um passo que não aproxima dele, as chamadas nunca param: o programa estoura a pilha (*stack overflow*). É o laço infinito da recursão.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Recursão</dt><dd><p>Quando uma função resolve um problema chamando a si mesma num caso menor.</p></dd></div>
+        <div class="termo"><dt>Caso base</dt><dd><p>A situação em que a função responde sem chamar a si mesma; é onde a recursão para.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Quanto vale fat(4)? (fat(n) = n × fat(n − 1), e fat(1) = 1)</p>
+      <p>Exemplo resolvido: 1 → 2 → 6 → <strong>24</strong>.</p>
+      <p class="conclusao">A recursão desce até o caso base e monta a resposta na volta.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Recursão: caso base (responde direto) + passo recursivo (problema menor). Sem caso base ou sem diminuir: estouro da pilha.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/caso-base">Jogar “Caso base: onde a recursão para”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Recursion and base case: free lesson with examples</summary>
+      <div>
+        <p>Understand recursion: a function that solves a problem by calling itself on a smaller problem, why every recursive algorithm needs a base case and how to avoid infinite recursion.</p>
+        <p>Inside the Spiral shell there&#x27;s a chamber; inside it, a smaller, identical chamber; inside that, another… To open the outer one, you have to open the inner one. That&#x27;s <strong>recursion</strong>: solving a problem using the same problem, smaller.</p>
+        <p>Every recursion has two parts: the <strong>base case</strong>, so small it&#x27;s solved directly (the innermost chamber opens by itself), and the <strong>recursive step</strong>, which shrinks the problem and calls again.</p>
+        <p>Without a base case, or with a step that doesn&#x27;t get closer to it, the calls never stop: the program blows the stack (*stack overflow*). It&#x27;s recursion&#x27;s infinite loop.</p>
+        <p class="regra">Recursion: base case (answers directly) + recursive step (smaller problem). No base case or no shrinking: stack overflow.</p>
+        <p><a href="../../?lang=en#/licao/caso-base">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+        <li><a href="../pilha-estrutura-de-dados/">Mundo 05 · Pilha (LIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-estrutura-de-dados/">Mundo 05 · Fila (FIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-circular-e-deque/">Mundo 05 · Fila circular e deque</a></li>
+        <li><a href="../parenteses-balanceados-pilha/">Mundo 05 · Parênteses balanceados com pilha</a></li>
+        <li><a href="../tabela-hash/">Mundo 06 · Tabela hash e função hash</a></li>
+        <li><a href="../colisoes-em-tabela-hash/">Mundo 06 · Colisões em tabela hash</a></li>
+        <li><a href="../conjunto-e-mapa-dicionario/">Mundo 06 · Conjunto (set) e mapa (dicionário)</a></li>
+        <li><a href="../fator-de-carga-hash/">Mundo 06 · Fator de carga e redimensionamento da tabela hash (aula grátis)</a></li>
+        <li><a href="../selection-sort-insertion-sort/">Mundo 07 · Selection sort e insertion sort</a></li>
+        <li><a href="../ordenacao-estavel/">Mundo 07 · Ordenação estável</a></li>
+        <li><a href="../merge-sort/">Mundo 07 · Merge sort explicado</a></li>
+        <li><a href="../quicksort/">Mundo 07 · Quicksort explicado</a></li>
+        <li aria-current="page"><span>Mundo 08 · Recursão e caso base</span></li>
+        <li><a href="../pilha-de-chamadas-recursao/">Mundo 08 · Pilha de chamadas</a></li>
+        <li><a href="../dividir-e-conquistar/">Mundo 08 · Dividir e conquistar</a></li>
+        <li><a href="../memoizacao-recursao/">Mundo 08 · Recursão x laço e memoização</a></li>
+        <li><a href="../arvore-estrutura-de-dados/">Mundo 09 · Árvore em estrutura de dados</a></li>
+        <li><a href="../percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/">Mundo 09 · Percursos em árvore</a></li>
+        <li><a href="../arvore-binaria-de-busca/">Mundo 09 · Árvore binária de busca (BST)</a></li>
+        <li><a href="../heap-fila-de-prioridade/">Mundo 09 · Heap e fila de prioridade</a></li>
+        <li><a href="../grafos-matriz-e-lista-de-adjacencia/">Mundo 10 · Grafos em estrutura de dados</a></li>
+        <li><a href="../busca-em-largura-bfs/">Mundo 10 · Busca em largura (BFS)</a></li>
+        <li><a href="../busca-em-profundidade-dfs/">Mundo 10 · Busca em profundidade (DFS), ciclos e ordenação topológica</a></li>
+        <li><a href="../algoritmo-de-dijkstra/">Mundo 10 · Algoritmo de Dijkstra explicado</a></li>
+        <li><a href="../algoritmo-guloso/">Mundo 11 · Algoritmo guloso</a></li>
+        <li><a href="../quando-o-algoritmo-guloso-falha/">Mundo 11 · Quando o algoritmo guloso falha</a></li>
+        <li><a href="../programacao-dinamica/">Mundo 11 · Programação dinâmica explicada</a></li>
+        <li><a href="../backtracking/">Mundo 11 · Backtracking explicado</a></li>
+        <li><a href="../corretude-de-algoritmos-invariante/">Mundo 12 · Como provar que um algoritmo está certo</a></li>
+        <li><a href="../casos-de-borda-testes-por-propriedade/">Mundo 12 · Casos de borda e testes por propriedade em algoritmos (aula grátis)</a></li>
+        <li><a href="../tempo-memoria-trade-offs-algoritmos/">Mundo 12 · Trade-offs em algoritmos</a></li>
+        <li><a href="../como-explicar-um-algoritmo/">Mundo 12 · Como explicar e defender um algoritmo</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

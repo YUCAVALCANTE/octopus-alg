@@ -50,7 +50,7 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Octopus.alg guarda as lições como objeto { id: { concluida: true, ... } }
---    em dados.licoes; o curso fecha com as 16 lições e os 4 desafios dos mundos 01 a 04. Ao acrescentar lições, suba o mínimo.
+--    em dados.licoes; o curso fecha com as 48 lições e os 12 desafios dos 12 mundos. Ao acrescentar lições, suba o mínimo.
 ------------------------------------------------------------------------------------------
 -- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_alg
 -- (e progresso_sys, do Bison.sys, para que rodar um esquema não desfaça o do outro).
@@ -60,7 +60,7 @@ alter table public.certificado_cursos add constraint certificado_cursos_tabela_c
                     'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                     'progresso_alg', 'progresso_sys'));
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 20)
+values ('alg', 'OAL', 'Octopus.alg · Algoritmos e estruturas de dados', 'Octopus.alg · Algorithms and data structures', 'progresso_alg', 'licoes', 'concluida', 60)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

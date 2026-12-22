@@ -1,0 +1,237 @@
+{
+ "id": "fila-fifo",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Fila: quem chega primeiro passa primeiro",
+  "en": "Queue: first come, first served"
+ },
+ "seo": {
+  "slug": "fila-estrutura-de-dados",
+  "titulo": {
+   "pt": "Fila (FIFO) em estrutura de dados: aula grátis e interativa",
+   "en": "Queue (FIFO) data structure: free interactive lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a fila (FIFO): enfileirar no fim, atender na frente, por que é justa, quando usar fila em vez de pilha e como ela organiza pedidos, impressoras e servidores.",
+   "en": "Learn the queue (FIFO): enqueue at the back, dequeue at the front, why it's fair, when to use a queue instead of a stack, and how it organizes requests, printers and servers."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Na comporta principal das Torres, os peixes esperam em fila. Quem chegou primeiro passa primeiro: ninguém fura. Isso é uma **fila**, *FIFO* (first in, first out).",
+    "en": "At the Towers' main floodgate, the fish wait in line. Whoever arrived first goes through first: nobody cuts in. That's a **queue**, *FIFO* (first in, first out)."
+   },
+   "titulo": {
+    "pt": "A fila da comporta",
+    "en": "The floodgate line"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "Fila (FIFO)",
+     "en": "Queue (FIFO)"
+    },
+    "def": {
+     "pt": "Estrutura em que se entra pelo fim e se sai pela frente: o primeiro a chegar é o primeiro a sair.",
+     "en": "A structure you enter at the back and leave from the front: first to arrive, first to leave."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Fila tem **enfileirar** (entra no fim) e **atender** (sai da frente). Bem feita, as duas custam **O(1)**: guarda-se onde fica a frente e onde fica o fim.",
+    "en": "A queue has **enqueue** (join the back) and **dequeue** (leave from the front). Done right, both cost **O(1)**: you keep track of where the front and the back are."
+   },
+   "titulo": {
+    "pt": "Duas pontas",
+    "en": "Two ends"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Pilha ou fila? Pergunte: **quem deve sair primeiro?** O mais recente (desfazer, voltar uma página) pede pilha. O mais antigo (pedidos, impressora, atendimento) pede fila.",
+    "en": "Stack or queue? Ask: **who should leave first?** The most recent (undo, go back a page) calls for a stack. The oldest (requests, printer, help desk) calls for a queue."
+   },
+   "titulo": {
+    "pt": "Como escolher",
+    "en": "How to choose"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Os peixes P, Q, R e S chegam nessa ordem. Atenda todos do jeito justo.",
+    "en": "Fish P, Q, R and S arrive in that order. Serve them all, fairly."
+   },
+   "bancada": {
+    "tipo": "pilha",
+    "modo": "fila",
+    "chegada": [
+     "P",
+     "Q",
+     "R",
+     "S"
+    ],
+    "meta": [
+     "P",
+     "Q",
+     "R",
+     "S"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Numa fila, quem sai é sempre o da frente.",
+     "en": "In a queue, the one who leaves is always at the front."
+    },
+    {
+     "pt": "Enfileire e atenda; a ordem de saída é a de chegada.",
+     "en": "Enqueue and dequeue; the leaving order is the arrival order."
+    },
+    {
+     "pt": "Exemplo resolvido: enfileirar P, Q, R, S e atender quatro vezes: P, Q, R, S.",
+     "en": "Worked example: enqueue P, Q, R, S and dequeue four times: P, Q, R, S."
+    }
+   ],
+   "explicacao": {
+    "pt": "Fila preserva a ordem de chegada; é por isso que ela é justa.",
+    "en": "A queue preserves arrival order; that's why it's fair."
+   },
+   "id": "fila-fifo.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas situações pede uma **fila**?",
+    "en": "Which of these situations calls for a **queue**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O botão “desfazer” de um editor",
+      "en": "An editor's “undo” button"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Desfazer tira a ação mais recente: pilha.",
+      "en": "Undo removes the most recent action: stack."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os documentos esperando a impressora",
+      "en": "Documents waiting for the printer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Quem mandou primeiro imprime primeiro.",
+      "en": "First sent, first printed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O botão “voltar” do navegador",
+      "en": "The browser's “back” button"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Volta para a página mais recente: pilha.",
+      "en": "It goes to the most recent page: stack."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Em cada caso, quem deve sair primeiro: o mais novo ou o mais antigo?",
+     "en": "In each case, who should leave first: the newest or the oldest?"
+    },
+    {
+     "pt": "O mais antigo primeiro é fila.",
+     "en": "Oldest first is a queue."
+    },
+    {
+     "pt": "Exemplo resolvido: a impressora atende na ordem de chegada; desfazer e voltar pegam o mais recente.",
+     "en": "Worked example: the printer serves in arrival order; undo and back take the most recent."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mais recente primeiro: pilha. Mais antigo primeiro: fila.",
+    "en": "Most recent first: stack. Oldest first: queue."
+   },
+   "id": "fila-fifo.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia guardou a fila num vetor e atende tirando sempre a gaveta 0 e deslocando todo mundo para a esquerda. Com n peixes, quanto custa atender um?",
+    "en": "Lia stored the queue in an array and serves by always taking drawer 0 and shifting everyone left. With n fish, how much does serving one cost?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O(1)",
+      "en": "O(1)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Lembre do Mundo 03: tirar do começo de um vetor desloca todos os outros.",
+      "en": "Remember World 03: removing from the start of an array shifts all the others."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(n)",
+      "en": "O(n)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada atendimento desloca os n − 1 que ficaram.",
+      "en": "Each dequeue shifts the n − 1 who stayed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O(log n)",
+      "en": "O(log n)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há metades sendo descartadas aqui.",
+      "en": "No halves are being discarded here."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com as outras gavetas quando a 0 esvazia?",
+     "en": "What happens to the other drawers when drawer 0 empties?"
+    },
+    {
+     "pt": "Quantos deslocamentos com n peixes?",
+     "en": "How many shifts with n fish?"
+    },
+    {
+     "pt": "Exemplo resolvido: 1.000 peixes → 999 deslocamentos por atendimento: **O(n)**. A fila circular (próxima lição) resolve.",
+     "en": "Worked example: 1,000 fish → 999 shifts per dequeue: **O(n)**. The circular queue (next lesson) fixes it."
+    }
+   ],
+   "explicacao": {
+    "pt": "A ideia certa na estrutura errada fica lenta. Fila boa guarda onde está a frente em vez de deslocar.",
+    "en": "The right idea in the wrong structure gets slow. A good queue remembers where the front is instead of shifting."
+   },
+   "quem": "lia",
+   "id": "fila-fifo.3"
+  }
+ ],
+ "diario": {
+  "pt": "Fila (FIFO): entra no fim, sai da frente, em O(1) se você guardar as duas pontas. Escolha pela pergunta “quem sai primeiro?”.",
+  "en": "Queue (FIFO): join at the back, leave from the front, O(1) if you track both ends. Choose by asking “who leaves first?”."
+ }
+}

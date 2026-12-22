@@ -1,0 +1,210 @@
+{
+ "id": "desafio-planicie-abissal",
+ "mundo": "11",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a expedição",
+  "en": "Challenge: the expedition"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A expedição tem um bote de **8 kg**. Escolha a carga de maior valor.",
+    "en": "The expedition has a **8 kg** boat. Choose the most valuable load."
+   },
+   "bancada": {
+    "tipo": "mochila",
+    "capacidade": 8,
+    "itens": [
+     {
+      "nome": {
+       "pt": "Gerador",
+       "en": "Generator"
+      },
+      "peso": 5,
+      "valor": 26
+     },
+     {
+      "nome": {
+       "pt": "Sonar",
+       "en": "Sonar"
+      },
+      "peso": 4,
+      "valor": 20
+     },
+     {
+      "nome": {
+       "pt": "Rede de coleta",
+       "en": "Collection net"
+      },
+      "peso": 4,
+      "valor": 19
+     },
+     {
+      "nome": {
+       "pt": "Kit médico",
+       "en": "Medical kit"
+      },
+      "peso": 2,
+      "valor": 8
+     },
+     {
+      "nome": {
+       "pt": "Rádio",
+       "en": "Radio"
+      },
+      "peso": 1,
+      "valor": 3
+     }
+    ],
+    "meta": 39
+   },
+   "pistas": [
+    {
+     "pt": "Guloso por valor/kg dá 37. Dá para mais?",
+     "en": "Greedy by value/kg gets 37. Can you do better?"
+    },
+    {
+     "pt": "Experimente pares e trios que somem perto de 8 kg.",
+     "en": "Try pairs and triples that add up close to 8 kg."
+    },
+    {
+     "pt": "Exemplo resolvido: a melhor combinação vale **39**.",
+     "en": "Worked example: the best combination is worth **39**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para garantir o ótimo em casos grandes: programação dinâmica sobre a capacidade ou backtracking com poda.",
+    "en": "To guarantee the optimum in big cases: dynamic programming over capacity, or backtracking with pruning."
+   },
+   "id": "desafio-planicie-abissal.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com moedas de 1, 6 e 10, o guloso dá troco de 12 com quantas moedas?",
+    "en": "With 1, 6 and 10 coins, greedy gives change for 12 with how many coins?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "Esse é o ótimo (6 + 6). O guloso pega o 10 primeiro.",
+      "en": "That's the optimum (6 + 6). Greedy grabs the 10 first."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Maior que cabe: 10. Sobram 2.",
+     "en": "Largest that fits: 10. 2 left."
+    },
+    {
+     "pt": "2 = 1 + 1.",
+     "en": "2 = 1 + 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 10 + 1 + 1 = **3** moedas (o ótimo seria 6 + 6 = 2).",
+     "en": "Worked example: 10 + 1 + 1 = **3** coins (the optimum would be 6 + 6 = 2)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mais um contraexemplo: guloso não é ótimo com essas moedas.",
+    "en": "Another counterexample: greedy isn't optimal with these coins."
+   },
+   "id": "desafio-planicie-abissal.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Associe cada situação à estratégia mais indicada.",
+    "en": "Match each situation to the most suitable strategy."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "gul",
+      "texto": {
+       "pt": "Guloso",
+       "en": "Greedy"
+      }
+     },
+     {
+      "id": "pd",
+      "texto": {
+       "pt": "Programação dinâmica",
+       "en": "Dynamic programming"
+      }
+     },
+     {
+      "id": "bt",
+      "texto": {
+       "pt": "Backtracking",
+       "en": "Backtracking"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Agendar o maior número de palestras sem conflito",
+       "en": "Schedule the most talks without clashes"
+      },
+      "certa": "gul",
+      "fb": {
+       "pt": "“Termina primeiro” é guloso e provadamente ótimo.",
+       "en": "“Ends first” is greedy and provably optimal."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Troco mínimo com um conjunto qualquer de moedas",
+       "en": "Minimum change with any coin set"
+      },
+      "certa": "pd",
+      "fb": {
+       "pt": "mín(v) usa os menores: tabela de subproblemas.",
+       "en": "min(v) uses smaller values: a table of subproblems."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Achar todas as formas de pôr 8 rainhas sem ataques num tabuleiro",
+       "en": "Find every way to place 8 queens with no attacks on a board"
+      },
+      "certa": "bt",
+      "fb": {
+       "pt": "Tentar posições, podar ataques, voltar.",
+       "en": "Try positions, prune attacks, back up."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Há uma escolha local provadamente segura?",
+     "en": "Is there a provably safe local choice?"
+    },
+    {
+     "pt": "A resposta se escreve com respostas menores que se repetem?",
+     "en": "Is the answer written with smaller, repeating answers?"
+    },
+    {
+     "pt": "Exemplo resolvido: palestras → guloso; troco → PD; rainhas → backtracking.",
+     "en": "Worked example: talks → greedy; change → DP; queens → backtracking."
+    }
+   ],
+   "explicacao": {
+    "pt": "Estratégia certa = entender a estrutura do problema.",
+    "en": "The right strategy = understanding the problem's structure."
+   },
+   "id": "desafio-planicie-abissal.3"
+  }
+ ]
+}

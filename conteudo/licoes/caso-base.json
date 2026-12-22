@@ -1,0 +1,295 @@
+{
+ "id": "caso-base",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Caso base: onde a recursão para",
+  "en": "Base case: where recursion stops"
+ },
+ "seo": {
+  "slug": "recursao-caso-base",
+  "titulo": {
+   "pt": "Recursão e caso base: aula grátis com exemplos",
+   "en": "Recursion and base case: free lesson with examples"
+  },
+  "descricao": {
+   "pt": "Entenda a recursão: uma função que resolve um problema chamando a si mesma num problema menor, por que todo algoritmo recursivo precisa de um caso base e como evitar a recursão infinita.",
+   "en": "Understand recursion: a function that solves a problem by calling itself on a smaller problem, why every recursive algorithm needs a base case and how to avoid infinite recursion."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Dentro da Concha espiral há uma câmara; dentro dela, uma câmara menor, igual; dentro dessa, outra… Para abrir a de fora, é preciso abrir a de dentro. Isso é **recursão**: resolver um problema usando o mesmo problema, menor.",
+    "en": "Inside the Spiral shell there's a chamber; inside it, a smaller, identical chamber; inside that, another… To open the outer one, you have to open the inner one. That's **recursion**: solving a problem using the same problem, smaller."
+   },
+   "titulo": {
+    "pt": "Câmaras dentro de câmaras",
+    "en": "Chambers inside chambers"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Recursão",
+     "en": "Recursion"
+    },
+    "def": {
+     "pt": "Quando uma função resolve um problema chamando a si mesma num caso menor.",
+     "en": "When a function solves a problem by calling itself on a smaller case."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Toda recursão tem duas partes: o **caso base**, tão pequeno que se resolve direto (a câmara mais de dentro abre sozinha), e o **passo recursivo**, que reduz o problema e chama de novo.",
+    "en": "Every recursion has two parts: the **base case**, so small it's solved directly (the innermost chamber opens by itself), and the **recursive step**, which shrinks the problem and calls again."
+   },
+   "titulo": {
+    "pt": "Duas partes",
+    "en": "Two parts"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Caso base",
+     "en": "Base case"
+    },
+    "def": {
+     "pt": "A situação em que a função responde sem chamar a si mesma; é onde a recursão para.",
+     "en": "The situation where the function answers without calling itself; it's where recursion stops."
+    }
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "função fat(n):",
+      "en": "function fat(n):"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se n ≤ 1: devolva 1",
+      "en": "if n ≤ 1: return 1"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "senão: devolva n × fat(n − 1)",
+      "en": "else: return n × fat(n − 1)"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "Sem caso base, ou com um passo que não aproxima dele, as chamadas nunca param: o programa estoura a pilha (*stack overflow*). É o laço infinito da recursão.",
+    "en": "Without a base case, or with a step that doesn't get closer to it, the calls never stop: the program blows the stack (*stack overflow*). It's recursion's infinite loop."
+   },
+   "titulo": {
+    "pt": "Sem fundo",
+    "en": "Bottomless"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto vale fat(4)? (fat(n) = n × fat(n − 1), e fat(1) = 1)",
+    "en": "What is fat(4)? (fat(n) = n × fat(n − 1), and fat(1) = 1)"
+   },
+   "valor": 24,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "Somou (4 + 3 + 2 + 1). O fatorial multiplica.",
+      "en": "You added (4 + 3 + 2 + 1). Factorial multiplies."
+     }
+    },
+    {
+     "valor": 12,
+     "fb": {
+      "pt": "Faltou multiplicar pelo 2: 4 × 3 × 2 × 1.",
+      "en": "You missed the 2: 4 × 3 × 2 × 1."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Desça até o caso base: fat(4) → fat(3) → fat(2) → fat(1).",
+     "en": "Go down to the base case: fat(4) → fat(3) → fat(2) → fat(1)."
+    },
+    {
+     "pt": "fat(2) = 2 × 1 = 2; fat(3) = 3 × 2.",
+     "en": "fat(2) = 2 × 1 = 2; fat(3) = 3 × 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 → 2 → 6 → **24**.",
+     "en": "Worked example: 1 → 2 → 6 → **24**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A recursão desce até o caso base e monta a resposta na volta.",
+    "en": "Recursion goes down to the base case and builds the answer on the way back up."
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "função fat(n):",
+      "en": "function fat(n):"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se n ≤ 1: devolva 1",
+      "en": "if n ≤ 1: return 1"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "senão: devolva n × fat(n − 1)",
+      "en": "else: return n × fat(n − 1)"
+     }
+    }
+   ],
+   "id": "caso-base.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia escreveu `conta(n): mostre n; conta(n − 1)`. O que acontece com conta(3)?",
+    "en": "Lia wrote `count(n): show n; count(n − 1)`. What happens with count(3)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mostra 3, 2, 1 e para",
+      "en": "Shows 3, 2, 1 and stops"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada manda parar no 1.",
+      "en": "Nothing says stop at 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mostra 3, 2, 1, 0, −1, … até estourar a pilha",
+      "en": "Shows 3, 2, 1, 0, −1, … until the stack overflows"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Não há caso base: as chamadas nunca acabam.",
+      "en": "There's no base case: the calls never end."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não mostra nada",
+      "en": "Shows nothing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A primeira linha mostra n.",
+      "en": "The first line shows n."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure a linha que responde sem chamar de novo.",
+     "en": "Look for the line that answers without calling again."
+    },
+    {
+     "pt": "Existe?",
+     "en": "Does it exist?"
+    },
+    {
+     "pt": "Exemplo resolvido: falta `se n = 0: pare`. Sem isso, a recursão é infinita.",
+     "en": "Worked example: `if n = 0: stop` is missing. Without it, the recursion is infinite."
+    }
+   ],
+   "explicacao": {
+    "pt": "Primeiro escreva o caso base; depois o passo que se aproxima dele.",
+    "en": "Write the base case first; then the step that moves towards it."
+   },
+   "quem": "lia",
+   "id": "caso-base.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes passos recursivos se aproxima do caso base `n = 0`, para n inteiro positivo?",
+    "en": "Which of these recursive steps moves towards the base case `n = 0`, for positive integer n?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "f(n) chama f(n + 1)",
+      "en": "f(n) calls f(n + 1)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Vai para longe do zero.",
+      "en": "It moves away from zero."
+     }
+    },
+    {
+     "texto": {
+      "pt": "f(n) chama f(n div 2)",
+      "en": "f(n) calls f(n div 2)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Metade, metade… chega a 0 em uns log₂ n passos.",
+      "en": "Half, half… reaches 0 in about log₂ n steps."
+     }
+    },
+    {
+     "texto": {
+      "pt": "f(n) chama f(n)",
+      "en": "f(n) calls f(n)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema não diminui: infinito.",
+      "en": "The problem doesn't shrink: infinite."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O argumento precisa ficar menor a cada chamada.",
+     "en": "The argument must get smaller with each call."
+    },
+    {
+     "pt": "Qual deles diminui?",
+     "en": "Which one shrinks?"
+    },
+    {
+     "pt": "Exemplo resolvido: 10 → 5 → 2 → 1 → 0. Chegou.",
+     "en": "Worked example: 10 → 5 → 2 → 1 → 0. Got there."
+    }
+   ],
+   "explicacao": {
+    "pt": "Recursão termina se cada chamada é menor e há um caso base no fundo.",
+    "en": "Recursion terminates if each call is smaller and there's a base case at the bottom."
+   },
+   "id": "caso-base.3"
+  }
+ ],
+ "diario": {
+  "pt": "Recursão: caso base (responde direto) + passo recursivo (problema menor). Sem caso base ou sem diminuir: estouro da pilha.",
+  "en": "Recursion: base case (answers directly) + recursive step (smaller problem). No base case or no shrinking: stack overflow."
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "id": "bfs-em-camadas",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "lia",
+ "titulo": {
+  "pt": "BFS: explorar em camadas",
+  "en": "BFS: exploring in layers"
+ },
+ "seo": {
+  "slug": "busca-em-largura-bfs",
+  "titulo": {
+   "pt": "Busca em largura (BFS): menor número de arestas em grafos",
+   "en": "Breadth-first search (BFS): fewest edges in graphs"
+  },
+  "descricao": {
+   "pt": "Aprenda a busca em largura (BFS): explorar um grafo camada por camada com uma fila, por que ela acha o caminho com menos arestas e quanto custa, com uma bancada interativa.",
+   "en": "Learn breadth-first search (BFS): exploring a graph layer by layer with a queue, why it finds the path with the fewest edges and what it costs, with an interactive bench."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Lia solta um sinal na fonte A. Primeiro ele chega aos vizinhos de A; depois, aos vizinhos dos vizinhos; e assim por diante, em **camadas**. Isso é a **busca em largura** (BFS).",
+    "en": "Lia sends a signal from spring A. First it reaches A's neighbours; then the neighbours' neighbours; and so on, in **layers**. That's **breadth-first search** (BFS)."
+   },
+   "titulo": {
+    "pt": "O sinal que se espalha",
+    "en": "The spreading signal"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "BFS (busca em largura)",
+     "en": "BFS (breadth-first search)"
+    },
+    "def": {
+     "pt": "Explora o grafo em camadas a partir de um vértice, usando uma fila; acha o caminho com menos arestas.",
+     "en": "Explores the graph in layers from a vertex, using a queue; finds the path with the fewest edges."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A BFS usa uma **fila**: tira o primeiro, visita, e põe no fim os vizinhos ainda não vistos. Marcar os vistos evita andar em círculos.",
+    "en": "BFS uses a **queue**: take the first out, visit it, and put its not-yet-seen neighbours at the back. Marking the seen ones avoids going in circles."
+   },
+   "titulo": {
+    "pt": "Fila e marcas",
+    "en": "Queue and marks"
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "fila ← [início]; marcar início",
+      "en": "queue ← [start]; mark start"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "enquanto a fila não está vazia:",
+      "en": "while the queue isn't empty:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "v ← tirar da frente",
+      "en": "v ← take from front"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "para cada vizinho w de v não marcado:",
+      "en": "for each unmarked neighbour w of v:"
+     }
+    },
+    {
+     "recuo": 2,
+     "texto": {
+      "pt": "marcar w; pôr w no fim",
+      "en": "mark w; put w at the back"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com **menos arestas**. Cada vértice e cada aresta são vistos uma vez: **O(V + A)**.",
+    "en": "Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the **fewest edges**. Each vertex and each edge is seen once: **O(V + E)**."
+   },
+   "titulo": {
+    "pt": "O que a BFS garante",
+    "en": "What BFS guarantees"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque as fontes na ordem em que a BFS as visita, saindo de **A** (vizinhos em ordem alfabética).",
+    "en": "Tap the springs in the order BFS visits them, starting from **A** (neighbours in alphabetical order)."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 10,
+      "y": 50
+     },
+     {
+      "id": "B",
+      "x": 36,
+      "y": 18
+     },
+     {
+      "id": "C",
+      "x": 36,
+      "y": 82
+     },
+     {
+      "id": "D",
+      "x": 62,
+      "y": 50
+     },
+     {
+      "id": "E",
+      "x": 64,
+      "y": 88
+     },
+     {
+      "id": "F",
+      "x": 90,
+      "y": 50
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "E",
+      "F"
+     ]
+    ],
+    "ordem": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "fb": {
+     "D": {
+      "pt": "D está a 2 túneis de A. Antes, a camada 1 inteira (B e C).",
+      "en": "D is 2 tunnels from A. First, the whole of layer 1 (B and C)."
+     },
+     "F": {
+      "pt": "F é a camada mais distante: fica por último.",
+      "en": "F is the farthest layer: it goes last."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Camada 0: A. Camada 1: vizinhos de A.",
+     "en": "Layer 0: A. Layer 1: A's neighbours."
+    },
+    {
+     "pt": "Camada 2: vizinhos de B e C ainda não vistos.",
+     "en": "Layer 2: B's and C's unseen neighbours."
+    },
+    {
+     "pt": "Exemplo resolvido: A → B → C → D → E → F.",
+     "en": "Worked example: A → B → C → D → E → F."
+    }
+   ],
+   "explicacao": {
+    "pt": "BFS = camadas. É por isso que ela mede distância em número de arestas.",
+    "en": "BFS = layers. That's why it measures distance in number of edges."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quem a BFS visita logo depois de A?",
+     "en": "Who does BFS visit right after A?"
+    },
+    "opcoes": [
+     {
+      "pt": "Um vizinho de A",
+      "en": "A neighbour of A"
+     },
+     {
+      "pt": "A fonte mais distante",
+      "en": "The farthest spring"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "A fila começa pelos vizinhos diretos.",
+     "en": "The queue starts with the direct neighbours."
+    }
+   },
+   "id": "bfs-em-camadas.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos túneis tem o caminho mais curto (em número de túneis) de A até F?",
+    "en": "How many tunnels does the shortest path (in number of tunnels) from A to F have?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "Há caminhos com 4, mas existe um mais curto.",
+      "en": "There are paths with 4, but a shorter one exists."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Em que camada da BFS o F apareceu?",
+     "en": "In which BFS layer did F appear?"
+    },
+    {
+     "pt": "A → B → D → F é um caminho.",
+     "en": "A → B → D → F is one path."
+    },
+    {
+     "pt": "Exemplo resolvido: camada 3: **3** túneis.",
+     "en": "Worked example: layer 3: **3** tunnels."
+    }
+   ],
+   "explicacao": {
+    "pt": "A camada da BFS é a distância em arestas.",
+    "en": "The BFS layer is the distance in edges."
+   },
+   "id": "bfs-em-camadas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que a BFS marca os vértices já vistos?",
+    "en": "Why does BFS mark vertices already seen?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para não pôr o mesmo vértice na fila várias vezes e não andar em círculos",
+      "en": "So it doesn't put the same vertex in the queue many times and go in circles"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Grafo tem ciclos: sem marca, voltaria sempre.",
+      "en": "Graphs have cycles: without marks, it'd keep coming back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para ficar mais bonito",
+      "en": "To look nicer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É questão de terminar.",
+      "en": "It's about finishing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só por causa dos pesos",
+      "en": "Only because of the weights"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A BFS nem olha pesos.",
+      "en": "BFS doesn't even look at weights."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece num ciclo A–C–D–B–A?",
+     "en": "What happens in a cycle A–C–D–B–A?"
+    },
+    {
+     "pt": "Sem marcas, A voltaria para a fila.",
+     "en": "Without marks, A would go back in the queue."
+    },
+    {
+     "pt": "Exemplo resolvido: com marcas, cada vértice entra na fila uma vez: O(V + A).",
+     "en": "Worked example: with marks, each vertex enters the queue once: O(V + E)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Grafo sem marcas é laço infinito em potencial.",
+    "en": "A graph without marks is a potential infinite loop."
+   },
+   "quem": "lia",
+   "id": "bfs-em-camadas.3"
+  }
+ ],
+ "diario": {
+  "pt": "BFS: fila + marcas, camada por camada. Primeira chegada = menos arestas. O(V + A).",
+  "en": "BFS: queue + marks, layer by layer. First arrival = fewest edges. O(V + E)."
+ }
+}

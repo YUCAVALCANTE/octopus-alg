@@ -1,0 +1,331 @@
+{
+ "id": "dividir-e-conquistar",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Dividir e conquistar",
+  "en": "Divide and conquer"
+ },
+ "seo": {
+  "slug": "dividir-e-conquistar",
+  "titulo": {
+   "pt": "Dividir e conquistar: a estratégia por trás do merge sort e da busca binária",
+   "en": "Divide and conquer: the strategy behind merge sort and binary search"
+  },
+  "descricao": {
+   "pt": "Aprenda a estratégia dividir e conquistar: quebrar o problema em pedaços menores do mesmo tipo, resolver cada um por recursão e combinar, com exemplos de busca binária, merge sort e máximo.",
+   "en": "Learn the divide-and-conquer strategy: break the problem into smaller pieces of the same kind, solve each recursively and combine, with binary search, merge sort and maximum examples."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Lia notou um padrão: a busca binária e o merge sort fazem a mesma dança. **Dividir** o problema em partes menores do mesmo tipo, **conquistar** cada parte com recursão e **combinar** as respostas.",
+    "en": "Lia noticed a pattern: binary search and merge sort do the same dance. **Divide** the problem into smaller parts of the same kind, **conquer** each part with recursion and **combine** the answers."
+   },
+   "titulo": {
+    "pt": "Três verbos",
+    "en": "Three verbs"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "Dividir e conquistar",
+     "en": "Divide and conquer"
+    },
+    "def": {
+     "pt": "Estratégia que divide o problema em partes menores do mesmo tipo, resolve cada uma por recursão e junta as respostas.",
+     "en": "A strategy that splits the problem into smaller parts of the same kind, solves each recursively and combines the answers."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O maior de uma lista, por exemplo: o maior da metade esquerda, o maior da direita, e o maior dos dois. Caso base: lista de 1 item, que é o próprio maior.",
+    "en": "The largest in a list, for example: the largest of the left half, the largest of the right half, and the larger of those two. Base case: a one-item list, which is its own largest."
+   },
+   "titulo": {
+    "pt": "Exemplo: o maior",
+    "en": "Example: the largest"
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "maior(lista):",
+      "en": "largest(list):"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se tem 1 item: devolva ele",
+      "en": "if it has 1 item: return it"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "a ← maior(metade esquerda)",
+      "en": "a ← largest(left half)"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "b ← maior(metade direita)",
+      "en": "b ← largest(right half)"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "devolva o maior entre a e b",
+      "en": "return the larger of a and b"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "O custo depende de quantas partes, de que tamanho e de quanto custa combinar. Metade + combinar O(1) = O(log n) (busca binária). Duas metades + combinar O(n) = O(n log n) (merge sort).",
+    "en": "The cost depends on how many parts, of what size, and how much combining costs. One half + O(1) combine = O(log n) (binary search). Two halves + O(n) combine = O(n log n) (merge sort)."
+   },
+   "titulo": {
+    "pt": "Quanto custa",
+    "en": "What it costs"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A árvore mostra as chamadas de maior([3, 8, 5, 1]). Toque as chamadas na ordem em que **terminam**.",
+    "en": "The tree shows the calls of largest([3, 8, 5, 1]). Tap the calls in the order they **finish**."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "R",
+      "x": 50,
+      "y": 14
+     },
+     {
+      "id": "E",
+      "x": 27,
+      "y": 46
+     },
+     {
+      "id": "D",
+      "x": 73,
+      "y": 46
+     },
+     {
+      "id": "3",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "8",
+      "x": 38,
+      "y": 82
+     },
+     {
+      "id": "5",
+      "x": 62,
+      "y": 82
+     },
+     {
+      "id": "1",
+      "x": 86,
+      "y": 82
+     }
+    ],
+    "arestas": [
+     [
+      "R",
+      "E"
+     ],
+     [
+      "R",
+      "D"
+     ],
+     [
+      "E",
+      "3"
+     ],
+     [
+      "E",
+      "8"
+     ],
+     [
+      "D",
+      "5"
+     ],
+     [
+      "D",
+      "1"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "3",
+     "8",
+     "E",
+     "5",
+     "1",
+     "D",
+     "R"
+    ],
+    "fb": {
+     "R": {
+      "pt": "A chamada de cima só termina depois das duas metades.",
+      "en": "The top call only finishes after both halves."
+     },
+     "E": {
+      "pt": "E (esquerda) precisa que 3 e 8 terminem antes.",
+      "en": "E (left) needs 3 and 8 to finish first."
+     },
+     "D": {
+      "pt": "D (direita) só termina depois de 5 e 1, e a esquerda vem antes.",
+      "en": "D (right) only finishes after 5 and 1, and the left comes first."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Os casos base (folhas) terminam primeiro.",
+     "en": "The base cases (leaves) finish first."
+    },
+    {
+     "pt": "A esquerda é resolvida inteira antes da direita.",
+     "en": "The left is solved entirely before the right."
+    },
+    {
+     "pt": "Exemplo resolvido: 3, 8, E (devolve 8), 5, 1, D (devolve 5), R (devolve 8).",
+     "en": "Worked example: 3, 8, E (returns 8), 5, 1, D (returns 5), R (returns 8)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Toda chamada só termina depois das chamadas que fez: a resposta sobe pela árvore.",
+    "en": "Every call only finishes after the calls it made: the answer climbs up the tree."
+   },
+   "id": "dividir-e-conquistar.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantas chamadas maior() são feitas, ao todo, para uma lista de 8 itens? (8 casos base + as que dividem)",
+    "en": "How many largest() calls are made in total for an 8-item list? (8 base cases + the splitting ones)"
+   },
+   "valor": 15,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "Faltaram as chamadas que dividem.",
+      "en": "You're missing the splitting calls."
+     }
+    },
+    {
+     "valor": 16,
+     "fb": {
+      "pt": "Conte de novo: 1 + 2 + 4 + 8.",
+      "en": "Count again: 1 + 2 + 4 + 8."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada divisão gera 2 chamadas.",
+     "en": "Each split makes 2 calls."
+    },
+    {
+     "pt": "Níveis: 1 + 2 + 4 + 8.",
+     "en": "Levels: 1 + 2 + 4 + 8."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 2 + 4 + 8 = **15** = 2 × 8 − 1.",
+     "en": "Worked example: 1 + 2 + 4 + 8 = **15** = 2 × 8 − 1."
+    }
+   ],
+   "explicacao": {
+    "pt": "Aqui dividir não ajudou no total: O(n), igual ao laço simples. Dividir e conquistar compensa quando combinar é barato e as partes encolhem rápido.",
+    "en": "Here dividing didn't help overall: O(n), same as a plain loop. Divide and conquer pays off when combining is cheap and the parts shrink fast."
+   },
+   "id": "dividir-e-conquistar.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes **não** é dividir e conquistar?",
+    "en": "Which of these is **not** divide and conquer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Busca binária",
+      "en": "Binary search"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Divide ao meio e conquista uma metade.",
+      "en": "Halves and conquers one half."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Merge sort",
+      "en": "Merge sort"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Divide, ordena as metades, combina.",
+      "en": "Splits, sorts the halves, combines."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Busca linear",
+      "en": "Linear search"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Olha um por um, sem dividir em subproblemas.",
+      "en": "Checks one by one, without splitting into subproblems."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure quem quebra o problema em problemas menores do mesmo tipo.",
+     "en": "Look for which one breaks the problem into smaller problems of the same kind."
+    },
+    {
+     "pt": "A busca linear faz isso?",
+     "en": "Does linear search do that?"
+    },
+    {
+     "pt": "Exemplo resolvido: linear anda gaveta a gaveta; não divide.",
+     "en": "Worked example: linear goes drawer by drawer; it doesn't split."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dividir e conquistar = subproblemas menores do mesmo tipo + combinar.",
+    "en": "Divide and conquer = smaller subproblems of the same kind + combine."
+   },
+   "id": "dividir-e-conquistar.3"
+  }
+ ],
+ "diario": {
+  "pt": "Dividir, conquistar (recursão), combinar. Uma metade + O(1): O(log n). Duas metades + O(n): O(n log n).",
+  "en": "Divide, conquer (recursion), combine. One half + O(1): O(log n). Two halves + O(n): O(n log n)."
+ }
+}

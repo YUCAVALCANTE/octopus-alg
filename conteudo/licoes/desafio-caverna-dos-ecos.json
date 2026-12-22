@@ -1,0 +1,164 @@
+{
+ "id": "desafio-caverna-dos-ecos",
+ "mundo": "06",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a caverna dos ecos",
+  "en": "Challenge: the echo cave"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o índice de etiquetas com 5 baldes e **encadeamento**.",
+    "en": "Build the label index with 5 buckets and **chaining**."
+   },
+   "bancada": {
+    "tipo": "hash",
+    "baldes": 5,
+    "modo": "encadear",
+    "chaves": [
+     {
+      "nome": "BOIA",
+      "codigo": 23
+     },
+     {
+      "nome": "REDE",
+      "codigo": 15
+     },
+     {
+      "nome": "ANZOL",
+      "codigo": 8
+     },
+     {
+      "nome": "VELA",
+      "codigo": 30
+     },
+     {
+      "nome": "REMO",
+      "codigo": 13
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada etiqueta: código mod 5 (é o último dígito, se for 0 ou 5…).",
+     "en": "For each label: code mod 5."
+    },
+    {
+     "pt": "23 → 3; 15 → 0; 8 → 3.",
+     "en": "23 → 3; 15 → 0; 8 → 3."
+    },
+    {
+     "pt": "Exemplo resolvido: BOIA 3, REDE 0, ANZOL 3 (corrente com BOIA), VELA 0 (corrente com REDE), REMO 3.",
+     "en": "Worked example: BOIA 3, REDE 0, ANZOL 3 (chain with BOIA), VELA 0 (chain with REDE), REMO 3."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três no balde 3: com mais etiquetas, valeria dobrar a tabela.",
+    "en": "Three in bucket 3: with more labels, it'd be worth doubling the table."
+   },
+   "id": "desafio-caverna-dos-ecos.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O arquivo recebe três tipos de pergunta: “a etiqueta X existe?” (milhões por dia), “qual a menor etiqueta?” (raro) e “liste em ordem” (uma vez por mês). O que montar?",
+    "en": "The archive gets three kinds of question: “does label X exist?” (millions a day), “what's the smallest label?” (rare) and “list in order” (once a month). What should it build?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Só uma lista, buscando de um em um",
+      "en": "Just a list, searching one by one"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Milhões de buscas lineares por dia: lento demais.",
+      "en": "Millions of linear searches a day: far too slow."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um conjunto hash para as consultas e ordenar uma cópia quando precisar da ordem",
+      "en": "A hash set for the lookups and sort a copy when order is needed"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Otimiza a pergunta mais frequente; as raras pagam O(n log n) de vez em quando.",
+      "en": "Optimizes the most frequent question; the rare ones pay O(n log n) now and then."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma pilha",
+      "en": "A stack"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não consulta por chave.",
+      "en": "It doesn't look up by key."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual pergunta é feita milhões de vezes?",
+     "en": "Which question is asked millions of times?"
+    },
+    {
+     "pt": "Ordenar uma vez por mês custa pouco no total.",
+     "en": "Sorting once a month costs little overall."
+    },
+    {
+     "pt": "Exemplo resolvido: hash para “existe?” (O(1)); para o resto, ordene uma cópia quando pedir.",
+     "en": "Worked example: hash for “exists?” (O(1)); for the rest, sort a copy when asked."
+    }
+   ],
+   "explicacao": {
+    "pt": "Escolha a estrutura pela pergunta mais frequente.",
+    "en": "Choose the structure by the most frequent question."
+   },
+   "id": "desafio-caverna-dos-ecos.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma tabela com 8 baldes e limite 0,75 recebe 25 chaves, dobrando sempre que o fator passa do limite. Com quantos baldes ela termina?",
+    "en": "A table with 8 buckets and a 0.75 limit receives 25 keys, doubling whenever the factor goes past the limit. How many buckets does it end with?"
+   },
+   "valor": 64,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 32,
+     "fb": {
+      "pt": "32 × 0,75 = 24. A 25ª passa disso.",
+      "en": "32 × 0.75 = 24. The 25th goes past that."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "8 baldes aguentam até 6 chaves.",
+     "en": "8 buckets hold up to 6 keys."
+    },
+    {
+     "pt": "16 aguentam 12; 32 aguentam 24.",
+     "en": "16 hold 12; 32 hold 24."
+    },
+    {
+     "pt": "Exemplo resolvido: a 25ª chave passa de 24 = 0,75 × 32 → dobra para **64**.",
+     "en": "Worked example: the 25th key passes 24 = 0.75 × 32 → doubles to **64**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada dobra aguenta o dobro de chaves; as dobras ficam cada vez mais raras.",
+    "en": "Each doubling holds twice the keys; doublings get rarer and rarer."
+   },
+   "id": "desafio-caverna-dos-ecos.3"
+  }
+ ]
+}

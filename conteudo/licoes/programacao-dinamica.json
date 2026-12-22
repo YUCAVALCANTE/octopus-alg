@@ -1,0 +1,254 @@
+{
+ "id": "programacao-dinamica",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 8,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Programação dinâmica: guardar subproblemas",
+  "en": "Dynamic programming: storing subproblems"
+ },
+ "seo": {
+  "slug": "programacao-dinamica",
+  "titulo": {
+   "pt": "Programação dinâmica explicada: subproblemas, tabela e exemplos",
+   "en": "Dynamic programming explained: subproblems, tables and examples"
+  },
+  "descricao": {
+   "pt": "Aprenda programação dinâmica: quebrar um problema em subproblemas que se repetem, guardar as respostas numa tabela e montar a solução de baixo para cima, com escadas e troco.",
+   "en": "Learn dynamic programming: break a problem into repeating subproblems, store the answers in a table and build the solution bottom-up, with stairs and coin change."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Lembra da memoização (Mundo 08)? **Programação dinâmica** é a mesma ideia, organizada: descreva a resposta em termos de respostas menores e preencha uma **tabela** do menor para o maior.",
+    "en": "Remember memoization (World 08)? **Dynamic programming** is the same idea, organized: describe the answer in terms of smaller answers and fill a **table** from smallest to largest."
+   },
+   "titulo": {
+    "pt": "Tabela de respostas",
+    "en": "A table of answers"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "Programação dinâmica",
+     "en": "Dynamic programming"
+    },
+    "def": {
+     "pt": "Resolver um problema combinando respostas guardadas de subproblemas menores que se repetem.",
+     "en": "Solving a problem by combining stored answers to smaller, repeating subproblems."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Exemplo: de quantos jeitos Octo sobe uma escada de n degraus, subindo 1 ou 2 por vez? O último passo foi de 1 (vindo de n − 1) ou de 2 (vindo de n − 2). Então `jeitos(n) = jeitos(n − 1) + jeitos(n − 2)`.",
+    "en": "Example: in how many ways can Octo climb a staircase of n steps, going up 1 or 2 at a time? The last step was a 1 (from n − 1) or a 2 (from n − 2). So `ways(n) = ways(n − 1) + ways(n − 2)`."
+   },
+   "titulo": {
+    "pt": "A escada",
+    "en": "The staircase"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Troco ótimo com moedas 1, 3, 4: `mín(v) = 1 + menor de mín(v − 1), mín(v − 3), mín(v − 4)`. Preenchendo de 0 até v, cada valor é calculado uma vez: O(v × número de moedas). Funciona para qualquer conjunto de moedas.",
+    "en": "Optimal change with 1, 3, 4 coins: `min(v) = 1 + smallest of min(v − 1), min(v − 3), min(v − 4)`. Filling from 0 to v, each value is computed once: O(v × number of coins). It works for any coin set."
+   },
+   "titulo": {
+    "pt": "O troco certo",
+    "en": "The right change"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "De quantos jeitos Octo sobe 5 degraus, de 1 ou 2 por vez? (jeitos(0) = 1, jeitos(1) = 1)",
+    "en": "In how many ways can Octo climb 5 steps, 1 or 2 at a time? (ways(0) = 1, ways(1) = 1)"
+   },
+   "valor": 8,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "5 é jeitos(4).",
+      "en": "5 is ways(4)."
+     }
+    },
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "Não é 2 × 5: some as duas anteriores.",
+      "en": "It's not 2 × 5: add the two previous ones."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Preencha: jeitos(2) = jeitos(1) + jeitos(0) = 2.",
+     "en": "Fill in: ways(2) = ways(1) + ways(0) = 2."
+    },
+    {
+     "pt": "jeitos(3) = 3, jeitos(4) = 5…",
+     "en": "ways(3) = 3, ways(4) = 5…"
+    },
+    {
+     "pt": "Exemplo resolvido: 1, 1, 2, 3, 5, **8**.",
+     "en": "Worked example: 1, 1, 2, 3, 5, **8**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada casa da tabela usa as duas anteriores: O(n), em vez do exponencial da recursão ingênua.",
+    "en": "Each table cell uses the two before it: O(n), instead of naive recursion's exponential."
+   },
+   "id": "programacao-dinamica.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Preencha a tabela do troco mínimo com moedas 1, 3 e 4. Toque os valores na ordem em que a programação dinâmica os calcula, do 0 ao 6.",
+    "en": "Fill the minimum-change table with 1, 3 and 4 coins. Tap the values in the order dynamic programming computes them, from 0 to 6."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 30,
+    "nos": [
+     {
+      "id": "0:0",
+      "x": 8,
+      "y": 50
+     },
+     {
+      "id": "1:1",
+      "x": 22,
+      "y": 50
+     },
+     {
+      "id": "2:2",
+      "x": 36,
+      "y": 50
+     },
+     {
+      "id": "3:1",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "id": "4:1",
+      "x": 64,
+      "y": 50
+     },
+     {
+      "id": "5:2",
+      "x": 78,
+      "y": 50
+     },
+     {
+      "id": "6:2",
+      "x": 92,
+      "y": 50
+     }
+    ],
+    "arestas": [],
+    "ordem": [
+     "0:0",
+     "1:1",
+     "2:2",
+     "3:1",
+     "4:1",
+     "5:2",
+     "6:2"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Cada nó mostra valor:moedas mínimas.",
+     "en": "Each node shows value:minimum coins."
+    },
+    {
+     "pt": "Um valor só pode ser calculado depois dos menores.",
+     "en": "A value can only be computed after the smaller ones."
+    },
+    {
+     "pt": "Exemplo resolvido: 0:0, 1:1, 2:2, 3:1, 4:1, 5:2, 6:2. O 6 usa o 3 (6 − 3), que já estava pronto.",
+     "en": "Worked example: 0:0, 1:1, 2:2, 3:1, 4:1, 5:2, 6:2. 6 uses 3 (6 − 3), which was already done."
+    }
+   ],
+   "explicacao": {
+    "pt": "De baixo para cima: quando chega a vez de v, todos os menores já estão na tabela.",
+    "en": "Bottom-up: when v's turn comes, all the smaller ones are already in the table."
+   },
+   "id": "programacao-dinamica.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual problema tem a “cara” de programação dinâmica?",
+    "en": "Which problem “looks like” dynamic programming?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Achar o maior de uma lista",
+      "en": "Find the largest in a list"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma passada resolve; não há subproblemas repetidos.",
+      "en": "One pass solves it; there are no repeating subproblems."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O menor custo para atravessar uma grade, andando só para a direita ou para baixo",
+      "en": "The lowest cost to cross a grid, moving only right or down"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "custo(casa) = valor + menor entre custo(de cima) e custo(da esquerda): subproblemas que se repetem.",
+      "en": "cost(cell) = value + the smaller of cost(above) and cost(left): repeating subproblems."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Empilhar fichas",
+      "en": "Stacking cards"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é uma pilha, não um problema de otimização.",
+      "en": "That's a stack, not an optimization problem."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure uma resposta que se escreve com respostas menores do mesmo tipo.",
+     "en": "Look for an answer written in terms of smaller answers of the same kind."
+    },
+    {
+     "pt": "Os subproblemas se repetem?",
+     "en": "Do the subproblems repeat?"
+    },
+    {
+     "pt": "Exemplo resolvido: cada casa da grade depende de duas vizinhas, e muitas rotas passam pelas mesmas casas.",
+     "en": "Worked example: each grid cell depends on two neighbours, and many routes pass through the same cells."
+    }
+   ],
+   "explicacao": {
+    "pt": "PD = subestrutura ótima + subproblemas que se repetem.",
+    "en": "DP = optimal substructure + repeating subproblems."
+   },
+   "id": "programacao-dinamica.3"
+  }
+ ],
+ "diario": {
+  "pt": "PD: resposta = combinação de respostas menores, guardadas numa tabela, preenchida de baixo para cima. Escada: soma das duas anteriores. Troco: 1 + mín das anteriores.",
+  "en": "DP: answer = combination of smaller answers, stored in a table, filled bottom-up. Stairs: sum of the two before. Change: 1 + min of the previous ones."
+ }
+}

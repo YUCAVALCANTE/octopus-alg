@@ -1,0 +1,206 @@
+{
+ "id": "selecao-e-insercao",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Seleção e inserção: ordenar à mão",
+  "en": "Selection and insertion: sorting by hand"
+ },
+ "seo": {
+  "slug": "selection-sort-insertion-sort",
+  "titulo": {
+   "pt": "Selection sort e insertion sort: ordenação explicada com exercícios",
+   "en": "Selection sort and insertion sort explained with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda os dois jeitos mais naturais de ordenar, seleção (traz o menor para a frente) e inserção (encaixa cada novo no lugar), por que são O(n²) e quando a inserção é ótima.",
+   "en": "Learn the two most natural ways to sort, selection (bring the smallest to the front) and insertion (slot each new one into place), why they're O(n²) and when insertion is great."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Correnteza bagunçou as boias de profundidade. Para pô-las em ordem, Octo faz o que qualquer um faria: acha a **menor** e leva para a frente; depois a menor do resto, e assim por diante. Isso é **ordenação por seleção**.",
+    "en": "The Current scrambled the depth buoys. To put them in order, Octo does what anyone would: find the **smallest** and bring it to the front; then the smallest of the rest, and so on. That's **selection sort**."
+   },
+   "titulo": {
+    "pt": "Seleção",
+    "en": "Selection"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "Lia prefere outro jeito: pega uma boia de cada vez e **encaixa** no lugar certo entre as que já estão em ordem, como quem arruma cartas na mão. É a **ordenação por inserção**.",
+    "en": "Lia prefers another way: take one buoy at a time and **slot** it into the right place among those already sorted, like arranging cards in your hand. That's **insertion sort**."
+   },
+   "titulo": {
+    "pt": "Inserção",
+    "en": "Insertion"
+   },
+   "quem": "lia"
+  },
+  {
+   "texto": {
+    "pt": "As duas são **O(n²)** no pior caso: para cada item, olham boa parte dos outros. Mas a inserção tem um trunfo: numa lista **quase ordenada**, cada item anda pouco, e ela fica quase O(n).",
+    "en": "Both are **O(n²)** in the worst case: for each item, they look at a good chunk of the others. But insertion has an ace: on an **almost sorted** list, each item barely moves, and it becomes almost O(n)."
+   },
+   "titulo": {
+    "pt": "O custo",
+    "en": "The cost"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Ordene as boias trocando duas de cada vez. Meta: no máximo **2** trocas, como a seleção faria.",
+    "en": "Sort the buoys by swapping two at a time. Goal: at most **2** swaps, as selection would."
+   },
+   "bancada": {
+    "tipo": "barras",
+    "valores": [
+     7,
+     3,
+     9,
+     1,
+     5
+    ],
+    "limite": 2
+   },
+   "pistas": [
+    {
+     "pt": "Qual é a menor de todas? Leve-a para a posição 0.",
+     "en": "Which is the smallest of all? Take it to position 0."
+    },
+    {
+     "pt": "Depois, a menor das que sobraram vai para a posição 1.",
+     "en": "Then the smallest of the rest goes to position 1."
+    },
+    {
+     "pt": "Exemplo resolvido: troca 0↔3 (1,3,9,7,5), 2↔4 (1,3,5,7,9). Pronto em 2 trocas.",
+     "en": "Worked example: swap 0↔3 (1,3,9,7,5), 2↔4 (1,3,5,7,9). Done in 2 swaps."
+    }
+   ],
+   "explicacao": {
+    "pt": "Seleção faz no máximo n − 1 trocas, mas sempre olha tudo para achar o menor: O(n²) comparações.",
+    "en": "Selection makes at most n − 1 swaps, but always scans everything to find the smallest: O(n²) comparisons."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantas trocas a seleção faz numa lista de 5 já em ordem?",
+     "en": "How many swaps does selection make on a 5-item list already sorted?"
+    },
+    "opcoes": [
+     {
+      "pt": "0",
+      "en": "0"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "10",
+      "en": "10"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Cada menor já está no lugar: zero trocas. Mas as comparações acontecem do mesmo jeito.",
+     "en": "Each smallest is already in place: zero swaps. But the comparisons happen just the same."
+    }
+   },
+   "id": "selecao-e-insercao.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantas comparações a seleção faz com 6 itens? (5 + 4 + 3 + 2 + 1)",
+    "en": "How many comparisons does selection make with 6 items? (5 + 4 + 3 + 2 + 1)"
+   },
+   "valor": 15,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "6 é o número de itens.",
+      "en": "6 is the number of items."
+     }
+    },
+    {
+     "valor": 36,
+     "fb": {
+      "pt": "Isso é 6². Cada par só é comparado uma vez.",
+      "en": "That's 6². Each pair is compared once."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Para achar o menor de 6, compara 5 vezes.",
+     "en": "To find the smallest of 6, it compares 5 times."
+    },
+    {
+     "pt": "Depois 4, depois 3…",
+     "en": "Then 4, then 3…"
+    },
+    {
+     "pt": "Exemplo resolvido: 5 + 4 + 3 + 2 + 1 = **15** = 6 × 5 ÷ 2.",
+     "en": "Worked example: 5 + 4 + 3 + 2 + 1 = **15** = 6 × 5 ÷ 2."
+    }
+   ],
+   "explicacao": {
+    "pt": "n(n − 1)/2 comparações: O(n²), esteja a lista como estiver.",
+    "en": "n(n − 1)/2 comparisons: O(n²), whatever the list looks like."
+   },
+   "id": "selecao-e-insercao.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A inserção recebe [1, 2, 3, 5, 4, 6], quase em ordem. Quantas comparações ela faz? (Cada item compara com o vizinho da esquerda até achar um menor.)",
+    "en": "Insertion gets [1, 2, 3, 5, 4, 6], almost sorted. How many comparisons does it make? (Each item compares with its left neighbour until it finds a smaller one.)"
+   },
+   "valor": 6,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "15 é o que a seleção faria. A inserção para cedo.",
+      "en": "15 is what selection would do. Insertion stops early."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "2, 3 e 5 comparam uma vez cada e ficam.",
+     "en": "2, 3 and 5 compare once each and stay."
+    },
+    {
+     "pt": "O 4 compara com 5 (troca) e com 3 (para).",
+     "en": "4 compares with 5 (swap) and with 3 (stops)."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 1 + 1 + 2 + 1 = **6**. A seleção faria 15.",
+     "en": "Worked example: 1 + 1 + 1 + 2 + 1 = **6**. Selection would make 15."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quase em ordem? Inserção quase O(n). É por isso que ela é usada em listas pequenas e quase ordenadas.",
+    "en": "Almost sorted? Insertion is almost O(n). That's why it's used on small, almost sorted lists."
+   },
+   "id": "selecao-e-insercao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Seleção: traz o menor para a frente, sempre n(n−1)/2 comparações. Inserção: encaixa cada um; O(n²) no pior caso, quase O(n) se já está quase em ordem.",
+  "en": "Selection: bring the smallest forward, always n(n−1)/2 comparisons. Insertion: slot each one in; O(n²) worst case, almost O(n) if already nearly sorted."
+ }
+}

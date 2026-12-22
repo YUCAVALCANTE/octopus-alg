@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Octopus.alg · conteúdo do jogo: os 12 mundos, as lições e os desafios dos mundos 01 a 04.
+"""Octopus.alg · conteúdo do jogo: os 12 mundos, com lições e desafios (01 a 04 aqui; 05 a 12 em mundos_05_08.py e mundos_09_12.py).
 
 Fonte única do conteúdo jogável. Gera conteudo/mundos.json e conteudo/licoes/<id>.json:
     python3 ferramentas/gerar_conteudo.py            # grava os arquivos
@@ -23,175 +23,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conteudo import ATOS  # noqa: E402  (os 12 mundos e as 48 aulas da ementa)
 
 
-def P(pt, en):
-    return {"pt": pt, "en": en}
+from licao_base import *  # noqa: E402,F401,F403  (P, op, cartao, esc, num, banc, prev, erro, linhas, passo, rastros)
+import mundos_05_08  # noqa: E402
+import mundos_09_12  # noqa: E402
 
-
-def op(pt, en, ok=False, fb_pt="", fb_en=""):
-    o = {"texto": P(pt, en), "ok": ok}
-    if fb_pt:
-        o["fb"] = P(fb_pt, fb_en)
-    return o
-
-
-def cartao(texto, titulo=None, quem=None, termo=None, codigo=None, bancada=None):
-    c = {"texto": texto}
-    if titulo:
-        c["titulo"] = titulo
-    if quem:
-        c["quem"] = quem
-    if termo:
-        c["termo"] = {"termo": termo[0], "def": termo[1]}
-    if codigo:
-        c["codigo"] = codigo
-    if bancada:
-        c["bancada"] = bancada
-    return c
-
-
-def esc(pergunta, opcoes, pistas, explica, quem=None, codigo=None):
-    e = {"tipo": "escolha", "pergunta": pergunta, "opcoes": opcoes, "pistas": pistas, "explicacao": explica}
-    if quem:
-        e["quem"] = quem
-    if codigo:
-        e["codigo"] = codigo
-    return e
-
-
-def num(pergunta, valor, pistas, explica, erros=(), tol=0, unidade=None, quem=None, codigo=None):
-    e = {"tipo": "numero", "pergunta": pergunta, "valor": valor, "tol": tol, "erros": list(erros), "pistas": pistas, "explicacao": explica}
-    if unidade:
-        e["unidade"] = unidade
-    if quem:
-        e["quem"] = quem
-    if codigo:
-        e["codigo"] = codigo
-    return e
-
-
-def banc(pergunta, bancada, pistas, explica, previsao=None, quem=None):
-    e = {"tipo": "bancada", "pergunta": pergunta, "bancada": bancada, "pistas": pistas, "explicacao": explica}
-    if previsao:
-        e["previsao"] = previsao
-    if quem:
-        e["quem"] = quem
-    return e
-
-
-def prev(pergunta, opcoes, certa, explica):
-    return {"pergunta": pergunta, "opcoes": opcoes, "certa": certa, "explica": explica}
-
-
-def erro(valor, pt, en):
-    return {"valor": valor, "fb": P(pt, en)}
-
-
-def linhas(*ls):
-    """Pseudocódigo: cada linha é (recuo, pt, en)."""
-    return [{"recuo": r, "texto": P(pt, en)} for r, pt, en in ls]
-
-
-def passo(linha, vars_, pt, en):
-    return {"linha": linha, "vars": dict(vars_), "nota": P(pt, en)}
-
-
-# ---------- rastros gerados executando o algoritmo de verdade (nunca escritos à mão) ----------
-def rastro_soma(ate):
-    ps, v = [], {"total": None, "i": None}
-    v["total"] = 0
-    ps.append(passo(0, v, "total começa em 0.", "total starts at 0."))
-    for i in range(1, ate + 1):
-        v["i"] = i
-        ps.append(passo(1, v, f"Volta com i = {i}.", f"Pass with i = {i}."))
-        v["total"] += i
-        ps.append(passo(2, v, f"total recebe total + i = {v['total']}.", f"total gets total + i = {v['total']}."))
-    ps.append(passo(3, v, f"Mostra {v['total']}.", f"Shows {v['total']}."))
-    return ps
-
-
-def rastro_maior(lista):
-    ps, v = [], {"maior": None, "x": None}
-    v["maior"] = lista[0]
-    ps.append(passo(0, v, f"maior começa com o primeiro registro, {lista[0]}.", f"maior starts with the first record, {lista[0]}."))
-    for x in lista[1:]:
-        v["x"] = x
-        ps.append(passo(1, v, f"Próximo registro: x = {x}.", f"Next record: x = {x}."))
-        if x > v["maior"]:
-            ps.append(passo(2, v, f"{x} > {v['maior']}? Sim.", f"{x} > {v['maior']}? Yes."))
-            v["maior"] = x
-            ps.append(passo(3, v, f"maior agora é {x}.", f"maior is now {x}."))
-        else:
-            ps.append(passo(2, v, f"{x} > {v['maior']}? Não: maior continua {v['maior']}.", f"{x} > {v['maior']}? No: maior stays {v['maior']}."))
-    ps.append(passo(4, v, f"Mostra {v['maior']}.", f"Shows {v['maior']}."))
-    return ps
-
-
-def rastro_pares(lista):
-    ps, v = [], {"pares": None, "x": None}
-    v["pares"] = 0
-    ps.append(passo(0, v, "pares começa em 0.", "pares starts at 0."))
-    for x in lista:
-        v["x"] = x
-        ps.append(passo(1, v, f"x = {x}.", f"x = {x}."))
-        if x % 2 == 0:
-            ps.append(passo(2, v, f"{x} é par.", f"{x} is even."))
-            v["pares"] += 1
-            ps.append(passo(3, v, f"pares sobe para {v['pares']}.", f"pares goes up to {v['pares']}."))
-        else:
-            ps.append(passo(2, v, f"{x} é ímpar: nada muda.", f"{x} is odd: nothing changes."))
-    ps.append(passo(4, v, f"Mostra {v['pares']}.", f"Shows {v['pares']}."))
-    return ps
-
-
-def rastro_metades(n0):
-    ps, v = [], {"n": n0, "vezes": None}
-    v["vezes"] = 0
-    ps.append(passo(0, v, "vezes começa em 0.", "vezes starts at 0."))
-    while True:
-        ps.append(passo(1, v, f"n = {v['n']} é maior que 1? {'Sim' if v['n'] > 1 else 'Não: o laço acaba'}.", f"Is n = {v['n']} greater than 1? {'Yes' if v['n'] > 1 else 'No: the loop ends'}."))
-        if v["n"] <= 1:
-            break
-        v["n"] //= 2
-        ps.append(passo(2, v, f"n cai pela metade: {v['n']}.", f"n is halved: {v['n']}."))
-        v["vezes"] += 1
-        ps.append(passo(3, v, f"vezes = {v['vezes']}.", f"vezes = {v['vezes']}."))
-    ps.append(passo(4, v, f"Mostra {v['vezes']}.", f"Shows {v['vezes']}."))
-    return ps
-
-
-def rastro_binaria(lista, alvo):
-    ps, v = [], {"ini": 0, "fim": len(lista) - 1, "meio": None, "lista[meio]": None}
-    ps.append(passo(0, v, f"Procurar {alvo} entre as posições 0 e {len(lista) - 1}.", f"Look for {alvo} between positions 0 and {len(lista) - 1}."))
-    while v["ini"] <= v["fim"]:
-        ps.append(passo(1, v, f"ini = {v['ini']} ≤ fim = {v['fim']}: ainda há onde procurar.", f"ini = {v['ini']} ≤ fim = {v['fim']}: still somewhere to look."))
-        v["meio"] = (v["ini"] + v["fim"]) // 2
-        v["lista[meio]"] = lista[v["meio"]]
-        ps.append(passo(2, v, f"meio = ({v['ini']} + {v['fim']}) div 2 = {v['meio']}; lá está {lista[v['meio']]}.", f"meio = ({v['ini']} + {v['fim']}) div 2 = {v['meio']}; it holds {lista[v['meio']]}."))
-        if lista[v["meio"]] == alvo:
-            ps.append(passo(3, v, f"Achou {alvo} na posição {v['meio']}.", f"Found {alvo} at position {v['meio']}."))
-            return ps
-        if lista[v["meio"]] < alvo:
-            v["ini"] = v["meio"] + 1
-            ps.append(passo(4, v, f"{lista[v['meio'] - 0]} < {alvo}: descarta a esquerda; ini = {v['ini']}.", f"{lista[v['meio']]} < {alvo}: discard the left; ini = {v['ini']}."))
-        else:
-            v["fim"] = v["meio"] - 1
-            ps.append(passo(5, v, f"{lista[v['meio']]} > {alvo}: descarta a direita; fim = {v['fim']}.", f"{lista[v['meio']]} > {alvo}: discard the right; fim = {v['fim']}."))
-    ps.append(passo(6, v, "Não achou.", "Not found."))
-    return ps
-
-
-def indice_passo(passos, var, valor):
-    """Índice do primeiro passo em que var passa a valer valor (para pôr uma parada ali)."""
-    ant = None
-    for k, p in enumerate(passos):
-        if p["vars"].get(var) == valor and ant != valor:
-            return k
-        ant = p["vars"].get(var)
-    raise ValueError((var, valor))
-
-
-Q = {"octo": "octo", "lia": "lia", "mora": "mora"}
-ENTENDI = None
 
 # ===================================================================================================
 # MUNDO 01 · STEPS
@@ -1159,7 +994,7 @@ d_search = {
 
 
 # ===================================================================================================
-# MUNDOS: os 12 da ementa; 01 a 04 jogáveis, 05 a 12 aparecem travados com as aulas previstas
+# MUNDOS: os 12 da ementa, todos jogáveis
 # ===================================================================================================
 CORES = {"01": "#F08FB0", "02": "#F4B860", "03": "#3FB8AF", "04": "#9C7CF4"}
 TEMAS = {
@@ -1177,6 +1012,11 @@ LICOES = {
     "03": [l_indices, l_inserir, l_dinamico, l_lista], "04": [l_linear, l_precondicao, l_binaria, l_milhao],
 }
 DESAFIOS = {"01": d_steps, "02": d_cost, "03": d_arrays, "04": d_search}
+for _mod in (mundos_05_08, mundos_09_12):
+    CORES.update(_mod.CORES)
+    TEMAS.update(_mod.TEMAS)
+    LICOES.update(_mod.LICOES)
+    DESAFIOS.update(_mod.DESAFIOS)
 
 
 def mundos():
@@ -1214,6 +1054,17 @@ def conferir_conteudo():
                 for p in ex["bancada"].get("paradas", []):
                     b = ex["bancada"]
                     assert b["passos"][p["passo"]]["vars"][p["var"]] == p["valor"], (ex["id"], p)
+            b = ex["bancada"] if ex["tipo"] == "bancada" else {}
+            if b.get("tipo") == "percurso":
+                ids_nos = [n["id"] for n in b["nos"]]
+                assert len(set(ids_nos)) == len(ids_nos) and set(b["ordem"]) <= set(ids_nos) and len(set(b["ordem"])) == len(b["ordem"]), ex["id"]
+                assert all(a in ids_nos and c in ids_nos for a, c, *_ in b["arestas"]), ex["id"]
+            if b.get("tipo") == "pilha":
+                assert sorted(b["meta"]) == sorted(b["chegada"]), ex["id"]
+            if b.get("tipo") == "mochila":
+                assert b["meta"] == mundos_09_12.melhor_mochila(b["capacidade"], b["itens"]), ex["id"]
+            if b.get("tipo") == "barras":
+                assert not b.get("limite") or b["limite"] >= mundos_05_08.trocas_selecao(b["valores"]), ex["id"]
             if ex.get("previsao"):
                 assert 0 <= ex["previsao"]["certa"] < len(ex["previsao"]["opcoes"])
     return ids

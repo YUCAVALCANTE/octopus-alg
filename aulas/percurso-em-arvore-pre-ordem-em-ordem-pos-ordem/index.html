@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Percursos em árvore: pré-ordem, em ordem, pós-ordem e por nível · Octopus.alg</title>
+<meta name="description" content="Aprenda os quatro percursos de uma árvore binária (pré-ordem, em ordem, pós-ordem e por nível), quando usar cada um e pratique tocando os nós na ordem certa.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Percursos em árvore: pré-ordem, em ordem, pós-ordem e por nível">
+<meta property="og:description" content="Aprenda os quatro percursos de uma árvore binária (pré-ordem, em ordem, pós-ordem e por nível), quando usar cada um e pratique tocando os nós na ordem certa.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Percursos em árvore: pré-ordem, em ordem, pós-ordem e por nível",
+  "description": "Aprenda os quatro percursos de uma árvore binária (pré-ordem, em ordem, pós-ordem e por nível), quando usar cada um e pratique tocando os nós na ordem certa.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Percurso"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Percursos em árvore",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/percursos-em-arvore">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Trees</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Árvores</p>
+    <h1>Percursos em árvore: pré-ordem, em ordem, pós-ordem e por nível</h1>
+    <p class="lead">Aprenda os quatro percursos de uma árvore binária (pré-ordem, em ordem, pós-ordem e por nível), quando usar cada um e pratique tocando os nós na ordem certa.</p>
+    <p><a class="cta" href="../../#/licao/percursos-em-arvore">Praticar esta aula jogando: “Quatro jeitos de percorrer”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Pré, em e pós</h3>
+      <p>Para visitar todos os corais, há três percursos recursivos. A diferença é <strong>quando</strong> você anota o nó: <strong>pré-ordem</strong> (nó, esquerda, direita), <strong>em ordem</strong> (esquerda, nó, direita) e <strong>pós-ordem</strong> (esquerda, direita, nó).</p>
+      <h3>Por nível</h3>
+      <p>O quarto é <strong>por nível</strong>: a raiz, depois todos os filhos dela, depois os netos… da esquerda para a direita. Ele usa uma <strong>fila</strong> (Mundo 05), não recursão.</p>
+      <h3>Para que serve cada um</h3>
+      <p>Usos: pré-ordem copia uma árvore; pós-ordem apaga (filhos antes do pai) ou soma tamanhos de pastas; em ordem, numa árvore de busca, lista tudo <strong>em ordem crescente</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Percurso</dt><dd><p>Um jeito de visitar todos os nós de uma árvore uma vez cada, numa ordem definida.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Toque os corais em <strong>pré-ordem</strong> (nó, esquerda, direita).</p>
+      <p>Exemplo resolvido: A → B → D → E → C → F.</p>
+      <p class="conclusao">Pré-ordem: o nó vem antes dos filhos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Pré: nó, esq, dir. Em: esq, nó, dir. Pós: esq, dir, nó. Por nível: fila, camada por camada.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/percursos-em-arvore">Jogar “Quatro jeitos de percorrer”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Tree traversals: pre-order, in-order, post-order and level order</summary>
+      <div>
+        <p>Learn the four traversals of a binary tree (pre-order, in-order, post-order and level order), when to use each one, and practise by tapping the nodes in the right order.</p>
+        <p>To visit every coral, there are three recursive walks. The difference is <strong>when</strong> you write the node down: <strong>pre-order</strong> (node, left, right), <strong>in-order</strong> (left, node, right) and <strong>post-order</strong> (left, right, node).</p>
+        <p>The fourth is <strong>level order</strong>: the root, then all its children, then the grandchildren… left to right. It uses a <strong>queue</strong> (World 05), not recursion.</p>
+        <p>Uses: pre-order copies a tree; post-order deletes (children before parent) or adds up folder sizes; in-order, on a search tree, lists everything <strong>in ascending order</strong>.</p>
+        <p class="regra">Pre: node, left, right. In: left, node, right. Post: left, right, node. Level: queue, layer by layer.</p>
+        <p><a href="../../?lang=en#/licao/percursos-em-arvore">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+        <li><a href="../pilha-estrutura-de-dados/">Mundo 05 · Pilha (LIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-estrutura-de-dados/">Mundo 05 · Fila (FIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-circular-e-deque/">Mundo 05 · Fila circular e deque</a></li>
+        <li><a href="../parenteses-balanceados-pilha/">Mundo 05 · Parênteses balanceados com pilha</a></li>
+        <li><a href="../tabela-hash/">Mundo 06 · Tabela hash e função hash</a></li>
+        <li><a href="../colisoes-em-tabela-hash/">Mundo 06 · Colisões em tabela hash</a></li>
+        <li><a href="../conjunto-e-mapa-dicionario/">Mundo 06 · Conjunto (set) e mapa (dicionário)</a></li>
+        <li><a href="../fator-de-carga-hash/">Mundo 06 · Fator de carga e redimensionamento da tabela hash (aula grátis)</a></li>
+        <li><a href="../selection-sort-insertion-sort/">Mundo 07 · Selection sort e insertion sort</a></li>
+        <li><a href="../ordenacao-estavel/">Mundo 07 · Ordenação estável</a></li>
+        <li><a href="../merge-sort/">Mundo 07 · Merge sort explicado</a></li>
+        <li><a href="../quicksort/">Mundo 07 · Quicksort explicado</a></li>
+        <li><a href="../recursao-caso-base/">Mundo 08 · Recursão e caso base</a></li>
+        <li><a href="../pilha-de-chamadas-recursao/">Mundo 08 · Pilha de chamadas</a></li>
+        <li><a href="../dividir-e-conquistar/">Mundo 08 · Dividir e conquistar</a></li>
+        <li><a href="../memoizacao-recursao/">Mundo 08 · Recursão x laço e memoização</a></li>
+        <li><a href="../arvore-estrutura-de-dados/">Mundo 09 · Árvore em estrutura de dados</a></li>
+        <li aria-current="page"><span>Mundo 09 · Percursos em árvore</span></li>
+        <li><a href="../arvore-binaria-de-busca/">Mundo 09 · Árvore binária de busca (BST)</a></li>
+        <li><a href="../heap-fila-de-prioridade/">Mundo 09 · Heap e fila de prioridade</a></li>
+        <li><a href="../grafos-matriz-e-lista-de-adjacencia/">Mundo 10 · Grafos em estrutura de dados</a></li>
+        <li><a href="../busca-em-largura-bfs/">Mundo 10 · Busca em largura (BFS)</a></li>
+        <li><a href="../busca-em-profundidade-dfs/">Mundo 10 · Busca em profundidade (DFS), ciclos e ordenação topológica</a></li>
+        <li><a href="../algoritmo-de-dijkstra/">Mundo 10 · Algoritmo de Dijkstra explicado</a></li>
+        <li><a href="../algoritmo-guloso/">Mundo 11 · Algoritmo guloso</a></li>
+        <li><a href="../quando-o-algoritmo-guloso-falha/">Mundo 11 · Quando o algoritmo guloso falha</a></li>
+        <li><a href="../programacao-dinamica/">Mundo 11 · Programação dinâmica explicada</a></li>
+        <li><a href="../backtracking/">Mundo 11 · Backtracking explicado</a></li>
+        <li><a href="../corretude-de-algoritmos-invariante/">Mundo 12 · Como provar que um algoritmo está certo</a></li>
+        <li><a href="../casos-de-borda-testes-por-propriedade/">Mundo 12 · Casos de borda e testes por propriedade em algoritmos (aula grátis)</a></li>
+        <li><a href="../tempo-memoria-trade-offs-algoritmos/">Mundo 12 · Trade-offs em algoritmos</a></li>
+        <li><a href="../como-explicar-um-algoritmo/">Mundo 12 · Como explicar e defender um algoritmo</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

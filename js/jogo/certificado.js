@@ -1,4 +1,4 @@
-// Octopus.alg: certificado dos mundos 01 a 04 (16 lições e 4 desafios), com código de validação e QR pela base comum do hub
+// Octopus.alg: certificado dos 12 mundos (48 lições e 12 desafios), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla OAL, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
@@ -96,7 +96,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-marca' }, 'Code Fauna · Octopus.alg'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as 16 lições e os 4 desafios dos quatro primeiros mundos de Octopus.alg · Algoritmos e estruturas de dados: rastrear algoritmos, contar passos e ler o O grande, operar vetores e listas encadeadas e buscar com busca linear e binária.`, `completed all 16 lessons and 4 challenges in the first four worlds of Octopus.alg · Algorithms and data structures: tracing algorithms, counting steps and reading Big O, operating arrays and linked lists, and searching with linear and binary search.`)),
+      L(`concluiu as 48 lições e os 12 desafios dos 12 mundos de Octopus.alg · Algoritmos e estruturas de dados: rastrear e provar algoritmos, medir custo com o O grande, vetores, listas, pilhas, filas e tabelas hash, ordenação, recursão, árvores, heaps e grafos (BFS, DFS e Dijkstra), e estratégias gulosas, programação dinâmica e backtracking.`, `completed all 48 lessons and 12 challenges in the 12 worlds of Octopus.alg · Algorithms and data structures: tracing and proving algorithms, measuring cost with Big O, arrays, lists, stacks, queues and hash tables, sorting, recursion, trees, heaps and graphs (BFS, DFS and Dijkstra), and greedy strategies, dynamic programming and backtracking.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.titulo)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

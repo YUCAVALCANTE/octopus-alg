@@ -1,0 +1,250 @@
+{
+ "id": "algoritmo-guloso",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Guloso: a melhor escolha agora",
+  "en": "Greedy: the best choice right now"
+ },
+ "seo": {
+  "slug": "algoritmo-guloso",
+  "titulo": {
+   "pt": "Algoritmo guloso: o que é, exemplos e quando funciona",
+   "en": "Greedy algorithm: what it is, examples and when it works"
+  },
+  "descricao": {
+   "pt": "Entenda os algoritmos gulosos, que escolhem a melhor opção do momento sem voltar atrás, com o troco em moedas e a agenda de tarefas, e quando essa estratégia dá a resposta ótima.",
+   "en": "Understand greedy algorithms, which pick the best option of the moment without looking back, with coin change and task scheduling, and when this strategy gives the optimal answer."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Na Planície abissal, a expedição precisa decidir rápido. A estratégia **gulosa** escolhe, a cada passo, o que parece melhor **agora**, e nunca volta atrás.",
+    "en": "On the Abyssal plain, the expedition has to decide fast. The **greedy** strategy picks, at each step, what looks best **right now**, and never looks back."
+   },
+   "titulo": {
+    "pt": "Agora, sem voltar",
+    "en": "Now, no going back"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Algoritmo guloso",
+     "en": "Greedy algorithm"
+    },
+    "def": {
+     "pt": "Faz, a cada passo, a escolha que parece melhor no momento, sem reconsiderar escolhas anteriores.",
+     "en": "Makes, at each step, the choice that looks best at the moment, without reconsidering earlier choices."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Exemplo: dar troco com o menor número de moedas. Guloso: pegue a **maior moeda que cabe**, repita. Com moedas de 1, 5, 10, 25 e 50 centavos, isso dá sempre o mínimo.",
+    "en": "Example: giving change with the fewest coins. Greedy: take the **largest coin that fits**, repeat. With 1, 5, 10, 25 and 50-cent coins, that always gives the minimum."
+   },
+   "titulo": {
+    "pt": "O troco",
+    "en": "Change"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Guloso é simples e rápido. Mas só é **correto** quando dá para provar que a escolha local nunca estraga o resultado final. Dijkstra (Mundo 10) é guloso e correto. Na próxima lição, um caso em que não é.",
+    "en": "Greedy is simple and fast. But it's only **correct** when you can prove the local choice never ruins the final result. Dijkstra (World 10) is greedy and correct. Next lesson, a case where it isn't."
+   },
+   "titulo": {
+    "pt": "Quando confiar",
+    "en": "When to trust it"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Troco de 68 centavos com moedas de 1, 5, 10, 25 e 50, do jeito guloso. Quantas moedas?",
+    "en": "Change of 68 cents with 1, 5, 10, 25 and 50-cent coins, the greedy way. How many coins?"
+   },
+   "valor": 6,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "Conte de novo: 50, 10, 5, 1, 1, 1.",
+      "en": "Count again: 50, 10, 5, 1, 1, 1."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Maior que cabe em 68: 50. Sobram 18.",
+     "en": "Largest that fits in 68: 50. 18 left."
+    },
+    {
+     "pt": "Em 18: 10, depois 5, depois 1s.",
+     "en": "In 18: 10, then 5, then 1s."
+    },
+    {
+     "pt": "Exemplo resolvido: 50 + 10 + 5 + 1 + 1 + 1 = **6** moedas.",
+     "en": "Worked example: 50 + 10 + 5 + 1 + 1 + 1 = **6** coins."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com essas moedas, guloso = ótimo.",
+    "en": "With these coins, greedy = optimal."
+   },
+   "id": "algoritmo-guloso.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A expedição tem palestras com início e fim. Toque as que um guloso escolheria: sempre a que **termina primeiro** e não conflita com as já escolhidas.",
+    "en": "The expedition has talks with start and end times. Tap the ones a greedy algorithm would pick: always the one that **ends first** and doesn't clash with those already chosen."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 40,
+    "nos": [
+     {
+      "id": "8–9",
+      "x": 12,
+      "y": 30
+     },
+     {
+      "id": "8–12",
+      "x": 30,
+      "y": 70
+     },
+     {
+      "id": "9–10",
+      "x": 40,
+      "y": 30
+     },
+     {
+      "id": "10–11",
+      "x": 60,
+      "y": 30
+     },
+     {
+      "id": "10–14",
+      "x": 70,
+      "y": 70
+     },
+     {
+      "id": "11–13",
+      "x": 88,
+      "y": 30
+     }
+    ],
+    "arestas": [],
+    "ordem": [
+     "8–9",
+     "9–10",
+     "10–11",
+     "11–13"
+    ],
+    "fb": {
+     "8–12": {
+      "pt": "Termina tarde (12h) e bloqueia três outras.",
+      "en": "It ends late (12) and blocks three others."
+     },
+     "10–14": {
+      "pt": "Conflita com 10–11 e 11–13, que terminam antes.",
+      "en": "It clashes with 10–11 and 11–13, which end earlier."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Qual termina primeiro?",
+     "en": "Which ends first?"
+    },
+    {
+     "pt": "8–9. Depois, a que termina primeiro entre as que começam às 9 ou depois.",
+     "en": "8–9. Then, the one ending first among those starting at 9 or later."
+    },
+    {
+     "pt": "Exemplo resolvido: 8–9, 9–10, 10–11, 11–13: quatro palestras.",
+     "en": "Worked example: 8–9, 9–10, 10–11, 11–13: four talks."
+    }
+   ],
+   "explicacao": {
+    "pt": "“Termina primeiro” deixa o máximo de tempo livre: aqui o guloso é provadamente ótimo.",
+    "en": "“Ends first” leaves the most free time: here greedy is provably optimal."
+   },
+   "id": "algoritmo-guloso.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia propõe outro guloso para as palestras: “sempre a **mais curta**”. É sempre ótimo?",
+    "en": "Lia proposes another greedy rule for the talks: “always the **shortest**”. Is it always optimal?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, curta deixa mais tempo",
+      "en": "Yes, short leaves more time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma curta no meio pode bloquear duas longas que caberiam.",
+      "en": "A short one in the middle can block two long ones that would fit."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: uma curta no meio pode cortar duas outras",
+      "en": "No: a short one in the middle can cut two others"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ex.: 8–11 e 11–14, e uma curta 10–12: escolher a curta perde as duas.",
+      "en": "E.g. 8–11 and 11–14, plus a short 10–12: picking the short one loses both."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só quando todas têm a mesma duração",
+      "en": "Only when they all have the same length"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí “mais curta” nem escolhe nada: todas empatam. O problema aparece com durações diferentes.",
+      "en": "Then “shortest” doesn't choose anything: they all tie. The problem shows up with different lengths."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Tente montar um contraexemplo.",
+     "en": "Try to build a counterexample."
+    },
+    {
+     "pt": "Uma curta que cruza o encontro de duas longas…",
+     "en": "A short one crossing where two long ones meet…"
+    },
+    {
+     "pt": "Exemplo resolvido: 8–11, 11–14, 10–12. “Mais curta” pega só 10–12 (1 palestra); o ótimo pega 2.",
+     "en": "Worked example: 8–11, 11–14, 10–12. “Shortest” picks only 10–12 (1 talk); the optimum picks 2."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um contraexemplo derruba um guloso. Para confiar, é preciso uma prova.",
+    "en": "One counterexample knocks down a greedy rule. To trust it, you need a proof."
+   },
+   "quem": "lia",
+   "id": "algoritmo-guloso.3"
+  }
+ ],
+ "diario": {
+  "pt": "Guloso: a melhor escolha agora, sem voltar. Simples e rápido; correto só com prova (troco com moedas comuns, palestras por fim mais cedo, Dijkstra).",
+  "en": "Greedy: the best choice now, no going back. Simple and fast; correct only with proof (change with standard coins, talks by earliest end, Dijkstra)."
+ }
+}

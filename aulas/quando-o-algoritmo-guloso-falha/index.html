@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Quando o algoritmo guloso falha: troco e problema da mochila · Octopus.alg</title>
+<meta name="description" content="Veja exemplos em que a escolha gulosa dá resposta errada, como o troco com moedas incomuns e o problema da mochila, e aprenda a procurar contraexemplos antes de confiar numa estratégia.">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/quando-o-algoritmo-guloso-falha/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quando o algoritmo guloso falha: troco e problema da mochila">
+<meta property="og:description" content="Veja exemplos em que a escolha gulosa dá resposta errada, como o troco com moedas incomuns e o problema da mochila, e aprenda a procurar contraexemplos antes de confiar numa estratégia.">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/quando-o-algoritmo-guloso-falha/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Quando o algoritmo guloso falha: troco e problema da mochila",
+  "description": "Veja exemplos em que a escolha gulosa dá resposta errada, como o troco com moedas incomuns e o problema da mochila, e aprenda a procurar contraexemplos antes de confiar numa estratégia.",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/quando-o-algoritmo-guloso-falha/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Problema da mochila"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Quando o algoritmo guloso falha",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/quando-o-algoritmo-guloso-falha/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/quando-o-guloso-falha">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 11 · <span lang="en">Strategies</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 11 · Estratégias</p>
+    <h1>Quando o algoritmo guloso falha: troco e problema da mochila</h1>
+    <p class="lead">Veja exemplos em que a escolha gulosa dá resposta errada, como o troco com moedas incomuns e o problema da mochila, e aprenda a procurar contraexemplos antes de confiar numa estratégia.</p>
+    <p><a class="cta" href="../../#/licao/quando-o-guloso-falha">Praticar esta aula jogando: “Quando o guloso falha”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Moedas estranhas</h3>
+      <p>Num reino abissal, as moedas valem 1, 3 e 4. Troco de 6: o guloso pega 4 + 1 + 1 = <strong>3 moedas</strong>. Mas 3 + 3 = <strong>2 moedas</strong>. A escolha boa agora estragou o resultado.</p>
+      <h3>A mochila</h3>
+      <p>A <strong>mochila</strong>: um bote aguenta 10 kg; cada equipamento tem peso e valor. O guloso “melhor valor por kg primeiro” parece esperto, mas pode deixar espaço sobrando que um item menor preencheria melhor.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Problema da mochila</dt><dd><p>Escolher itens com peso e valor para levar o maior valor sem passar da capacidade.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Com moedas de 1, 3 e 4, qual o <strong>mínimo</strong> de moedas para dar troco de 6?</p>
+      <p>Exemplo resolvido: 3 + 3 = 6: <strong>2</strong> moedas.</p>
+      <p class="conclusao">O guloso dá 3; o ótimo é 2. Um contraexemplo basta.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Guloso falha em moedas 1, 3, 4 (troco de 6) e na mochila. Um contraexemplo basta; para confiar, prove.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/quando-o-guloso-falha">Jogar “Quando o guloso falha”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: When the greedy algorithm fails: coin change and the knapsack problem</summary>
+      <div>
+        <p>See examples where the greedy choice gives the wrong answer, such as coin change with unusual coins and the knapsack problem, and learn to look for counterexamples before trusting a strategy.</p>
+        <p>In an abyssal kingdom, coins are worth 1, 3 and 4. Change for 6: greedy takes 4 + 1 + 1 = <strong>3 coins</strong>. But 3 + 3 = <strong>2 coins</strong>. The good choice now ruined the result.</p>
+        <p>The <strong>knapsack</strong>: a boat holds 10 kg; each piece of equipment has a weight and a value. The greedy “best value per kg first” looks clever, but it can leave spare room that a smaller item would fill better.</p>
+        <p class="regra">Greedy fails with 1, 3, 4 coins (change for 6) and the knapsack. One counterexample suffices; to trust it, prove it.</p>
+        <p><a href="../../?lang=en#/licao/quando-o-guloso-falha">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+        <li><a href="../pilha-estrutura-de-dados/">Mundo 05 · Pilha (LIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-estrutura-de-dados/">Mundo 05 · Fila (FIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-circular-e-deque/">Mundo 05 · Fila circular e deque</a></li>
+        <li><a href="../parenteses-balanceados-pilha/">Mundo 05 · Parênteses balanceados com pilha</a></li>
+        <li><a href="../tabela-hash/">Mundo 06 · Tabela hash e função hash</a></li>
+        <li><a href="../colisoes-em-tabela-hash/">Mundo 06 · Colisões em tabela hash</a></li>
+        <li><a href="../conjunto-e-mapa-dicionario/">Mundo 06 · Conjunto (set) e mapa (dicionário)</a></li>
+        <li><a href="../fator-de-carga-hash/">Mundo 06 · Fator de carga e redimensionamento da tabela hash (aula grátis)</a></li>
+        <li><a href="../selection-sort-insertion-sort/">Mundo 07 · Selection sort e insertion sort</a></li>
+        <li><a href="../ordenacao-estavel/">Mundo 07 · Ordenação estável</a></li>
+        <li><a href="../merge-sort/">Mundo 07 · Merge sort explicado</a></li>
+        <li><a href="../quicksort/">Mundo 07 · Quicksort explicado</a></li>
+        <li><a href="../recursao-caso-base/">Mundo 08 · Recursão e caso base</a></li>
+        <li><a href="../pilha-de-chamadas-recursao/">Mundo 08 · Pilha de chamadas</a></li>
+        <li><a href="../dividir-e-conquistar/">Mundo 08 · Dividir e conquistar</a></li>
+        <li><a href="../memoizacao-recursao/">Mundo 08 · Recursão x laço e memoização</a></li>
+        <li><a href="../arvore-estrutura-de-dados/">Mundo 09 · Árvore em estrutura de dados</a></li>
+        <li><a href="../percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/">Mundo 09 · Percursos em árvore</a></li>
+        <li><a href="../arvore-binaria-de-busca/">Mundo 09 · Árvore binária de busca (BST)</a></li>
+        <li><a href="../heap-fila-de-prioridade/">Mundo 09 · Heap e fila de prioridade</a></li>
+        <li><a href="../grafos-matriz-e-lista-de-adjacencia/">Mundo 10 · Grafos em estrutura de dados</a></li>
+        <li><a href="../busca-em-largura-bfs/">Mundo 10 · Busca em largura (BFS)</a></li>
+        <li><a href="../busca-em-profundidade-dfs/">Mundo 10 · Busca em profundidade (DFS), ciclos e ordenação topológica</a></li>
+        <li><a href="../algoritmo-de-dijkstra/">Mundo 10 · Algoritmo de Dijkstra explicado</a></li>
+        <li><a href="../algoritmo-guloso/">Mundo 11 · Algoritmo guloso</a></li>
+        <li aria-current="page"><span>Mundo 11 · Quando o algoritmo guloso falha</span></li>
+        <li><a href="../programacao-dinamica/">Mundo 11 · Programação dinâmica explicada</a></li>
+        <li><a href="../backtracking/">Mundo 11 · Backtracking explicado</a></li>
+        <li><a href="../corretude-de-algoritmos-invariante/">Mundo 12 · Como provar que um algoritmo está certo</a></li>
+        <li><a href="../casos-de-borda-testes-por-propriedade/">Mundo 12 · Casos de borda e testes por propriedade em algoritmos (aula grátis)</a></li>
+        <li><a href="../tempo-memoria-trade-offs-algoritmos/">Mundo 12 · Trade-offs em algoritmos</a></li>
+        <li><a href="../como-explicar-um-algoritmo/">Mundo 12 · Como explicar e defender um algoritmo</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

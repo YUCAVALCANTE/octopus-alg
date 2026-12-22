@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Recursão x laço e memoização: Fibonacci explicado (aula grátis) · Octopus.alg</title>
+<meta name="description" content="Compare recursão e laço, veja por que o Fibonacci recursivo ingênuo faz trabalho exponencial e como a memoização guarda resultados para cair para O(n).">
+<link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/memoizacao-recursao/">
+<meta name="theme-color" content="#3A1F4A">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Recursão x laço e memoização: Fibonacci explicado (aula grátis)">
+<meta property="og:description" content="Compare recursão e laço, veja por que o Fibonacci recursivo ingênuo faz trabalho exponencial e como a memoização guarda resultados para cair para O(n).">
+<meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/memoizacao-recursao/">
+<meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Recursão x laço e memoização: Fibonacci explicado (aula grátis)",
+  "description": "Compare recursão e laço, veja por que o Fibonacci recursivo ingênuo faz trabalho exponencial e como a memoização guarda resultados para cair para O(n).",
+  "url": "https://yucavalcante.com/octopus-alg/aulas/memoizacao-recursao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Memoização"
+  ],
+  "image": "https://yucavalcante.com/octopus-alg/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de algoritmos e estruturas de dados grátis · Octopus.alg",
+   "url": "https://yucavalcante.com/octopus-alg/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Octopus.alg",
+    "item": "https://yucavalcante.com/octopus-alg/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Recursão x laço e memoização",
+    "item": "https://yucavalcante.com/octopus-alg/aulas/memoizacao-recursao/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Octopus<em>.alg</em></span></a>
+    <a class="b-jogar" href="../../#/licao/recursao-ou-laco">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Recursion</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Recursão</p>
+    <h1>Recursão x laço e memoização: Fibonacci explicado (aula grátis)</h1>
+    <p class="lead">Compare recursão e laço, veja por que o Fibonacci recursivo ingênuo faz trabalho exponencial e como a memoização guarda resultados para cair para O(n).</p>
+    <p><a class="cta" href="../../#/licao/recursao-ou-laco">Praticar esta aula jogando: “Recursão ou laço? E a memoização”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Dois caminhos</h3>
+      <p>Todo laço pode virar recursão e vice-versa. A recursão brilha quando o problema já é aninhado (câmaras, árvores, dividir e conquistar). O laço é mais simples e não gasta pilha.</p>
+      <h3>O Fibonacci ingênuo</h3>
+      <p>Cuidado com chamadas repetidas. fib(n) = fib(n − 1) + fib(n − 2) calcula fib(3) várias vezes, fib(2) ainda mais… O número de chamadas quase dobra a cada n: <strong>exponencial</strong>.</p>
+      <h3>Memoização</h3>
+      <p><strong>Memoização</strong>: guarde num mapa cada resposta calculada. Antes de calcular, consulte. Cada fib(k) passa a ser calculado uma vez só: de exponencial para <strong>O(n)</strong>. É a porta de entrada da programação dinâmica (Mundo 11).</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Memoização</dt><dd><p>Guardar o resultado de cada chamada para não recalcular quando ela se repetir.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Sem memoização, quantas vezes fib(1) é calculado dentro de fib(5)? (fib(0) e fib(1) são casos base)</p>
+      <p>Exemplo resolvido: fib(1) em fib(2) = 1, fib(3) = 2, fib(4) = 3, fib(5) = <strong>5</strong>.</p>
+      <p class="conclusao">As repetições crescem como os próprios números de Fibonacci: exponencialmente.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Recursão para problemas aninhados; laço para repetição simples. Chamadas repetidas? Memoize: cada subproblema uma vez.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática: você prevê antes de rodar, monta passos em ordem, rastreia variáveis, arruma gavetas e caça chaves, com pistas em três degraus e o Octo reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/recursao-ou-laco">Jogar “Recursão ou laço? E a memoização”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Recursion vs loop and memoization: Fibonacci explained (free lesson)</summary>
+      <div>
+        <p>Compare recursion and loops, see why naive recursive Fibonacci does exponential work and how memoization stores results to bring it down to O(n).</p>
+        <p>Every loop can become recursion and vice versa. Recursion shines when the problem is already nested (chambers, trees, divide and conquer). A loop is simpler and doesn&#x27;t use up the stack.</p>
+        <p>Watch out for repeated calls. fib(n) = fib(n − 1) + fib(n − 2) computes fib(3) several times, fib(2) even more… The number of calls nearly doubles with each n: <strong>exponential</strong>.</p>
+        <p><strong>Memoization</strong>: store each computed answer in a map. Before computing, check it. Each fib(k) is now computed only once: from exponential to <strong>O(n)</strong>. It&#x27;s the doorway to dynamic programming (World 11).</p>
+        <p class="regra">Recursion for nested problems; loops for simple repetition. Repeated calls? Memoize: each subproblem once.</p>
+        <p><a href="../../?lang=en#/licao/recursao-ou-laco">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Octopus.alg</h2>
+      <ol>
+        <li><a href="../o-que-e-algoritmo/">Mundo 01 · O que é um algoritmo</a></li>
+        <li><a href="../sequencia-condicao-repeticao/">Mundo 01 · Sequência, condição e repetição</a></li>
+        <li><a href="../teste-de-mesa/">Mundo 01 · Teste de mesa</a></li>
+        <li><a href="../invariante-de-laco/">Mundo 01 · Invariante de laço</a></li>
+        <li><a href="../contar-operacoes-de-um-algoritmo/">Mundo 02 · Como medir a eficiência de um algoritmo contando operações (aula grátis)</a></li>
+        <li><a href="../crescimento-linear-quadratico-logaritmico/">Mundo 02 · Crescimento linear, quadrático e logarítmico em algoritmos (aula grátis)</a></li>
+        <li><a href="../melhor-caso-pior-caso-caso-medio/">Mundo 02 · Melhor caso, pior caso e caso médio de algoritmos (aula grátis)</a></li>
+        <li><a href="../notacao-big-o/">Mundo 02 · Notação Big O explicada do zero</a></li>
+        <li><a href="../vetor-array-indice/">Mundo 03 · Vetor (array) e índice</a></li>
+        <li><a href="../inserir-remover-elemento-vetor/">Mundo 03 · Inserir e remover em vetor (array)</a></li>
+        <li><a href="../vetor-dinamico/">Mundo 03 · Vetor dinâmico</a></li>
+        <li><a href="../lista-encadeada/">Mundo 03 · Lista encadeada explicada</a></li>
+        <li><a href="../busca-linear/">Mundo 04 · Busca linear (sequencial)</a></li>
+        <li><a href="../busca-binaria-precisa-de-lista-ordenada/">Mundo 04 · Por que a busca binária precisa de lista ordenada (pré-condição)</a></li>
+        <li><a href="../busca-binaria/">Mundo 04 · Busca binária explicada passo a passo</a></li>
+        <li><a href="../complexidade-da-busca-binaria/">Mundo 04 · Complexidade da busca binária</a></li>
+        <li><a href="../pilha-estrutura-de-dados/">Mundo 05 · Pilha (LIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-estrutura-de-dados/">Mundo 05 · Fila (FIFO) em estrutura de dados</a></li>
+        <li><a href="../fila-circular-e-deque/">Mundo 05 · Fila circular e deque</a></li>
+        <li><a href="../parenteses-balanceados-pilha/">Mundo 05 · Parênteses balanceados com pilha</a></li>
+        <li><a href="../tabela-hash/">Mundo 06 · Tabela hash e função hash</a></li>
+        <li><a href="../colisoes-em-tabela-hash/">Mundo 06 · Colisões em tabela hash</a></li>
+        <li><a href="../conjunto-e-mapa-dicionario/">Mundo 06 · Conjunto (set) e mapa (dicionário)</a></li>
+        <li><a href="../fator-de-carga-hash/">Mundo 06 · Fator de carga e redimensionamento da tabela hash (aula grátis)</a></li>
+        <li><a href="../selection-sort-insertion-sort/">Mundo 07 · Selection sort e insertion sort</a></li>
+        <li><a href="../ordenacao-estavel/">Mundo 07 · Ordenação estável</a></li>
+        <li><a href="../merge-sort/">Mundo 07 · Merge sort explicado</a></li>
+        <li><a href="../quicksort/">Mundo 07 · Quicksort explicado</a></li>
+        <li><a href="../recursao-caso-base/">Mundo 08 · Recursão e caso base</a></li>
+        <li><a href="../pilha-de-chamadas-recursao/">Mundo 08 · Pilha de chamadas</a></li>
+        <li><a href="../dividir-e-conquistar/">Mundo 08 · Dividir e conquistar</a></li>
+        <li aria-current="page"><span>Mundo 08 · Recursão x laço e memoização</span></li>
+        <li><a href="../arvore-estrutura-de-dados/">Mundo 09 · Árvore em estrutura de dados</a></li>
+        <li><a href="../percurso-em-arvore-pre-ordem-em-ordem-pos-ordem/">Mundo 09 · Percursos em árvore</a></li>
+        <li><a href="../arvore-binaria-de-busca/">Mundo 09 · Árvore binária de busca (BST)</a></li>
+        <li><a href="../heap-fila-de-prioridade/">Mundo 09 · Heap e fila de prioridade</a></li>
+        <li><a href="../grafos-matriz-e-lista-de-adjacencia/">Mundo 10 · Grafos em estrutura de dados</a></li>
+        <li><a href="../busca-em-largura-bfs/">Mundo 10 · Busca em largura (BFS)</a></li>
+        <li><a href="../busca-em-profundidade-dfs/">Mundo 10 · Busca em profundidade (DFS), ciclos e ordenação topológica</a></li>
+        <li><a href="../algoritmo-de-dijkstra/">Mundo 10 · Algoritmo de Dijkstra explicado</a></li>
+        <li><a href="../algoritmo-guloso/">Mundo 11 · Algoritmo guloso</a></li>
+        <li><a href="../quando-o-algoritmo-guloso-falha/">Mundo 11 · Quando o algoritmo guloso falha</a></li>
+        <li><a href="../programacao-dinamica/">Mundo 11 · Programação dinâmica explicada</a></li>
+        <li><a href="../backtracking/">Mundo 11 · Backtracking explicado</a></li>
+        <li><a href="../corretude-de-algoritmos-invariante/">Mundo 12 · Como provar que um algoritmo está certo</a></li>
+        <li><a href="../casos-de-borda-testes-por-propriedade/">Mundo 12 · Casos de borda e testes por propriedade em algoritmos (aula grátis)</a></li>
+        <li><a href="../tempo-memoria-trade-offs-algoritmos/">Mundo 12 · Trade-offs em algoritmos</a></li>
+        <li><a href="../como-explicar-um-algoritmo/">Mundo 12 · Como explicar e defender um algoritmo</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Octopus.alg faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

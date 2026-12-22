@@ -1,0 +1,420 @@
+{
+ "id": "pilha-de-chamadas",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "A pilha de chamadas, quadro a quadro",
+  "en": "The call stack, frame by frame"
+ },
+ "seo": {
+  "slug": "pilha-de-chamadas-recursao",
+  "titulo": {
+   "pt": "Pilha de chamadas: como a recursão funciona por dentro",
+   "en": "The call stack: how recursion works inside"
+  },
+  "descricao": {
+   "pt": "Veja como o computador executa uma função recursiva com a pilha de chamadas: cada chamada empilha um quadro, o caso base devolve e os quadros saem na ordem inversa, num rastreador passo a passo.",
+   "en": "See how the computer runs a recursive function with the call stack: each call pushes a frame, the base case returns and frames leave in reverse order, in a step-by-step tracer."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Lembra da pilha do Mundo 05? O computador usa uma para as funções. Cada chamada empilha um **quadro** com suas variáveis. Quando a função termina, o quadro sai e a de baixo continua de onde parou.",
+    "en": "Remember the stack from World 05? The computer uses one for functions. Each call pushes a **frame** with its variables. When the function finishes, the frame leaves and the one below carries on from where it stopped."
+   },
+   "titulo": {
+    "pt": "Quadros",
+    "en": "Frames"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Pilha de chamadas",
+     "en": "Call stack"
+    },
+    "def": {
+     "pt": "Pilha em que cada chamada de função guarda um quadro com suas variáveis; o topo é a função que está rodando.",
+     "en": "A stack where each function call keeps a frame with its variables; the top is the function currently running."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Na recursão, fat(4) empilha fat(3), que empilha fat(2)… Os quadros esperam empilhados até o caso base responder. Aí saem um por um, cada um terminando sua conta.",
+    "en": "In recursion, fat(4) pushes fat(3), which pushes fat(2)… The frames wait stacked until the base case answers. Then they leave one by one, each finishing its calculation."
+   },
+   "titulo": {
+    "pt": "Descer e voltar",
+    "en": "Down and back up"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rastreie fat(4) olhando a pilha de chamadas. Octo vai pedir para você prever dois valores devolvidos.",
+    "en": "Trace fat(4) by watching the call stack. Octo will ask you to predict two returned values."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "função fat(n):",
+       "en": "function fat(n):"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se n ≤ 1: devolva 1",
+       "en": "if n ≤ 1: return 1"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "senão: devolva n × fat(n − 1)",
+       "en": "else: return n × fat(n − 1)"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "(quadro sai da pilha)",
+       "en": "(frame leaves the stack)"
+      }
+     }
+    ],
+    "variaveis": [
+     "pilha",
+     "devolve"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "pilha": [
+        "fat(4)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "Chamou fat(4): um quadro novo vai para o topo da pilha.",
+       "en": "Called fat(4): a new frame goes on top of the stack."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pilha": [
+        "fat(4)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "n = 4: precisa de fat(3) antes de terminar. fat(4) fica esperando.",
+       "en": "n = 4: needs fat(3) before it can finish. fat(4) waits."
+      }
+     },
+     {
+      "linha": 0,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "Chamou fat(3): um quadro novo vai para o topo da pilha.",
+       "en": "Called fat(3): a new frame goes on top of the stack."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "n = 3: precisa de fat(2) antes de terminar. fat(3) fica esperando.",
+       "en": "n = 3: needs fat(2) before it can finish. fat(3) waits."
+      }
+     },
+     {
+      "linha": 0,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)",
+        "fat(2)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "Chamou fat(2): um quadro novo vai para o topo da pilha.",
+       "en": "Called fat(2): a new frame goes on top of the stack."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)",
+        "fat(2)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "n = 2: precisa de fat(1) antes de terminar. fat(2) fica esperando.",
+       "en": "n = 2: needs fat(1) before it can finish. fat(2) waits."
+      }
+     },
+     {
+      "linha": 0,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)",
+        "fat(2)",
+        "fat(1)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "Chamou fat(1): um quadro novo vai para o topo da pilha.",
+       "en": "Called fat(1): a new frame goes on top of the stack."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)",
+        "fat(2)",
+        "fat(1)"
+       ],
+       "devolve": null
+      },
+      "nota": {
+       "pt": "n = 1 ≤ 1: caso base, devolve 1 sem chamar ninguém.",
+       "en": "n = 1 ≤ 1: base case, returns 1 without calling anyone."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)",
+        "fat(2)"
+       ],
+       "devolve": 1
+      },
+      "nota": {
+       "pt": "fat(1) termina e devolve 1; seu quadro sai da pilha.",
+       "en": "fat(1) finishes and returns 1; its frame leaves the stack."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pilha": [
+        "fat(4)",
+        "fat(3)"
+       ],
+       "devolve": 2
+      },
+      "nota": {
+       "pt": "fat(2) termina e devolve 2; seu quadro sai da pilha.",
+       "en": "fat(2) finishes and returns 2; its frame leaves the stack."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pilha": [
+        "fat(4)"
+       ],
+       "devolve": 6
+      },
+      "nota": {
+       "pt": "fat(3) termina e devolve 6; seu quadro sai da pilha.",
+       "en": "fat(3) finishes and returns 6; its frame leaves the stack."
+      }
+     },
+     {
+      "linha": 3,
+      "vars": {
+       "pilha": [],
+       "devolve": 24
+      },
+      "nota": {
+       "pt": "fat(4) termina e devolve 24; seu quadro sai da pilha.",
+       "en": "fat(4) finishes and returns 24; its frame leaves the stack."
+      }
+     }
+    ],
+    "paradas": [
+     {
+      "passo": 9,
+      "var": "devolve",
+      "valor": 2,
+      "fb": {
+       "pt": "fat(1) devolveu 1; fat(2) faz 2 × 1.",
+       "en": "fat(1) returned 1; fat(2) does 2 × 1."
+      }
+     },
+     {
+      "passo": 11,
+      "var": "devolve",
+      "valor": 24,
+      "fb": {
+       "pt": "fat(3) devolveu 6; fat(4) faz 4 × 6.",
+       "en": "fat(3) returned 6; fat(4) does 4 × 6."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Cada chamada põe um quadro no topo.",
+     "en": "Each call puts a frame on top."
+    },
+    {
+     "pt": "O caso base é fat(1). A partir dele, os valores voltam multiplicando.",
+     "en": "The base case is fat(1). From there, the values come back multiplying."
+    },
+    {
+     "pt": "Exemplo resolvido: pilha até [fat(4), fat(3), fat(2), fat(1)]; devolve 1, 2, 6, 24.",
+     "en": "Worked example: stack up to [fat(4), fat(3), fat(2), fat(1)]; returns 1, 2, 6, 24."
+    }
+   ],
+   "explicacao": {
+    "pt": "A pilha de chamadas é a memória da recursão: cada quadro lembra onde parou.",
+    "en": "The call stack is recursion's memory: each frame remembers where it stopped."
+   },
+   "id": "pilha-de-chamadas.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quando fat(4) está no caso base, quantos quadros há na pilha?",
+    "en": "When fat(4) reaches the base case, how many frames are on the stack?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "Os de cima ainda estão esperando: não saíram.",
+      "en": "The ones above are still waiting: they haven't left."
+     }
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Conte também o fat(1), que está rodando.",
+      "en": "Count fat(1) too, which is running."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "fat(4) chama fat(3), que chama…",
+     "en": "fat(4) calls fat(3), which calls…"
+    },
+    {
+     "pt": "Conte de fat(4) até fat(1).",
+     "en": "Count from fat(4) to fat(1)."
+    },
+    {
+     "pt": "Exemplo resolvido: fat(4), fat(3), fat(2), fat(1): **4** quadros.",
+     "en": "Worked example: fat(4), fat(3), fat(2), fat(1): **4** frames."
+    }
+   ],
+   "explicacao": {
+    "pt": "Profundidade da recursão = memória usada. fat(n) usa n quadros: O(n) de memória.",
+    "en": "Recursion depth = memory used. fat(n) uses n frames: O(n) memory."
+   },
+   "id": "pilha-de-chamadas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em que ordem os quadros de fat(4) **saem** da pilha?",
+    "en": "In what order do fat(4)'s frames **leave** the stack?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "fat(4), fat(3), fat(2), fat(1)",
+      "en": "fat(4), fat(3), fat(2), fat(1)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "fat(4) é o último a terminar: precisa da resposta de todos.",
+      "en": "fat(4) is the last to finish: it needs everyone's answer."
+     }
+    },
+    {
+     "texto": {
+      "pt": "fat(1), fat(2), fat(3), fat(4)",
+      "en": "fat(1), fat(2), fat(3), fat(4)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Último a entrar, primeiro a sair.",
+      "en": "Last in, first out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Todos ao mesmo tempo",
+      "en": "All at the same time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada um espera o de cima devolver.",
+      "en": "Each waits for the one above to return."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "É uma pilha.",
+     "en": "It's a stack."
+    },
+    {
+     "pt": "Quem entrou por último?",
+     "en": "Who went in last?"
+    },
+    {
+     "pt": "Exemplo resolvido: fat(1) entrou por último e sai primeiro; fat(4) sai por último.",
+     "en": "Worked example: fat(1) went in last and leaves first; fat(4) leaves last."
+    }
+   ],
+   "explicacao": {
+    "pt": "Chamadas descem em ordem; respostas sobem na ordem inversa.",
+    "en": "Calls go down in order; answers come back up in reverse order."
+   },
+   "id": "pilha-de-chamadas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Cada chamada empilha um quadro; o caso base devolve; os quadros saem na ordem inversa. Profundidade n = O(n) de memória.",
+  "en": "Each call pushes a frame; the base case returns; frames leave in reverse order. Depth n = O(n) memory."
+ }
+}

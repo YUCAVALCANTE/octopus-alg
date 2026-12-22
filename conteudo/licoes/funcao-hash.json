@@ -1,0 +1,251 @@
+{
+ "id": "funcao-hash",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Do nome ao balde: a função hash",
+  "en": "From name to bucket: the hash function"
+ },
+ "seo": {
+  "slug": "tabela-hash",
+  "titulo": {
+   "pt": "Tabela hash e função hash: aula grátis e interativa",
+   "en": "Hash table and hash function: free interactive lesson"
+  },
+  "descricao": {
+   "pt": "Entenda como a tabela hash transforma uma chave num número de balde com a função hash e o resto da divisão, e por que consultar fica O(1) em média, colocando etiquetas nos baldes.",
+   "en": "Understand how a hash table turns a key into a bucket number with a hash function and the remainder, and why lookups become O(1) on average, by placing labels into buckets."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Na Caverna dos ecos, você grita um nome e o eco responde na hora, sem procurar. Como? Cada nome vira um **número**, e o número diz em que **balde** a resposta está.",
+    "en": "In the Echo cave, you shout a name and the echo answers at once, without searching. How? Each name becomes a **number**, and the number says which **bucket** holds the answer."
+   },
+   "titulo": {
+    "pt": "O eco que já sabe",
+    "en": "The echo that already knows"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "A **função hash** transforma a chave num código. Com m baldes, o balde é `código mod m`, o resto da divisão. Mesma chave, mesmo balde, sempre.",
+    "en": "The **hash function** turns the key into a code. With m buckets, the bucket is `code mod m`, the division remainder. Same key, same bucket, always."
+   },
+   "titulo": {
+    "pt": "Função hash",
+    "en": "Hash function"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Função hash",
+     "en": "Hash function"
+    },
+    "def": {
+     "pt": "Regra que transforma uma chave num número; com m baldes, usa-se o resto da divisão por m.",
+     "en": "A rule that turns a key into a number; with m buckets, you use the remainder of dividing by m."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Para achar, faz-se a mesma conta e abre-se **um** balde. Não importa se há 10 ou 10 milhões de etiquetas: em média, **O(1)**. Nem a busca binária chega a tanto.",
+    "en": "To find something, do the same calculation and open **one** bucket. It doesn't matter whether there are 10 or 10 million labels: on average, **O(1)**. Not even binary search gets there."
+   },
+   "titulo": {
+    "pt": "Consulta em O(1)",
+    "en": "O(1) lookup"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A tabela tem 7 baldes. A etiqueta ALGA tem código 34. Em que balde ela vai?",
+    "en": "The table has 7 buckets. Label ALGA has code 34. Which bucket does it go in?"
+   },
+   "valor": 6,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 é o quociente. O balde é o resto.",
+      "en": "4 is the quotient. The bucket is the remainder."
+     }
+    },
+    {
+     "valor": 34,
+     "fb": {
+      "pt": "Com 7 baldes, só existem os baldes 0 a 6.",
+      "en": "With 7 buckets, only buckets 0 to 6 exist."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Divida 34 por 7 e pegue o resto.",
+     "en": "Divide 34 by 7 and take the remainder."
+    },
+    {
+     "pt": "7 × 4 = 28.",
+     "en": "7 × 4 = 28."
+    },
+    {
+     "pt": "Exemplo resolvido: 34 − 28 = **6**.",
+     "en": "Worked example: 34 − 28 = **6**."
+    }
+   ],
+   "explicacao": {
+    "pt": "mod m sempre dá um balde entre 0 e m − 1.",
+    "en": "mod m always gives a bucket between 0 and m − 1."
+   },
+   "id": "funcao-hash.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Guarde as etiquetas nos 7 baldes da caverna. Se dois caírem no mesmo balde, formam uma corrente.",
+    "en": "Store the labels in the cave's 7 buckets. If two land in the same bucket, they form a chain."
+   },
+   "bancada": {
+    "tipo": "hash",
+    "baldes": 7,
+    "modo": "encadear",
+    "chaves": [
+     {
+      "nome": "ALGA",
+      "codigo": 34
+     },
+     {
+      "nome": "CORAL",
+      "codigo": 17
+     },
+     {
+      "nome": "MORA",
+      "codigo": 22
+     },
+     {
+      "nome": "LULA",
+      "codigo": 41
+     },
+     {
+      "nome": "OCTO",
+      "codigo": 29
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada uma: código mod 7.",
+     "en": "For each one: code mod 7."
+    },
+    {
+     "pt": "34 → 6; 17 → 3; 22 → 1.",
+     "en": "34 → 6; 17 → 3; 22 → 1."
+    },
+    {
+     "pt": "Exemplo resolvido: ALGA 6, CORAL 3, MORA 1, LULA 41 mod 7 = 6 (colide com ALGA), OCTO 29 mod 7 = 1 (colide com MORA).",
+     "en": "Worked example: ALGA 6, CORAL 3, MORA 1, LULA 41 mod 7 = 6 (collides with ALGA), OCTO 29 mod 7 = 1 (collides with MORA)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Chaves diferentes podem cair no mesmo balde: é uma colisão, e ela é normal.",
+    "en": "Different keys can land in the same bucket: that's a collision, and it's normal."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 5 etiquetas e 7 baldes, alguma vai colidir?",
+     "en": "With 5 labels and 7 buckets, will any collide?"
+    },
+    "opcoes": [
+     {
+      "pt": "Não, sobram baldes",
+      "en": "No, there are spare buckets"
+     },
+     {
+      "pt": "Pode colidir: depende dos códigos",
+      "en": "They might: it depends on the codes"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Sobrar balde não impede colisão. Só a conta diz.",
+     "en": "Spare buckets don't prevent collisions. Only the calculation tells."
+    }
+   },
+   "id": "funcao-hash.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que a mesma chave precisa cair **sempre** no mesmo balde?",
+    "en": "Why must the same key **always** land in the same bucket?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para ficar bonito",
+      "en": "To look tidy"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É questão de achar de volta, não de estética.",
+      "en": "It's about finding it again, not looks."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Senão, na hora de consultar, a conta mandaria abrir outro balde e não acharia",
+      "en": "Otherwise, at lookup time, the calculation would send you to another bucket and you wouldn't find it"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Guardar e achar usam a mesma conta.",
+      "en": "Storing and finding use the same calculation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para economizar memória",
+      "en": "To save memory"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A memória é a mesma; o problema é achar.",
+      "en": "Memory is the same; the problem is finding."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Como se acha uma etiqueta guardada?",
+     "en": "How do you find a stored label?"
+    },
+    {
+     "pt": "Refazendo a conta.",
+     "en": "By redoing the calculation."
+    },
+    {
+     "pt": "Exemplo resolvido: guardou ALGA no 6; para achar, 34 mod 7 = 6 de novo. Se desse 2, estaria no balde errado.",
+     "en": "Worked example: stored ALGA in 6; to find it, 34 mod 7 = 6 again. If it gave 2, you'd look in the wrong bucket."
+    }
+   ],
+   "explicacao": {
+    "pt": "Função hash boa: determinística, rápida e que espalha bem.",
+    "en": "A good hash function: deterministic, fast and spreads things well."
+   },
+   "id": "funcao-hash.3"
+  }
+ ],
+ "diario": {
+  "pt": "Hash: chave → código → balde = código mod m. Guardar e achar usam a mesma conta: O(1) em média.",
+  "en": "Hash: key → code → bucket = code mod m. Storing and finding use the same calculation: O(1) on average."
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "id": "pilha-lifo",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Pilha: o último que entra é o primeiro que sai",
+  "en": "Stack: last in, first out"
+ },
+ "seo": {
+  "slug": "pilha-estrutura-de-dados",
+  "titulo": {
+   "pt": "Pilha (LIFO) em estrutura de dados: aula grátis com exercícios",
+   "en": "Stack (LIFO) data structure: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Entenda a pilha (LIFO): empilhar, desempilhar e olhar o topo, por que cada operação custa O(1) e onde ela aparece, do botão desfazer à pilha de chamadas, com uma bancada interativa.",
+   "en": "Understand the stack (LIFO): push, pop and peek, why each operation costs O(1) and where it shows up, from the undo button to the call stack, with an interactive bench."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Nas Torres de coral, os pedidos de passagem chegam em fichas e são empilhados num tubo estreito. Só dá para mexer na ficha de **cima**. Isso é uma **pilha**.",
+    "en": "In the Coral towers, passage requests arrive on cards and get stacked in a narrow tube. You can only touch the card on **top**. That's a **stack**."
+   },
+   "titulo": {
+    "pt": "O tubo das fichas",
+    "en": "The card tube"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "Uma pilha tem três operações: **empilhar** (pôr no topo), **desempilhar** (tirar do topo) e **olhar o topo**. O último que entrou é o primeiro que sai: em inglês, *LIFO* (last in, first out).",
+    "en": "A stack has three operations: **push** (put on top), **pop** (take from the top) and **peek** (look at the top). The last one in is the first one out: *LIFO*."
+   },
+   "titulo": {
+    "pt": "Três operações",
+    "en": "Three operations"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Pilha (LIFO)",
+     "en": "Stack (LIFO)"
+    },
+    "def": {
+     "pt": "Estrutura em que só se mexe no topo: o último a entrar é o primeiro a sair.",
+     "en": "A structure where you only touch the top: the last one in is the first one out."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Como só se mexe no topo, nenhuma operação precisa percorrer o resto: empilhar e desempilhar custam **O(1)**, tenha a pilha 3 ou 3 milhões de fichas.",
+    "en": "Since you only touch the top, no operation has to walk through the rest: push and pop cost **O(1)**, whether the stack has 3 or 3 million cards."
+   },
+   "titulo": {
+    "pt": "Rápida de propósito",
+    "en": "Fast on purpose"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Octo empilhou A, depois B, depois C. Qual sai primeiro ao desempilhar?",
+    "en": "Octo pushed A, then B, then C. Which comes out first on a pop?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A",
+      "en": "A"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A foi o primeiro a entrar: está no fundo.",
+      "en": "A went in first: it's at the bottom."
+     }
+    },
+    {
+     "texto": {
+      "pt": "C",
+      "en": "C"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "C foi o último a entrar, está no topo.",
+      "en": "C went in last, it's on top."
+     }
+    },
+    {
+     "texto": {
+      "pt": "B",
+      "en": "B"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "B está no meio, embaixo do C.",
+      "en": "B is in the middle, under C."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Desenhe o tubo: cada ficha nova fica por cima.",
+     "en": "Draw the tube: each new card goes on top."
+    },
+    {
+     "pt": "Quem está em cima depois do C entrar?",
+     "en": "Who's on top after C goes in?"
+    },
+    {
+     "pt": "Exemplo resolvido: fundo A, B, C topo. Desempilhar tira o **C**.",
+     "en": "Worked example: bottom A, B, C top. Pop removes **C**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pilha devolve na ordem inversa da chegada.",
+    "en": "A stack gives things back in reverse arrival order."
+   },
+   "id": "pilha-lifo.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Chegam as fichas 1, 2, 3, 4, nessa ordem. Faça elas saírem do tubo como **2, 4, 3, 1**.",
+    "en": "Cards 1, 2, 3, 4 arrive in that order. Make them leave the tube as **2, 4, 3, 1**."
+   },
+   "bancada": {
+    "tipo": "pilha",
+    "modo": "pilha",
+    "chegada": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "meta": [
+     "2",
+     "4",
+     "3",
+     "1"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O 2 sai primeiro, mas o 1 chega antes dele. Onde o 1 espera?",
+     "en": "2 leaves first, but 1 arrives before it. Where does 1 wait?"
+    },
+    {
+     "pt": "Empilhe 1 e 2, desempilhe o 2. Depois o 4 precisa sair antes do 3.",
+     "en": "Push 1 and 2, pop 2. Then 4 must leave before 3."
+    },
+    {
+     "pt": "Exemplo resolvido: empilhar 1, empilhar 2, desempilhar (2), empilhar 3, empilhar 4, desempilhar (4), desempilhar (3), desempilhar (1).",
+     "en": "Worked example: push 1, push 2, pop (2), push 3, push 4, pop (4), pop (3), pop (1)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com uma pilha dá para inverter trechos de uma sequência: guardar até a hora certa de tirar.",
+    "en": "With a stack you can reverse parts of a sequence: hold until the right moment to take out."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Dá para fazer sair 3, 1, 2 com essas mesmas fichas?",
+     "en": "Could you make them leave as 3, 1, 2 with the same cards?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     {
+      "pt": "Não: o 1 fica embaixo do 2",
+      "en": "No: 1 is stuck under 2"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Para o 3 sair primeiro, 1 e 2 já estão empilhados, com o 2 por cima. O 1 não sai antes do 2.",
+     "en": "For 3 to leave first, 1 and 2 are already stacked, with 2 on top. 1 can't come out before 2."
+    }
+   },
+   "id": "pilha-lifo.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma pilha tem 1.000.000 fichas. Quantas fichas é preciso mexer para desempilhar uma?",
+    "en": "A stack has 1,000,000 cards. How many cards do you have to touch to pop one?"
+   },
+   "valor": 1,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1000000,
+     "fb": {
+      "pt": "Isso seria percorrer tudo. Na pilha você só toca o topo.",
+      "en": "That would be walking through everything. In a stack you only touch the top."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Desempilhar tira de onde?",
+     "en": "Where does pop take from?"
+    },
+    {
+     "pt": "As outras fichas precisam se mover?",
+     "en": "Do the other cards have to move?"
+    },
+    {
+     "pt": "Exemplo resolvido: só a do topo sai; as outras ficam onde estão. **1**.",
+     "en": "Worked example: only the top one leaves; the others stay put. **1**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pilha: empilhar e desempilhar em O(1).",
+    "en": "Stack: push and pop in O(1)."
+   },
+   "id": "pilha-lifo.3"
+  }
+ ],
+ "diario": {
+  "pt": "Pilha (LIFO): empilhar, desempilhar e olhar o topo, tudo em O(1). Sai na ordem inversa da chegada.",
+  "en": "Stack (LIFO): push, pop and peek, all O(1). Things leave in reverse arrival order."
+ }
+}
