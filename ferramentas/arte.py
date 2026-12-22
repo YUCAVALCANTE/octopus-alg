@@ -14,6 +14,7 @@ import math
 
 ROSA_FUNDO = "#C9557F"
 ROSA_VENTOSA = "#FFE6EE"
+AMBAR_OLHO = "#F4B860"
 
 
 def _braco(base, ang, comp, onda, fase, enrola, w0, n=26):
@@ -66,8 +67,9 @@ def _pose(b, alt):
 
 
 def octo(classe="octo", com_id=""):
-    """O polvo inteiro (viewBox 0 0 240 240). Braços b1..b8 ondulam (animação do contorno); olhos, pálpebras e
-    bocas trocam com a reação (feliz, festa, erro, pensa)."""
+    """O polvo inteiro (viewBox 0 0 240 240), com a anatomia do polvo-comum: manto em saco caído para trás, olhos
+    âmbar saltados com pupila em barra deitada, sifão ao lado e membrana entre os braços. Braços b1..b8 ondulam
+    (animação do contorno); os olhos trocam com a reação (feliz, festa, erro, pensa)."""
     bracos_atras, bracos_frente = [], []
     for k, b in enumerate(BRACOS, 1):
         d1, v1 = _pose(b, False)
@@ -86,25 +88,23 @@ def octo(classe="octo", com_id=""):
   <g class="bracos-atras">{"".join(bracos_atras)}</g>
   <g class="bracos-frente">{"".join(bracos_frente)}</g>
   <g class="corpo-octo">
-    <path d="M60 104C56 58 86 22 122 22S186 60 182 104C179 134 156 150 121 150S63 134 60 104Z" fill="url(#octo-manto)" stroke="{ROSA_FUNDO}" stroke-width="1.4"/>
-    <path d="M80 50C88 36 104 29 118 29" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45"/>
-    <ellipse cx="96" cy="60" rx="6" ry="3.4" fill="#fff" opacity=".35" transform="rotate(-30 96 60)"/>
-    <g fill="{ROSA_FUNDO}" opacity=".45"><ellipse cx="150" cy="50" rx="4.6" ry="3.2"/><ellipse cx="164" cy="70" rx="3.4" ry="2.4"/><ellipse cx="140" cy="36" rx="2.6" ry="1.8"/><ellipse cx="78" cy="82" rx="3.2" ry="2.2"/><ellipse cx="170" cy="92" rx="2.6" ry="1.8"/></g>
-    <g fill="#FFD3E1" opacity=".8"><circle cx="156" cy="60" r="1.8"/><circle cx="72" cy="96" r="1.6"/><circle cx="132" cy="44" r="1.4"/></g>
+    <path d="M70 128C64 150 82 160 98 150C108 162 132 162 142 150C158 160 178 150 172 126Z" fill="url(#octo-braco-atras)" stroke="{ROSA_FUNDO}" stroke-width="1.2"/>
+    <path d="M78 118C62 88 78 50 104 30C132 8 178 14 192 46C204 76 188 104 168 120C160 140 142 146 122 146S86 138 78 118Z" fill="url(#octo-manto)" stroke="{ROSA_FUNDO}" stroke-width="1.4" stroke-linejoin="round"/>
+    <g stroke="none"><path d="M104 30C132 8 160 12 176 24L142 52Z" fill="#fff" opacity=".28"/><path d="M104 30L142 52L104 82L76 84C78 62 88 42 104 30Z" fill="#fff" opacity=".13"/><path d="M176 24C190 34 196 52 194 68L160 82L142 52Z" fill="{ROSA_FUNDO}" opacity=".16"/><path d="M194 68C192 92 182 108 168 120L160 82Z" fill="{ROSA_FUNDO}" opacity=".34"/><path d="M142 52L160 82L132 96L104 82Z" fill="{ROSA_FUNDO}" opacity=".07"/></g>
+    <g fill="{ROSA_FUNDO}" opacity=".5"><path d="M150 34l7 4-1 8-8 1-5-7zM172 54l6 4-2 7-7 0-3-7zM128 30l5 3-1 5-6 1-3-5zM166 90l5 3-1 6-6 0-2-5z"/></g>
+    <g fill="#FFD3E1" opacity=".85"><circle cx="118" cy="46" r="2.2"/><circle cx="108" cy="58" r="1.6"/><circle cx="130" cy="64" r="1.8"/><circle cx="96" cy="68" r="1.4"/></g>
+    <path d="M160 126C172 124 182 130 184 140" stroke="#D9668F" stroke-width="13" stroke-linecap="round" fill="none"/><ellipse cx="184" cy="142" rx="6.4" ry="4" fill="{AMEIXA}"/>
     <g class="olhos">
-      <ellipse cx="99" cy="102" rx="16" ry="17.5" fill="#fff" stroke="{ROSA_FUNDO}" stroke-width="1.2"/><ellipse cx="143" cy="102" rx="16" ry="17.5" fill="#fff" stroke="{ROSA_FUNDO}" stroke-width="1.2"/>
-      <g class="pupilas"><circle cx="101" cy="105" r="9.5" fill="{AMEIXA}"/><circle cx="145" cy="105" r="9.5" fill="{AMEIXA}"/>
-      <circle cx="101" cy="105" r="6.6" fill="#5B2E6E"/><circle cx="145" cy="105" r="6.6" fill="#5B2E6E"/>
-      <circle cx="101" cy="105" r="4.2" fill="#160A1F"/><circle cx="145" cy="105" r="4.2" fill="#160A1F"/>
-      <circle cx="105" cy="100" r="3.2" fill="#fff"/><circle cx="149" cy="100" r="3.2" fill="#fff"/><circle cx="98" cy="109" r="1.4" fill="#fff" opacity=".8"/><circle cx="142" cy="109" r="1.4" fill="#fff" opacity=".8"/></g>
-      <g class="palpebras" fill="url(#octo-manto)"><rect x="82" y="84" width="34" height="0" class="palp"/><rect x="126" y="84" width="34" height="0" class="palp"/></g>
-      <g class="olhos-felizes" opacity="0" fill="none" stroke="{AMEIXA}" stroke-width="3.4" stroke-linecap="round"><path d="M88 104Q99 92 110 104"/><path d="M132 104Q143 92 154 104"/></g>
+      <path d="M72 106C70 88 82 78 95 80S116 96 112 112S76 124 72 106Z" fill="#F7A6C2" stroke="{ROSA_FUNDO}" stroke-width="1.2"/><path d="M130 112C126 96 135 81 148 79S173 90 170 106S134 126 130 112Z" fill="#F7A6C2" stroke="{ROSA_FUNDO}" stroke-width="1.2"/>
+      <ellipse cx="92" cy="103" rx="14.5" ry="14" fill="{AMBAR_OLHO}" stroke="{AMEIXA}" stroke-width="2"/><ellipse cx="150" cy="103" rx="14.5" ry="14" fill="{AMBAR_OLHO}" stroke="{AMEIXA}" stroke-width="2"/>
+      <path d="M81 97Q92 86 103 97M139 97Q150 86 161 97" stroke="#FFE9B8" stroke-width="2.4" fill="none" opacity=".8"/>
+      <g class="pupilas"><rect x="82" y="99" width="20" height="10" rx="5" fill="#160A1F"/><rect x="140" y="99" width="20" height="10" rx="5" fill="#160A1F"/><circle cx="98" cy="99" r="3.2" fill="#fff"/><circle cx="156" cy="99" r="3.2" fill="#fff"/><circle cx="87" cy="106" r="1.3" fill="#fff" opacity=".8"/><circle cx="145" cy="106" r="1.3" fill="#fff" opacity=".8"/></g>
+      <g class="boca-o" opacity="0" fill="#160A1F"><circle cx="92" cy="103" r="7.5"/><circle cx="150" cy="103" r="7.5"/><g fill="#fff"><circle cx="95" cy="100" r="2.2"/><circle cx="153" cy="100" r="2.2"/></g></g>
+      <g class="palpebras" fill="#F08FB0"><rect x="76" y="88" width="32" height="0" class="palp"/><rect x="134" y="88" width="32" height="0" class="palp"/></g>
+      <g class="olhos-felizes" opacity="0"><ellipse cx="92" cy="103" rx="16" ry="15.5" fill="#F7A6C2"/><ellipse cx="150" cy="103" rx="16" ry="15.5" fill="#F7A6C2"/><path d="M80 106Q92 94 104 106M138 106Q150 94 162 106" fill="none" stroke="{AMEIXA}" stroke-width="3.6" stroke-linecap="round"/></g>
     </g>
-    <path class="sobrancelha" d="M86 80Q97 74 108 79M134 79Q145 74 156 80" stroke="{ROSA_FUNDO}" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".7"/>
-    <ellipse cx="82" cy="124" rx="8" ry="4.4" fill="#FF7FA6" opacity=".45"/><ellipse cx="160" cy="124" rx="8" ry="4.4" fill="#FF7FA6" opacity=".45"/>
-    <path class="boca boca-calma" d="M113 127Q121 133 129 127" stroke="{AMEIXA}" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path class="boca boca-feliz" opacity="0" d="M110 125Q121 138 132 125Z" fill="{AMEIXA}" stroke="{AMEIXA}" stroke-width="2" stroke-linejoin="round"/>
-    <ellipse class="boca boca-o" opacity="0" cx="121" cy="129" rx="4" ry="5" fill="{AMEIXA}"/>
+    <path class="sobrancelha" d="M74 84Q86 70 102 76M140 76Q156 70 168 84" stroke="{ROSA_FUNDO}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+    <path d="M108 124Q121 130 134 124" stroke="{ROSA_FUNDO}" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55"/>
   </g>
 </g>'''
 

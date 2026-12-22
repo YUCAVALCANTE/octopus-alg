@@ -72,47 +72,52 @@ dialog .botao-icone:hover { background: #3A2350; }
 .algas .alga { transform-box: fill-box; transform-origin: bottom; animation: alga 5s ease-in-out infinite; }
 .mora-espia { animation: espiar 7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom left; }
 
-/* ---------- a descida ---------- */
+/* ---------- a descida: cada mundo é um lugar inteiro (js/jogo/cenas.js), um embaixo do outro, e o tentáculo do Octo é o caminho ---------- */
 .descida-sec { padding: 1.5rem 0 1rem; }
 .descida-sec h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-.descida { list-style: none; margin: 1.2rem auto 0; padding: 0; width: min(1120px, 100% - 2rem); position: relative; display: grid; gap: 0; }
-/* cabo de descida: uma linha de profundidade que liga as zonas */
-.descida::before { content: ''; position: absolute; left: 34px; top: 30px; bottom: 30px; width: 2px; background: repeating-linear-gradient(#8BE3DB 0 6px, transparent 6px 14px); opacity: .45; }
-.zona { position: relative; padding: 1.4rem 1.2rem 1.6rem 5.2rem; border-radius: 24px; margin-bottom: .9rem;
-  background: linear-gradient(180deg, var(--agua) 0%, color-mix(in srgb, var(--agua) 78%, #000) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 26px rgba(6,2,12,.35); overflow: hidden; }
-.zona-cab { display: flex; align-items: center; gap: 1rem; position: relative; min-height: 64px; }
-.zona-prof { position: absolute; left: -5.2rem; top: 40px; width: 70px; line-height: 1.15; text-align: center; font: 700 .78rem var(--mono); color: var(--turq-tx); }
-.vigia { position: absolute; left: -4.3rem; top: -1.6rem; display: none; }
+.descida { list-style: none; margin: 1.6rem 0 0; padding: 0; position: relative; display: block; }
+/* o Octo fica no alto do mapa: o tentáculo que desce é dele */
+.descida-octo { position: relative; z-index: 2; width: 230px; height: 0; margin: 0 auto; pointer-events: none; }
+.descida-octo svg { position: absolute; left: 0; bottom: -62px; width: 100%; }
+.descida-sec > .envelope > * { max-width: 440px; }
+.descida-sec { overflow: hidden; }
+.zona { --lado: max(1.4rem, calc((100% - 1040px) / 2)); position: relative; margin: 0; padding: 3rem var(--lado) 230px; background: linear-gradient(180deg, var(--agua), color-mix(in srgb, var(--agua) 70%, var(--agua2))); overflow: hidden; isolation: isolate; }
+.zona > .lugar { position: absolute; left: 0; bottom: 0; width: 100%; height: min(100%, max(560px, 46vw)); z-index: -2; }
+.zona > .tentaculo { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; max-width: none; }
+.zona.travado { padding-bottom: 150px; }
+.cn-num { font: 700 24px var(--mono); fill: #3A1F4A; }
+.tent { fill: #5B3F7C; stroke: #9C82BE; stroke-width: 1.4; stroke-linejoin: round; }
+.tent.vivo { fill: #E77AA0; stroke: #FFC2D5; }
+.tent-vent { fill: none; stroke: #8A6FAE; stroke-linecap: round; }
+.tent-vent.vivo { stroke: #FFE6EE; }
+.zona-cab { position: relative; max-width: 420px; }
+.zona-prof { display: inline-block; padding: .2rem .7rem; margin-bottom: .6rem; border: 2px solid var(--turq-tx); border-radius: 999px; font: 700 .85rem var(--mono); color: var(--turq-tx); background: #12283A; }
 .zona-cab .vigia { display: none; }
-.zona-nome { flex: 1; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.zona-nome { display: flex; align-items: flex-end; gap: .8rem; }
 .zona-nome h3 { margin: 0; display: flex; flex-direction: column; font-size: 1.2rem; }
-.zona-nome h3 b { font: 700 1.3rem var(--titulo); color: #fff; }
-.zona .mundo-n { color: var(--turq-tx); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-family: var(--titulo); font-weight: 700; }
-.zona .mundo-prog { margin-left: auto; padding: .25rem .7rem; border-radius: 999px; background: rgba(8,2,16,.35); color: #fff; font: 700 .9rem var(--titulo); }
+.zona-nome h3 b { font: 700 clamp(1.7rem, 3.2vw, 2.5rem)/1.05 var(--titulo); color: #fff; }
+.zona .mundo-n { color: var(--turq-tx); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; font-family: var(--titulo); font-weight: 700; margin-bottom: .3rem; }
+.zona .mundo-prog { padding: .25rem .7rem; border-radius: 999px; background: #1A1130; color: #fff; font: 700 .9rem var(--titulo); }
 .zona.completo .mundo-prog { background: var(--ok-claro); color: var(--ok); }
-.zona .selo-breve { margin-left: auto; background: rgba(8,2,16,.4); color: var(--tinta-2); }
-.zona-decor { width: 160px; height: 90px; flex: none; opacity: .9; margin: -1rem -.4rem -1rem 0; }
-.zona .mundo-abertura { color: var(--tinta-2); max-width: 70ch; margin: .6rem 0 1rem; }
-.zona.travado { padding-bottom: 1.1rem; }
+.zona .selo-breve { background: #1A1130; color: var(--tinta-2); }
+.zona .mundo-abertura { color: #EADDF0; max-width: 420px; margin: .8rem 0 2.2rem; }
 .zona.travado .zona-nome h3 b { color: var(--tinta-2); }
 .zona-futura { margin-top: .5rem; }
 .zona-futura summary { cursor: pointer; font: 700 .95rem var(--titulo); color: var(--turq-tx); min-height: 44px; display: inline-flex; align-items: center; }
 .zona-futura p, .zona-futura .aulas-futuras { color: var(--tinta-2); }
-/* marcador de profundidade no cabo */
-.zona::before { content: ''; position: absolute; left: 27px; top: 40px; width: 16px; height: 16px; border-radius: 50%; background: var(--agua); border: 2px solid #8BE3DB; box-shadow: 0 0 0 4px rgba(139,227,219,.15); }
-.zona.completo::before { background: var(--ambar); border-color: #FFE2A8; box-shadow: 0 0 12px rgba(244,184,96,.8); }
-.zona.aqui::before { background: var(--rosa); border-color: #FFD3E1; box-shadow: 0 0 14px rgba(240,143,176,.9); animation: camara 2.2s ease-in-out infinite; }
 
-/* pérolas: as lições em zigue-zague, como bolhas num fio */
-.perolas { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
-.perolas .trilha-item { position: relative; max-width: 460px; }
-.perolas .onda-0 { margin-left: 0; } .perolas .onda-1 { margin-left: 2.6rem; } .perolas .onda-2 { margin-left: 5.2rem; } .perolas .onda-3 { margin-left: 2.6rem; }
-.perolas .trilha-item a, .perolas .trilha-trancada { background: rgba(8,2,16,.32); border: 1px solid rgba(255,255,255,.14); color: var(--tinta); border-radius: 999px; padding: .45rem 1rem .45rem .45rem; min-height: 60px; }
-.perolas .trilha-item a:hover { background: rgba(240,143,176,.18); border-color: var(--rosa); }
+/* pérolas: uma de cada lado do tentáculo, na ponta de um ramo */
+.perolas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 190px; row-gap: 14px; }
+.perolas .trilha-item { position: relative; grid-column: 2; }
+.perolas .trilha-item:nth-child(even) { grid-column: 1; }
+.perolas .trilha-item:nth-child(even) a, .perolas .trilha-item:nth-child(even) .trilha-trancada { flex-direction: row-reverse; text-align: right; padding: .45rem .45rem .45rem 1.1rem; }
+.perolas .trilha-item:nth-child(even) .trilha-txt { flex: 1; }
+.perolas .trilha-item a, .perolas .trilha-trancada { background: #1E1236; border: 2px solid #5A4580; color: var(--tinta); border-radius: 999px; padding: .45rem 1rem .45rem .45rem; min-height: 60px; }
+.perolas .trilha-item a:hover { background: #3A2350; border-color: var(--rosa); }
 .perolas .trilha-ic { width: 46px; height: 46px; border-radius: 50%; font-size: 1.05rem; background: radial-gradient(circle at 35% 30%, #FFFFFF 0, #E9DFF0 25%, #B9A8CC 100%); border: 0; color: #3A1F4A; box-shadow: 0 3px 8px rgba(6,2,12,.4); }
 .perolas .trilha-item.trancada .trilha-ic { background: radial-gradient(circle at 35% 30%, #6E5D86, #3E2E58); color: #CBBBD8; }
 .perolas .trilha-item.feita .trilha-ic { background: radial-gradient(circle at 35% 30%, #FFF1CF, #F4B860 60%, #C98A2E); color: #3A1F4A; }
-.perolas .trilha-item.atual a { border: 2px solid var(--rosa); background: rgba(240,143,176,.16); box-shadow: 0 0 22px rgba(240,143,176,.35); }
+.perolas .trilha-item.atual a { border: 2px solid var(--rosa); background: #45214D; box-shadow: 0 0 22px rgba(240,143,176,.35); }
 .perolas .trilha-item.atual .trilha-ic { background: radial-gradient(circle at 35% 30%, #FFE3EC, #F08FB0 60%, #C9557F); color: #3A1F4A; animation: perola 2.4s ease-in-out infinite; }
 .perolas .trilha-item.desafio .trilha-ic { color: #85540A; }
 .perolas .trilha-item.desafio.atual .trilha-ic { background: radial-gradient(circle at 35% 30%, #FFF1CF, #F4B860 60%, #C98A2E); color: #3A1F4A; }
@@ -120,7 +125,8 @@ dialog .botao-icone:hover { background: #3A2350; }
 .perolas .trilha-tag { color: var(--ambar-tx); }
 .perolas .trilha-trancada { cursor: not-allowed; color: var(--tinta-2); }
 .ic-cadeado { width: 18px; height: 18px; }
-.aqui-octo { position: absolute; left: -3.1rem; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); animation: boiar 3s ease-in-out infinite; }
+.aqui-octo { position: absolute; right: -14px; top: -22px; width: 56px; height: 56px; z-index: 1; animation: boiar 3s ease-in-out infinite; }
+.perolas .trilha-item:nth-child(even) .aqui-octo { right: auto; left: -14px; }
 .aqui-octo svg { width: 100%; height: 100%; }
 .fundo-mar { text-align: center; color: var(--tinta-2); margin: 1rem auto 0; }
 .rodape-jogo { color: var(--tinta-2); }
@@ -173,11 +179,10 @@ dialog .botao-icone:hover { background: #3A2350; }
 
 /* ---------- Octo: ondulação vem do próprio SVG; aqui ficam o boiar e as expressões ---------- */
 .octo-vivo .braco { animation: none !important; }
-.octo-vivo .boca, .octo-vivo .olhos-felizes, .octo-vivo .pupilas { transition: opacity .15s; }
-.octo-vivo.r-feliz .boca-calma, .octo-vivo.r-festa .boca-calma { opacity: 0; }
-.octo-vivo.r-feliz .boca-feliz, .octo-vivo.r-festa .boca-feliz { opacity: 1; }
+.octo-vivo .boca-o, .octo-vivo .olhos-felizes, .octo-vivo .pupilas { transition: opacity .15s; }
+.octo-vivo.r-feliz .olhos-felizes { opacity: 1; }
 .octo-vivo.r-festa .pupilas { opacity: 0; } .octo-vivo.r-festa .olhos-felizes { opacity: 1; }
-.octo-vivo.r-erro .boca-calma { opacity: 0; } .octo-vivo.r-erro .boca-o { opacity: 1; }
+.octo-vivo.r-erro .boca-o { opacity: 1; }
 .octo-vivo.r-erro .sobrancelha { transform: translateY(-4px); transform-box: fill-box; }
 .octo-vivo.r-pensa .pupilas { transform: translate(4px, -4px); }
 
@@ -195,16 +200,33 @@ html.alto-contraste { --tinta-2: #F6EAF1; --linha: #B8A6C4; --vidro-borda: #B8A6
 
 @media (max-width: 900px) { .cena-quadro { min-height: 260px; } }
 @media (max-width: 640px) {
-  .zona { padding: 1.1rem .9rem 1.2rem 3.4rem; border-radius: 18px; }
-  .descida { width: calc(100% - 1rem); }
-  .descida::before { left: 20px; }
-  .zona::before { left: 13px; }
-  .zona-prof { left: -3.4rem; width: 42px; font-size: .62rem; top: 40px; }
-  .zona-decor { display: none; }
-  .perolas .onda-1, .perolas .onda-3 { margin-left: 1rem; } .perolas .onda-2 { margin-left: 2rem; }
-  .aqui-octo { display: none; }
   .cena-octo-pos { width: 104px; left: 20%; }
 }
+
+@media (max-width: 819px) {
+  .zona { padding: 1.8rem 1rem 270px 3.6rem; }
+  .zona > .lugar { height: 400px; }
+  .descida-sec > .envelope { padding-bottom: 96px; }
+  .descida-octo { width: 130px; margin: 0 0 0 -8px; }
+  .descida-octo svg { bottom: -34px; }
+  .perolas { grid-template-columns: 1fr; row-gap: 18px; }
+  .perolas .trilha-item, .perolas .trilha-item:nth-child(even) { grid-column: 1; }
+  .perolas .trilha-item:nth-child(even) a, .perolas .trilha-item:nth-child(even) .trilha-trancada { flex-direction: row; text-align: left; padding: .45rem 1rem .45rem .45rem; }
+  .perolas .trilha-item:nth-child(even) .aqui-octo { left: auto; right: -14px; }
+}
+
+/* ---------- a lição acontece no lugar do mundo dela ----------
+   Tela larga: o lugar ocupa o fundo e a água escurece no meio, atrás do texto. Celular: vem depois do texto. */
+.foco { position: relative; isolation: isolate; background: linear-gradient(180deg, var(--agua), color-mix(in srgb, var(--agua) 75%, #0F0719)); }
+.foco-lugar { position: relative; z-index: -1; flex: none; height: 250px; margin-bottom: calc(150px + env(safe-area-inset-bottom)); }
+.foco-lugar .lugar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foco .foco-palco { padding-bottom: 1.5rem; }
+@media (min-width: 821px) {
+  .foco-lugar { position: fixed; inset: 58px 0 84px; height: auto; margin: 0; }
+  .foco-lugar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(50% - 440px), color-mix(in srgb, var(--agua) 88%, transparent) calc(50% - 380px), color-mix(in srgb, var(--agua) 88%, transparent) calc(50% + 380px), transparent calc(50% + 440px)); }
+  .foco .foco-palco { padding-bottom: 12rem; }
+}
+html.alto-contraste .foco-lugar, html.alto-contraste .zona > .lugar { opacity: .35; }
 
 /* fim de desafio: a câmara do mundo acende */
 .fim-camara { display: inline-block; margin: .4rem auto; padding: .6rem 1rem; border-radius: 14px; background: #3D2C17; color: #F7CD82; border: 1px solid #F4B860; box-shadow: 0 0 22px rgba(244,184,96,.35); font-weight: 700; }
@@ -278,3 +300,4 @@ html.alto-contraste { --tinta-2: #F6EAF1; --linha: #B8A6C4; --vidro-borda: #B8A6
   .pc-no { width: 38px; height: 38px; font-size: .9rem; }
   .br-barra { width: 40px; }
 }
+.descida-octo .sombra-chao { display: none; }
