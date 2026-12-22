@@ -1,0 +1,220 @@
+{
+ "id": "colisoes-hash",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Colisões: encadear ou sondar",
+  "en": "Collisions: chaining or probing"
+ },
+ "seo": {
+  "slug": "colisoes-em-tabela-hash",
+  "titulo": {
+   "pt": "Colisões em tabela hash: encadeamento e sondagem linear explicados",
+   "en": "Hash table collisions: chaining and linear probing explained"
+  },
+  "descricao": {
+   "pt": "Veja as duas formas de resolver colisões numa tabela hash: encadeamento (uma lista por balde) e sondagem linear (o próximo balde livre), praticando numa bancada interativa.",
+   "en": "See the two ways to resolve collisions in a hash table: chaining (a list per bucket) and linear probing (the next free bucket), practising on an interactive bench."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Colisão: duas chaves, um balde. Primeira saída: **encadear**. Cada balde guarda uma pequena lista; quem colide entra na corrente.",
+    "en": "Collision: two keys, one bucket. First way out: **chaining**. Each bucket holds a small list; whoever collides joins the chain."
+   },
+   "titulo": {
+    "pt": "Encadear",
+    "en": "Chaining"
+   },
+   "quem": "lia",
+   "termo": {
+    "termo": {
+     "pt": "Colisão",
+     "en": "Collision"
+    },
+    "def": {
+     "pt": "Quando duas chaves diferentes caem no mesmo balde.",
+     "en": "When two different keys land in the same bucket."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Segunda saída: **sondar**. Cada balde guarda uma só chave; se estiver ocupado, tenta o **próximo**, dando a volta no fim, até achar um livre. Para consultar, segue o mesmo caminho.",
+    "en": "Second way out: **probing**. Each bucket holds just one key; if it's taken, try the **next** one, wrapping around at the end, until a free one turns up. To look up, follow the same path."
+   },
+   "titulo": {
+    "pt": "Sondar",
+    "en": "Probing"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Muitas colisões estragam a festa: a corrente fica longa (ou a sondagem anda muito) e a consulta deixa de ser O(1). Por isso a função hash precisa **espalhar bem**.",
+    "en": "Too many collisions spoil the party: the chain gets long (or probing walks a lot) and lookup stops being O(1). That's why the hash function must **spread things well**."
+   },
+   "titulo": {
+    "pt": "Quando dá ruim",
+    "en": "When it goes wrong"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora a tabela tem 7 baldes e usa **sondagem**: balde ocupado, tente o próximo.",
+    "en": "Now the table has 7 buckets and uses **probing**: bucket taken, try the next."
+   },
+   "bancada": {
+    "tipo": "hash",
+    "baldes": 7,
+    "modo": "sondar",
+    "chaves": [
+     {
+      "nome": "ECO",
+      "codigo": 12
+     },
+     {
+      "nome": "OSTRA",
+      "codigo": 19
+     },
+     {
+      "nome": "PEDRA",
+      "codigo": 5
+     },
+     {
+      "nome": "AREIA",
+      "codigo": 26
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "ECO: 12 mod 7 = 5.",
+     "en": "ECO: 12 mod 7 = 5."
+    },
+    {
+     "pt": "OSTRA: 19 mod 7 = 5, ocupado → 6.",
+     "en": "OSTRA: 19 mod 7 = 5, taken → 6."
+    },
+    {
+     "pt": "Exemplo resolvido: ECO 5, OSTRA 6, PEDRA 5 → 6 → **0**, AREIA 26 mod 7 = 5 → 6 → 0 → **1**.",
+     "en": "Worked example: ECO 5, OSTRA 6, PEDRA 5 → 6 → **0**, AREIA 26 mod 7 = 5 → 6 → 0 → **1**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sondagem forma aglomerados: quem cai perto de um grupo anda até o fim dele.",
+    "en": "Probing forms clusters: anyone landing near a group walks to its end."
+   },
+   "id": "colisoes-hash.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Na tabela acima, para **consultar** AREIA, quantos baldes você abre?",
+    "en": "In the table above, to **look up** AREIA, how many buckets do you open?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "O balde 5 tem ECO, não AREIA: a consulta continua sondando.",
+      "en": "Bucket 5 holds ECO, not AREIA: the lookup keeps probing."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Comece no balde que a conta dá: 26 mod 7.",
+     "en": "Start at the bucket the calculation gives: 26 mod 7."
+    },
+    {
+     "pt": "Siga a sondagem até achar AREIA.",
+     "en": "Follow the probing until you find AREIA."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 (ECO), 6 (OSTRA), 0 (PEDRA), 1 (AREIA): **4** baldes.",
+     "en": "Worked example: 5 (ECO), 6 (OSTRA), 0 (PEDRA), 1 (AREIA): **4** buckets."
+    }
+   ],
+   "explicacao": {
+    "pt": "Consultar refaz o caminho da sondagem: aglomerado longo, consulta lenta.",
+    "en": "Lookup retraces the probing path: long cluster, slow lookup."
+   },
+   "id": "colisoes-hash.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia fez uma função hash que dá sempre o mesmo balde, para qualquer chave. O que acontece?",
+    "en": "Lia wrote a hash function that always gives the same bucket, for any key. What happens?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada: colisões são resolvidas",
+      "en": "Nothing: collisions get resolved"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Resolvidas, sim, mas a que preço?",
+      "en": "Resolved, yes, but at what cost?"
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vira uma lista só: consultar fica O(n)",
+      "en": "It turns into a single list: lookup becomes O(n)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Todas as chaves na mesma corrente: procurar é percorrer tudo.",
+      "en": "Every key in the same chain: finding means walking through everything."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A tabela para de funcionar",
+      "en": "The table stops working"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela continua certa, só fica lenta.",
+      "en": "It stays correct, it just gets slow."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas chaves ficam no balde escolhido?",
+     "en": "How many keys end up in that bucket?"
+    },
+    {
+     "pt": "Achar uma delas exige o quê?",
+     "en": "Finding one of them takes what?"
+    },
+    {
+     "pt": "Exemplo resolvido: n chaves numa corrente → até n comparações. O(n), igual a busca linear.",
+     "en": "Worked example: n keys in one chain → up to n comparisons. O(n), same as linear search."
+    }
+   ],
+   "explicacao": {
+    "pt": "O O(1) do hash depende de espalhar bem. É uma média, não uma garantia.",
+    "en": "Hashing's O(1) depends on spreading well. It's an average, not a guarantee."
+   },
+   "quem": "lia",
+   "id": "colisoes-hash.3"
+  }
+ ],
+ "diario": {
+  "pt": "Colisão: encadear (lista no balde) ou sondar (próximo livre, dando a volta). Hash ruim junta tudo e vira O(n).",
+  "en": "Collision: chain (a list in the bucket) or probe (next free one, wrapping around). A bad hash piles everything up and becomes O(n)."
+ }
+}

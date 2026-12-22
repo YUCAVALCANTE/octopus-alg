@@ -1,0 +1,351 @@
+{
+ "id": "dfs-ciclos-topologica",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "DFS: ir fundo, voltar e achar ciclos",
+  "en": "DFS: go deep, back up and find cycles"
+ },
+ "seo": {
+  "slug": "busca-em-profundidade-dfs",
+  "titulo": {
+   "pt": "Busca em profundidade (DFS), ciclos e ordenação topológica",
+   "en": "Depth-first search (DFS), cycles and topological sort"
+  },
+  "descricao": {
+   "pt": "Aprenda a busca em profundidade (DFS): ir o mais fundo possível e voltar, como ela detecta ciclos e como gera a ordenação topológica de tarefas com dependências.",
+   "en": "Learn depth-first search (DFS): go as deep as possible and back up, how it detects cycles and how it produces the topological sort of tasks with dependencies."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Mora explora diferente: entra num túnel e vai **o mais fundo possível**; quando não há mais saída nova, **volta** até a última bifurcação e tenta outro caminho. É a **busca em profundidade** (DFS).",
+    "en": "Mora explores differently: she enters a tunnel and goes **as deep as possible**; when there's no new way out, she **backs up** to the last fork and tries another path. That's **depth-first search** (DFS)."
+   },
+   "titulo": {
+    "pt": "Fundo primeiro",
+    "en": "Deep first"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "DFS (busca em profundidade)",
+     "en": "DFS (depth-first search)"
+    },
+    "def": {
+     "pt": "Explora seguindo um caminho até o fim e volta para tentar os outros; usa recursão ou uma pilha.",
+     "en": "Explores by following one path to the end and backing up to try the others; uses recursion or a stack."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A DFS é recursiva (ou usa uma pilha): visitar v = marcar v e visitar cada vizinho não marcado. Também custa O(V + A). Se, descendo, ela encontra um vértice que ainda está **no caminho atual**, achou um **ciclo**.",
+    "en": "DFS is recursive (or uses a stack): visit v = mark v and visit each unmarked neighbour. It also costs O(V + E). If, going down, it meets a vertex that's still **on the current path**, it found a **cycle**."
+   },
+   "titulo": {
+    "pt": "Recursão e ciclos",
+    "en": "Recursion and cycles"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Em tarefas com dependências (vestir antes de calçar a nadadeira), a **ordenação topológica** dá uma ordem em que cada tarefa vem depois das que ela exige. Só existe se o grafo dirigido não tiver ciclos.",
+    "en": "For tasks with dependencies (suit on before putting on the flippers), a **topological sort** gives an order where each task comes after the ones it requires. It only exists if the directed graph has no cycles."
+   },
+   "titulo": {
+    "pt": "Ordem das tarefas",
+    "en": "Task order"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Ordenação topológica",
+     "en": "Topological sort"
+    },
+    "def": {
+     "pt": "Ordem dos vértices de um grafo dirigido sem ciclos em que toda aresta vai de um anterior para um posterior.",
+     "en": "An ordering of a directed acyclic graph's vertices where every edge goes from an earlier one to a later one."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque as fontes na ordem em que a DFS as visita, saindo de **A** (vizinhos em ordem alfabética).",
+    "en": "Tap the springs in the order DFS visits them, starting from **A** (neighbours in alphabetical order)."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 10,
+      "y": 50
+     },
+     {
+      "id": "B",
+      "x": 36,
+      "y": 18
+     },
+     {
+      "id": "C",
+      "x": 36,
+      "y": 82
+     },
+     {
+      "id": "D",
+      "x": 62,
+      "y": 50
+     },
+     {
+      "id": "E",
+      "x": 64,
+      "y": 88
+     },
+     {
+      "id": "F",
+      "x": 90,
+      "y": 50
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "C",
+      "E"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "E",
+      "F"
+     ]
+    ],
+    "ordem": [
+     "A",
+     "B",
+     "D",
+     "C",
+     "E",
+     "F"
+    ],
+    "fb": {
+     "C": {
+      "pt": "A DFS ainda está descendo pelo B: só volta ao C quando esgotar aquele caminho.",
+      "en": "DFS is still going down through B: it only gets back to C once that path is exhausted."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "De A, vá para o primeiro vizinho (B) e continue descendo.",
+     "en": "From A, go to the first neighbour (B) and keep going down."
+    },
+    {
+     "pt": "B → D → … sempre o primeiro vizinho ainda não visitado.",
+     "en": "B → D → … always the first unvisited neighbour."
+    },
+    {
+     "pt": "Exemplo resolvido: A → B → D → C → E → F.",
+     "en": "Worked example: A → B → D → C → E → F."
+    }
+   ],
+   "explicacao": {
+    "pt": "Compare com a BFS: mesmo grafo, ordem bem diferente.",
+    "en": "Compare with BFS: same graph, a very different order."
+   },
+   "id": "dfs-ciclos-topologica.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Octo precisa se preparar para o mergulho. Toque as tarefas numa ordem que respeite as setas (seta de X para Y: X antes de Y). Entre várias possíveis, use a alfabética quando houver empate.",
+    "en": "Octo needs to get ready for the dive. Tap the tasks in an order that respects the arrows (arrow from X to Y: X before Y). Among several possible ones, use alphabetical order on ties."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "vestir",
+      "x": 14,
+      "y": 30
+     },
+     {
+      "id": "calçar",
+      "x": 46,
+      "y": 18
+     },
+     {
+      "id": "luvas",
+      "x": 46,
+      "y": 66
+     },
+     {
+      "id": "mapa",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "nadar",
+      "x": 86,
+      "y": 50
+     }
+    ],
+    "arestas": [
+     [
+      "calçar",
+      "nadar"
+     ],
+     [
+      "vestir",
+      "calçar"
+     ],
+     [
+      "vestir",
+      "luvas"
+     ],
+     [
+      "luvas",
+      "nadar"
+     ],
+     [
+      "mapa",
+      "nadar"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "mapa",
+     "vestir",
+     "calçar",
+     "luvas",
+     "nadar"
+    ],
+    "fb": {
+     "nadar": {
+      "pt": "Nadar depende de tudo: é a última.",
+      "en": "Swimming depends on everything: it's last."
+     },
+     "calçar": {
+      "pt": "Calçar exige vestir antes.",
+      "en": "Putting on flippers requires the suit first."
+     },
+     "luvas": {
+      "pt": "Luvas exigem vestir antes.",
+      "en": "Gloves require the suit first."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelas tarefas sem nenhuma seta chegando.",
+     "en": "Start with tasks that have no arrows coming in."
+    },
+    {
+     "pt": "Mapa e vestir não dependem de nada.",
+     "en": "Map and suit don't depend on anything."
+    },
+    {
+     "pt": "Exemplo resolvido: mapa → vestir → calçar → luvas → nadar.",
+     "en": "Worked example: mapa → vestir → calçar → luvas → nadar."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ordem topológica: cada tarefa depois das que ela exige.",
+    "en": "Topological order: each task after the ones it requires."
+   },
+   "id": "dfs-ciclos-topologica.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "As tarefas: A exige B, B exige C, C exige A. Qual a ordem topológica?",
+    "en": "The tasks: A requires B, B requires C, C requires A. What's the topological order?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A, B, C",
+      "en": "A, B, C"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A exige B: A não pode vir antes de B.",
+      "en": "A requires B: A can't come before B."
+     }
+    },
+    {
+     "texto": {
+      "pt": "C, B, A",
+      "en": "C, B, A"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "C exige A: C não pode vir antes de A.",
+      "en": "C requires A: C can't come before A."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não existe: há um ciclo",
+      "en": "There isn't one: there's a cycle"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada uma espera a outra: impasse.",
+      "en": "Each waits for the other: deadlock."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Desenhe as setas.",
+     "en": "Draw the arrows."
+    },
+    {
+     "pt": "Dá para começar por alguma sem dependência?",
+     "en": "Can you start with one that has no dependency?"
+    },
+    {
+     "pt": "Exemplo resolvido: todas dependem de alguém; o ciclo A→B→C→A impede qualquer ordem.",
+     "en": "Worked example: all depend on someone; the cycle A→B→C→A prevents any order."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ciclo em dependências = impasse. A DFS acha esses ciclos.",
+    "en": "A cycle in dependencies = deadlock. DFS finds those cycles."
+   },
+   "quem": "mora",
+   "id": "dfs-ciclos-topologica.3"
+  }
+ ],
+ "diario": {
+  "pt": "DFS: fundo primeiro, volta e tenta outro (recursão ou pilha), O(V + A). Detecta ciclos. Ordem topológica só sem ciclos.",
+  "en": "DFS: deep first, back up and try another (recursion or stack), O(V + E). Detects cycles. Topological order only without cycles."
+ }
+}

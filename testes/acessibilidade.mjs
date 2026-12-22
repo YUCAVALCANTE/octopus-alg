@@ -85,7 +85,7 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   await auditar(p, 'lição: número com pistas abertas');
   await p.getByRole('button', { name: 'Revisar conceito' }).click(); await auditar(p, 'lição: janela "Revisar conceito"'); await p.keyboard.press('Escape');
 
-  for (const tipo of ['ordenar', 'rastrear', 'classificar', 'contar', 'crescimento', 'vetor', 'lista', 'busca']) {
+  for (const tipo of ['ordenar', 'rastrear', 'classificar', 'contar', 'crescimento', 'vetor', 'lista', 'busca', 'pilha', 'hash', 'barras', 'intercalar', 'percurso', 'mochila']) {
     const a = achar(tipo);
     await abrir(`#/licao/${a.id}`, estado(a));
     if (a.ex.previsao) {

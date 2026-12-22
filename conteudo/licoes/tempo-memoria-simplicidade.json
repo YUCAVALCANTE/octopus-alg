@@ -1,0 +1,265 @@
+{
+ "id": "tempo-memoria-simplicidade",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Tempo, memória e simplicidade",
+  "en": "Time, memory and simplicity"
+ },
+ "seo": {
+  "slug": "tempo-memoria-trade-offs-algoritmos",
+  "titulo": {
+   "pt": "Trade-offs em algoritmos: tempo, memória e simplicidade",
+   "en": "Algorithm trade-offs: time, memory and simplicity"
+  },
+  "descricao": {
+   "pt": "Aprenda a pesar tempo, memória e simplicidade ao escolher um algoritmo: trocar memória por velocidade, quando a solução simples basta e como o tamanho real dos dados decide.",
+   "en": "Learn to weigh time, memory and simplicity when choosing an algorithm: trading memory for speed, when the simple solution is enough, and how the real data size decides."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Quase toda escolha é uma troca. O hash (Mundo 06) gasta memória para consultar em O(1). A memoização (Mundo 08) gasta memória para não recalcular. O merge sort gasta memória para garantir n log n.",
+    "en": "Almost every choice is a trade. Hashing (World 06) spends memory to look up in O(1). Memoization (World 08) spends memory to avoid recomputing. Merge sort spends memory to guarantee n log n."
+   },
+   "titulo": {
+    "pt": "Trocar memória por tempo",
+    "en": "Trading memory for time"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Trade-off",
+     "en": "Trade-off"
+    },
+    "def": {
+     "pt": "Troca entre qualidades: ganhar em uma (tempo) aceitando perder em outra (memória, simplicidade).",
+     "en": "A trade between qualities: gaining in one (time) by accepting a loss in another (memory, simplicity)."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "E a **simplicidade** conta. Com 50 itens, O(n²) são 2.500 passos: instantâneo. Um algoritmo esperto e difícil de ler pode esconder bugs que custam mais que os milissegundos que economiza.",
+    "en": "And **simplicity** counts. With 50 items, O(n²) is 2,500 steps: instant. A clever, hard-to-read algorithm can hide bugs that cost more than the milliseconds it saves."
+   },
+   "titulo": {
+    "pt": "O simples basta?",
+    "en": "Is simple enough?"
+   }
+  },
+  {
+   "texto": {
+    "pt": "A regra: meça o **tamanho real** dos dados e quantas vezes a operação roda. Otimize onde o custo aparece; no resto, prefira o que qualquer um entende.",
+    "en": "The rule: measure the **real size** of the data and how often the operation runs. Optimize where the cost shows up; elsewhere, prefer what anyone can understand."
+   },
+   "titulo": {
+    "pt": "Meça antes",
+    "en": "Measure first"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Para cada caso, o que Mora escolheria?",
+    "en": "For each case, what would Mora choose?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "simples",
+      "texto": {
+       "pt": "A solução simples basta",
+       "en": "The simple solution is enough"
+      }
+     },
+     {
+      "id": "esperta",
+      "texto": {
+       "pt": "Vale a solução mais rápida",
+       "en": "The faster solution is worth it"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Ordenar os 12 mundos do mapa uma vez ao abrir o jogo",
+       "en": "Sort the map's 12 worlds once when the game opens"
+      },
+      "certa": "simples",
+      "fb": {
+       "pt": "12 itens, uma vez: qualquer coisa serve.",
+       "en": "12 items, once: anything works."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Checar se um usuário existe, 50 mil vezes por segundo, entre 10 milhões",
+       "en": "Check whether a user exists, 50 thousand times a second, among 10 million"
+      },
+      "certa": "esperta",
+      "fb": {
+       "pt": "Muitos dados, muitas vezes: hash ou árvore.",
+       "en": "Lots of data, lots of times: hash or tree."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Achar repetidos numa lista de 30 nomes digitados à mão",
+       "en": "Find duplicates in a list of 30 hand-typed names"
+      },
+      "certa": "simples",
+      "fb": {
+       "pt": "30² = 900 comparações: instantâneo.",
+       "en": "30² = 900 comparisons: instant."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Rota mais curta num mapa de 1 milhão de cruzamentos para cada pedido de app",
+       "en": "Shortest route on a 1-million-intersection map for every app request"
+      },
+      "certa": "esperta",
+      "fb": {
+       "pt": "Grande e frequente: Dijkstra com heap (ou melhor).",
+       "en": "Big and frequent: Dijkstra with a heap (or better)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: quantos dados e quantas vezes?",
+     "en": "Ask: how much data and how many times?"
+    },
+    {
+     "pt": "Pequeno e raro: simples. Grande e frequente: rápido.",
+     "en": "Small and rare: simple. Big and frequent: fast."
+    },
+    {
+     "pt": "Exemplo resolvido: 12 mundos e 30 nomes → simples; 10 milhões de usuários e 1 milhão de cruzamentos → rápido.",
+     "en": "Worked example: 12 worlds and 30 names → simple; 10 million users and 1 million intersections → fast."
+    }
+   ],
+   "explicacao": {
+    "pt": "Complexidade importa quando n é grande ou a operação é muito repetida.",
+    "en": "Complexity matters when n is large or the operation repeats a lot."
+   },
+   "id": "tempo-memoria-simplicidade.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Um mapa de memoização guarda 1 resultado de 8 bytes para cada n até 10.000.000. Quantos **megabytes** usa, aproximadamente? (1 MB ≈ 1.000.000 bytes)",
+    "en": "A memoization map stores one 8-byte result for each n up to 10,000,000. About how many **megabytes** does it use? (1 MB ≈ 1,000,000 bytes)"
+   },
+   "valor": 80,
+   "tol": 1,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "Faltou multiplicar por 10 milhões… e dividir por 1 milhão: 10 × 8.",
+      "en": "Recheck: 10 million × 8 bytes ÷ 1 million."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "10.000.000 × 8 bytes.",
+     "en": "10,000,000 × 8 bytes."
+    },
+    {
+     "pt": "= 80.000.000 bytes.",
+     "en": "= 80,000,000 bytes."
+    },
+    {
+     "pt": "Exemplo resolvido: 80.000.000 ÷ 1.000.000 = **80** MB.",
+     "en": "Worked example: 80,000,000 ÷ 1,000,000 = **80** MB."
+    }
+   ],
+   "explicacao": {
+    "pt": "Memória também é custo: às vezes guardar só as últimas respostas (como na escada) basta.",
+    "en": "Memory is a cost too: sometimes keeping only the last answers (as with the stairs) is enough."
+   },
+   "unidade": {
+    "pt": "MB",
+    "en": "MB"
+   },
+   "id": "tempo-memoria-simplicidade.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na escada (Mundo 11), jeitos(n) só usa as duas respostas anteriores. Como economizar memória?",
+    "en": "On the staircase (World 11), ways(n) only uses the two previous answers. How can you save memory?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Guardar a tabela inteira de 0 a n",
+      "en": "Store the whole table from 0 to n"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona, mas gasta O(n) à toa.",
+      "en": "It works, but wastes O(n)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Guardar só as duas últimas: O(1) de memória, mesmo tempo O(n)",
+      "en": "Keep only the last two: O(1) memory, same O(n) time"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Mesma resposta, memória mínima.",
+      "en": "Same answer, minimal memory."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Voltar para a recursão sem memoização",
+      "en": "Go back to recursion without memoization"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Exponencial de novo.",
+      "en": "Exponential again."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "De que respostas cada passo precisa?",
+     "en": "Which answers does each step need?"
+    },
+    {
+     "pt": "As outras ainda servem para alguma coisa?",
+     "en": "Are the others still useful for anything?"
+    },
+    {
+     "pt": "Exemplo resolvido: a, b ← 1, 1; repita n vezes: a, b ← b, a + b. Duas variáveis.",
+     "en": "Worked example: a, b ← 1, 1; repeat n times: a, b ← b, a + b. Two variables."
+    }
+   ],
+   "explicacao": {
+    "pt": "Às vezes dá para ganhar nas duas frentes: pense no que realmente precisa ser guardado.",
+    "en": "Sometimes you can win on both fronts: think about what really needs storing."
+   },
+   "id": "tempo-memoria-simplicidade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Toda escolha troca tempo, memória e simplicidade. Meça o n real e a frequência; otimize onde dói, simplifique o resto.",
+  "en": "Every choice trades time, memory and simplicity. Measure the real n and frequency; optimize where it hurts, keep the rest simple."
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "id": "desafio-bosque-de-corais",
+ "mundo": "09",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: o bosque de corais",
+  "en": "Challenge: the coral grove"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A árvore de busca guarda letras. Toque a busca pelo **P**, da raiz até ele.",
+    "en": "The search tree stores letters. Tap the search for **P**, from the root to it."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "M",
+      "x": 50,
+      "y": 12
+     },
+     {
+      "id": "H",
+      "x": 27,
+      "y": 44
+     },
+     {
+      "id": "S",
+      "x": 73,
+      "y": 44
+     },
+     {
+      "id": "C",
+      "x": 13,
+      "y": 80
+     },
+     {
+      "id": "K",
+      "x": 39,
+      "y": 80
+     },
+     {
+      "id": "P",
+      "x": 61,
+      "y": 80
+     },
+     {
+      "id": "V",
+      "x": 87,
+      "y": 80
+     }
+    ],
+    "arestas": [
+     [
+      "M",
+      "H"
+     ],
+     [
+      "M",
+      "S"
+     ],
+     [
+      "H",
+      "C"
+     ],
+     [
+      "H",
+      "K"
+     ],
+     [
+      "S",
+      "P"
+     ],
+     [
+      "S",
+      "V"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "M",
+     "S",
+     "P"
+    ],
+    "fb": {
+     "H": {
+      "pt": "P vem depois de M no alfabeto: direita.",
+      "en": "P comes after M in the alphabet: right."
+     },
+     "V": {
+      "pt": "P vem antes de S: esquerda do S.",
+      "en": "P comes before S: S's left."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Compare P com M.",
+     "en": "Compare P with M."
+    },
+    {
+     "pt": "P > M: direita, chega no S. P < S: esquerda.",
+     "en": "P > M: right, to S. P < S: left."
+    },
+    {
+     "pt": "Exemplo resolvido: M → S → P.",
+     "en": "Worked example: M → S → P."
+    }
+   ],
+   "explicacao": {
+    "pt": "Árvore de busca funciona com qualquer coisa que se compare: números, letras, datas.",
+    "en": "A search tree works with anything comparable: numbers, letters, dates."
+   },
+   "id": "desafio-bosque-de-corais.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora toque os nós em **pós-ordem**.",
+    "en": "Now tap the nodes in **post-order**."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "M",
+      "x": 50,
+      "y": 12
+     },
+     {
+      "id": "H",
+      "x": 27,
+      "y": 44
+     },
+     {
+      "id": "S",
+      "x": 73,
+      "y": 44
+     },
+     {
+      "id": "C",
+      "x": 13,
+      "y": 80
+     },
+     {
+      "id": "K",
+      "x": 39,
+      "y": 80
+     },
+     {
+      "id": "P",
+      "x": 61,
+      "y": 80
+     },
+     {
+      "id": "V",
+      "x": 87,
+      "y": 80
+     }
+    ],
+    "arestas": [
+     [
+      "M",
+      "H"
+     ],
+     [
+      "M",
+      "S"
+     ],
+     [
+      "H",
+      "C"
+     ],
+     [
+      "H",
+      "K"
+     ],
+     [
+      "S",
+      "P"
+     ],
+     [
+      "S",
+      "V"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "C",
+     "K",
+     "H",
+     "P",
+     "V",
+     "S",
+     "M"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Filhos antes do pai, esquerda antes da direita.",
+     "en": "Children before parent, left before right."
+    },
+    {
+     "pt": "Comece pela folha mais à esquerda.",
+     "en": "Start with the leftmost leaf."
+    },
+    {
+     "pt": "Exemplo resolvido: C → K → H → P → V → S → M.",
+     "en": "Worked example: C → K → H → P → V → S → M."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pós-ordem é a ordem de quem só pode agir depois que os de baixo terminaram.",
+    "en": "Post-order is the order of those who can only act after everything below has finished."
+   },
+   "id": "desafio-bosque-de-corais.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O arquivo precisa: (1) sempre atender o reparo mais urgente e (2) às vezes listar todos os registros em ordem. Que par de estruturas?",
+    "en": "The archive needs to: (1) always handle the most urgent repair and (2) sometimes list all records in order. Which pair of structures?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Heap para os reparos; árvore de busca balanceada para os registros",
+      "en": "Heap for repairs; balanced search tree for records"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada pergunta com a estrutura feita para ela.",
+      "en": "Each question with the structure built for it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma pilha para tudo",
+      "en": "One stack for everything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A pilha atende o mais recente, não o mais urgente.",
+      "en": "A stack serves the most recent, not the most urgent."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tabela hash para os dois",
+      "en": "Hash table for both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Hash não sabe qual é o mínimo nem a ordem.",
+      "en": "A hash doesn't know the minimum or the order."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "“Mais urgente” é um mínimo.",
+     "en": "“Most urgent” is a minimum."
+    },
+    {
+     "pt": "“Listar em ordem” pede percurso em ordem.",
+     "en": "“List in order” calls for an in-order traversal."
+    },
+    {
+     "pt": "Exemplo resolvido: heap (mínimo em O(1), inserir O(log n)) + árvore de busca balanceada (em ordem, buscar O(log n)).",
+     "en": "Worked example: heap (min in O(1), insert O(log n)) + balanced search tree (in-order, search O(log n))."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sistemas reais combinam estruturas: cada uma responde bem uma pergunta.",
+    "en": "Real systems combine structures: each answers one question well."
+   },
+   "id": "desafio-bosque-de-corais.3"
+  }
+ ]
+}

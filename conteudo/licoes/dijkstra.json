@@ -1,0 +1,308 @@
+{
+ "id": "dijkstra",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 8,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Dijkstra: a rota mais curta com pesos",
+  "en": "Dijkstra: the shortest route with weights"
+ },
+ "seo": {
+  "slug": "algoritmo-de-dijkstra",
+  "titulo": {
+   "pt": "Algoritmo de Dijkstra explicado: menor caminho com pesos",
+   "en": "Dijkstra's algorithm explained: shortest path with weights"
+  },
+  "descricao": {
+   "pt": "Entenda o algoritmo de Dijkstra: fechar sempre o vértice mais próximo ainda aberto, atualizar distâncias com uma fila de prioridade e por que os pesos não podem ser negativos.",
+   "en": "Understand Dijkstra's algorithm: always settle the closest still-open vertex, update distances with a priority queue, and why weights can't be negative."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Agora os túneis têm **tempo de nado**. O caminho com menos túneis pode demorar mais: um túnel longo pode valer mais que dois curtos. A BFS sozinha não basta.",
+    "en": "Now the tunnels have **swim times**. The path with fewer tunnels may take longer: one long tunnel can cost more than two short ones. BFS alone isn't enough."
+   },
+   "titulo": {
+    "pt": "Quando há pesos",
+    "en": "When there are weights"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "**Dijkstra**: todos começam com distância ∞, a origem com 0. Repita: **feche** o vértice aberto com a menor distância e, para cada vizinho, veja se passar por ele encurta a distância do vizinho.",
+    "en": "**Dijkstra**: everyone starts at distance ∞, the source at 0. Repeat: **settle** the open vertex with the smallest distance and, for each neighbour, check whether going through it shortens the neighbour's distance."
+   },
+   "titulo": {
+    "pt": "Fechar o mais próximo",
+    "en": "Settle the closest"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Algoritmo de Dijkstra",
+     "en": "Dijkstra's algorithm"
+    },
+    "def": {
+     "pt": "Acha os menores caminhos a partir de uma origem em grafos com pesos não negativos, fechando sempre o vértice aberto mais próximo.",
+     "en": "Finds shortest paths from a source in graphs with non-negative weights, always settling the closest open vertex."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Com uma fila de prioridade (heap, Mundo 09), custa O((V + A) log V). E exige pesos **não negativos**: se um túnel “devolvesse tempo”, um vértice já fechado poderia ficar mais perto depois.",
+    "en": "With a priority queue (heap, World 09), it costs O((V + E) log V). And it requires **non-negative** weights: if a tunnel “gave time back”, an already settled vertex could get closer later."
+   },
+   "titulo": {
+    "pt": "Custo e limite",
+    "en": "Cost and limit"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque as fontes na ordem em que o Dijkstra as **fecha**, saindo de A. Os números nas linhas são minutos de nado.",
+    "en": "Tap the springs in the order Dijkstra **settles** them, starting from A. The numbers on the lines are swim minutes."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 10,
+      "y": 50
+     },
+     {
+      "id": "B",
+      "x": 42,
+      "y": 16
+     },
+     {
+      "id": "C",
+      "x": 42,
+      "y": 84
+     },
+     {
+      "id": "D",
+      "x": 70,
+      "y": 50
+     },
+     {
+      "id": "E",
+      "x": 92,
+      "y": 50
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B",
+      4
+     ],
+     [
+      "A",
+      "C",
+      1
+     ],
+     [
+      "C",
+      "B",
+      2
+     ],
+     [
+      "B",
+      "D",
+      1
+     ],
+     [
+      "C",
+      "D",
+      5
+     ],
+     [
+      "D",
+      "E",
+      3
+     ]
+    ],
+    "ordem": [
+     "A",
+     "C",
+     "B",
+     "D",
+     "E"
+    ],
+    "fb": {
+     "B": {
+      "pt": "B a 4 pelo túnel direto, mas por C fica 1 + 2 = 3. C (distância 1) fecha antes.",
+      "en": "B is 4 by the direct tunnel, but via C it's 1 + 2 = 3. C (distance 1) settles first."
+     },
+     "D": {
+      "pt": "D ainda não é o aberto mais próximo.",
+      "en": "D isn't the closest open one yet."
+     },
+     "E": {
+      "pt": "E só fica perto depois que D fecha.",
+      "en": "E only gets close after D settles."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A fecha com 0. Os vizinhos ficam B = 4 e C = 1.",
+     "en": "A settles at 0. Its neighbours become B = 4 and C = 1."
+    },
+    {
+     "pt": "Feche C (1). Por C, B vira 1 + 2 = 3 e D vira 1 + 5 = 6.",
+     "en": "Settle C (1). Via C, B becomes 1 + 2 = 3 and D becomes 1 + 5 = 6."
+    },
+    {
+     "pt": "Exemplo resolvido: A → C → B → D → E (distâncias A 0, B 3, C 1, D 4, E 7).",
+     "en": "Worked example: A → C → B → D → E (distances A 0, B 3, C 1, D 4, E 7)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dijkstra fecha os vértices em ordem crescente de distância.",
+    "en": "Dijkstra settles vertices in increasing order of distance."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "A distância final de A até B é 4 (túnel direto)?",
+     "en": "Is the final distance from A to B 4 (direct tunnel)?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, é o único túnel",
+      "en": "Yes, it's the only tunnel"
+     },
+     {
+      "pt": "Não: por C fica menor",
+      "en": "No: via C it's shorter"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A → C → B = 1 + 2 = 3 < 4.",
+     "en": "A → C → B = 1 + 2 = 3 < 4."
+    }
+   },
+   "id": "dijkstra.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o menor tempo de A até E?",
+    "en": "What's the shortest time from A to E?"
+   },
+   "valor": 7,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 9,
+     "fb": {
+      "pt": "A → C → D → E = 1 + 5 + 3 = 9: dá para melhorar passando por B.",
+      "en": "A → C → D → E = 1 + 5 + 3 = 9: you can do better via B."
+     }
+    },
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "A → B → D → E = 4 + 1 + 3 = 8. Ainda há um mais curto.",
+      "en": "A → B → D → E = 4 + 1 + 3 = 8. There's a shorter one."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ache primeiro a menor distância até D.",
+     "en": "First find the shortest distance to D."
+    },
+    {
+     "pt": "D = 4 (A → C → B → D). E está a 3 de D.",
+     "en": "D = 4 (A → C → B → D). E is 3 from D."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 2 + 1 + 3 = **7** minutos.",
+     "en": "Worked example: 1 + 2 + 1 + 3 = **7** minutes."
+    }
+   ],
+   "explicacao": {
+    "pt": "O menor caminho em tempo (4 túneis) é diferente do menor em número de túneis (3).",
+    "en": "The shortest path in time (4 tunnels) differs from the shortest in number of tunnels (3)."
+   },
+   "id": "dijkstra.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Num mapa de túneis com tempo, a BFS (que ignora pesos) acharia sempre o caminho mais rápido?",
+    "en": "On a tunnel map with times, would BFS (which ignores weights) always find the fastest path?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A BFS conta túneis, não minutos.",
+      "en": "BFS counts tunnels, not minutes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: ela acha o de menos túneis, que pode ser mais lento",
+      "en": "No: it finds the one with fewer tunnels, which may be slower"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Como A → B direto (4) contra A → C → B (3).",
+      "en": "Like A → B direct (4) versus A → C → B (3)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só se o grafo for dirigido",
+      "en": "Only if the graph is directed"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A direção não muda o problema dos pesos.",
+      "en": "Direction doesn't change the weight problem."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a BFS mede?",
+     "en": "What does BFS measure?"
+    },
+    {
+     "pt": "Menos túneis = menos tempo?",
+     "en": "Fewer tunnels = less time?"
+    },
+    {
+     "pt": "Exemplo resolvido: A → B tem 1 túnel e 4 min; A → C → B tem 2 túneis e 3 min.",
+     "en": "Worked example: A → B is 1 tunnel and 4 min; A → C → B is 2 tunnels and 3 min."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sem pesos (ou todos iguais): BFS. Com pesos não negativos: Dijkstra.",
+    "en": "No weights (or all equal): BFS. Non-negative weights: Dijkstra."
+   },
+   "id": "dijkstra.3"
+  }
+ ],
+ "diario": {
+  "pt": "Dijkstra: distâncias ∞, origem 0; feche o aberto mais próximo e relaxe os vizinhos. Heap: O((V + A) log V). Só pesos ≥ 0.",
+  "en": "Dijkstra: distances ∞, source 0; settle the closest open one and relax its neighbours. Heap: O((V + E) log V). Weights ≥ 0 only."
+ }
+}

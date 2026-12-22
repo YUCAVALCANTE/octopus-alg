@@ -1,0 +1,257 @@
+{
+ "id": "quicksort",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Quicksort: pivô, partição e o pior caso",
+  "en": "Quicksort: pivot, partition and the worst case"
+ },
+ "seo": {
+  "slug": "quicksort",
+  "titulo": {
+   "pt": "Quicksort explicado: pivô, partição e pior caso O(n²)",
+   "en": "Quicksort explained: pivot, partition and the O(n²) worst case"
+  },
+  "descricao": {
+   "pt": "Aprenda o quicksort: escolher um pivô, separar menores e maiores (partição) e ordenar cada lado, por que costuma ser o mais rápido na prática e quando cai para O(n²).",
+   "en": "Learn quicksort: pick a pivot, split smaller and larger ones (partition) and sort each side, why it's usually the fastest in practice and when it drops to O(n²)."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O quicksort escolhe uma boia como **pivô** e separa as outras em dois grupos: **menores** à esquerda, **maiores** à direita. O pivô já fica no lugar final. Depois, faz o mesmo em cada grupo.",
+    "en": "Quicksort picks one buoy as the **pivot** and splits the others into two groups: **smaller** on the left, **larger** on the right. The pivot is already in its final place. Then it does the same to each group."
+   },
+   "titulo": {
+    "pt": "Pivô e partição",
+    "en": "Pivot and partition"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Partição",
+     "en": "Partition"
+    },
+    "def": {
+     "pt": "Separar os itens em menores e maiores que o pivô, deixando o pivô no lugar final.",
+     "en": "Splitting the items into smaller and larger than the pivot, leaving the pivot in its final place."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas sem memória extra. Na prática, costuma ser o mais rápido.",
+    "en": "If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but without extra memory. In practice, it's usually the fastest."
+   },
+   "titulo": {
+    "pt": "Quando dá certo",
+    "en": "When it works"
+   }
+  },
+  {
+   "texto": {
+    "pt": "O perigo: pegar sempre o **primeiro** como pivô numa lista **já ordenada**. Um grupo fica vazio, o outro com n − 1: são n níveis, **O(n²)**. A saída é escolher o pivô ao acaso ou pela mediana de três.",
+    "en": "The danger: always taking the **first** as pivot on an **already sorted** list. One group is empty, the other has n − 1: that's n levels, **O(n²)**. The fix is picking the pivot at random or by median of three."
+   },
+   "titulo": {
+    "pt": "O pior caso",
+    "en": "The worst case"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Pivô 6 em [9, 2, 6, 11, 4, 7]. Como fica a partição?",
+    "en": "Pivot 6 in [9, 2, 6, 11, 4, 7]. What does the partition look like?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "[2, 4] 6 [9, 11, 7]",
+      "en": "[2, 4] 6 [9, 11, 7]"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Menores que 6 à esquerda, maiores à direita (cada lado ainda fora de ordem, tudo bem).",
+      "en": "Smaller than 6 on the left, larger on the right (each side still unsorted, that's fine)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "[2, 4, 6, 7, 9, 11]",
+      "en": "[2, 4, 6, 7, 9, 11]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso já é a lista toda ordenada; a partição só separa.",
+      "en": "That's the whole list sorted; the partition only splits."
+     }
+    },
+    {
+     "texto": {
+      "pt": "[9, 11, 7] 6 [2, 4]",
+      "en": "[9, 11, 7] 6 [2, 4]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os lados estão trocados.",
+      "en": "The sides are swapped."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem é menor que 6?",
+     "en": "Who is smaller than 6?"
+    },
+    {
+     "pt": "2 e 4 vão para a esquerda.",
+     "en": "2 and 4 go left."
+    },
+    {
+     "pt": "Exemplo resolvido: esquerda [2, 4], pivô 6, direita [9, 11, 7].",
+     "en": "Worked example: left [2, 4], pivot 6, right [9, 11, 7]."
+    }
+   ],
+   "explicacao": {
+    "pt": "Depois da partição, o pivô nunca mais se move.",
+    "en": "After partitioning, the pivot never moves again."
+   },
+   "id": "quicksort.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada caso: o quicksort com o **primeiro** item como pivô vai bem ou mal?",
+    "en": "Classify each case: does quicksort with the **first** item as pivot do well or badly?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "bem",
+      "texto": {
+       "pt": "Vai bem, O(n log n)",
+       "en": "Does well, O(n log n)"
+      }
+     },
+     {
+      "id": "mal",
+      "texto": {
+       "pt": "Vai mal, O(n²)",
+       "en": "Does badly, O(n²)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Lista embaralhada ao acaso",
+       "en": "Randomly shuffled list"
+      },
+      "certa": "bem",
+      "fb": {
+       "pt": "O primeiro é um valor qualquer: em média divide bem.",
+       "en": "The first is an arbitrary value: on average it splits well."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Lista já em ordem crescente",
+       "en": "List already in ascending order"
+      },
+      "certa": "mal",
+      "fb": {
+       "pt": "O primeiro é o menor: todo mundo vai para um lado só.",
+       "en": "The first is the smallest: everyone goes to one side."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Lista em ordem decrescente",
+       "en": "List in descending order"
+      },
+      "certa": "mal",
+      "fb": {
+       "pt": "O primeiro é o maior: mesmo problema, do outro lado.",
+       "en": "The first is the largest: same problem, other side."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que o primeiro item é em cada lista?",
+     "en": "What is the first item in each list?"
+    },
+    {
+     "pt": "Pivô no extremo = partição desequilibrada.",
+     "en": "Pivot at an extreme = unbalanced partition."
+    },
+    {
+     "pt": "Exemplo resolvido: embaralhada → bem; ordenada e invertida → mal.",
+     "en": "Worked example: shuffled → well; sorted and reversed → badly."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pivô aleatório tira a dependência da ordem de entrada.",
+    "en": "A random pivot removes the dependence on input order."
+   },
+   "id": "quicksort.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com o pior caso do quicksort (n níveis) para 1.000 itens, cerca de quantas comparações? (n² ÷ 2)",
+    "en": "With quicksort's worst case (n levels) for 1,000 items, about how many comparisons? (n² ÷ 2)"
+   },
+   "valor": 500000,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1000000,
+     "fb": {
+      "pt": "Cada par é comparado no máximo uma vez: metade de n².",
+      "en": "Each pair is compared at most once: half of n²."
+     }
+    },
+    {
+     "valor": 10000,
+     "fb": {
+      "pt": "Esse é o caso bom.",
+      "en": "That's the good case."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "n² = 1.000.000.",
+     "en": "n² = 1,000,000."
+    },
+    {
+     "pt": "Divida por 2.",
+     "en": "Divide by 2."
+    },
+    {
+     "pt": "Exemplo resolvido: **500.000**. No caso bom, seria cerca de 10.000 (n log n).",
+     "en": "Worked example: **500,000**. In the good case, it'd be about 10,000 (n log n)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mesmo algoritmo, entrada diferente: 50 vezes mais trabalho. Por isso o pivô importa.",
+    "en": "Same algorithm, different input: 50 times more work. That's why the pivot matters."
+   },
+   "id": "quicksort.3"
+  }
+ ],
+ "diario": {
+  "pt": "Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n) sem memória extra; pior O(n²) com pivô ruim.",
+  "en": "Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n) without extra memory; worst O(n²) with a bad pivot."
+ }
+}

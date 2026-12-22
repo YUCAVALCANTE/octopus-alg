@@ -1,0 +1,264 @@
+{
+ "id": "desafio-a-fossa",
+ "mundo": "12",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a defesa no labirinto",
+  "en": "Challenge: the defence in the labyrinth"
+ },
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Octo propõe: “Para achar o caminho mais rápido entre duas câmaras, uso BFS”. Os túneis têm tempos diferentes. Qual crítica é a mais certeira?",
+    "en": "Octo proposes: “To find the fastest path between two chambers, I'll use BFS”. Tunnels have different times. Which critique is most on point?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "BFS é lenta",
+      "en": "BFS is slow"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "BFS é O(V + A), rápida; o problema é outro.",
+      "en": "BFS is O(V + E), fast; the problem is something else."
+     }
+    },
+    {
+     "texto": {
+      "pt": "BFS minimiza túneis, não tempo: com pesos diferentes, use Dijkstra (pesos não negativos)",
+      "en": "BFS minimizes tunnels, not time: with different weights, use Dijkstra (non-negative weights)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Correção primeiro: o algoritmo otimiza a coisa errada.",
+      "en": "Correctness first: the algorithm optimizes the wrong thing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "BFS não funciona com ciclos",
+      "en": "BFS doesn't work with cycles"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona, com marcas.",
+      "en": "It does, with marks."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a BFS minimiza?",
+     "en": "What does BFS minimize?"
+    },
+    {
+     "pt": "O que o problema pede?",
+     "en": "What does the problem ask for?"
+    },
+    {
+     "pt": "Exemplo resolvido: pede tempo; BFS dá número de túneis. Dijkstra.",
+     "en": "Worked example: it asks for time; BFS gives the number of tunnels. Dijkstra."
+    }
+   ],
+   "explicacao": {
+    "pt": "A primeira pergunta de qualquer revisão: ele resolve o problema certo?",
+    "en": "The first question of any review: does it solve the right problem?"
+   },
+   "id": "desafio-a-fossa.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada afirmação sobre os algoritmos da jornada.",
+    "en": "Classify each statement about the journey's algorithms."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "v",
+      "texto": {
+       "pt": "Verdadeira",
+       "en": "True"
+      }
+     },
+     {
+      "id": "f",
+      "texto": {
+       "pt": "Falsa",
+       "en": "False"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Busca binária funciona em qualquer lista.",
+       "en": "Binary search works on any list."
+      },
+      "certa": "f",
+      "fb": {
+       "pt": "Só em lista ordenada.",
+       "en": "Only on a sorted list."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Merge sort é O(n log n) mesmo no pior caso.",
+       "en": "Merge sort is O(n log n) even in the worst case."
+      },
+      "certa": "v",
+      "fb": {
+       "pt": "Sempre divide ao meio.",
+       "en": "It always halves."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quicksort é O(n log n) no pior caso.",
+       "en": "Quicksort is O(n log n) in the worst case."
+      },
+      "certa": "f",
+      "fb": {
+       "pt": "Pior caso O(n²), com pivô ruim.",
+       "en": "Worst case O(n²), with a bad pivot."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Consulta em tabela hash é O(1) em média.",
+       "en": "Hash table lookup is O(1) on average."
+      },
+      "certa": "v",
+      "fb": {
+       "pt": "Em média; com colisões demais, piora.",
+       "en": "On average; with too many collisions, it degrades."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O guloso sempre dá a resposta ótima.",
+       "en": "Greedy always gives the optimal answer."
+      },
+      "certa": "f",
+      "fb": {
+       "pt": "Moedas 1, 3, 4 e a mochila provam o contrário.",
+       "en": "The 1, 3, 4 coins and the knapsack prove otherwise."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Lembre das pré-condições e dos piores casos.",
+     "en": "Remember the preconditions and worst cases."
+    },
+    {
+     "pt": "“Sempre” e “qualquer” costumam ser armadilhas.",
+     "en": "“Always” and “any” are often traps."
+    },
+    {
+     "pt": "Exemplo resolvido: F, V, F, V, F.",
+     "en": "Worked example: F, T, F, T, F."
+    }
+   ],
+   "explicacao": {
+    "pt": "Saber os limites é saber os algoritmos.",
+    "en": "Knowing the limits is knowing the algorithms."
+   },
+   "id": "desafio-a-fossa.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Última comporta: ordene a defesa final do projeto do arquivo.",
+    "en": "Last floodgate: order the final defence of the archive project."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "embaralho": [
+     2,
+     4,
+     0,
+     3,
+     1
+    ],
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Problema: consultar etiquetas e listar faixas de códigos.",
+       "en": "Problem: look up labels and list code ranges."
+      },
+      "fb": {
+       "pt": "Primeiro, o problema que se está resolvendo.",
+       "en": "First, the problem being solved."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Solução: árvore de busca balanceada.",
+       "en": "Solution: balanced search tree."
+      },
+      "fb": {
+       "pt": "Depois do problema, a solução.",
+       "en": "After the problem, the solution."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Por que está certa: invariante “esquerda menor, direita maior” mantido nas rotações.",
+       "en": "Why it's correct: invariant “left smaller, right larger” kept through rotations."
+      },
+      "fb": {
+       "pt": "Correção logo após a solução.",
+       "en": "Correctness right after the solution."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Custo: buscar, inserir e remover em O(log n); faixa em O(log n + k).",
+       "en": "Cost: search, insert and remove in O(log n); range in O(log n + k)."
+      },
+      "fb": {
+       "pt": "Custo depois da correção.",
+       "en": "Cost after correctness."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comparação e limites: hash consulta mais rápido em média, mas não lista faixas; a árvore usa mais memória por item.",
+       "en": "Comparison and limits: hashing looks up faster on average, but can't list ranges; the tree uses more memory per item."
+      },
+      "fb": {
+       "pt": "Feche com alternativa e limites.",
+       "en": "Close with the alternative and limits."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Problema → solução → correção → custo → alternativa.",
+     "en": "Problem → solution → correctness → cost → alternative."
+    },
+    {
+     "pt": "O invariante sustenta a correção.",
+     "en": "The invariant backs up correctness."
+    },
+    {
+     "pt": "Exemplo resolvido: problema, árvore balanceada, invariante, O(log n), hash como alternativa.",
+     "en": "Worked example: problem, balanced tree, invariant, O(log n), hashing as the alternative."
+    }
+   ],
+   "explicacao": {
+    "pt": "Você desceu do recife à fossa: de passos precisos a defender soluções. O arquivo está todo aceso.",
+    "en": "You went down from the reef to the trench: from precise steps to defending solutions. The archive is fully lit."
+   },
+   "id": "desafio-a-fossa.3"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-// Octopus.alg · ponta a ponta: um navegador joga as 16 lições e os 4 desafios até o fim, com as respostas tiradas
+// Octopus.alg · ponta a ponta: um navegador joga as 48 lições e os 12 desafios até o fim, com as respostas tiradas
 // do próprio conteúdo, e confere: errar faz a pergunta voltar, XP e nível sobem, o mapa libera em ordem,
 // caderno, coleção, revisão, diagnóstico e certificado abrem, métricas não saem em localhost e o console fica limpo.
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
@@ -107,6 +107,46 @@ async function resolverBancada(ex) {
       await area.locator('.btn.ptr', { hasText: pt(a.texto).replace(/\*\*/g, '') }).click();
       await esperar(80);
     }
+  } else if (d.tipo === 'pilha') {
+    // simula: guarda até o próximo da meta aparecer na ponta, então tira
+    const dentro = [], resto = [...d.chegada];
+    for (const alvo of d.meta) {
+      const ponta = () => (d.modo === 'fila' ? dentro[0] : dentro.at(-1));
+      while (ponta() !== alvo) { dentro.push(resto.shift()); await area.locator('.acoes .btn').nth(0).click(); await esperar(30); }
+      if (d.modo === 'fila') dentro.shift(); else dentro.pop();
+      await area.locator('.acoes .btn').nth(1).click(); await esperar(30);
+    }
+  } else if (d.tipo === 'hash') {
+    const ocup = Array.from({ length: d.baldes }, () => 0);
+    for (const c of d.chaves) {
+      let b = c.codigo % d.baldes;
+      if (d.modo === 'sondar') while (ocup[b]) b = (b + 1) % d.baldes;
+      ocup[b]++;
+      await area.locator('.hs-btn').nth(b).click(); await esperar(30);
+    }
+  } else if (d.tipo === 'barras') {
+    const v = [...d.valores];
+    for (let i = 0; i < v.length; i++) {
+      let j = i; for (let k = i; k < v.length; k++) if (v[k] < v[j]) j = k;
+      if (j !== i) { [v[i], v[j]] = [v[j], v[i]]; await area.locator('.br-barra').nth(i).click(); await area.locator('.br-barra').nth(j).click(); await esperar(30); }
+    }
+  } else if (d.tipo === 'intercalar') {
+    const a = [...d.a], b2 = [...d.b];
+    while (a.length || b2.length) {
+      const lado = !b2.length || (a.length && a[0] <= b2[0]) ? 0 : 1;
+      (lado ? b2 : a).shift();
+      await area.locator('.ic-col').nth(lado).locator('.btn').click(); await esperar(30);
+    }
+  } else if (d.tipo === 'percurso') {
+    for (const id of d.ordem) { await area.getByRole('button', { name: `Nó ${id}`, exact: true }).click(); await esperar(30); }
+  } else if (d.tipo === 'mochila') {
+    let melhor = { v: -1, m: 0 };
+    for (let m = 0; m < 1 << d.itens.length; m++) {
+      let p_ = 0, v = 0; d.itens.forEach((it, i) => { if (m >> i & 1) { p_ += it.peso; v += it.valor; } });
+      if (p_ <= d.capacidade && v > melhor.v) melhor = { v, m };
+    }
+    for (let i = 0; i < d.itens.length; i++) if (melhor.m >> i & 1) await area.locator('.mc-item input').nth(i).check();
+    await area.locator('.acoes .btn').click();
   } else if (d.tipo === 'busca') {
     if (d.modo === 'binaria') {
       for (let g = 0; g < 12; g++) { if (await btn().textContent() === 'Continuar') break; await area.getByRole('button', { name: 'Abrir a do meio' }).click(); await esperar(80); }

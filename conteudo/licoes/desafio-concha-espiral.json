@@ -1,0 +1,232 @@
+{
+ "id": "desafio-concha-espiral",
+ "mundo": "08",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a concha espiral",
+  "en": "Challenge: the spiral shell"
+ },
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A câmara(n) abre se abrir duas câmaras(n − 1); câmara(0) abre sozinha. Quantas câmaras(0) são abertas para abrir câmara(4)?",
+    "en": "chamber(n) opens if two chamber(n − 1) open; chamber(0) opens by itself. How many chamber(0) get opened to open chamber(4)?"
+   },
+   "valor": 16,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "Isso é câmara(3).",
+      "en": "That's chamber(3)."
+     }
+    },
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "Isso é a profundidade, não o número de casos base.",
+      "en": "That's the depth, not the number of base cases."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "câmara(1) abre 2 câmaras(0).",
+     "en": "chamber(1) opens 2 chamber(0)."
+    },
+    {
+     "pt": "câmara(2) abre 2 câmaras(1), cada uma com 2.",
+     "en": "chamber(2) opens 2 chamber(1), each with 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 × 2 × 2 × 2 = **16** = 2⁴.",
+     "en": "Worked example: 2 × 2 × 2 × 2 = **16** = 2⁴."
+    }
+   ],
+   "explicacao": {
+    "pt": "Duas chamadas por nível, n níveis: 2ⁿ. Recursão com várias chamadas cresce rápido.",
+    "en": "Two calls per level, n levels: 2ⁿ. Recursion with several calls grows fast."
+   },
+   "id": "desafio-concha-espiral.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque as chamadas de maior() na ordem em que **começam** (cada chamada começa antes das que ela faz).",
+    "en": "Tap the largest() calls in the order they **start** (each call starts before the ones it makes)."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "R",
+      "x": 50,
+      "y": 14
+     },
+     {
+      "id": "E",
+      "x": 27,
+      "y": 46
+     },
+     {
+      "id": "D",
+      "x": 73,
+      "y": 46
+     },
+     {
+      "id": "a",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "b",
+      "x": 38,
+      "y": 82
+     },
+     {
+      "id": "c",
+      "x": 62,
+      "y": 82
+     },
+     {
+      "id": "d",
+      "x": 86,
+      "y": 82
+     }
+    ],
+    "arestas": [
+     [
+      "R",
+      "E"
+     ],
+     [
+      "R",
+      "D"
+     ],
+     [
+      "E",
+      "a"
+     ],
+     [
+      "E",
+      "b"
+     ],
+     [
+      "D",
+      "c"
+     ],
+     [
+      "D",
+      "d"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "R",
+     "E",
+     "a",
+     "b",
+     "D",
+     "c",
+     "d"
+    ],
+    "fb": {
+     "D": {
+      "pt": "A metade direita só começa depois que a esquerda terminou inteira.",
+      "en": "The right half only starts after the left one has finished entirely."
+     },
+     "a": {
+      "pt": "a é chamada por E, que ainda não começou.",
+      "en": "a is called by E, which hasn't started yet."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A primeira chamada é a de cima.",
+     "en": "The first call is the top one."
+    },
+    {
+     "pt": "Ela chama a esquerda, que vai até o fundo antes da direita.",
+     "en": "It calls the left, which goes all the way down before the right."
+    },
+    {
+     "pt": "Exemplo resolvido: R, E, a, b, D, c, d.",
+     "en": "Worked example: R, E, a, b, D, c, d."
+    }
+   ],
+   "explicacao": {
+    "pt": "Essa ordem (eu, depois esquerda, depois direita) volta no Mundo 09: é a pré-ordem de uma árvore.",
+    "en": "This order (me, then left, then right) comes back in World 09: it's a tree's pre-order."
+   },
+   "id": "desafio-concha-espiral.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Mora precisa calcular caminhos(n), que chama caminhos(n − 1) e caminhos(n − 2), para n = 60. O que fazer?",
+    "en": "Mora needs to compute paths(n), which calls paths(n − 1) and paths(n − 2), for n = 60. What should she do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Rodar a recursão direto",
+      "en": "Run the recursion as is"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Exponencial: mais de um trilhão de chamadas.",
+      "en": "Exponential: over a trillion calls."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Memoizar (ou fazer um laço de baixo para cima)",
+      "en": "Memoize (or write a bottom-up loop)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada caminhos(k) uma vez: 61 cálculos.",
+      "en": "Each paths(k) once: 61 computations."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Usar um computador mais rápido",
+      "en": "Use a faster computer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Exponencial vence qualquer máquina.",
+      "en": "Exponential beats any machine."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas vezes caminhos(30) seria recalculado?",
+     "en": "How many times would paths(30) be recomputed?"
+    },
+    {
+     "pt": "Subproblemas repetidos…",
+     "en": "Repeated subproblems…"
+    },
+    {
+     "pt": "Exemplo resolvido: guarde cada resposta num mapa; caminhos(60) vira 61 cálculos.",
+     "en": "Worked example: store each answer in a map; paths(60) becomes 61 computations."
+    }
+   ],
+   "explicacao": {
+    "pt": "Algoritmo melhor vence máquina melhor.",
+    "en": "A better algorithm beats a better machine."
+   },
+   "quem": "mora",
+   "id": "desafio-concha-espiral.3"
+  }
+ ]
+}

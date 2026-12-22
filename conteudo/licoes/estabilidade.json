@@ -1,0 +1,256 @@
+{
+ "id": "estabilidade",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Estabilidade: empates que guardam a ordem",
+  "en": "Stability: ties that keep their order"
+ },
+ "seo": {
+  "slug": "ordenacao-estavel",
+  "titulo": {
+   "pt": "Ordenação estável: o que é e por que importa (aula grátis)",
+   "en": "Stable sorting: what it is and why it matters (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o que é uma ordenação estável, por que ela preserva a ordem dos empates e como isso permite ordenar por dois critérios, com exemplos de planilhas e listas de registros.",
+   "en": "Understand what a stable sort is, why it keeps ties in their original order and how that lets you sort by two criteria, with examples from spreadsheets and record lists."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Os registros têm **sala** e **hora**. Lia já os pôs em ordem de hora. Agora ordena por sala. Dentro da mesma sala, a ordem de hora sobrevive?",
+    "en": "The records have a **room** and a **time**. Lia already sorted them by time. Now she sorts by room. Within the same room, does the time order survive?"
+   },
+   "titulo": {
+    "pt": "Empates",
+    "en": "Ties"
+   },
+   "quem": "lia"
+  },
+  {
+   "texto": {
+    "pt": "Sobrevive se a ordenação for **estável**: quando dois itens empatam no critério, ela os deixa na ordem em que já estavam.",
+    "en": "It survives if the sort is **stable**: when two items tie on the criterion, it leaves them in the order they were already in."
+   },
+   "titulo": {
+    "pt": "Estável",
+    "en": "Stable"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Ordenação estável",
+     "en": "Stable sort"
+    },
+    "def": {
+     "pt": "Ordenação que mantém a ordem original dos itens empatados.",
+     "en": "A sort that keeps tied items in their original order."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Inserção e merge sort são estáveis. A seleção, do jeito comum, não: a troca de longe pode pular um empate. Linguagens costumam usar uma ordenação estável por padrão (o `sort` do Python e o do JavaScript moderno são).",
+    "en": "Insertion and merge sort are stable. Selection, done the usual way, isn't: a long-distance swap can jump over a tie. Languages usually use a stable sort by default (Python's `sort` and modern JavaScript's are)."
+   },
+   "titulo": {
+    "pt": "Quem é estável",
+    "en": "Who is stable"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Registros em ordem de hora: (B, 9h), (A, 10h), (B, 11h), (A, 12h). Ordenando **por sala** de forma estável, como fica?",
+    "en": "Records in time order: (B, 9am), (A, 10am), (B, 11am), (A, 12pm). Sorting **by room** stably, what do you get?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "(A, 10h), (A, 12h), (B, 9h), (B, 11h)",
+      "en": "(A, 10am), (A, 12pm), (B, 9am), (B, 11am)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Salas em ordem e, dentro de cada sala, as horas na ordem de antes.",
+      "en": "Rooms in order and, within each room, the times in their previous order."
+     }
+    },
+    {
+     "texto": {
+      "pt": "(A, 12h), (A, 10h), (B, 11h), (B, 9h)",
+      "en": "(A, 12pm), (A, 10am), (B, 11am), (B, 9am)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os empates inverteram: isso não é estável.",
+      "en": "The ties got reversed: that's not stable."
+     }
+    },
+    {
+     "texto": {
+      "pt": "(B, 9h), (B, 11h), (A, 10h), (A, 12h)",
+      "en": "(B, 9am), (B, 11am), (A, 10am), (A, 12pm)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso não está em ordem de sala.",
+      "en": "That's not in room order."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Primeiro, as salas em ordem: A antes de B.",
+     "en": "First, rooms in order: A before B."
+    },
+    {
+     "pt": "Dentro de A, quem vinha antes na lista original?",
+     "en": "Within A, who came first in the original list?"
+    },
+    {
+     "pt": "Exemplo resolvido: A: 10h depois 12h; B: 9h depois 11h.",
+     "en": "Worked example: A: 10am then 12pm; B: 9am then 11am."
+    }
+   ],
+   "explicacao": {
+    "pt": "Estável = empates na ordem de antes. Assim, ordenar por hora e depois por sala dá “por sala, e por hora dentro”.",
+    "en": "Stable = ties in their previous order. So sorting by time and then by room gives “by room, then by time within”."
+   },
+   "quem": "lia",
+   "id": "estabilidade.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia quer a lista por **sala** e, dentro da sala, por **hora**, usando uma ordenação estável duas vezes. Qual a ordem das passadas?",
+    "en": "Lia wants the list by **room** and, within the room, by **time**, using a stable sort twice. In what order should she run them?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Primeiro por sala, depois por hora",
+      "en": "First by room, then by time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A segunda passada (hora) bagunçaria as salas.",
+      "en": "The second pass (time) would scramble the rooms."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Primeiro por hora, depois por sala",
+      "en": "First by time, then by room"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O critério principal vai por último; a estabilidade preserva o secundário.",
+      "en": "The main criterion goes last; stability preserves the secondary one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tanto faz",
+      "en": "It doesn't matter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Faz diferença: o que fica visível é o da última passada.",
+      "en": "It matters: what shows is the last pass."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A última passada manda na ordem final.",
+     "en": "The last pass rules the final order."
+    },
+    {
+     "pt": "Qual critério deve mandar?",
+     "en": "Which criterion should rule?"
+    },
+    {
+     "pt": "Exemplo resolvido: ordena por hora; depois, estável, por sala. Empates de sala mantêm a hora.",
+     "en": "Worked example: sort by time; then, stably, by room. Room ties keep the time order."
+    }
+   ],
+   "explicacao": {
+    "pt": "Critério secundário primeiro, principal por último (com ordenação estável).",
+    "en": "Secondary criterion first, main one last (with a stable sort)."
+   },
+   "id": "estabilidade.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A seleção recebe [5a, 5b, 2] (5a e 5b empatam). A primeira troca leva o 2 para a frente trocando com 5a. Resultado?",
+    "en": "Selection gets [5a, 5b, 2] (5a and 5b tie). The first swap brings 2 to the front by swapping it with 5a. Result?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "[2, 5a, 5b]: estável",
+      "en": "[2, 5a, 5b]: stable"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Veja onde o 5a foi parar depois da troca.",
+      "en": "Look where 5a ended up after the swap."
+     }
+    },
+    {
+     "texto": {
+      "pt": "[2, 5b, 5a]: não estável",
+      "en": "[2, 5b, 5a]: not stable"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O 5a pulou o 5b na troca de longe.",
+      "en": "5a jumped over 5b in the long-distance swap."
+     }
+    },
+    {
+     "texto": {
+      "pt": "[5a, 5b, 2]",
+      "en": "[5a, 5b, 2]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A troca já aconteceu.",
+      "en": "The swap already happened."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Trocar as posições 0 e 2.",
+     "en": "Swap positions 0 and 2."
+    },
+    {
+     "pt": "O 5a vai para a posição 2.",
+     "en": "5a goes to position 2."
+    },
+    {
+     "pt": "Exemplo resolvido: [2, 5b, 5a]. Os empates inverteram: seleção não é estável.",
+     "en": "Worked example: [2, 5b, 5a]. The ties flipped: selection isn't stable."
+    }
+   ],
+   "explicacao": {
+    "pt": "Trocas de longe podem quebrar a estabilidade.",
+    "en": "Long-distance swaps can break stability."
+   },
+   "id": "estabilidade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Estável: empates mantêm a ordem de antes. Para ordenar por dois critérios, secundário primeiro e principal por último.",
+  "en": "Stable: ties keep their previous order. To sort by two criteria, secondary first and main last."
+ }
+}

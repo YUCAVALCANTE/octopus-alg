@@ -60,6 +60,19 @@ O jogo passou a acontecer embaixo d'água: tema escuro de água profunda (css/ma
 - Profundidade de cada zona aparece no cabo de descida e também em texto oculto para leitor de tela dentro do título do mundo.
 - Alto contraste: o ajuste continua valendo no tema escuro (tinta secundária vira a principal, bordas mais claras).
 
+## Mundos 05 a 12 (22/12/2026)
+
+Seis bancadas novas, todas operáveis só com teclado e com texto equivalente para leitor de tela:
+
+- **Pilha e fila**: botões “Empilhar/Enfileirar X” e “Desempilhar/Atender X” dizem exatamente o que vai acontecer; a ordem de saída e a meta ficam escritas; erro explica e oferece recomeçar.
+- **Hash**: cada balde é um botão com o conteúdo no nome acessível (“Balde 3, já tem CORAL”); a corrente aparece em texto.
+- **Barras**: cada barra é um botão com posição e valor; a marcada usa `aria-pressed`, além da cor; o resultado de cada troca é anunciado.
+- **Intercalar**: um botão “Pegar X” por metade; erro explica qual frente é menor.
+- **Percurso (árvores e grafos)**: os nós são botões HTML sobre o desenho (o SVG das ligações é decorativo); “Ligações em texto” lista os vizinhos de cada nó, com pesos; a ordem já tocada fica escrita.
+- **Mochila**: caixas de seleção nativas; peso e valor somados em texto, com aviso quando passa da capacidade.
+
+O axe (WCAG 2.2 AA) passou com 0 problemas também nessas bancadas, em computador e celular (testes/acessibilidade.mjs agora abre uma lição de cada tipo). O teste de ponta a ponta (testes/jogo.mjs) joga as 60 lições e desafios até o fim.
+
 ## O que ainda falta
 
 1. **Leitor de tela de verdade:** testar com NVDA, VoiceOver e TalkBack, principalmente as bancadas de rastreio e de lista encadeada.

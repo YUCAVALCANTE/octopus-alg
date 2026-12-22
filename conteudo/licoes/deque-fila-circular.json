@@ -1,0 +1,231 @@
+{
+ "id": "deque-fila-circular",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Deque e fila circular",
+  "en": "Deque and circular queue"
+ },
+ "seo": {
+  "slug": "fila-circular-e-deque",
+  "titulo": {
+   "pt": "Fila circular e deque: como implementar fila em vetor (aula grátis)",
+   "en": "Circular queue and deque: how to build a queue on an array (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja como a fila circular usa um vetor com índices que dão a volta (mod n) para atender em O(1), e o que é um deque, a fila que aceita entrar e sair pelas duas pontas.",
+   "en": "See how a circular queue uses an array with wrap-around indices (mod n) to dequeue in O(1), and what a deque is: the queue that accepts entering and leaving at both ends."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A fila circular não desloca ninguém. Ela guarda dois números: **frente** (quem é atendido) e **fim** (onde entra o próximo). Atender só avança a frente.",
+    "en": "The circular queue shifts nobody. It keeps two numbers: **front** (who gets served) and **back** (where the next one goes). Serving just moves the front forward."
+   },
+   "titulo": {
+    "pt": "Só os índices andam",
+    "en": "Only the indices move"
+   },
+   "quem": "mora"
+  },
+  {
+   "texto": {
+    "pt": "Quando um índice chega ao fim do vetor, ele **dá a volta** para a gaveta 0. A conta é `próximo ← (i + 1) mod capacidade`. Com capacidade 5, depois da gaveta 4 vem a 0.",
+    "en": "When an index reaches the end of the array, it **wraps around** to drawer 0. The formula is `next ← (i + 1) mod capacity`. With capacity 5, drawer 4 is followed by 0."
+   },
+   "titulo": {
+    "pt": "Dar a volta",
+    "en": "Wrapping around"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Fila circular",
+     "en": "Circular queue"
+    },
+    "def": {
+     "pt": "Fila num vetor de tamanho fixo em que frente e fim avançam e dão a volta (mod capacidade), sem deslocar ninguém.",
+     "en": "A queue on a fixed-size array where front and back advance and wrap around (mod capacity), without shifting anyone."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "E se precisar entrar e sair **pelas duas pontas**? É um **deque** (fila de duas pontas). Ele faz o papel de pilha e de fila ao mesmo tempo, tudo em O(1).",
+    "en": "And if you need to enter and leave **at both ends**? That's a **deque** (double-ended queue). It plays stack and queue at once, all in O(1)."
+   },
+   "titulo": {
+    "pt": "Deque",
+    "en": "Deque"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Deque",
+     "en": "Deque"
+    },
+    "def": {
+     "pt": "Fila de duas pontas: dá para pôr e tirar na frente e no fim.",
+     "en": "Double-ended queue: you can add and remove at the front and at the back."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma fila circular tem capacidade 6. O fim está na gaveta 5. Em que gaveta entra o próximo?",
+    "en": "A circular queue has capacity 6. The back is at drawer 5. Which drawer does the next one go into?"
+   },
+   "valor": 0,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "Não existe gaveta 6 numa fila de capacidade 6 (vão de 0 a 5).",
+      "en": "There's no drawer 6 in a capacity-6 queue (they go 0 to 5)."
+     }
+    },
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "(5 + 1) mod 6 é 0, não 1.",
+      "en": "(5 + 1) mod 6 is 0, not 1."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Use `(i + 1) mod capacidade`.",
+     "en": "Use `(i + 1) mod capacity`."
+    },
+    {
+     "pt": "(5 + 1) mod 6 = ?",
+     "en": "(5 + 1) mod 6 = ?"
+    },
+    {
+     "pt": "Exemplo resolvido: 6 mod 6 = **0**. Dá a volta para o começo.",
+     "en": "Worked example: 6 mod 6 = **0**. It wraps around to the start."
+    }
+   ],
+   "explicacao": {
+    "pt": "O mod faz o vetor virar um círculo.",
+    "en": "The mod turns the array into a circle."
+   },
+   "id": "deque-fila-circular.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Frente na gaveta 4, capacidade 5. Depois de atender **3** peixes, onde está a frente?",
+    "en": "Front at drawer 4, capacity 5. After serving **3** fish, where is the front?"
+   },
+   "valor": 2,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 7,
+     "fb": {
+      "pt": "Sem o mod, passou do fim do vetor. Dê a volta.",
+      "en": "Without the mod, you went past the end of the array. Wrap around."
+     }
+    },
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "Conte de novo: 4 → 0 é o primeiro avanço.",
+      "en": "Count again: 4 → 0 is the first step."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada atendimento avança a frente uma gaveta.",
+     "en": "Each dequeue moves the front one drawer."
+    },
+    {
+     "pt": "4 → 0 → 1 → …",
+     "en": "4 → 0 → 1 → …"
+    },
+    {
+     "pt": "Exemplo resolvido: (4 + 3) mod 5 = 7 mod 5 = **2**.",
+     "en": "Worked example: (4 + 3) mod 5 = 7 mod 5 = **2**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Avançar k casas num círculo de c: (i + k) mod c.",
+    "en": "Moving k places around a circle of c: (i + k) mod c."
+   },
+   "id": "deque-fila-circular.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Mora quer uma estrutura para o histórico de comandos: volta para o mais recente, mas apaga os mais antigos quando passa de 100. O que usar?",
+    "en": "Mora wants a structure for command history: going back gets the most recent, but the oldest are deleted past 100. What should she use?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Só uma pilha",
+      "en": "Just a stack"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A pilha não deixa tirar o mais antigo, que está no fundo.",
+      "en": "A stack doesn't let you remove the oldest, which is at the bottom."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só uma fila",
+      "en": "Just a queue"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A fila não devolve o mais recente.",
+      "en": "A queue doesn't give back the most recent."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um deque: tira o recente de uma ponta e o antigo da outra",
+      "en": "A deque: take the recent from one end and the old from the other"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "As duas pontas em O(1).",
+      "en": "Both ends in O(1)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ela precisa mexer em quantas pontas?",
+     "en": "How many ends does she need to touch?"
+    },
+    {
+     "pt": "Recente numa ponta, antigo na outra.",
+     "en": "Recent at one end, old at the other."
+    },
+    {
+     "pt": "Exemplo resolvido: novo comando entra no fim; “voltar” tira do fim; passou de 100, tira da frente. Deque.",
+     "en": "Worked example: a new command goes on the back; “back” takes from the back; past 100, remove from the front. Deque."
+    }
+   ],
+   "explicacao": {
+    "pt": "Precisou das duas pontas, pense em deque.",
+    "en": "Needed both ends? Think deque."
+   },
+   "quem": "mora",
+   "id": "deque-fila-circular.3"
+  }
+ ],
+ "diario": {
+  "pt": "Fila circular: frente e fim avançam com (i + 1) mod capacidade, sem deslocar. Deque: entra e sai pelas duas pontas, tudo O(1).",
+  "en": "Circular queue: front and back advance with (i + 1) mod capacity, no shifting. Deque: in and out at both ends, all O(1)."
+ }
+}

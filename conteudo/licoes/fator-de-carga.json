@@ -1,0 +1,214 @@
+{
+ "id": "fator-de-carga",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Fator de carga e quando o hash não serve",
+  "en": "Load factor and when hashing won't do"
+ },
+ "seo": {
+  "slug": "fator-de-carga-hash",
+  "titulo": {
+   "pt": "Fator de carga e redimensionamento da tabela hash (aula grátis)",
+   "en": "Hash table load factor and resizing (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o fator de carga (chaves ÷ baldes), por que a tabela hash dobra de tamanho quando ele passa de um limite e em que casos uma lista ordenada ou a busca binária são melhores.",
+   "en": "Understand the load factor (keys ÷ buckets), why a hash table doubles in size when it passes a limit, and in which cases a sorted list or binary search does better."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O **fator de carga** é quantas chaves há por balde em média: `chaves ÷ baldes`. Com 6 chaves em 8 baldes, é 0,75.",
+    "en": "The **load factor** is how many keys there are per bucket on average: `keys ÷ buckets`. With 6 keys in 8 buckets, it's 0.75."
+   },
+   "titulo": {
+    "pt": "Quão cheia está",
+    "en": "How full it is"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Fator de carga",
+     "en": "Load factor"
+    },
+    "def": {
+     "pt": "Número de chaves dividido pelo número de baldes.",
+     "en": "Number of keys divided by the number of buckets."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Quando o fator passa de um limite (costuma ser 0,75), a tabela **dobra** o número de baldes e regrava tudo. Regravar custa O(n), mas acontece tão raramente que, dividido entre as inserções, ainda dá O(1) por inserção.",
+    "en": "When the factor passes a limit (often 0.75), the table **doubles** its buckets and rewrites everything. Rewriting costs O(n), but it happens so rarely that, spread across insertions, it's still O(1) per insertion."
+   },
+   "titulo": {
+    "pt": "Redimensionar",
+    "en": "Resizing"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Hash não guarda ordem. Para “a menor etiqueta”, “todas entre 20 e 40” ou “a próxima depois de 31”, uma lista **ordenada** com busca binária (ou uma árvore, no Mundo 09) é melhor.",
+    "en": "Hashing keeps no order. For “the smallest label”, “all between 20 and 40” or “the next one after 31”, a **sorted** list with binary search (or a tree, in World 09) is better."
+   },
+   "titulo": {
+    "pt": "Onde o hash não serve",
+    "en": "Where hashing won't do"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma tabela tem 16 baldes e 12 chaves. Qual o fator de carga?",
+    "en": "A table has 16 buckets and 12 keys. What's the load factor?"
+   },
+   "valor": 0.75,
+   "tol": 0.001,
+   "erros": [
+    {
+     "valor": 1.33,
+     "fb": {
+      "pt": "Inverteu: é chaves ÷ baldes.",
+      "en": "Flipped: it's keys ÷ buckets."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Fator = chaves ÷ baldes.",
+     "en": "Factor = keys ÷ buckets."
+    },
+    {
+     "pt": "12 ÷ 16.",
+     "en": "12 ÷ 16."
+    },
+    {
+     "pt": "Exemplo resolvido: 12 ÷ 16 = **0,75**.",
+     "en": "Worked example: 12 ÷ 16 = **0.75**."
+    }
+   ],
+   "explicacao": {
+    "pt": "0,75: hora de pensar em dobrar.",
+    "en": "0.75: time to think about doubling."
+   },
+   "id": "fator-de-carga.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com limite 0,75 e 8 baldes, na inserção de qual chave (1ª, 2ª, …) a tabela dobra? (Dobra quando o fator **passa** de 0,75.)",
+    "en": "With a 0.75 limit and 8 buckets, at which key's insertion (1st, 2nd, …) does the table double? (It doubles when the factor **goes past** 0.75.)"
+   },
+   "valor": 7,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "6 ÷ 8 é exatamente 0,75: ainda não passou.",
+      "en": "6 ÷ 8 is exactly 0.75: not past yet."
+     }
+    },
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "Na 8ª já teria passado antes.",
+      "en": "By the 8th it would already have gone past."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Com 6 chaves: 6 ÷ 8 = 0,75. Ainda não passou.",
+     "en": "With 6 keys: 6 ÷ 8 = 0.75. Not past yet."
+    },
+    {
+     "pt": "E com 7?",
+     "en": "And with 7?"
+    },
+    {
+     "pt": "Exemplo resolvido: 7 ÷ 8 = 0,875 > 0,75 → dobra na **7ª**.",
+     "en": "Worked example: 7 ÷ 8 = 0.875 > 0.75 → doubles on the **7th**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dobrar mantém as correntes curtas e a consulta em O(1).",
+    "en": "Doubling keeps chains short and lookups O(1)."
+   },
+   "id": "fator-de-carga.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O arquivo precisa responder “quais registros têm código entre 300 e 350?”. O que é melhor?",
+    "en": "The archive must answer “which records have codes between 300 and 350?”. What's better?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Tabela hash",
+      "en": "Hash table"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O hash espalha os códigos: vizinhos ficam em baldes distantes.",
+      "en": "Hashing scatters the codes: neighbours land in distant buckets."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vetor ordenado + busca binária para achar o 300 e andar até o 350",
+      "en": "Sorted array + binary search to find 300 and walk to 350"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A ordem deixa os vizinhos juntos.",
+      "en": "Order keeps neighbours together."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pilha",
+      "en": "Stack"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A pilha só dá acesso ao topo.",
+      "en": "A stack only gives access to the top."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A pergunta é sobre uma faixa, não sobre uma chave.",
+     "en": "The question is about a range, not a key."
+    },
+    {
+     "pt": "Qual estrutura deixa 300, 301, 302… lado a lado?",
+     "en": "Which structure keeps 300, 301, 302… side by side?"
+    },
+    {
+     "pt": "Exemplo resolvido: binária acha o 300 em log n; depois é só seguir até passar de 350.",
+     "en": "Worked example: binary search finds 300 in log n; then just keep going until you pass 350."
+    }
+   ],
+   "explicacao": {
+    "pt": "Hash: consulta exata. Ordem: faixas, mínimo, máximo, próximo.",
+    "en": "Hash: exact lookups. Order: ranges, minimum, maximum, next."
+   },
+   "id": "fator-de-carga.3"
+  }
+ ],
+ "diario": {
+  "pt": "Fator de carga = chaves ÷ baldes; passou do limite, dobra (O(1) por inserção na média). Hash não guarda ordem: faixas pedem ordem.",
+  "en": "Load factor = keys ÷ buckets; past the limit, double (O(1) per insertion on average). Hashing keeps no order: ranges need order."
+ }
+}

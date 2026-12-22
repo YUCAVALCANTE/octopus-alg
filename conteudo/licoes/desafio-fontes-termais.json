@@ -1,0 +1,229 @@
+{
+ "id": "desafio-fontes-termais",
+ "mundo": "10",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Desafio: a rota mais curta",
+  "en": "Challenge: the shortest route"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Os oito braços do labirinto: feche as fontes na ordem do Dijkstra a partir de A.",
+    "en": "The labyrinth's eight arms: settle the springs in Dijkstra's order from A."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 8,
+      "y": 50
+     },
+     {
+      "id": "B",
+      "x": 32,
+      "y": 16
+     },
+     {
+      "id": "C",
+      "x": 34,
+      "y": 84
+     },
+     {
+      "id": "D",
+      "x": 62,
+      "y": 30
+     },
+     {
+      "id": "E",
+      "x": 66,
+      "y": 82
+     },
+     {
+      "id": "F",
+      "x": 92,
+      "y": 54
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B",
+      2
+     ],
+     [
+      "A",
+      "C",
+      6
+     ],
+     [
+      "B",
+      "C",
+      3
+     ],
+     [
+      "B",
+      "D",
+      7
+     ],
+     [
+      "C",
+      "D",
+      2
+     ],
+     [
+      "C",
+      "E",
+      8
+     ],
+     [
+      "D",
+      "E",
+      3
+     ],
+     [
+      "D",
+      "F",
+      9
+     ],
+     [
+      "E",
+      "F",
+      1
+     ]
+    ],
+    "ordem": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A = 0; B = 2; C = 6 (mas por B fica 5).",
+     "en": "A = 0; B = 2; C = 6 (but via B it's 5)."
+    },
+    {
+     "pt": "Depois de C, D = 5 + 2 = 7.",
+     "en": "After C, D = 5 + 2 = 7."
+    },
+    {
+     "pt": "Exemplo resolvido: A → B → C → D → E → F (distâncias A 0, B 2, C 5, D 7, E 10, F 11).",
+     "en": "Worked example: A → B → C → D → E → F (distances A 0, B 2, C 5, D 7, E 10, F 11)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sempre o mais próximo entre os abertos: guloso, e aqui o guloso está certo.",
+    "en": "Always the closest among the open ones: greedy, and here greedy is right."
+   },
+   "id": "desafio-fontes-termais.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o menor tempo de A até F?",
+    "en": "What's the shortest time from A to F?"
+   },
+   "valor": 11,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 18,
+     "fb": {
+      "pt": "A → B → D → F = 2 + 7 + 9: há um mais rápido.",
+      "en": "A → B → D → F = 2 + 7 + 9: there's a faster one."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Siga as distâncias que o Dijkstra fechou.",
+     "en": "Follow the distances Dijkstra settled."
+    },
+    {
+     "pt": "E é alcançado com 7 + 3 = 10.",
+     "en": "E is reached with 7 + 3 = 10."
+    },
+    {
+     "pt": "Exemplo resolvido: A → B → C → D → E → F = 2 + 3 + 2 + 3 + 1 = **11**.",
+     "en": "Worked example: A → B → C → D → E → F = 2 + 3 + 2 + 3 + 1 = **11**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O caminho mais rápido usa cinco túneis curtos em vez de três longos.",
+    "en": "The fastest path uses five short tunnels instead of three long ones."
+   },
+   "id": "desafio-fontes-termais.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Mora explica por que a BFS sozinha não resolve este desafio. Qual argumento está certo?",
+    "en": "Mora explains why BFS alone doesn't solve this challenge. Which argument is right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A BFS minimiza túneis; aqui o mais rápido tem mais túneis que o de menos túneis",
+      "en": "BFS minimizes tunnels; here the fastest path has more tunnels than the fewest-tunnel one"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A → B → D → F (3 túneis) leva 18; o mais rápido tem 5 túneis e leva 11.",
+      "en": "A → B → D → F (3 tunnels) takes 18; the fastest has 5 tunnels and takes 11."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A BFS não funciona em grafos com ciclos",
+      "en": "BFS doesn't work on graphs with cycles"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona, graças às marcas.",
+      "en": "It does, thanks to the marks."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A BFS é lenta demais",
+      "en": "BFS is too slow"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A BFS é até mais rápida; o problema é a resposta errada.",
+      "en": "BFS is actually faster; the problem is the wrong answer."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare o caminho de menos túneis com o de menos tempo.",
+     "en": "Compare the fewest-tunnel path with the least-time one."
+    },
+    {
+     "pt": "Quantos túneis tem cada um?",
+     "en": "How many tunnels does each have?"
+    },
+    {
+     "pt": "Exemplo resolvido: 3 túneis/18 min contra 5 túneis/11 min. Pesos mudam a resposta.",
+     "en": "Worked example: 3 tunnels/18 min versus 5 tunnels/11 min. Weights change the answer."
+    }
+   ],
+   "explicacao": {
+    "pt": "Escolher o algoritmo é entender o que ele otimiza.",
+    "en": "Choosing the algorithm is understanding what it optimizes."
+   },
+   "quem": "mora",
+   "id": "desafio-fontes-termais.3"
+  }
+ ]
+}

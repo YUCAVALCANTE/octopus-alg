@@ -18,7 +18,7 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   ok((await p.textContent('#ementa-tit')).includes('Doze mundos'), 'título da ementa em português');
   ok(await p.locator('a[href="../"]').count() >= 1, 'a ementa não leva ao jogo (../)');
   ok(await p.locator('.mundo').count() === 12, 'a ementa não lista os 12 mundos');
-  ok(await p.locator('a[href^="../aulas/"]').count() === 16, 'a ementa não lista as 16 aulas abertas');
+  ok(await p.locator('a[href^="../aulas/"]').count() === 48, 'a ementa não lista as 48 aulas abertas');
   // demonstração: a busca binária acha o código em no máximo 4 aberturas
   for (let k = 0; k < 5; k++) { if (await p.locator('#demo-meio').isDisabled()) break; await p.click('#demo-meio'); }
   ok(Number(await p.textContent('#demo-abertas')) <= 4, 'a demonstração abriu mais de 4 gavetas');

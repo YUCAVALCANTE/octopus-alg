@@ -1,0 +1,267 @@
+{
+ "id": "arvores-raiz-folhas-altura",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Árvores: raiz, galhos, folhas e altura",
+  "en": "Trees: root, branches, leaves and height"
+ },
+ "seo": {
+  "slug": "arvore-estrutura-de-dados",
+  "titulo": {
+   "pt": "Árvore em estrutura de dados: raiz, folhas e altura (aula grátis)",
+   "en": "Tree data structure: root, leaves and height (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda as árvores em computação: raiz, pai, filho, folha, subárvore e altura, por que elas organizam hierarquias como pastas e menus e o que é uma árvore binária.",
+   "en": "Understand trees in computing: root, parent, child, leaf, subtree and height, why they organize hierarchies like folders and menus, and what a binary tree is."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "No Bosque de corais, cada coral se ramifica em outros menores. Em computação, isso é uma **árvore**: um nó no topo, a **raiz**, e cada nó com seus **filhos**. Nós sem filhos são **folhas**.",
+    "en": "In the Coral grove, each coral branches into smaller ones. In computing, that's a **tree**: one node at the top, the **root**, and each node with its **children**. Nodes without children are **leaves**."
+   },
+   "titulo": {
+    "pt": "O bosque",
+    "en": "The grove"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Árvore",
+     "en": "Tree"
+    },
+    "def": {
+     "pt": "Estrutura hierárquica com uma raiz; cada nó tem filhos e há um único caminho da raiz até cada nó.",
+     "en": "A hierarchical structure with a root; each node has children and there's a single path from the root to each node."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A **altura** é o número de ligações no caminho mais longo da raiz até uma folha. Numa **árvore binária**, cada nó tem no máximo dois filhos: esquerdo e direito.",
+    "en": "The **height** is the number of links on the longest path from the root to a leaf. In a **binary tree**, each node has at most two children: left and right."
+   },
+   "titulo": {
+    "pt": "Altura e árvore binária",
+    "en": "Height and binary tree"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Altura",
+     "en": "Height"
+    },
+    "def": {
+     "pt": "Número de ligações no caminho mais longo da raiz até uma folha.",
+     "en": "Number of links on the longest path from the root to a leaf."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Pastas do computador, menus, a árvore genealógica e o próprio HTML de uma página são árvores. E muitas estruturas rápidas (Mundo 09 inteiro) são árvores que se mantêm **baixas**.",
+    "en": "Computer folders, menus, family trees and a web page's own HTML are trees. And many fast structures (this whole world) are trees that stay **short**."
+   },
+   "titulo": {
+    "pt": "Árvores por toda parte",
+    "en": "Trees everywhere"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque as **folhas** do bosque, da esquerda para a direita.",
+    "en": "Tap the grove's **leaves**, from left to right."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 56,
+    "nos": [
+     {
+      "id": "A",
+      "x": 50,
+      "y": 14
+     },
+     {
+      "id": "B",
+      "x": 28,
+      "y": 46
+     },
+     {
+      "id": "C",
+      "x": 72,
+      "y": 46
+     },
+     {
+      "id": "D",
+      "x": 14,
+      "y": 82
+     },
+     {
+      "id": "E",
+      "x": 40,
+      "y": 82
+     },
+     {
+      "id": "F",
+      "x": 84,
+      "y": 82
+     }
+    ],
+    "arestas": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "B",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ],
+     [
+      "C",
+      "F"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "D",
+     "E",
+     "F"
+    ],
+    "fb": {
+     "A": {
+      "pt": "A é a raiz: tem filhos.",
+      "en": "A is the root: it has children."
+     },
+     "B": {
+      "pt": "B tem filhos (D e E).",
+      "en": "B has children (D and E)."
+     },
+     "C": {
+      "pt": "C tem um filho (F).",
+      "en": "C has a child (F)."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Folha = nó sem filhos.",
+     "en": "Leaf = node without children."
+    },
+    {
+     "pt": "Olhe a fileira de baixo.",
+     "en": "Look at the bottom row."
+    },
+    {
+     "pt": "Exemplo resolvido: D, E, F.",
+     "en": "Worked example: D, E, F."
+    }
+   ],
+   "explicacao": {
+    "pt": "Raiz no topo, folhas no fim dos galhos: em computação, as árvores crescem para baixo.",
+    "en": "Root at the top, leaves at the branch ends: in computing, trees grow downwards."
+   },
+   "id": "arvores-raiz-folhas-altura.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual é a altura dessa árvore?",
+    "en": "What is this tree's height?"
+   },
+   "valor": 2,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "3 são os nós do caminho; a altura conta ligações.",
+      "en": "3 is the nodes on the path; height counts links."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Conte ligações, não nós.",
+     "en": "Count links, not nodes."
+    },
+    {
+     "pt": "Caminho mais longo: A → B → D.",
+     "en": "Longest path: A → B → D."
+    },
+    {
+     "pt": "Exemplo resolvido: A–B, B–D: **2** ligações.",
+     "en": "Worked example: A–B, B–D: **2** links."
+    }
+   ],
+   "explicacao": {
+    "pt": "Altura mede quantos passos, no máximo, da raiz até o fundo.",
+    "en": "Height measures the most steps from the root to the bottom."
+   },
+   "id": "arvores-raiz-folhas-altura.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma árvore binária **cheia** de altura 3 (todos os níveis completos) tem quantos nós?",
+    "en": "A **full** binary tree of height 3 (every level complete) has how many nodes?"
+   },
+   "valor": 15,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 é só o último nível.",
+      "en": "8 is just the last level."
+     }
+    },
+    {
+     "valor": 7,
+     "fb": {
+      "pt": "Esse é o total com altura 2.",
+      "en": "That's the total for height 2."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada nível tem o dobro do anterior: 1, 2, 4, …",
+     "en": "Each level has double the previous one: 1, 2, 4, …"
+    },
+    {
+     "pt": "Altura 3 = 4 níveis.",
+     "en": "Height 3 = 4 levels."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 2 + 4 + 8 = **15**.",
+     "en": "Worked example: 1 + 2 + 4 + 8 = **15**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com altura h cabem até 2^(h+1) − 1 nós. Ao contrário: n nós cabem numa altura de uns log₂ n. É daí que vem a velocidade das árvores.",
+    "en": "Height h holds up to 2^(h+1) − 1 nodes. Conversely: n nodes fit in a height of about log₂ n. That's where trees get their speed."
+   },
+   "id": "arvores-raiz-folhas-altura.3"
+  }
+ ],
+ "diario": {
+  "pt": "Árvore: raiz, filhos, folhas. Altura = ligações do caminho mais longo. Binária cheia de altura h: 2^(h+1) − 1 nós; n nós cabem em altura ≈ log₂ n.",
+  "en": "Tree: root, children, leaves. Height = links on the longest path. Full binary tree of height h: 2^(h+1) − 1 nodes; n nodes fit in height ≈ log₂ n."
+ }
+}

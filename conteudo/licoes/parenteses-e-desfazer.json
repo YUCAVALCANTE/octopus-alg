@@ -1,0 +1,470 @@
+{
+ "id": "parenteses-e-desfazer",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Parênteses balanceados e o botão desfazer",
+  "en": "Balanced brackets and the undo button"
+ },
+ "seo": {
+  "slug": "parenteses-balanceados-pilha",
+  "titulo": {
+   "pt": "Parênteses balanceados com pilha: algoritmo explicado passo a passo",
+   "en": "Balanced brackets with a stack: algorithm explained step by step"
+  },
+  "descricao": {
+   "pt": "Aprenda o algoritmo clássico que confere parênteses, colchetes e chaves com uma pilha, rastreie cada passo e veja como o mesmo princípio faz funcionar o botão desfazer.",
+   "en": "Learn the classic algorithm that checks parentheses, brackets and braces with a stack, trace each step and see how the same idea powers the undo button."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Os túneis das Torres se abrem e se fecham como parênteses: quem abriu por último tem que fechar primeiro. `( [ ] )` está certo; `( [ ) ]` deixa um túnel cruzado.",
+    "en": "The Towers' tunnels open and close like brackets: whoever opened last must close first. `( [ ] )` is right; `( [ ) ]` leaves a crossed tunnel."
+   },
+   "titulo": {
+    "pt": "Túneis aninhados",
+    "en": "Nested tunnels"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "O algoritmo: ao ver um símbolo que **abre**, empilhe. Ao ver um que **fecha**, o topo tem que ser o par dele; desempilhe. No fim, a pilha tem que estar vazia.",
+    "en": "The algorithm: when you see an **opening** symbol, push it. When you see a **closing** one, the top must be its pair; pop it. At the end, the stack must be empty."
+   },
+   "titulo": {
+    "pt": "A pilha confere",
+    "en": "The stack checks"
+   },
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "pilha ← vazia",
+      "en": "stack ← empty"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para cada símbolo s:",
+      "en": "for each symbol s:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se s abre: empilhar s",
+      "en": "if s opens: push s"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "senão, se a pilha está vazia ou o topo não fecha com s: ERRO",
+      "en": "else, if the stack is empty or the top doesn't match s: ERROR"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "senão: desempilhar",
+      "en": "else: pop"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "no fim, a pilha precisa estar vazia",
+      "en": "at the end, the stack must be empty"
+     }
+    }
+   ]
+  },
+  {
+   "texto": {
+    "pt": "O botão **desfazer** é a mesma ideia: cada ação vai para uma pilha; desfazer tira a mais recente. Editores, compiladores e navegadores usam pilhas o tempo todo.",
+    "en": "The **undo** button is the same idea: each action goes on a stack; undo takes the most recent. Editors, compilers and browsers use stacks all the time."
+   },
+   "titulo": {
+    "pt": "Desfazer",
+    "en": "Undo"
+   },
+   "quem": "mora"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Rastreie a conferência de `([]{})`. Octo vai pedir para você prever a pilha em dois momentos.",
+    "en": "Trace the check of `([]{})`. Octo will ask you to predict the stack at two moments."
+   },
+   "bancada": {
+    "tipo": "rastrear",
+    "codigo": [
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "pilha ← vazia",
+       "en": "stack ← empty"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "para cada símbolo s:",
+       "en": "for each symbol s:"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "se s abre: empilhar s",
+       "en": "if s opens: push s"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "senão, se a pilha está vazia ou o topo não fecha com s: ERRO",
+       "en": "else, if the stack is empty or the top doesn't match s: ERROR"
+      }
+     },
+     {
+      "recuo": 1,
+      "texto": {
+       "pt": "senão: desempilhar",
+       "en": "else: pop"
+      }
+     },
+     {
+      "recuo": 0,
+      "texto": {
+       "pt": "no fim, a pilha precisa estar vazia",
+       "en": "at the end, the stack must be empty"
+      }
+     }
+    ],
+    "variaveis": [
+     "s",
+     "pilha"
+    ],
+    "passos": [
+     {
+      "linha": 0,
+      "vars": {
+       "s": null,
+       "pilha": []
+      },
+      "nota": {
+       "pt": "A pilha começa vazia.",
+       "en": "The stack starts empty."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "s": "(",
+       "pilha": []
+      },
+      "nota": {
+       "pt": "Lê (.",
+       "en": "Reads (."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "s": "(",
+       "pilha": [
+        "("
+       ]
+      },
+      "nota": {
+       "pt": "( abre: vai para o topo.",
+       "en": "( opens: it goes on top."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "s": "[",
+       "pilha": [
+        "("
+       ]
+      },
+      "nota": {
+       "pt": "Lê [.",
+       "en": "Reads [."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "s": "[",
+       "pilha": [
+        "(",
+        "["
+       ]
+      },
+      "nota": {
+       "pt": "[ abre: vai para o topo.",
+       "en": "[ opens: it goes on top."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "s": "]",
+       "pilha": [
+        "(",
+        "["
+       ]
+      },
+      "nota": {
+       "pt": "Lê ].",
+       "en": "Reads ]."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "s": "]",
+       "pilha": [
+        "("
+       ]
+      },
+      "nota": {
+       "pt": "] fecha o topo: desempilha.",
+       "en": "] closes the top: pop."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "s": "{",
+       "pilha": [
+        "("
+       ]
+      },
+      "nota": {
+       "pt": "Lê {.",
+       "en": "Reads {."
+      }
+     },
+     {
+      "linha": 2,
+      "vars": {
+       "s": "{",
+       "pilha": [
+        "(",
+        "{"
+       ]
+      },
+      "nota": {
+       "pt": "{ abre: vai para o topo.",
+       "en": "{ opens: it goes on top."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "s": "}",
+       "pilha": [
+        "(",
+        "{"
+       ]
+      },
+      "nota": {
+       "pt": "Lê }.",
+       "en": "Reads }."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "s": "}",
+       "pilha": [
+        "("
+       ]
+      },
+      "nota": {
+       "pt": "} fecha o topo: desempilha.",
+       "en": "} closes the top: pop."
+      }
+     },
+     {
+      "linha": 1,
+      "vars": {
+       "s": ")",
+       "pilha": [
+        "("
+       ]
+      },
+      "nota": {
+       "pt": "Lê ).",
+       "en": "Reads )."
+      }
+     },
+     {
+      "linha": 4,
+      "vars": {
+       "s": ")",
+       "pilha": []
+      },
+      "nota": {
+       "pt": ") fecha o topo: desempilha.",
+       "en": ") closes the top: pop."
+      }
+     },
+     {
+      "linha": 5,
+      "vars": {
+       "s": ")",
+       "pilha": []
+      },
+      "nota": {
+       "pt": "Acabou com a pilha vazia: tudo fechado na ordem certa.",
+       "en": "Ended with an empty stack: everything closed in the right order."
+      }
+     }
+    ],
+    "paradas": []
+   },
+   "pistas": [
+    {
+     "pt": "Abre: empilha. Fecha: confere o topo e desempilha.",
+     "en": "Opens: push. Closes: check the top and pop."
+    },
+    {
+     "pt": "Depois de `([`, a pilha tem dois símbolos.",
+     "en": "After `([`, the stack has two symbols."
+    },
+    {
+     "pt": "Exemplo resolvido: ( → [( [] → ]fecha → [(] → {→ [( {] → }fecha → [(] → )fecha → vazia.",
+     "en": "Worked example: ( → [( [] → ] closes → [(] → { → [( {] → } closes → [(] → ) closes → empty."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada símbolo é visto uma vez: O(n) para conferir um texto de n símbolos.",
+    "en": "Each symbol is seen once: O(n) to check a text of n symbols."
+   },
+   "id": "parenteses-e-desfazer.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes está **balanceado**?",
+    "en": "Which of these is **balanced**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "( [ ) ]",
+      "en": "( [ ) ]"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quando chega o `)`, o topo é `[`: não fecha.",
+      "en": "When `)` arrives, the top is `[`: no match."
+     }
+    },
+    {
+     "texto": {
+      "pt": "{ ( [ ] ) }",
+      "en": "{ ( [ ] ) }"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada um fecha o mais recente aberto.",
+      "en": "Each one closes the most recently opened."
+     }
+    },
+    {
+     "texto": {
+      "pt": "( ( )",
+      "en": "( ( )"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sobra um `(` na pilha no fim.",
+      "en": "A `(` is left on the stack at the end."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Simule a pilha para cada um.",
+     "en": "Simulate the stack for each one."
+    },
+    {
+     "pt": "No fecha, o topo tem que ser o par.",
+     "en": "On a close, the top must be the pair."
+    },
+    {
+     "pt": "Exemplo resolvido: { ( [ → ] fecha [ → ) fecha ( → } fecha { → vazia. Balanceado.",
+     "en": "Worked example: { ( [ → ] closes [ → ) closes ( → } closes { → empty. Balanced."
+    }
+   ],
+   "explicacao": {
+    "pt": "Balanceado = todo fecha bate com o topo e a pilha termina vazia.",
+    "en": "Balanced = every close matches the top and the stack ends empty."
+   },
+   "id": "parenteses-e-desfazer.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Lia escreveu “polvo”, apagou “o”, escreveu “s” e apertou **desfazer duas vezes**. Quantas letras ficam?",
+    "en": "Lia typed “polvo”, deleted “o”, typed “s” and pressed **undo twice**. How many letters are left?"
+   },
+   "valor": 5,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "Desfazer duas vezes desfaz também o “apagar o”.",
+      "en": "Undoing twice also undoes the “delete o”."
+     }
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Só duas ações são desfeitas, a partir da mais recente.",
+      "en": "Only two actions are undone, starting from the most recent."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ações na pilha: escrever “polvo”, apagar “o”, escrever “s”.",
+     "en": "Actions on the stack: type “polvo”, delete “o”, type “s”."
+    },
+    {
+     "pt": "Desfazer tira do topo: primeiro o “s”, depois o “apagar o”.",
+     "en": "Undo takes from the top: first the “s”, then the “delete o”."
+    },
+    {
+     "pt": "Exemplo resolvido: “polvs” → desfaz o s → “polv” → desfaz o apagar → “polvo”: **5** letras.",
+     "en": "Worked example: “polvs” → undo s → “polv” → undo delete → “polvo”: **5** letters."
+    }
+   ],
+   "explicacao": {
+    "pt": "Desfazer = desempilhar a ação mais recente e fazer o contrário dela.",
+    "en": "Undo = pop the most recent action and do its opposite."
+   },
+   "quem": "lia",
+   "id": "parenteses-e-desfazer.3"
+  }
+ ],
+ "diario": {
+  "pt": "Parênteses: abre empilha, fecha confere o topo e desempilha, termina vazia. Desfazer é uma pilha de ações.",
+  "en": "Brackets: opening pushes, closing checks the top and pops, ends empty. Undo is a stack of actions."
+ }
+}

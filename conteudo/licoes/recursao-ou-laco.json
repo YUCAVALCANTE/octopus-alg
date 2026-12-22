@@ -1,0 +1,239 @@
+{
+ "id": "recursao-ou-laco",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Recursão ou laço? E a memoização",
+  "en": "Recursion or loop? And memoization"
+ },
+ "seo": {
+  "slug": "memoizacao-recursao",
+  "titulo": {
+   "pt": "Recursão x laço e memoização: Fibonacci explicado (aula grátis)",
+   "en": "Recursion vs loop and memoization: Fibonacci explained (free lesson)"
+  },
+  "descricao": {
+   "pt": "Compare recursão e laço, veja por que o Fibonacci recursivo ingênuo faz trabalho exponencial e como a memoização guarda resultados para cair para O(n).",
+   "en": "Compare recursion and loops, see why naive recursive Fibonacci does exponential work and how memoization stores results to bring it down to O(n)."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Todo laço pode virar recursão e vice-versa. A recursão brilha quando o problema já é aninhado (câmaras, árvores, dividir e conquistar). O laço é mais simples e não gasta pilha.",
+    "en": "Every loop can become recursion and vice versa. Recursion shines when the problem is already nested (chambers, trees, divide and conquer). A loop is simpler and doesn't use up the stack."
+   },
+   "titulo": {
+    "pt": "Dois caminhos",
+    "en": "Two paths"
+   },
+   "quem": "octo"
+  },
+  {
+   "texto": {
+    "pt": "Cuidado com chamadas repetidas. fib(n) = fib(n − 1) + fib(n − 2) calcula fib(3) várias vezes, fib(2) ainda mais… O número de chamadas quase dobra a cada n: **exponencial**.",
+    "en": "Watch out for repeated calls. fib(n) = fib(n − 1) + fib(n − 2) computes fib(3) several times, fib(2) even more… The number of calls nearly doubles with each n: **exponential**."
+   },
+   "titulo": {
+    "pt": "O Fibonacci ingênuo",
+    "en": "Naive Fibonacci"
+   }
+  },
+  {
+   "texto": {
+    "pt": "**Memoização**: guarde num mapa cada resposta calculada. Antes de calcular, consulte. Cada fib(k) passa a ser calculado uma vez só: de exponencial para **O(n)**. É a porta de entrada da programação dinâmica (Mundo 11).",
+    "en": "**Memoization**: store each computed answer in a map. Before computing, check it. Each fib(k) is now computed only once: from exponential to **O(n)**. It's the doorway to dynamic programming (World 11)."
+   },
+   "titulo": {
+    "pt": "Memoização",
+    "en": "Memoization"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Memoização",
+     "en": "Memoization"
+    },
+    "def": {
+     "pt": "Guardar o resultado de cada chamada para não recalcular quando ela se repetir.",
+     "en": "Storing each call's result so it isn't recomputed when it comes up again."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Sem memoização, quantas vezes fib(1) é calculado dentro de fib(5)? (fib(0) e fib(1) são casos base)",
+    "en": "Without memoization, how many times is fib(1) computed inside fib(5)? (fib(0) and fib(1) are base cases)"
+   },
+   "valor": 5,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "Esse seria o número com memoização.",
+      "en": "That would be the count with memoization."
+     }
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Esse é o número dentro de fib(4).",
+      "en": "That's the count inside fib(4)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "fib(5) → fib(4) + fib(3); fib(4) → fib(3) + fib(2)…",
+     "en": "fib(5) → fib(4) + fib(3); fib(4) → fib(3) + fib(2)…"
+    },
+    {
+     "pt": "fib(2) chama fib(1) uma vez; fib(3) chama fib(2) e fib(1).",
+     "en": "fib(2) calls fib(1) once; fib(3) calls fib(2) and fib(1)."
+    },
+    {
+     "pt": "Exemplo resolvido: fib(1) em fib(2) = 1, fib(3) = 2, fib(4) = 3, fib(5) = **5**.",
+     "en": "Worked example: fib(1) in fib(2) = 1, fib(3) = 2, fib(4) = 3, fib(5) = **5**."
+    }
+   ],
+   "explicacao": {
+    "pt": "As repetições crescem como os próprios números de Fibonacci: exponencialmente.",
+    "en": "The repeats grow like the Fibonacci numbers themselves: exponentially."
+   },
+   "id": "recursao-ou-laco.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Com memoização, quantas vezes cada fib(k) é **calculado** (não só consultado) para achar fib(30)?",
+    "en": "With memoization, how many times is each fib(k) **computed** (not just looked up) to get fib(30)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uma vez",
+      "en": "Once"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Depois da primeira, é consulta no mapa.",
+      "en": "After the first time, it's a map lookup."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Duas vezes",
+      "en": "Twice"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A segunda vez já encontra a resposta guardada.",
+      "en": "The second time already finds the stored answer."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Depende de k",
+      "en": "It depends on k"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Todos são calculados uma vez só.",
+      "en": "They're all computed just once."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a memoização faz antes de calcular?",
+     "en": "What does memoization do before computing?"
+    },
+    {
+     "pt": "Se já está no mapa…",
+     "en": "If it's already in the map…"
+    },
+    {
+     "pt": "Exemplo resolvido: fib(0) … fib(30), cada um uma vez: 31 cálculos. O(n).",
+     "en": "Worked example: fib(0) … fib(30), each once: 31 computations. O(n)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Subproblemas que se repetem + guardar resposta = trabalho linear.",
+    "en": "Repeating subproblems + storing answers = linear work."
+   },
+   "id": "recursao-ou-laco.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia quer somar 1 + 2 + … + 1.000.000. Recursão `soma(n) = n + soma(n − 1)` ou laço?",
+    "en": "Lia wants to add 1 + 2 + … + 1,000,000. Recursion `sum(n) = n + sum(n − 1)` or a loop?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Recursão: é mais elegante",
+      "en": "Recursion: it's more elegant"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um milhão de quadros na pilha: estouro na maioria das linguagens.",
+      "en": "A million frames on the stack: overflow in most languages."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Laço: mesma conta, sem um milhão de quadros na pilha",
+      "en": "Loop: same calculation, without a million frames on the stack"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O problema não é aninhado; o laço basta.",
+      "en": "The problem isn't nested; a loop is enough."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tanto faz",
+      "en": "It doesn't matter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A profundidade da pilha importa.",
+      "en": "Stack depth matters."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantos quadros a recursão empilharia?",
+     "en": "How many frames would the recursion stack up?"
+    },
+    {
+     "pt": "Pilhas costumam aguentar milhares, não milhões.",
+     "en": "Stacks usually hold thousands, not millions."
+    },
+    {
+     "pt": "Exemplo resolvido: total ← 0; para i de 1 a 1.000.000: total ← total + i. Sem pilha.",
+     "en": "Worked example: total ← 0; for i from 1 to 1,000,000: total ← total + i. No stack."
+    }
+   ],
+   "explicacao": {
+    "pt": "Recursão profunda e linear? Prefira o laço.",
+    "en": "Deep, linear recursion? Prefer the loop."
+   },
+   "quem": "lia",
+   "id": "recursao-ou-laco.3"
+  }
+ ],
+ "diario": {
+  "pt": "Recursão para problemas aninhados; laço para repetição simples. Chamadas repetidas? Memoize: cada subproblema uma vez.",
+  "en": "Recursion for nested problems; loops for simple repetition. Repeated calls? Memoize: each subproblem once."
+ }
+}

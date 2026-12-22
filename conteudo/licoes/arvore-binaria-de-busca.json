@@ -1,0 +1,352 @@
+{
+ "id": "arvore-binaria-de-busca",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Árvore binária de busca e balanceamento",
+  "en": "Binary search tree and balancing"
+ },
+ "seo": {
+  "slug": "arvore-binaria-de-busca",
+  "titulo": {
+   "pt": "Árvore binária de busca (BST): busca, inserção e balanceamento",
+   "en": "Binary search tree (BST): search, insertion and balancing"
+  },
+  "descricao": {
+   "pt": "Entenda a árvore binária de busca: menores à esquerda, maiores à direita, buscar e inserir descendo um caminho, por que ela precisa ficar balanceada e o que acontece quando vira uma linha.",
+   "en": "Understand the binary search tree: smaller on the left, larger on the right, search and insert by walking down one path, why it needs to stay balanced and what happens when it becomes a line."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Numa **árvore binária de busca**, tudo à esquerda de um nó é **menor** e tudo à direita é **maior**. Para procurar, compare com o nó e desça para um lado só, como na busca binária.",
+    "en": "In a **binary search tree**, everything to a node's left is **smaller** and everything to its right is **larger**. To search, compare with the node and go down one side only, like binary search."
+   },
+   "titulo": {
+    "pt": "Menores à esquerda",
+    "en": "Smaller on the left"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Árvore binária de busca",
+     "en": "Binary search tree"
+    },
+    "def": {
+     "pt": "Árvore binária em que, para cada nó, os da esquerda são menores e os da direita são maiores.",
+     "en": "A binary tree where, for every node, those on the left are smaller and those on the right are larger."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Inserir é procurar até cair num lugar vazio e pendurar o novo ali. Diferente do vetor ordenado, ninguém precisa se deslocar.",
+    "en": "Inserting is searching until you hit an empty spot and hanging the new one there. Unlike a sorted array, nobody has to shift."
+   },
+   "titulo": {
+    "pt": "Inserir",
+    "en": "Inserting"
+   }
+  },
+  {
+   "texto": {
+    "pt": "O custo é a **altura**. Árvore baixa: O(log n). Mas inserir já em ordem (10, 20, 30…) faz uma linha: altura n, O(n). Árvores **balanceadas** (AVL, rubro-negra) giram nós para ficar sempre baixas.",
+    "en": "The cost is the **height**. Short tree: O(log n). But inserting already sorted (10, 20, 30…) makes a line: height n, O(n). **Balanced** trees (AVL, red-black) rotate nodes to always stay short."
+   },
+   "titulo": {
+    "pt": "Ficar baixa",
+    "en": "Staying short"
+   },
+   "quem": "octo"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Procure o **35** na árvore: toque os nós do caminho que a busca percorre, da raiz até ele.",
+    "en": "Search for **35** in the tree: tap the nodes on the path the search follows, from the root to it."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 64,
+    "nos": [
+     {
+      "id": "50",
+      "x": 50,
+      "y": 10
+     },
+     {
+      "id": "30",
+      "x": 28,
+      "y": 36
+     },
+     {
+      "id": "70",
+      "x": 72,
+      "y": 36
+     },
+     {
+      "id": "20",
+      "x": 14,
+      "y": 62
+     },
+     {
+      "id": "40",
+      "x": 40,
+      "y": 62
+     },
+     {
+      "id": "60",
+      "x": 62,
+      "y": 62
+     },
+     {
+      "id": "80",
+      "x": 86,
+      "y": 62
+     },
+     {
+      "id": "35",
+      "x": 32,
+      "y": 88
+     }
+    ],
+    "arestas": [
+     [
+      "50",
+      "30"
+     ],
+     [
+      "50",
+      "70"
+     ],
+     [
+      "30",
+      "20"
+     ],
+     [
+      "30",
+      "40"
+     ],
+     [
+      "70",
+      "60"
+     ],
+     [
+      "70",
+      "80"
+     ],
+     [
+      "40",
+      "35"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "50",
+     "30",
+     "40",
+     "35"
+    ],
+    "fb": {
+     "70": {
+      "pt": "35 < 50: a busca vai para a esquerda.",
+      "en": "35 < 50: the search goes left."
+     },
+     "20": {
+      "pt": "35 > 30: vai para a direita do 30.",
+      "en": "35 > 30: go to 30's right."
+     },
+     "60": {
+      "pt": "Esse lado foi descartado no 50.",
+      "en": "That side was discarded at 50."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Na raiz: 35 é menor ou maior que 50?",
+     "en": "At the root: is 35 smaller or larger than 50?"
+    },
+    {
+     "pt": "Esquerda: 30. 35 > 30: direita.",
+     "en": "Left: 30. 35 > 30: right."
+    },
+    {
+     "pt": "Exemplo resolvido: 50 → 30 → 40 → 35.",
+     "en": "Worked example: 50 → 30 → 40 → 35."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada comparação descarta uma subárvore inteira.",
+    "en": "Each comparison discards an entire subtree."
+   },
+   "id": "arvore-binaria-de-busca.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Liste as chaves em **ordem crescente** usando o percurso em ordem.",
+    "en": "List the keys in **ascending order** using the in-order traversal."
+   },
+   "bancada": {
+    "tipo": "percurso",
+    "altura": 64,
+    "nos": [
+     {
+      "id": "50",
+      "x": 50,
+      "y": 10
+     },
+     {
+      "id": "30",
+      "x": 28,
+      "y": 36
+     },
+     {
+      "id": "70",
+      "x": 72,
+      "y": 36
+     },
+     {
+      "id": "20",
+      "x": 14,
+      "y": 62
+     },
+     {
+      "id": "40",
+      "x": 40,
+      "y": 62
+     },
+     {
+      "id": "60",
+      "x": 62,
+      "y": 62
+     },
+     {
+      "id": "80",
+      "x": 86,
+      "y": 62
+     },
+     {
+      "id": "35",
+      "x": 32,
+      "y": 88
+     }
+    ],
+    "arestas": [
+     [
+      "50",
+      "30"
+     ],
+     [
+      "50",
+      "70"
+     ],
+     [
+      "30",
+      "20"
+     ],
+     [
+      "30",
+      "40"
+     ],
+     [
+      "70",
+      "60"
+     ],
+     [
+      "70",
+      "80"
+     ],
+     [
+      "40",
+      "35"
+     ]
+    ],
+    "dirigido": true,
+    "ordem": [
+     "20",
+     "30",
+     "35",
+     "40",
+     "50",
+     "60",
+     "70",
+     "80"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Em ordem: esquerda, nó, direita.",
+     "en": "In-order: left, node, right."
+    },
+    {
+     "pt": "Comece pelo menor, o mais à esquerda.",
+     "en": "Start with the smallest, the leftmost."
+    },
+    {
+     "pt": "Exemplo resolvido: 20 → 30 → 35 → 40 → 50 → 60 → 70 → 80.",
+     "en": "Worked example: 20 → 30 → 35 → 40 → 50 → 60 → 70 → 80."
+    }
+   ],
+   "explicacao": {
+    "pt": "Em ordem numa árvore de busca = lista ordenada, de graça.",
+    "en": "In-order on a search tree = a sorted list, for free."
+   },
+   "id": "arvore-binaria-de-busca.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Inserindo 10, 20, 30, 40, 50, 60, 70 nessa ordem numa árvore de busca sem balancear, qual a altura?",
+    "en": "Inserting 10, 20, 30, 40, 50, 60, 70 in that order into an unbalanced search tree, what's the height?"
+   },
+   "valor": 6,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "Essa seria a altura balanceada. Desenhe as inserções.",
+      "en": "That would be the balanced height. Draw the insertions."
+     }
+    },
+    {
+     "valor": 7,
+     "fb": {
+      "pt": "7 são os nós; a altura conta ligações.",
+      "en": "7 is the nodes; height counts links."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada novo é maior que todos: vai sempre para a direita.",
+     "en": "Each new one is larger than all: it always goes right."
+    },
+    {
+     "pt": "Vira uma linha de 7 nós.",
+     "en": "It becomes a line of 7 nodes."
+    },
+    {
+     "pt": "Exemplo resolvido: 7 nós em linha têm **6** ligações.",
+     "en": "Worked example: 7 nodes in a line have **6** links."
+    }
+   ],
+   "explicacao": {
+    "pt": "Balanceada, a mesma árvore teria altura 2. A ordem de chegada estragou tudo: por isso existem árvores que se balanceiam sozinhas.",
+    "en": "Balanced, the same tree would have height 2. The arrival order ruined it: that's why self-balancing trees exist."
+   },
+   "id": "arvore-binaria-de-busca.3"
+  }
+ ],
+ "diario": {
+  "pt": "Árvore de busca: menores à esquerda, maiores à direita; buscar e inserir descem um caminho. Custo = altura: log n se balanceada, n se virar linha.",
+  "en": "Search tree: smaller left, larger right; search and insert walk one path. Cost = height: log n if balanced, n if it becomes a line."
+ }
+}

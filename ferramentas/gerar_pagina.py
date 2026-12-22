@@ -103,7 +103,7 @@ def aulas_html():
             en = seo["titulo"]["en"].split(":")[0]
             itens.append(f'          <li><span class="aula-no">{m["numero"]}</span> <a href="aulas/{seo["slug"]}/">{T(pt, en)}</a></li>')
     return ('      <div class="aulas-abertas revela">\n'
-            f'        <h3>{T("Aulas abertas dos mundos 01 a 04", "Open lessons from worlds 01 to 04")}</h3>\n'
+            f'        <h3>{T("Aulas abertas dos 12 mundos", "Open lessons from all 12 worlds")}</h3>\n'
             f'        <p>{T("Cada aula explica a ideia com exemplos e leva direto para a lição jogável.", "Each lesson explains the idea with examples and takes you straight to the playable lesson.")}</p>\n'
             '        <ul>\n' + "\n".join(itens) + '\n        </ul>\n      </div>')
 
@@ -122,7 +122,7 @@ def mundo_html(no, nome, cont, missao, aulas, jogavel):
 
 
 def ato_html(k, ato):
-    mundos = "\n".join(mundo_html(no, nome, cont, m, aulas, int(no) <= 4) for no, nome, cont, m, aulas in ato["mundos"])
+    mundos = "\n".join(mundo_html(no, nome, cont, m, aulas, True) for no, nome, cont, m, aulas in ato["mundos"])
     if ato.get("mitos"):
         itens = "".join(f"<li>{P(m)}</li>" for m in ato["mitos"])
         mitos = f'''<div class="mitos">{T("Equívocos que o ato desmonta", "Misconceptions this act takes apart", "p", "mini-tit")}<ul>{itens}</ul></div>'''
@@ -243,10 +243,10 @@ def pagina():
         <p class="lema" lang="en">Many paths. Better solutions.</p>
         <p class="lead" data-pt="Um arquivo submerso perdeu as rotas de acesso. Ao lado do polvo Octo, você organiza os registros e encontra caminhos eficientes: prevê o que um algoritmo faz, conta quanto ele custa e escolhe a estrutura certa. Começa sem código, com cartões, gavetas e contadores, e vai até grafos e programação dinâmica." data-en="A sunken archive has lost its access routes. Alongside Octo the octopus, you organize the records and find efficient paths: predict what an algorithm does, count what it costs and choose the right structure. It starts with no code, using cards, drawers and counters, and goes all the way to graphs and dynamic programming.">Um arquivo submerso perdeu as rotas de acesso. Ao lado do polvo Octo, você organiza os registros e encontra caminhos eficientes: prevê o que um algoritmo faz, conta quanto ele custa e escolhe a estrutura certa. Começa sem código, com cartões, gavetas e contadores, e vai até grafos e programação dinâmica.</p>
         <div class="heroi-acoes">
-          <a class="cta" href="jogar/"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">→</span></a>
+          <a class="cta" href="jogar/"><span data-pt="Jogar os 12 mundos" data-en="Play all 12 worlds">Jogar os 12 mundos</span> <span aria-hidden="true">→</span></a>
           <a class="cta fantasma" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="12 mundos jogáveis · gratuito, open source, em português e inglês" data-en="12 playable worlds · free, open source, in Portuguese and English">12 mundos jogáveis · gratuito, open source, em português e inglês</span></p>
       </div>
       <figure class="heroi-arte">
         <svg class="octo-heroi" viewBox="0 0 240 240" role="img" aria-labelledby="octo-tit">

@@ -523,7 +523,265 @@ function busca(def, ctx) {
     msg, h('div', { class: 'acoes esq' }, meio, repetir)), pronta: () => feita };
 }
 
-const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca };
+// =====================================================================
+// 10. Pilha ou fila: os itens chegam numa ordem; a pessoa decide quando guardar o próximo e quando tirar.
+//     def.modo: 'pilha' (tira do topo) | 'fila' (tira da frente); def.chegada: itens na ordem em que chegam;
+//     def.meta: a ordem de saída pedida. Tirar um item fora da meta mostra o erro e oferece recomeçar.
+// =====================================================================
+function pilha(def, ctx) {
+  const fila = def.modo === 'fila';
+  let resto = [], dentro = [], saida = [], feita = false, errou = false;
+  const reset = () => { resto = [...def.chegada]; dentro = []; saida = []; errou = false; };
+  reset();
+  const caixa = h('ol', { class: `pf-caixa ${fila ? 'pf-fila' : 'pf-pilha'}`, 'aria-label': fila ? L('Fila (a frente fica à esquerda)', 'Queue (the front is on the left)') : L('Pilha (o topo fica em cima)', 'Stack (the top is up)') });
+  const chegando = h('p', { class: 'pf-chegando' });
+  const saiu = h('p', { class: 'pf-saida' });
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const bGuardar = h('button', { class: 'btn alt', type: 'button', onclick: () => guardar() });
+  const bTirar = h('button', { class: 'btn alt', type: 'button', onclick: () => tirar() });
+  const bDe = h('button', { class: 'btn primario mini', type: 'button', hidden: true, onclick: () => { reset(); limpar(ret); bDe.hidden = true; desenhar(); bGuardar.focus(); } }, L('Recomeçar', 'Start over'));
+  function desenhar() {
+    const itens = fila ? dentro : [...dentro].reverse();
+    limpar(caixa).append(itens.length ? itens.map((x, k) => h('li', { class: `pf-item${k === 0 ? ' pf-ponta' : ''}` }, x,
+      k === 0 ? h('span', { class: 'pf-rot' }, fila ? L(' · frente', ' · front') : L(' · topo', ' · top')) : null))
+      : h('li', { class: 'pf-vazio' }, L('vazia', 'empty')));
+    limpar(chegando).append(L('Ainda vão chegar: ', 'Still to arrive: '), h('strong', {}, resto.length ? resto.join(', ') : L('ninguém', 'nobody')));
+    limpar(saiu).append(L('Saíram, em ordem: ', 'Left, in order: '), h('strong', {}, saida.length ? saida.join(', ') : '—'), h('span', { class: 'small' }, L(` · meta: ${def.meta.join(', ')}`, ` · goal: ${def.meta.join(', ')}`)));
+    bGuardar.textContent = resto.length ? (fila ? L(`Enfileirar ${resto[0]}`, `Enqueue ${resto[0]}`) : L(`Empilhar ${resto[0]}`, `Push ${resto[0]}`)) : L('Ninguém para guardar', 'Nothing to store');
+    bTirar.textContent = dentro.length ? (fila ? L(`Atender ${dentro[0]}`, `Dequeue ${dentro[0]}`) : L(`Desempilhar ${dentro.at(-1)}`, `Pop ${dentro.at(-1)}`)) : L('Nada para tirar', 'Nothing to take out');
+    bGuardar.disabled = feita || errou || !resto.length;
+    bTirar.disabled = feita || errou || !dentro.length;
+  }
+  function guardar() { dentro.push(resto.shift()); som('gaveta'); ret.textContent = fila ? L(`${dentro.at(-1)} entrou no fim da fila.`, `${dentro.at(-1)} joined the back of the queue.`) : L(`${dentro.at(-1)} foi para o topo.`, `${dentro.at(-1)} went on top.`); desenhar(); (bGuardar.disabled ? bTirar : bGuardar).focus(); }
+  function tirar() {
+    const x = fila ? dentro.shift() : dentro.pop();
+    saida.push(x);
+    const esperado = def.meta[saida.length - 1];
+    if (x !== esperado) {
+      errou = true; som('erro'); ctx.aoErro?.(`${def.modo}:${x}`);
+      ret.textContent = L(`Saiu ${x}, mas a meta pedia ${esperado} agora. ${fila ? 'Na fila só sai quem está na frente.' : 'Na pilha só sai quem está no topo.'} Recomece e pense em quando guardar.`, `${x} came out, but the goal asked for ${esperado} now. ${fila ? 'In a queue only the front can leave.' : 'In a stack only the top can leave.'} Start over and think about when to store.`);
+      bDe.hidden = false; desenhar(); bDe.focus(); return;
+    }
+    som('mover');
+    if (saida.length === def.meta.length) {
+      feita = true; desenhar(); som('ok');
+      ret.textContent = L(`Saíram ${saida.join(', ')}: exatamente a meta.`, `Out came ${saida.join(', ')}: exactly the goal.`);
+      ctx.aoMeta(); return;
+    }
+    ret.textContent = L(`Saiu ${x}.`, `${x} is out.`);
+    desenhar(); (bTirar.disabled ? bGuardar : bTirar).focus();
+  }
+  desenhar();
+  return { el: h('div', { class: 'bancada-pf' }, chegando, h('div', { class: 'pf-moldura', role: 'region', tabindex: '0', 'aria-label': fila ? L('Fila', 'Queue') : L('Pilha', 'Stack') }, caixa),
+    h('div', { class: 'acoes esq' }, bGuardar, bTirar, bDe), saiu, ret), pronta: () => feita };
+}
+
+// =====================================================================
+// 11. Hash: cada etiqueta tem um código; o balde é código mod m. A pessoa calcula e escolhe o balde.
+//     def.baldes: m; def.chaves: [{ nome, codigo }]; def.modo: 'encadear' (o balde vira uma corrente)
+//     | 'sondar' (balde ocupado → o próximo livre, dando a volta no fim).
+// =====================================================================
+function hash(def, ctx) {
+  const m = def.baldes, sondar = def.modo === 'sondar';
+  const baldes = Array.from({ length: m }, () => []);
+  let k = 0, feita = false, tentativas = 0;
+  const certo = c => {
+    let b = c.codigo % m;
+    if (sondar) while (baldes[b].length) b = (b + 1) % m;
+    return b;
+  };
+  const grade = h('ol', { class: 'hs-baldes', start: '0', 'aria-label': L('Baldes da tabela', 'Table buckets') });
+  const pedido = h('p', { class: 'hs-pedido', 'aria-live': 'polite' });
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const cont = h('strong', {}, '0');
+  function desenhar() {
+    limpar(grade).append(baldes.map((b, i) => h('li', { class: `hs-balde${b.length > 1 ? ' colidiu' : ''}` },
+      h('button', { type: 'button', class: 'hs-btn', disabled: feita ? true : null, onclick: () => escolher(i),
+        'aria-label': L(`Balde ${i}${b.length ? `, já tem ${b.join(', ')}` : ', vazio'}`, `Bucket ${i}${b.length ? `, already has ${b.join(', ')}` : ', empty'}`) }, h('span', { class: 'hs-n' }, i)),
+      h('span', { class: 'hs-cont' }, b.length ? b.map((x, j) => [j ? h('span', { class: 'hs-elo', 'aria-hidden': 'true' }, '→') : null, h('span', { class: 'hs-chave' }, x)]) : h('span', { class: 'hs-vazio' }, '—')))));
+    if (k < def.chaves.length) {
+      const c = def.chaves[k];
+      limpar(pedido).append(L('Guardar ', 'Store '), h('strong', {}, c.nome), L(` (código ${c.codigo}). Em que balde? `, ` (code ${c.codigo}). Which bucket? `), h('span', { class: 'small' }, L(`balde = código mod ${m}`, `bucket = code mod ${m}`)));
+    }
+    cont.textContent = String(tentativas);
+  }
+  function escolher(i) {
+    const c = def.chaves[k], b = certo(c);
+    tentativas++;
+    if (i !== b) {
+      som('erro'); ctx.aoErro?.(`hash:${c.nome}`);
+      const base = c.codigo % m;
+      ret.textContent = sondar && base !== b && i === base ? L(`${c.codigo} mod ${m} = ${base}, mas esse balde já está ocupado. Na sondagem, tente o próximo (dando a volta no fim).`, `${c.codigo} mod ${m} = ${base}, but that bucket is taken. With probing, try the next one (wrapping around at the end).`)
+        : L(`Não é o ${i}. Divida ${c.codigo} por ${m} e veja o resto.`, `Not ${i}. Divide ${c.codigo} by ${m} and look at the remainder.`);
+      desenhar(); return;
+    }
+    baldes[i].push(c.nome); som('gaveta');
+    const colisao = baldes[i].length > 1 || (sondar && i !== c.codigo % m);
+    ret.textContent = colisao ? (sondar ? L(`${c.nome} foi para o balde ${i}: o ${c.codigo % m} estava ocupado. Colisão resolvida sondando.`, `${c.nome} went to bucket ${i}: ${c.codigo % m} was taken. Collision solved by probing.`)
+      : L(`Colisão! ${c.nome} entrou na corrente do balde ${i}, depois de ${baldes[i].slice(0, -1).join(', ')}.`, `Collision! ${c.nome} joined bucket ${i}'s chain, after ${baldes[i].slice(0, -1).join(', ')}.`))
+      : L(`${c.codigo} mod ${m} = ${i}: ${c.nome} foi para o balde ${i}.`, `${c.codigo} mod ${m} = ${i}: ${c.nome} went to bucket ${i}.`);
+    k++;
+    if (k === def.chaves.length) {
+      feita = true; limpar(pedido).append(L('Todas as etiquetas guardadas.', 'All labels stored.')); som('ok'); desenhar(); ctx.aoMeta(); return;
+    }
+    desenhar(); grade.querySelectorAll('button')[0]?.focus();
+  }
+  desenhar();
+  return { el: h('div', { class: 'bancada-hash' }, pedido, h('div', { class: 'hs-moldura', role: 'region', tabindex: '0', 'aria-label': L('Tabela hash', 'Hash table') }, grade),
+    h('p', { class: 'small' }, L('Cliques: ', 'Clicks: '), cont), ret), pronta: () => feita };
+}
+
+// =====================================================================
+// 12. Barras: ordenar trocando duas barras de lugar. def.valores; def.limite (máximo de trocas, opcional).
+//     Seleção: o primeiro toque marca, o segundo troca. Meta: crescente dentro do limite.
+// =====================================================================
+function barras(def, ctx) {
+  let v = [...def.valores], sel = null, trocas = 0, feita = false;
+  const max = Math.max(...v);
+  const caixa = h('ol', { class: 'br-caixa', 'aria-label': L('Barras para ordenar', 'Bars to sort') });
+  const cont = h('strong', {}, '0');
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const bDe = h('button', { class: 'btn alt mini', type: 'button', onclick: () => { v = [...def.valores]; sel = null; trocas = 0; limpar(ret); desenhar(); } }, L('Recomeçar', 'Start over'));
+  const ordenada = () => v.every((x, i) => i === 0 || v[i - 1] <= x);
+  function desenhar(foco = null) {
+    limpar(caixa).append(v.map((x, i) => h('li', { class: 'br-col' },
+      h('button', { type: 'button', class: `br-barra${sel === i ? ' sel' : ''}`, 'aria-pressed': sel === i ? 'true' : 'false', disabled: feita ? true : null, onclick: () => tocar(i),
+        'aria-label': L(`Posição ${i}, valor ${x}`, `Position ${i}, value ${x}`) },
+        h('span', { class: 'br-fill', style: `height:${Math.round(18 + 82 * x / max)}%` }), h('span', { class: 'br-v' }, x)))));
+    cont.textContent = String(trocas);
+    if (foco != null) caixa.querySelectorAll('button')[foco]?.focus();
+  }
+  function tocar(i) {
+    if (sel === null) { sel = i; som('clique'); ret.textContent = L(`Marcada a posição ${i} (${v[i]}). Escolha com quem trocar.`, `Position ${i} (${v[i]}) marked. Pick who to swap with.`); desenhar(i); return; }
+    if (sel === i) { sel = null; ret.textContent = L('Desmarcada.', 'Unmarked.'); desenhar(i); return; }
+    [v[sel], v[i]] = [v[i], v[sel]]; trocas++; som('mover');
+    ret.textContent = L(`Trocou as posições ${sel} e ${i}: ${v.join(', ')}.`, `Swapped positions ${sel} and ${i}: ${v.join(', ')}.`);
+    sel = null;
+    if (ordenada()) {
+      if (!def.limite || trocas <= def.limite) { feita = true; som('ok'); ret.textContent = L(`Em ordem com ${trocas} ${trocas === 1 ? 'troca' : 'trocas'}.`, `Sorted with ${trocas} ${trocas === 1 ? 'swap' : 'swaps'}.`); desenhar(); ctx.aoMeta(); return; }
+      som('erro'); ctx.aoErro?.(`barras:${trocas}`);
+      ret.textContent = L(`Em ordem, mas com ${trocas} trocas; a meta é no máximo ${def.limite}. Dica: leve o menor de todos direto para a primeira posição, depois o segundo menor…`, `Sorted, but with ${trocas} swaps; the goal is at most ${def.limite}. Tip: move the smallest straight to the first position, then the second smallest…`);
+    }
+    desenhar(i);
+  }
+  desenhar();
+  return { el: h('div', { class: 'bancada-barras' },
+    h('p', { class: 'small' }, L('Toque numa barra e depois em outra para trocá-las de lugar. ', 'Tap one bar and then another to swap them. '), def.limite ? h('strong', {}, L(`Meta: em ordem crescente com no máximo ${def.limite} trocas.`, `Goal: ascending order with at most ${def.limite} swaps.`)) : null),
+    h('div', { class: 'br-moldura', role: 'region', tabindex: '0', 'aria-label': L('Barras', 'Bars') }, caixa),
+    h('p', { class: 'placar-mov' }, L('Trocas: ', 'Swaps: '), cont, ' ', bDe), ret), pronta: () => feita };
+}
+
+// =====================================================================
+// 13. Intercalar: duas pilhas já ordenadas; tirar sempre o menor da frente (o passo do merge sort).
+//     def.a, def.b: listas crescentes. Pegar o maior é um erro explicado; a meta é a lista toda intercalada.
+// =====================================================================
+function intercalar(def, ctx) {
+  const a = [...def.a], b = [...def.b], out = [];
+  let feita = false;
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const area = h('div', { class: 'ic-area' });
+  function col(nome, lista, lado) {
+    return h('div', { class: 'ic-col' }, h('p', { class: 'ic-nome' }, nome),
+      h('ol', { class: 'ic-lista' }, lista.map((x, k) => h('li', { class: k === 0 ? 'ic-frente' : '' }, x))),
+      h('button', { class: 'btn alt', type: 'button', disabled: feita || !lista.length ? true : null, onclick: () => pegar(lado) }, lista.length ? L(`Pegar ${lista[0]}`, `Take ${lista[0]}`) : L('Vazia', 'Empty')));
+  }
+  function desenhar(foco) {
+    limpar(area).append(col(L('Metade esquerda', 'Left half'), a, 'a'), col(L('Metade direita', 'Right half'), b, 'b'),
+      h('div', { class: 'ic-col ic-out' }, h('p', { class: 'ic-nome' }, L('Resultado', 'Result')), h('ol', { class: 'ic-lista' }, out.map(x => h('li', {}, x)))));
+    if (foco) area.querySelectorAll('.btn:not([disabled])')[0]?.focus();
+  }
+  function pegar(lado) {
+    const meu = lado === 'a' ? a : b, outro = lado === 'a' ? b : a;
+    if (outro.length && outro[0] < meu[0]) {
+      som('erro'); ctx.aoErro?.('intercalar');
+      ret.textContent = L(`${outro[0]} é menor que ${meu[0]}: o resultado precisa do menor primeiro. Compare só as duas frentes.`, `${outro[0]} is smaller than ${meu[0]}: the result needs the smallest first. Compare only the two fronts.`);
+      return;
+    }
+    out.push(meu.shift()); som('mover');
+    ret.textContent = L(`${out.at(-1)} foi para o resultado.`, `${out.at(-1)} went to the result.`);
+    if (!a.length && !b.length) { feita = true; som('ok'); ret.textContent = L(`Intercaladas: ${out.join(', ')}. Cada item foi comparado no máximo uma vez com a outra frente.`, `Merged: ${out.join(', ')}. Each item was compared at most once with the other front.`); desenhar(); ctx.aoMeta(); return; }
+    desenhar(true);
+  }
+  desenhar();
+  return { el: h('div', { class: 'bancada-intercalar' }, h('p', { class: 'small' }, L('As duas metades já estão em ordem. Pegue sempre a menor das duas frentes.', 'Both halves are already sorted. Always take the smaller of the two fronts.')), area, ret), pronta: () => feita };
+}
+
+// =====================================================================
+// 14. Percurso: um desenho de nós e ligações (árvore ou grafo); tocar os nós na ordem pedida.
+//     def.nos: [{ id, x, y }] (x, y de 0 a 100); def.arestas: [[a, b, peso?]]; def.dirigido;
+//     def.ordem: ids na ordem certa; def.fb: { id: texto } explica um toque fora de hora (opcional).
+// =====================================================================
+function percurso(def, ctx) {
+  let k = 0, feita = false;
+  const pos = Object.fromEntries(def.nos.map(n => [n.id, n]));
+  const W = 100, H = def.altura || 60;
+  const marcador = def.dirigido ? s('defs', {}, s('marker', { id: `seta${++serial}`, viewBox: '0 0 10 10', refX: '10', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'pc-ponta' }))) : null;
+  const idSeta = def.dirigido ? `seta${serial}` : null;
+  const linhas = def.arestas.map(([a, b, w]) => {
+    const A = pos[a], B = pos[b];
+    const dx = B.x - A.x, dy = B.y * H / 100 - A.y * H / 100, d = Math.hypot(dx, dy) || 1, r = 5.2;
+    const x1 = A.x + dx / d * r, y1 = A.y * H / 100 + dy / d * r, x2 = B.x - dx / d * r, y2 = B.y * H / 100 - dy / d * r;
+    return [s('line', { x1, y1, x2, y2, class: 'pc-aresta', 'marker-end': idSeta ? `url(#${idSeta})` : null }),
+      w != null ? s('text', { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 * H / 100 - 1.4, class: 'pc-peso' }, String(w)) : null];
+  });
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'pc-svg', 'aria-hidden': 'true', focusable: 'false' }, marcador, linhas);
+  const botoes = def.nos.map(n => h('button', { type: 'button', class: 'pc-no', style: `left:${n.x}%;top:${n.y}%`, onclick: () => tocar(n.id),
+    'aria-label': L(`Nó ${n.id}`, `Node ${n.id}`) }, n.id));
+  const quadro = h('div', { class: 'pc-quadro', style: `aspect-ratio:${W}/${H}` }, svg, botoes);
+  const seq = h('p', { class: 'pc-seq' });
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const viz = {};
+  def.arestas.forEach(([a, b, w]) => { (viz[a] ||= []).push(`${b}${w != null ? ` (${w})` : ''}`); if (!def.dirigido) (viz[b] ||= []).push(`${a}${w != null ? ` (${w})` : ''}`); });
+  const descr = h('details', { class: 'pc-descr' }, h('summary', {}, L('Ligações em texto', 'Links as text')),
+    h('ul', {}, def.nos.map(n => h('li', {}, h('b', {}, n.id), ' → ', (viz[n.id] || []).join(', ') || L('nenhuma', 'none')))));
+  function desenhar() {
+    botoes.forEach((b, i) => { const id = def.nos[i].id, j = def.ordem.indexOf(id); const feito = j > -1 && j < k; b.classList.toggle('feito', feito); b.disabled = feita; b.setAttribute('aria-label', `${L('Nó', 'Node')} ${id}${feito ? L(`, ${j + 1}º da ordem`, `, number ${j + 1} in the order`) : ''}`); });
+    limpar(seq).append(L('Sua ordem: ', 'Your order: '), h('strong', {}, k ? def.ordem.slice(0, k).join(' → ') : '—'));
+  }
+  function tocar(id) {
+    if (feita) return;
+    if (def.ordem.slice(0, k).includes(id)) { ret.textContent = L(`${id} já entrou na ordem.`, `${id} is already in the order.`); return; }
+    if (id !== def.ordem[k]) {
+      som('erro'); ctx.aoErro?.(`percurso:${id}`);
+      ret.textContent = (def.fb && def.fb[id] && tx(def.fb[id])) || L(`Ainda não é a vez do ${id}.`, `It's not ${id}'s turn yet.`);
+      return;
+    }
+    k++; som('passo'); ret.textContent = L(`${id} é o ${k}º.`, `${id} is number ${k}.`);
+    if (k === def.ordem.length) { feita = true; som('ok'); ret.textContent = L(`Ordem completa: ${def.ordem.join(' → ')}.`, `Order complete: ${def.ordem.join(' → ')}.`); desenhar(); ctx.aoMeta(); return; }
+    desenhar();
+  }
+  desenhar();
+  return { el: h('div', { class: 'bancada-percurso' }, h('div', { class: 'pc-moldura' }, quadro), descr, seq, ret), pronta: () => feita };
+}
+
+// =====================================================================
+// 15. Mochila: escolher itens com peso e valor sem passar da capacidade. def.capacidade; def.itens: [{ nome, peso, valor }];
+//     def.meta: valor mínimo a alcançar (o ótimo, calculado no Python).
+// =====================================================================
+function mochila(def, ctx) {
+  const marc = def.itens.map(() => false);
+  let feita = false;
+  const tot = h('p', { class: 'mc-tot', 'aria-live': 'polite' });
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const lista = h('ul', { class: 'mc-itens' }, def.itens.map((it, i) => h('li', {}, h('label', { class: 'mc-item' },
+    h('input', { type: 'checkbox', onchange: e => { marc[i] = e.target.checked; som('clique'); conta(); } }),
+    h('span', { class: 'mc-nome' }, tx(it.nome)), h('span', { class: 'mc-num' }, L(`${it.peso} kg · valor ${it.valor}`, `${it.peso} kg · value ${it.valor}`))))));
+  function conta() {
+    const p = def.itens.reduce((s, it, i) => s + (marc[i] ? it.peso : 0), 0), v = def.itens.reduce((s, it, i) => s + (marc[i] ? it.valor : 0), 0);
+    limpar(tot).append(L('Peso: ', 'Weight: '), h('strong', { class: p > def.capacidade ? 'mc-passou' : '' }, `${p}/${def.capacidade} kg`), L(' · Valor: ', ' · Value: '), h('strong', {}, String(v)), h('span', { class: 'small' }, L(` · meta: ${def.meta}`, ` · goal: ${def.meta}`)));
+    return { p, v };
+  }
+  const conferir = h('button', { class: 'btn alt', type: 'button', onclick: () => {
+    const { p, v } = conta();
+    if (p > def.capacidade) { som('erro'); ctx.aoErro?.('mochila:peso'); ret.textContent = L(`Passou ${p - def.capacidade} kg da capacidade: o bote afunda.`, `${p - def.capacidade} kg over capacity: the boat sinks.`); return; }
+    if (v < def.meta) { som('erro'); ctx.aoErro?.(`mochila:${v}`); ret.textContent = L(`Cabe, mas vale ${v}. Dá para chegar a ${def.meta}: experimente trocar um item grande por dois menores (ou o contrário).`, `It fits, but it's worth ${v}. You can reach ${def.meta}: try swapping one big item for two smaller ones (or the other way round).`); return; }
+    if (!feita) { feita = true; som('ok'); ret.textContent = L(`Valor ${v} com ${p} kg: o melhor possível.`, `Value ${v} with ${p} kg: the best possible.`); lista.querySelectorAll('input').forEach(x => { x.disabled = true; }); conferir.disabled = true; ctx.aoMeta(); }
+  } }, t('conferir'));
+  conta();
+  return { el: h('div', { class: 'bancada-mochila' }, h('p', { class: 'small' }, L(`Capacidade do bote: ${def.capacidade} kg.`, `Boat capacity: ${def.capacidade} kg.`)), lista, tot, h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
+}
+
+const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca, pilha, hash, barras, intercalar, percurso, mochila };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {

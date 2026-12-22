@@ -128,25 +128,23 @@
     "pt": "Organizar os pedidos de passagem pelas comportas e conferir se os túneis abertos foram fechados na ordem certa.",
     "en": "Organize the passage requests through the floodgates and check whether the open tunnels were closed in the right order."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Pilha: o último que entra é o primeiro que sai",
-     "en": "Stack: last in, first out"
-    },
-    {
-     "pt": "Fila: quem chega primeiro passa primeiro",
-     "en": "Queue: first come, first served"
-    },
-    {
-     "pt": "Deque e fila circular",
-     "en": "Deques and circular queues"
-    },
-    {
-     "pt": "Parênteses balanceados e o botão desfazer",
-     "en": "Balanced brackets and the undo button"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Pilhas e filas",
+    "en": "Stacks and queues"
+   },
+   "abertura": {
+    "pt": "Nas Torres de coral, os pedidos de passagem se empilham em tubos e os peixes esperam em fila nas comportas. Quem sai primeiro? Depende da estrutura.",
+    "en": "In the Coral towers, passage requests stack up in tubes and fish wait in line at the floodgates. Who leaves first? It depends on the structure."
+   },
+   "cor": "#E8806A",
+   "licoes": [
+    "pilha-lifo",
+    "fila-fifo",
+    "deque-fila-circular",
+    "parenteses-e-desfazer"
+   ],
+   "desafio": "desafio-torres-de-coral"
   },
   {
    "numero": "06",
@@ -159,25 +157,23 @@
     "pt": "Escolher a estratégia de consulta de um índice de etiquetas: lista, busca binária ou tabela hash, conforme as perguntas que o arquivo recebe.",
     "en": "Choose the lookup strategy for a tag index: list, binary search or hash table, depending on the questions the archive receives."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Do nome ao balde: a função hash",
-     "en": "From name to bucket: the hash function"
-    },
-    {
-     "pt": "Colisões: encadear ou sondar",
-     "en": "Collisions: chaining or probing"
-    },
-    {
-     "pt": "Conjuntos e mapas no dia a dia",
-     "en": "Sets and maps in everyday code"
-    },
-    {
-     "pt": "Fator de carga e quando o hash não serve",
-     "en": "Load factor and when hashing does not help"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Consulta",
+    "en": "Lookup"
+   },
+   "abertura": {
+    "pt": "Na Caverna dos ecos, um nome gritado volta com a resposta na hora. O segredo é a função hash: transformar a chave no endereço certo, sem procurar.",
+    "en": "In the Echo cave, a shouted name comes back with the answer at once. The secret is the hash function: turning the key into the right address, without searching."
+   },
+   "cor": "#6FC3D8",
+   "licoes": [
+    "funcao-hash",
+    "colisoes-hash",
+    "conjuntos-e-mapas",
+    "fator-de-carga"
+   ],
+   "desafio": "desafio-caverna-dos-ecos"
   },
   {
    "numero": "07",
@@ -190,25 +186,23 @@
     "pt": "Comparar estratégias em listas quase ordenadas, invertidas e com repetidos, contando comparações e trocas.",
     "en": "Compare strategies on nearly sorted, reversed and duplicate-heavy lists, counting comparisons and swaps."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Seleção e inserção: ordenar à mão",
-     "en": "Selection and insertion: sorting by hand"
-    },
-    {
-     "pt": "Estabilidade: empates que guardam a ordem",
-     "en": "Stability: ties that keep their order"
-    },
-    {
-     "pt": "Merge sort: dividir e intercalar",
-     "en": "Merge sort: divide and merge"
-    },
-    {
-     "pt": "Quicksort: pivô, partição e o pior caso",
-     "en": "Quicksort: pivot, partition and the worst case"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Ordenação",
+    "en": "Sorting"
+   },
+   "abertura": {
+    "pt": "A Correnteza embaralhou as boias de profundidade. Há muitos jeitos de pôr em ordem, e a diferença entre eles é a diferença entre minutos e anos.",
+    "en": "The Current scrambled the depth buoys. There are many ways to put them in order, and the difference between them is the difference between minutes and years."
+   },
+   "cor": "#5FD1B0",
+   "licoes": [
+    "selecao-e-insercao",
+    "estabilidade",
+    "merge-sort",
+    "quicksort"
+   ],
+   "desafio": "desafio-correnteza"
   },
   {
    "numero": "08",
@@ -221,25 +215,23 @@
     "pt": "Resolver câmaras que se repetem dentro de câmaras, desenhando a pilha de chamadas até o caso base.",
     "en": "Solve chambers nested inside chambers, drawing the call stack down to the base case."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Caso base: onde a recursão para",
-     "en": "Base case: where recursion stops"
-    },
-    {
-     "pt": "A pilha de chamadas, quadro a quadro",
-     "en": "The call stack, frame by frame"
-    },
-    {
-     "pt": "Dividir e conquistar",
-     "en": "Divide and conquer"
-    },
-    {
-     "pt": "Recursão ou laço? E a memoização",
-     "en": "Recursion or loop? And memoization"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Recursão",
+    "en": "Recursion"
+   },
+   "abertura": {
+    "pt": "Dentro da Concha espiral, cada câmara guarda uma câmara menor igual a ela. Para abrir a de fora, abra a de dentro, até chegar à que abre sozinha.",
+    "en": "Inside the Spiral shell, each chamber holds a smaller chamber just like it. To open the outer one, open the inner one, down to the one that opens by itself."
+   },
+   "cor": "#E9B65C",
+   "licoes": [
+    "caso-base",
+    "pilha-de-chamadas",
+    "dividir-e-conquistar",
+    "recursao-ou-laco"
+   ],
+   "desafio": "desafio-concha-espiral"
   },
   {
    "numero": "09",
@@ -252,25 +244,23 @@
     "pt": "Manter a fila de prioridade dos reparos do arquivo e pesquisar registros numa árvore que precisa continuar baixa.",
     "en": "Keep the archive's repair priority queue and search records in a tree that must stay short."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Árvores: raiz, galhos, folhas e altura",
-     "en": "Trees: root, branches, leaves and height"
-    },
-    {
-     "pt": "Quatro jeitos de percorrer",
-     "en": "Four ways to traverse"
-    },
-    {
-     "pt": "Árvore binária de busca e balanceamento",
-     "en": "Binary search trees and balancing"
-    },
-    {
-     "pt": "Heaps e fila de prioridade",
-     "en": "Heaps and priority queues"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Árvores",
+    "en": "Trees"
+   },
+   "abertura": {
+    "pt": "No Bosque de corais, cada galho se divide em outros. Aqui você aprende a percorrer, buscar e manter árvores baixas, e a atender o reparo mais urgente primeiro.",
+    "en": "In the Coral grove, every branch splits into others. Here you learn to walk, search and keep trees short, and to handle the most urgent repair first."
+   },
+   "cor": "#F07FA8",
+   "licoes": [
+    "arvores-raiz-folhas-altura",
+    "percursos-em-arvore",
+    "arvore-binaria-de-busca",
+    "heaps-fila-de-prioridade"
+   ],
+   "desafio": "desafio-bosque-de-corais"
   },
   {
    "numero": "10",
@@ -283,25 +273,23 @@
     "pt": "Mapear as rotas dos oito braços do labirinto e achar o caminho de menor custo, explicando por que a BFS sozinha não basta quando há pesos.",
     "en": "Map the routes of the labyrinth's eight arms and find the lowest-cost path, explaining why BFS alone is not enough when there are weights."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Grafos: pontos, ligações e como guardá-los",
-     "en": "Graphs: points, links and how to store them"
-    },
-    {
-     "pt": "BFS: explorar em camadas",
-     "en": "BFS: exploring in layers"
-    },
-    {
-     "pt": "DFS: ir fundo, voltar e achar ciclos",
-     "en": "DFS: go deep, come back and find cycles"
-    },
-    {
-     "pt": "Dijkstra: a rota mais curta com pesos",
-     "en": "Dijkstra: the shortest route with weights"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Grafos",
+    "en": "Graphs"
+   },
+   "abertura": {
+    "pt": "As Fontes termais formam uma rede de túneis com mão dupla, mão única e tempos de nado. Mapeie os oito braços do labirinto e ache a rota mais curta.",
+    "en": "The Hot springs form a network of two-way and one-way tunnels with swim times. Map the labyrinth's eight arms and find the shortest route."
+   },
+   "cor": "#F2A65A",
+   "licoes": [
+    "grafos-representacao",
+    "bfs-em-camadas",
+    "dfs-ciclos-topologica",
+    "dijkstra"
+   ],
+   "desafio": "desafio-fontes-termais"
   },
   {
    "numero": "11",
@@ -314,25 +302,23 @@
     "pt": "Escolher a estratégia de uma expedição com carga limitada e justificar por que a escolha gulosa falha naquele caso.",
     "en": "Choose the strategy for an expedition with limited cargo and justify why the greedy choice fails in that case."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Guloso: a melhor escolha agora",
-     "en": "Greedy: the best choice right now"
-    },
-    {
-     "pt": "Quando o guloso falha",
-     "en": "When greedy fails"
-    },
-    {
-     "pt": "Programação dinâmica: guardar subproblemas",
-     "en": "Dynamic programming: remembering subproblems"
-    },
-    {
-     "pt": "Backtracking: tentar, podar e voltar",
-     "en": "Backtracking: try, prune and go back"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Estratégias",
+    "en": "Strategies"
+   },
+   "abertura": {
+    "pt": "Na Planície abissal, a expedição tem carga limitada e pouco tempo. Escolher agora, guardar respostas ou tentar e voltar: cada problema pede uma estratégia.",
+    "en": "On the Abyssal plain, the expedition has limited cargo and little time. Choose now, store answers, or try and back up: each problem calls for a strategy."
+   },
+   "cor": "#8FA6F7",
+   "licoes": [
+    "algoritmo-guloso",
+    "quando-o-guloso-falha",
+    "programacao-dinamica",
+    "backtracking"
+   ],
+   "desafio": "desafio-planicie-abissal"
   },
   {
    "numero": "12",
@@ -345,25 +331,23 @@
     "pt": "Defender uma solução com evidências: invariante, testes de borda, contagem de operações e uma alternativa comparada.",
     "en": "Defend a solution with evidence: an invariant, edge-case tests, an operation count and a compared alternative."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Por que funciona: invariante e terminação",
-     "en": "Why it works: invariant and termination"
-    },
-    {
-     "pt": "Casos de borda e testes por propriedade",
-     "en": "Edge cases and property tests"
-    },
-    {
-     "pt": "Tempo, memória e simplicidade",
-     "en": "Time, memory and simplicity"
-    },
-    {
-     "pt": "Defender uma solução com evidências",
-     "en": "Defending a solution with evidence"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Prova",
+    "en": "Proof"
+   },
+   "abertura": {
+    "pt": "Na Fossa, o ponto mais fundo, não basta funcionar: é preciso mostrar por quê. Invariantes, bordas, custos e uma defesa que o Conselho do arquivo aceite.",
+    "en": "In the Trench, the deepest point, working isn't enough: you have to show why. Invariants, edges, costs and a defence the archive's Council will accept."
+   },
+   "cor": "#C9A0F0",
+   "licoes": [
+    "invariante-e-terminacao",
+    "casos-de-borda-e-testes",
+    "tempo-memoria-simplicidade",
+    "defender-uma-solucao"
+   ],
+   "desafio": "desafio-a-fossa"
   }
  ]
 }

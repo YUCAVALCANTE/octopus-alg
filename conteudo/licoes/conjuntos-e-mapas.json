@@ -1,0 +1,302 @@
+{
+ "id": "conjuntos-e-mapas",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Conjuntos e mapas no dia a dia",
+  "en": "Sets and maps in everyday code"
+ },
+ "seo": {
+  "slug": "conjunto-e-mapa-dicionario",
+  "titulo": {
+   "pt": "Conjunto (set) e mapa (dicionário): quando usar, com exemplos",
+   "en": "Set and map (dictionary): when to use them, with examples"
+  },
+  "descricao": {
+   "pt": "Aprenda os dois usos mais comuns da tabela hash: conjunto (está ou não está?) e mapa ou dicionário (chave → valor), e como eles trocam laços O(n²) por soluções O(n).",
+   "en": "Learn the two most common uses of a hash table: set (is it there or not?) and map or dictionary (key → value), and how they replace O(n²) loops with O(n) solutions."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Quase ninguém escreve uma tabela hash do zero. Usa-se o que ela oferece pronto: o **conjunto** (guarda chaves e responde “está aqui?”) e o **mapa** (guarda chave → valor).",
+    "en": "Almost nobody writes a hash table from scratch. You use what it offers ready-made: the **set** (stores keys and answers “is it here?”) and the **map** (stores key → value)."
+   },
+   "titulo": {
+    "pt": "Duas ferramentas prontas",
+    "en": "Two ready-made tools"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Mapa (dicionário)",
+     "en": "Map (dictionary)"
+    },
+    "def": {
+     "pt": "Estrutura que associa cada chave a um valor; consultar por chave é O(1) em média.",
+     "en": "A structure that pairs each key with a value; looking up by key is O(1) on average."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Em Python são `set` e `dict`; em JavaScript, `Set` e `Map`. Nomes diferentes, mesma ideia: consultar por chave sem percorrer.",
+    "en": "In Python they are `set` and `dict`; in JavaScript, `Set` and `Map`. Different names, same idea: look up by key without walking through."
+   },
+   "titulo": {
+    "pt": "Nas linguagens",
+    "en": "In languages"
+   }
+  },
+  {
+   "texto": {
+    "pt": "O truque mais útil: trocar “para cada x, procure x na lista” (O(n²)) por “guarde tudo num conjunto e pergunte” (O(n)).",
+    "en": "The most useful trick: replace “for each x, search for x in the list” (O(n²)) with “put everything in a set and ask” (O(n))."
+   },
+   "titulo": {
+    "pt": "O truque",
+    "en": "The trick"
+   },
+   "quem": "octo",
+   "codigo": [
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "vistos ← conjunto vazio",
+      "en": "seen ← empty set"
+     }
+    },
+    {
+     "recuo": 0,
+     "texto": {
+      "pt": "para cada x na lista:",
+      "en": "for each x in the list:"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "se x está em vistos: achou repetido",
+      "en": "if x is in seen: found a repeat"
+     }
+    },
+    {
+     "recuo": 1,
+     "texto": {
+      "pt": "guardar x em vistos",
+      "en": "add x to seen"
+     }
+    }
+   ]
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Mora quer saber quantas vezes cada espécie aparece no relatório. Qual estrutura?",
+    "en": "Mora wants to know how many times each species appears in the report. Which structure?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um conjunto",
+      "en": "A set"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O conjunto diz se está, mas não guarda a contagem.",
+      "en": "A set says whether it's there, but doesn't store the count."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um mapa: espécie → contagem",
+      "en": "A map: species → count"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada espécie é chave; o valor é quantas vezes apareceu.",
+      "en": "Each species is a key; the value is how many times it appeared."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma pilha",
+      "en": "A stack"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A pilha não consulta por nome.",
+      "en": "A stack doesn't look up by name."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ela precisa guardar só a espécie ou a espécie e mais alguma coisa?",
+     "en": "Does she need to store just the species, or the species and something else?"
+    },
+    {
+     "pt": "Chave e valor: mapa.",
+     "en": "Key and value: map."
+    },
+    {
+     "pt": "Exemplo resolvido: {polvo: 3, lula: 1, moreia: 2}. Para cada linha, soma 1 no valor da espécie.",
+     "en": "Worked example: {octopus: 3, squid: 1, moray: 2}. For each line, add 1 to the species' value."
+    }
+   ],
+   "explicacao": {
+    "pt": "Só “está ou não”? Conjunto. Precisa de um valor junto? Mapa.",
+    "en": "Just “there or not”? Set. Need a value attached? Map."
+   },
+   "id": "conjuntos-e-mapas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada tarefa pela ferramenta mais simples que resolve.",
+    "en": "Classify each task by the simplest tool that solves it."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "conj",
+      "texto": {
+       "pt": "Conjunto",
+       "en": "Set"
+      }
+     },
+     {
+      "id": "mapa",
+      "texto": {
+       "pt": "Mapa",
+       "en": "Map"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Saber se uma etiqueta já foi usada",
+       "en": "Know whether a label was already used"
+      },
+      "certa": "conj",
+      "fb": {
+       "pt": "Só precisa de sim ou não.",
+       "en": "It only needs yes or no."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Achar o telefone de cada sala pelo nome",
+       "en": "Find each room's phone by name"
+      },
+      "certa": "mapa",
+      "fb": {
+       "pt": "Nome → telefone: chave e valor.",
+       "en": "Name → phone: key and value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar os repetidos de uma lista",
+       "en": "Remove duplicates from a list"
+      },
+      "certa": "conj",
+      "fb": {
+       "pt": "O conjunto já não guarda repetidos.",
+       "en": "A set already doesn't store duplicates."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Contar visitas por sala",
+       "en": "Count visits per room"
+      },
+      "certa": "mapa",
+      "fb": {
+       "pt": "Sala → número de visitas.",
+       "en": "Room → number of visits."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Precisa guardar algo junto da chave?",
+     "en": "Do you need to store something with the key?"
+    },
+    {
+     "pt": "Telefone e contagem são valores.",
+     "en": "Phone and count are values."
+    },
+    {
+     "pt": "Exemplo resolvido: usada? conjunto; telefone? mapa; repetidos? conjunto; visitas? mapa.",
+     "en": "Worked example: used? set; phone? map; duplicates? set; visits? map."
+    }
+   ],
+   "explicacao": {
+    "pt": "A pergunta decide: “está?” ou “quanto/qual vale?”.",
+    "en": "The question decides: “is it there?” or “what's its value?”."
+   },
+   "id": "conjuntos-e-mapas.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Para achar repetidos em 10.000 etiquetas, o laço duplo faz cerca de quantos milhões de comparações (n² ÷ 2)?",
+    "en": "To find duplicates among 10,000 labels, the double loop makes about how many million comparisons (n² ÷ 2)?"
+   },
+   "valor": 50,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 100,
+     "fb": {
+      "pt": "Isso é n² inteiro. Cada par só precisa ser comparado uma vez: metade.",
+      "en": "That's the full n². Each pair only needs comparing once: half."
+     }
+    },
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "10 mil é o que o conjunto faz, não o laço duplo.",
+      "en": "10 thousand is what the set does, not the double loop."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "n² = 10.000 × 10.000.",
+     "en": "n² = 10,000 × 10,000."
+    },
+    {
+     "pt": "100.000.000 ÷ 2.",
+     "en": "100,000,000 ÷ 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 50.000.000 = **50** milhões. Com conjunto: cerca de 10.000 consultas.",
+     "en": "Worked example: 50,000,000 = **50** million. With a set: about 10,000 lookups."
+    }
+   ],
+   "explicacao": {
+    "pt": "O conjunto transforma O(n²) em O(n): de 50 milhões para 10 mil.",
+    "en": "The set turns O(n²) into O(n): from 50 million down to 10 thousand."
+   },
+   "unidade": {
+    "pt": "milhões",
+    "en": "million"
+   },
+   "id": "conjuntos-e-mapas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Conjunto: “está?”. Mapa: chave → valor. Ambos O(1) em média; trocam laço duplo O(n²) por O(n).",
+  "en": "Set: “is it there?”. Map: key → value. Both O(1) on average; they swap an O(n²) double loop for O(n)."
+ }
+}
