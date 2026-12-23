@@ -464,6 +464,7 @@ def jogo():
     {arte.icone_simbolo()}
 </defs></svg>
 <template id="tpl-octo"><svg viewBox="0 0 240 240">{arte.octo("octo", "v")}</svg></template>
+<template id="tpl-octo-nado"><svg viewBox="-6 30 330 400">{arte.octo_nadando()}</svg></template>
 <header id="topo" class="topo"></header>
 <main id="app" tabindex="-1">
   <div class="envelope carregando">

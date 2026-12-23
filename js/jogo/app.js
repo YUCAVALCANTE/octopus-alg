@@ -3,7 +3,7 @@
 // com os 12 mundos (os que ainda não chegaram aparecem travados, com as aulas previstas).
 // Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, s, anunciar, limpar, rico, octoVivo, reagir, movimentoOcto } from './ui.js';
+import { h, s, anunciar, limpar, rico, octoVivo, octoNadando, reagir, movimentoOcto } from './ui.js';
 import * as E from './estado.js';
 import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
@@ -14,7 +14,7 @@ import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
 import { ZONAS, metros, oceano, cenaArquivo } from './mar.js';
-import { cenaLugar, desenharTentaculo } from './cenas.js';
+import { cenaLugar, desenharCabo, boia, ondas } from './cenas.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -174,16 +174,16 @@ function telaInicio() {
     secaoMundos(),
     rodape());
   raiz.querySelector('.zona.aqui')?.classList.add('chegou');
-  tentaculo();
+  caboDescida();
 }
 
-// O tentáculo do Octo é redesenhado quando a tela muda de tamanho ou as fontes chegam
+// O cabo de descida é redesenhado quando a tela muda de tamanho ou as fontes chegam
 let medida = 0;
-function tentaculo() {
+function caboDescida() {
   const lista = raiz.querySelector('.descida');
-  if (lista) desenharTentaculo(lista);
+  if (lista) desenharCabo(lista);
 }
-const remedir = () => { cancelAnimationFrame(medida); medida = requestAnimationFrame(tentaculo); };
+const remedir = () => { cancelAnimationFrame(medida); medida = requestAnimationFrame(caboDescida); };
 addEventListener('resize', remedir);
 document.fonts?.ready.then(remedir);
 
@@ -198,7 +198,7 @@ function secaoMundos() {
       h('h2', { id: 'mundos-t' }, L('Os 12 mundos do arquivo, do recife à fossa', 'The archive\'s 12 worlds, from reef to trench')),
       h('p', { class: 'mundos-lead' }, L(`Cada mundo fica mais fundo: do recife raso, a 10 m, até a fossa, a 10.900 m. Os mundos abrem em ordem, e o diagnóstico deixa pular os que você já sabe. Você está a ${metros(profAtual)}.`,
         `Each world lies deeper: from the shallow reef at 10 m down to the trench at 10,900 m. Worlds open in order, and the placement test lets you skip the ones you already know. You are at ${metros(profAtual)}.`))),
-    h('div', { class: 'descida-octo', 'aria-hidden': 'true' }, octoVivo()),
+    h('div', { class: 'superficie', 'aria-hidden': 'true' }, ondas(), boia()),
     h('ol', { class: 'lista-mundos descida' }, C.mundos.map((m, k) => {
       const z = ZONAS[k];
       const cab = h('div', { class: 'zona-cab' },
@@ -216,6 +216,7 @@ function secaoMundos() {
       const ids = idsMundo(m);
       return h('li', { class: `mundo zona ${completo(m) ? 'completo' : ''} ${ids.includes(prox) ? 'aqui' : ''}`, style: `--agua:${z.agua};--agua2:${(ZONAS[k + 1] || z).agua};--cor-mundo:${m.cor}` }, cenaLugar(k), cab,
         h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
+        ids.includes(prox) || (!prox && k === C.mundos.length - 1) ? h('div', { class: 'octo-aqui', 'aria-hidden': 'true' }, octoNadando()) : null,
         h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
     })),
     h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada lição concluída acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.')));
@@ -232,7 +233,6 @@ function itemLicao(id, atual, i = 0) {
   const corpo = [icone, h('span', { class: 'trilha-txt' }, desafio ? h('span', { class: 'trilha-tag' }, L('Desafio', 'Challenge')) : null, h('b', {}, tx(def.titulo)),
     h('span', { class: 'trilha-estado' }, estado, ok && E.estado().licoes[id]?.diagnostico ? L(' · pelo diagnóstico', ' · via placement test') : '', !ok && livre ? ` · ${L(`${def.minutos} min`, `${def.minutos} min`)}` : ''))];
   return h('li', { class: `trilha-item onda-${i % 4} ${ok ? 'feita' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancada'} ${desafio ? 'desafio' : ''}` },
-    atual ? h('span', { class: 'aqui-octo', 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 120 120' }, s('use', { href: '#retrato-octo' }))) : null,
     livre ? h('a', { href: `#/licao/${id}` }, ...corpo) : h('span', { class: 'trilha-trancada', 'aria-disabled': 'true' }, ...corpo));
 }
 

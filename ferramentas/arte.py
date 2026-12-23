@@ -109,6 +109,56 @@ def octo(classe="octo", com_id=""):
 </g>'''
 
 
+# O Octo nadando ao lado do caminho: manto em saco levado para trás, olhos saltados na cabeça e oito braços compridos
+# que nascem da membrana e correm atrás dele. (base, ângulo, comprimento, onda, fase, enrolar a ponta, largura, atrás?)
+BRACOS_NADO = [
+    ((150, 214), 168, 232, 58, .1, 190, 11, False),
+    ((156, 220), 150, 236, 66, 1.1, 200, 12, True),
+    ((162, 222), 122, 250, 70, 2.3, 220, 12.5, False),
+    ((172, 225), 104, 262, 74, .5, -200, 12, True),
+    ((184, 225), 92, 256, 72, 1.7, 210, 12.5, False),
+    ((194, 224), 80, 240, 70, 2.6, -220, 12, True),
+    ((204, 220), 52, 232, 66, .9, 210, 12, False),
+    ((210, 211), 12, 212, 60, .2, -200, 11, True),
+]
+
+
+def octo_nadando():
+    """O polvo inteiro e solto na água (viewBox 0 0 400 480)."""
+    frente, atras, meio = [], [], []
+    for k, (base, ang, comp, onda, fase, enr, w0, fundo) in enumerate(BRACOS_NADO, 1):
+        d1, v1 = _braco(base, ang, comp, onda, fase, enr, w0, 40)
+        d2, v2 = _braco(base, ang + 4, comp, onda * .8, fase + 1, enr * 1.12, w0, 40)
+        dur = 5 + (k % 3) * .6
+        anim = lambda a, c: (f'<animate attributeName="d" dur="{dur:.1f}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" '
+                             f'keySplines=".45 0 .55 1;.45 0 .55 1" values="{a};{c};{a}" begin="-{k * .5:.1f}s"/>')
+        cor, vent = ("url(#octo-braco-atras)", "#F2A5C0") if fundo else ("url(#octo-braco)", ROSA_VENTOSA)
+        (atras if fundo else frente).append(
+            f'<g class="braco b{k}"><path d="{d1}" fill="{cor}" stroke="{ROSA_FUNDO}" stroke-width="1.1" stroke-linejoin="round">{anim(d1, d2)}</path>'
+            f'<path d="{v1}" fill="none" stroke="{vent}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".1 7">{anim(v1, v2)}</path></g>')
+        # meio do braço, onde a membrana se prende (o contorno tem 41 pontos de ida e 41 de volta)
+        pt = [tuple(map(float, q.split())) for q in d1[1:-1].split(" L")]
+        i = 9 if k in (1, 8) else 13
+        meio.append(((pt[i][0] + pt[81 - i][0]) / 2, (pt[i][1] + pt[81 - i][1]) / 2))
+    # membrana: liga o começo de cada braço ao do vizinho, em arcos para dentro
+    web = f"M150 206Q{(150 + meio[0][0]) / 2:.1f} {(206 + meio[0][1]) / 2 - 4:.1f} {meio[0][0]:.1f} {meio[0][1]:.1f}"
+    for (x1, y1), (x2, y2) in zip(meio, meio[1:]):
+        web += f"Q{(x1 + x2) / 2 * .72 + 180 * .28:.1f} {(y1 + y2) / 2 * .72 + 214 * .28:.1f} {x2:.1f} {y2:.1f}"
+    manto = "M150 170C122 152 106 112 120 76C131 46 160 28 188 30C220 32 243 56 245 90C247 122 232 152 212 170C224 180 229 194 224 210C214 230 148 230 138 210C133 194 138 180 150 170Z"
+    olho = lambda x, d: (f'<g transform="translate({x} 188)"><path d="M{-20 * d} 8C{-24 * d} -10 {-10 * d} -20 {3 * d} -17C{16 * d} -13 {18 * d} 6 {8 * d} 14C{-2 * d} 20 {-16 * d} 18 {-20 * d} 8Z" fill="#F7A6C2" stroke="{ROSA_FUNDO}" stroke-width="1.1"/>'
+                         f'<ellipse cx="{-3 * d}" cy="0" rx="11.5" ry="11" fill="{AMBAR_OLHO}" stroke="{AMEIXA}" stroke-width="1.6"/>'
+                         f'<rect class="pupilas" x="{-3 * d - 8.5}" y="-3.4" width="17" height="7.4" rx="3.7" fill="#160A1F"/><circle cx="{-3 * d + 4}" cy="-4.4" r="2.6" fill="#fff"/>'
+                         f'<path d="M{-3 * d - 12.5} -4.5Q{-3 * d} -16 {-3 * d + 12.5} -4.5Q{-3 * d} -9.5 {-3 * d - 12.5} -4.5Z" fill="#E77AA0"/></g>')
+    return f'''<g class="octo-nado" transform="rotate(20 180 210)"><clipPath id="corte-manto"><path d="{manto}"/></clipPath>
+  {"".join(atras)}<path d="{web}L226 196Z" fill="url(#octo-braco-atras)"/>{"".join(frente)}
+  <path d="{manto}" fill="url(#octo-manto)" stroke="{ROSA_FUNDO}" stroke-width="1.3"/>
+  <g clip-path="url(#corte-manto)"><path d="M100 20H210L176 74L128 96L100 140Z" fill="#fff" opacity=".17"/><path d="M210 20H260V120L214 92L176 74Z" fill="{ROSA_FUNDO}" opacity=".13"/><path d="M260 120L214 92L206 150L180 172L230 232H260Z" fill="{ROSA_FUNDO}" opacity=".3"/><path d="M176 74L214 92L206 150L180 172L148 140L128 96Z" fill="{ROSA_FUNDO}" opacity=".06"/>
+    <g fill="{ROSA_FUNDO}" opacity=".5"><path d="M206 58l9 4-1 10-10 2-6-8zM226 92l7 4-2 9-8 1-4-9zM184 44l6 3-1 6-7 1-3-5zM214 124l6 3-1 7-7 1-3-7zM192 78l5 3-1 5-6 1-3-5z"/></g>
+    <g fill="#FFE1EB" opacity=".9"><circle cx="150" cy="64" r="2.6"/><circle cx="140" cy="82" r="1.9"/><circle cx="160" cy="88" r="2.1"/><circle cx="136" cy="108" r="1.6"/><circle cx="152" cy="116" r="1.8"/></g></g>
+  {olho(142, 1)}{olho(220, -1)}
+</g>'''
+
+
 DEFS_OCTO = f'''<defs>
   <radialGradient id="octo-manto" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#FFC2D5"/><stop offset=".45" stop-color="{ROSA}"/><stop offset="1" stop-color="#D45A86"/></radialGradient>
   <linearGradient id="octo-braco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ROSA}"/><stop offset="1" stop-color="#E77AA0"/></linearGradient>
