@@ -484,8 +484,8 @@ l_bfs = {
                  "BFS uses a **queue**: take the first out, visit it, and put its not-yet-seen neighbours at the back. Marking the seen ones avoids going in circles."),
                titulo=P("Fila e marcas", "Queue and marks"),
                codigo=linhas((0, "fila ← [início]; marcar início", "queue ← [start]; mark start"), (0, "enquanto a fila não está vazia:", "while the queue isn't empty:"), (1, "v ← tirar da frente", "v ← take from front"), (1, "para cada vizinho w de v não marcado:", "for each unmarked neighbour w of v:"), (2, "marcar w; pôr w no fim", "mark w; put w at the back"))),
-        cartao(P("Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com **menos arestas**. Cada vértice e cada aresta são vistos uma vez: **O(V + A)**.",
-                 "Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the **fewest edges**. Each vertex and each edge is seen once: **O(V + E)**."), quem="mora",
+        cartao(P("Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com **menos arestas**. Cada vértice entra na fila uma vez e, sem direção, cada aresta é olhada duas vezes, uma de cada ponta: o custo cresce com **O(V + A)**.",
+                 "Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the **fewest edges**. Each vertex enters the queue once and, with no direction, each edge is looked at twice, once from each end: the cost grows as **O(V + E)**."), quem="mora",
                titulo=P("O que a BFS garante", "What BFS guarantees")),
     ],
     "exercicios": [

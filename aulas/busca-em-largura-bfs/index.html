@@ -107,7 +107,7 @@ enquanto a fila não está vazia:
     para cada vizinho w de v não marcado:
         marcar w; pôr w no fim</code></pre>
       <h3>O que a BFS garante</h3>
-      <p>Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com <strong>menos arestas</strong>. Cada vértice e cada aresta são vistos uma vez: <strong>O(V + A)</strong>.</p>
+      <p>Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com <strong>menos arestas</strong>. Cada vértice entra na fila uma vez e, sem direção, cada aresta é olhada duas vezes, uma de cada ponta: o custo cresce com <strong>O(V + A)</strong>.</p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -141,7 +141,7 @@ enquanto a fila não está vazia:
         <p>Learn breadth-first search (BFS): exploring a graph layer by layer with a queue, why it finds the path with the fewest edges and what it costs, with an interactive bench.</p>
         <p>Lia sends a signal from spring A. First it reaches A&#x27;s neighbours; then the neighbours&#x27; neighbours; and so on, in <strong>layers</strong>. That&#x27;s <strong>breadth-first search</strong> (BFS).</p>
         <p>BFS uses a <strong>queue</strong>: take the first out, visit it, and put its not-yet-seen neighbours at the back. Marking the seen ones avoids going in circles.</p>
-        <p>Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the <strong>fewest edges</strong>. Each vertex and each edge is seen once: <strong>O(V + E)</strong>.</p>
+        <p>Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the <strong>fewest edges</strong>. Each vertex enters the queue once and, with no direction, each edge is looked at twice, once from each end: the cost grows as <strong>O(V + E)</strong>.</p>
         <p class="regra">BFS: queue + marks, layer by layer. First arrival = fewest edges. O(V + E).</p>
         <p><a href="../../?lang=en#/licao/bfs-em-camadas">Practise it in the game</a></p>
       </div>
