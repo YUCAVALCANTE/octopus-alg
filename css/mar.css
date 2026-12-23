@@ -72,28 +72,36 @@ dialog .botao-icone:hover { background: #3A2350; }
 .algas .alga { transform-box: fill-box; transform-origin: bottom; animation: alga 5s ease-in-out infinite; }
 .mora-espia { animation: espiar 7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom left; }
 
-/* ---------- a descida: cada mundo é um lugar inteiro (js/jogo/cenas.js), um embaixo do outro, e o tentáculo do Octo é o caminho ---------- */
+/* ---------- a descida: cada mundo é um lugar inteiro (js/jogo/cenas.js), um embaixo do outro, e o cabo de descida é o caminho ---------- */
 .descida-sec { padding: 1.5rem 0 1rem; }
 .descida-sec h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-.descida { list-style: none; margin: 1.6rem 0 0; padding: 0; position: relative; display: block; }
-/* o Octo fica no alto do mapa: o tentáculo que desce é dele */
-.descida-octo { position: relative; z-index: 2; width: 230px; height: 0; margin: 0 auto; pointer-events: none; }
-.descida-octo svg { position: absolute; left: 0; bottom: -62px; width: 100%; }
+.descida { list-style: none; margin: 0; padding: 0; position: relative; display: block; }
+/* a superfície: a boia de onde desce o cabo */
+.superficie { position: relative; z-index: 2; height: 0; margin-top: 92px; }
+.ondas { position: absolute; left: 0; bottom: -1px; width: 100%; height: 46px; }
+.boia { position: absolute; left: 50%; bottom: -46px; width: 150px; margin-left: -75px; transform-origin: 50% 90%; animation: boiaBalanca 6s ease-in-out infinite; }
+@keyframes boiaBalanca { 50% { transform: rotate(4deg); } }
 .descida-sec > .envelope > * { max-width: 440px; }
 .descida-sec { overflow: hidden; }
-.zona { --lado: max(1.4rem, calc((100% - 1040px) / 2)); position: relative; margin: 0; padding: 3rem var(--lado) 230px; background: linear-gradient(180deg, var(--agua), color-mix(in srgb, var(--agua) 70%, var(--agua2))); overflow: hidden; isolation: isolate; }
+.zona { --lado: max(1.4rem, calc((100% - 1040px) / 2)); position: relative; margin: 0; padding: 3rem var(--lado) 500px; background: linear-gradient(180deg, var(--agua), color-mix(in srgb, var(--agua) 70%, var(--agua2))); overflow: hidden; isolation: isolate; }
 .zona > .lugar { position: absolute; left: 0; bottom: 0; width: 100%; height: min(100%, max(560px, 46vw)); z-index: -2; }
-.zona > .tentaculo { position: absolute; left: 0; top: 0; z-index: -1; overflow: hidden; max-width: none; }
-.zona.travado { padding-bottom: 150px; }
+.zona > .descida-cabo { position: absolute; left: 0; top: 0; z-index: -1; overflow: hidden; max-width: none; }
 .cn-num { font: 700 24px var(--mono); fill: #3A1F4A; }
-.tent { fill: #5B3F7C; stroke: #9C82BE; stroke-width: 1.4; stroke-linejoin: round; }
-.tent.vivo { fill: #E77AA0; stroke: #FFC2D5; }
-.tent-vent { fill: none; stroke: #8A6FAE; stroke-linecap: round; }
-.tent-vent.vivo { stroke: #FFE6EE; }
+.cabo { fill: none; stroke: #6E5D94; stroke-width: 6; stroke-linecap: butt; }
+.cabo-fio { fill: none; stroke: #B7A6D6; stroke-width: 3; stroke-dasharray: 5 6; }
+.cabo.aceso { stroke: #E39A3B; filter: drop-shadow(0 0 7px rgba(255,200,110,.75)); }
+.cabo-fio.aceso { stroke: #FFF1CF; }
+.cabo.fino { stroke-width: 3.4; } .cabo-fio.fino { stroke-width: 1.4; stroke-dasharray: 3 4; }
+.cabo-no { fill: #8E7BB4; stroke: #2B1A45; stroke-width: 2; } .cabo-no.aceso { fill: #FFE2A8; stroke: #A8641A; }
+/* o Octo inteiro nada ao lado do cabo, na zona em que a pessoa está */
+.octo-aqui { position: absolute; left: calc(50% + 34px); top: 26px; width: 330px; pointer-events: none; }
+.octo-nadando { display: block; width: 100%; height: auto; overflow: visible; animation: octoNada 7s ease-in-out infinite; }
+@keyframes octoNada { 50% { transform: translateY(-12px) rotate(-2deg); } }
+.zona:has(.octo-aqui) .perolas { margin-top: 10.5rem; }
 .zona-cab { position: relative; max-width: 420px; }
 .zona-prof { display: inline-block; padding: .2rem .7rem; margin-bottom: .6rem; border: 2px solid var(--turq-tx); border-radius: 999px; font: 700 .85rem var(--mono); color: var(--turq-tx); background: #12283A; }
 .zona-cab .vigia { display: none; }
-.zona-nome { display: flex; align-items: flex-end; gap: .8rem; }
+.zona-nome { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
 .zona-nome h3 { margin: 0; display: flex; flex-direction: column; font-size: 1.2rem; }
 .zona-nome h3 b { font: 700 clamp(1.7rem, 3.2vw, 2.5rem)/1.05 var(--titulo); color: #fff; }
 .zona .mundo-n { color: var(--turq-tx); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; font-family: var(--titulo); font-weight: 700; margin-bottom: .3rem; }
@@ -106,13 +114,15 @@ dialog .botao-icone:hover { background: #3A2350; }
 .zona-futura summary { cursor: pointer; font: 700 .95rem var(--titulo); color: var(--turq-tx); min-height: 44px; display: inline-flex; align-items: center; }
 .zona-futura p, .zona-futura .aulas-futuras { color: var(--tinta-2); }
 
-/* pérolas: uma de cada lado do tentáculo, na ponta de um ramo */
+/* pérolas: uma lanterna de cada lado do cabo */
 .perolas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 190px; row-gap: 14px; }
+/* a primeira lição fica ao lado do texto, não embaixo dele */
+.zona:not(:has(.octo-aqui)) .perolas { margin-top: -5.4rem; }
 .perolas .trilha-item { position: relative; grid-column: 2; }
 .perolas .trilha-item:nth-child(even) { grid-column: 1; }
 .perolas .trilha-item:nth-child(even) a, .perolas .trilha-item:nth-child(even) .trilha-trancada { flex-direction: row-reverse; text-align: right; padding: .45rem .45rem .45rem 1.1rem; }
 .perolas .trilha-item:nth-child(even) .trilha-txt { flex: 1; }
-.perolas .trilha-item a, .perolas .trilha-trancada { background: #1E1236; border: 2px solid #5A4580; color: var(--tinta); border-radius: 999px; padding: .45rem 1rem .45rem .45rem; min-height: 60px; }
+.perolas .trilha-item a, .perolas .trilha-trancada { background: color-mix(in srgb, var(--agua) 45%, #0E1026); border: 1.5px solid color-mix(in srgb, var(--agua) 60%, #BFEDE8); color: var(--tinta); border-radius: 999px; padding: .45rem 1rem .45rem .45rem; min-height: 60px; }
 .perolas .trilha-item a:hover { background: #3A2350; border-color: var(--rosa); }
 .perolas .trilha-ic { width: 46px; height: 46px; border-radius: 50%; font-size: 1.05rem; background: radial-gradient(circle at 35% 30%, #FFFFFF 0, #E9DFF0 25%, #B9A8CC 100%); border: 0; color: #3A1F4A; box-shadow: 0 3px 8px rgba(6,2,12,.4); }
 .perolas .trilha-item.trancada .trilha-ic { background: radial-gradient(circle at 35% 30%, #6E5D86, #3E2E58); color: #CBBBD8; }
@@ -120,14 +130,12 @@ dialog .botao-icone:hover { background: #3A2350; }
 .perolas .trilha-item.atual a { border: 2px solid var(--rosa); background: #45214D; box-shadow: 0 0 22px rgba(240,143,176,.35); }
 .perolas .trilha-item.atual .trilha-ic { background: radial-gradient(circle at 35% 30%, #FFE3EC, #F08FB0 60%, #C9557F); color: #3A1F4A; animation: perola 2.4s ease-in-out infinite; }
 .perolas .trilha-item.desafio .trilha-ic { color: #85540A; }
+.perolas .trilha-item.desafio.trancada .trilha-ic { color: #FFD48A; }
 .perolas .trilha-item.desafio.atual .trilha-ic { background: radial-gradient(circle at 35% 30%, #FFF1CF, #F4B860 60%, #C98A2E); color: #3A1F4A; }
 .perolas .trilha-estado { color: var(--tinta-2); }
 .perolas .trilha-tag { color: var(--ambar-tx); }
-.perolas .trilha-trancada { cursor: not-allowed; color: var(--tinta-2); }
+.perolas .trilha-trancada { cursor: not-allowed; color: #DCD3EA; background: none; border-color: transparent; }
 .ic-cadeado { width: 18px; height: 18px; }
-.aqui-octo { position: absolute; right: -14px; top: -22px; width: 56px; height: 56px; z-index: 1; animation: boiar 3s ease-in-out infinite; }
-.perolas .trilha-item:nth-child(even) .aqui-octo { right: auto; left: -14px; }
-.aqui-octo svg { width: 100%; height: 100%; }
 .fundo-mar { text-align: center; color: var(--tinta-2); margin: 1rem auto 0; }
 .rodape-jogo { color: var(--tinta-2); }
 
@@ -204,15 +212,15 @@ html.alto-contraste { --tinta-2: #F6EAF1; --linha: #B8A6C4; --vidro-borda: #B8A6
 }
 
 @media (max-width: 819px) {
-  .zona { padding: 1.8rem 1rem 270px 3.6rem; }
+  .zona { padding: 1.8rem 1rem 410px 3.6rem; }
   .zona > .lugar { height: 400px; }
-  .descida-sec > .envelope { padding-bottom: 96px; }
-  .descida-octo { width: 130px; margin: 0 0 0 -8px; }
-  .descida-octo svg { bottom: -34px; }
+  .superficie { margin-top: 84px; }
+  .boia { left: -16px; margin: 0; width: 76px; bottom: -25px; }
+  .octo-aqui { position: relative; left: auto; top: auto; width: 215px; margin: -1.4rem 0 .4rem 58px; }
+  .zona:has(.octo-aqui) .perolas, .zona:not(:has(.octo-aqui)) .perolas { margin-top: 0; }
   .perolas { grid-template-columns: 1fr; row-gap: 18px; }
   .perolas .trilha-item, .perolas .trilha-item:nth-child(even) { grid-column: 1; }
   .perolas .trilha-item:nth-child(even) a, .perolas .trilha-item:nth-child(even) .trilha-trancada { flex-direction: row; text-align: left; padding: .45rem 1rem .45rem .45rem; }
-  .perolas .trilha-item:nth-child(even) .aqui-octo { left: auto; right: -14px; }
 }
 
 /* ---------- a lição acontece no lugar do mundo dela ----------
@@ -300,4 +308,3 @@ html.alto-contraste .foco-lugar, html.alto-contraste .zona > .lugar { opacity: .
   .pc-no { width: 38px; height: 38px; font-size: .9rem; }
   .br-barra { width: 40px; }
 }
-.descida-octo .sombra-chao { display: none; }
