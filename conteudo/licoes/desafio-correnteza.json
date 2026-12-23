@@ -108,8 +108,8 @@
       },
       "certa": "quick",
       "fb": {
-       "pt": "Rápido na média e ordena no lugar.",
-       "en": "Fast on average and sorts in place."
+       "pt": "Rápido na média e ordena no lugar: de memória extra, só a pilha da recursão.",
+       "en": "Fast on average and sorts in place: the only extra memory is the recursion stack."
       }
      }
     ]
@@ -120,8 +120,8 @@
      "en": "Size, existing order, stability and memory."
     },
     {
-     "pt": "Merge precisa de memória extra; quick não é estável.",
-     "en": "Merge needs extra memory; quick isn't stable."
+     "pt": "Merge precisa de memória extra para n registros; quick usa só a pilha da recursão, mas não é estável.",
+     "en": "Merge needs extra memory for n records; quick only uses the recursion stack, but isn't stable."
     },
     {
      "pt": "Exemplo resolvido: quase em ordem → inserção; estável e grande → merge; pouca memória → quick.",

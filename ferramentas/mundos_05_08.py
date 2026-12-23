@@ -232,23 +232,30 @@ COD_PAR = linhas((0, "pilha ← vazia", "stack ← empty"), (0, "para cada símb
 
 def rastro_parenteses(txt):
     pares = {")": "(", "]": "[", "}": "{"}
-    ps, v = [], {"s": None, "pilha": []}
+    ps, v = [], {"s": None, "pilha": [], "tamanho": 0}
     ps.append(passo(0, v, "A pilha começa vazia.", "The stack starts empty."))
     for s in txt:
         v["s"] = s
         ps.append(passo(1, v, f"Lê {s}.", f"Reads {s}."))
         if s in "([{":
             v["pilha"] = v["pilha"] + [s]
+            v["tamanho"] = len(v["pilha"])
             ps.append(passo(2, v, f"{s} abre: vai para o topo.", f"{s} opens: it goes on top."))
         elif not v["pilha"] or v["pilha"][-1] != pares[s]:
             ps.append(passo(3, v, f"{s} não fecha com o topo: erro.", f"{s} doesn't match the top: error."))
             return ps
         else:
             v["pilha"] = v["pilha"][:-1]
+            v["tamanho"] = len(v["pilha"])
             ps.append(passo(4, v, f"{s} fecha o topo: desempilha.", f"{s} closes the top: pop."))
     ps.append(passo(5, v, "Acabou com a pilha vazia: tudo fechado na ordem certa." if not v["pilha"] else "Sobrou algo na pilha: falta fechar.",
                     "Ended with an empty stack: everything closed in the right order." if not v["pilha"] else "Something is left on the stack: something wasn't closed."))
     return ps
+
+
+def _passo_par(rastro, simbolo, linha):
+    """Índice do passo em que o símbolo é empilhado (linha 2) ou desempilhado (linha 4)."""
+    return next(k for k, p in enumerate(rastro) if p["linha"] == linha and p["vars"]["s"] == simbolo)
 
 
 R_PAR = rastro_parenteses("([]{})")
@@ -270,8 +277,10 @@ l_parenteses = {
                titulo=P("Desfazer", "Undo")),
     ],
     "exercicios": [
-        banc(P("Rastreie a conferência de `([]{})`. Octo vai pedir para você prever a pilha em dois momentos.", "Trace the check of `([]{})`. Octo will ask you to predict the stack at two moments."),
-             {"tipo": "rastrear", "codigo": COD_PAR, "variaveis": ["s", "pilha"], "passos": R_PAR, "paradas": []},
+        banc(P("Rastreie a conferência de `([]{})`. Em dois momentos, Octo vai pedir para você prever o tamanho da pilha (a variável `tamanho`).", "Trace the check of `([]{})`. At two moments, Octo will ask you to predict the size of the stack (the variable `tamanho`, Portuguese for size)."),
+             {"tipo": "rastrear", "codigo": COD_PAR, "variaveis": ["s", "pilha", "tamanho"], "passos": R_PAR,
+              "paradas": [{"passo": _passo_par(R_PAR, "[", 2), "var": "tamanho", "valor": 2, "fb": P("O ( continua lá embaixo e o [ abre: vai para cima dele. Conte os dois.", "The ( is still at the bottom and [ opens: it goes on top of it. Count both.")},
+                          {"passo": _passo_par(R_PAR, "}", 4), "var": "tamanho", "valor": 1, "fb": P("O } fecha o { do topo, que sai. Quem ainda espera para fechar?", "The } closes the { on top, which leaves. Who is still waiting to close?")}]},
              [P("Abre: empilha. Fecha: confere o topo e desempilha.", "Opens: push. Closes: check the top and pop."),
               P("Depois de `([`, a pilha tem dois símbolos.", "After `([`, the stack has two symbols."),
               P("Exemplo resolvido: ( → [( [] → ]fecha → [(] → {→ [( {] → }fecha → [(] → )fecha → vazia.", "Worked example: ( → [( [] → ] closes → [(] → { → [( {] → } closes → [(] → ) closes → empty.")],
@@ -687,8 +696,8 @@ l_quick = {
                  "Quicksort picks one buoy as the **pivot** and splits the others into two groups: **smaller** on the left, **larger** on the right. The pivot is already in its final place. Then it does the same to each group."), quem="octo",
                titulo=P("Pivô e partição", "Pivot and partition"),
                termo=(P("Partição", "Partition"), P("Separar os itens em menores e maiores que o pivô, deixando o pivô no lugar final.", "Splitting the items into smaller and larger than the pivot, leaving the pivot in its final place."))),
-        cartao(P("Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas sem memória extra. Na prática, costuma ser o mais rápido.",
-                 "If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but without extra memory. In practice, it's usually the fastest."),
+        cartao(P("Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas quase sem memória extra: só a pilha da recursão, O(log n) em média e O(n) no pior caso. Na prática, costuma ser o mais rápido.",
+                 "If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but with almost no extra memory: just the recursion stack, O(log n) on average and O(n) in the worst case. In practice, it's usually the fastest."),
                titulo=P("Quando dá certo", "When it works")),
         cartao(P("O perigo: pegar sempre o **primeiro** como pivô numa lista **já ordenada**. Um grupo fica vazio, o outro com n − 1: são n níveis, **O(n²)**. A saída é escolher o pivô ao acaso ou pela mediana de três.",
                  "The danger: always taking the **first** as pivot on an **already sorted** list. One group is empty, the other has n − 1: that's n levels, **O(n²)**. The fix is picking the pivot at random or by median of three."), quem="mora",
@@ -719,7 +728,7 @@ l_quick = {
             P("Mesmo algoritmo, entrada diferente: 50 vezes mais trabalho. Por isso o pivô importa.", "Same algorithm, different input: 50 times more work. That's why the pivot matters."),
             erros=[erro(1000000, "Cada par é comparado no máximo uma vez: metade de n².", "Each pair is compared at most once: half of n²."), erro(10000, "Esse é o caso bom.", "That's the good case.")]),
     ],
-    "diario": P("Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n) sem memória extra; pior O(n²) com pivô ruim.", "Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n) without extra memory; worst O(n²) with a bad pivot."),
+    "diario": P("Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n), quase sem memória extra (só a pilha da recursão); pior O(n²) com pivô ruim.", "Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n), with almost no extra memory (just the recursion stack); worst O(n²) with a bad pivot."),
 }
 
 d_sort = {
@@ -736,9 +745,9 @@ d_sort = {
              {"tipo": "classificar", "categorias": [{"id": "ins", "texto": P("Inserção", "Insertion")}, {"id": "merge", "texto": P("Merge sort", "Merge sort")}, {"id": "quick", "texto": P("Quicksort com pivô aleatório", "Quicksort with random pivot")}], "itens": [
                  {"texto": P("20 registros que chegam quase em ordem", "20 records arriving almost in order"), "certa": "ins", "fb": P("Pequena e quase ordenada: inserção é quase O(n).", "Small and nearly sorted: insertion is almost O(n).")},
                  {"texto": P("Milhões de registros; empates precisam manter a ordem", "Millions of records; ties must keep their order"), "certa": "merge", "fb": P("O(n log n) garantido e estável.", "Guaranteed O(n log n) and stable.")},
-                 {"texto": P("Milhões de números, pouca memória sobrando, estabilidade não importa", "Millions of numbers, little spare memory, stability doesn't matter"), "certa": "quick", "fb": P("Rápido na média e ordena no lugar.", "Fast on average and sorts in place.")}]},
+                 {"texto": P("Milhões de números, pouca memória sobrando, estabilidade não importa", "Millions of numbers, little spare memory, stability doesn't matter"), "certa": "quick", "fb": P("Rápido na média e ordena no lugar: de memória extra, só a pilha da recursão.", "Fast on average and sorts in place: the only extra memory is the recursion stack.")}]},
              [P("Tamanho, ordem prévia, estabilidade e memória.", "Size, existing order, stability and memory."),
-              P("Merge precisa de memória extra; quick não é estável.", "Merge needs extra memory; quick isn't stable."),
+              P("Merge precisa de memória extra para n registros; quick usa só a pilha da recursão, mas não é estável.", "Merge needs extra memory for n records; quick only uses the recursion stack, but isn't stable."),
               P("Exemplo resolvido: quase em ordem → inserção; estável e grande → merge; pouca memória → quick.", "Worked example: nearly sorted → insertion; stable and large → merge; little memory → quick.")],
              P("Não existe “o melhor” algoritmo de ordenação: existe o melhor para os dados e as restrições.", "There's no single “best” sort: there's the best one for the data and the constraints.")),
         esc(P("Por que nenhum algoritmo que só **compara** pares consegue ordenar em menos que n log n no pior caso?", "Why can't any algorithm that only **compares** pairs sort in less than n log n in the worst case?"), [

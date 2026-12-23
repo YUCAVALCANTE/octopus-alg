@@ -100,7 +100,7 @@
       <h3>Pivô e partição</h3>
       <p>O quicksort escolhe uma boia como <strong>pivô</strong> e separa as outras em dois grupos: <strong>menores</strong> à esquerda, <strong>maiores</strong> à direita. O pivô já fica no lugar final. Depois, faz o mesmo em cada grupo.</p>
       <h3>Quando dá certo</h3>
-      <p>Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas sem memória extra. Na prática, costuma ser o mais rápido.</p>
+      <p>Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas quase sem memória extra: só a pilha da recursão, O(log n) em média e O(n) no pior caso. Na prática, costuma ser o mais rápido.</p>
       <h3>O pior caso</h3>
       <p>O perigo: pegar sempre o <strong>primeiro</strong> como pivô numa lista <strong>já ordenada</strong>. Um grupo fica vazio, o outro com n − 1: são n níveis, <strong>O(n²)</strong>. A saída é escolher o pivô ao acaso ou pela mediana de três.</p>
     </section>
@@ -121,7 +121,7 @@
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra">Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n) sem memória extra; pior O(n²) com pivô ruim.</p>
+      <p class="regra">Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n), quase sem memória extra (só a pilha da recursão); pior O(n²) com pivô ruim.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">
@@ -135,9 +135,9 @@
       <div>
         <p>Learn quicksort: pick a pivot, split smaller and larger ones (partition) and sort each side, why it&#x27;s usually the fastest in practice and when it drops to O(n²).</p>
         <p>Quicksort picks one buoy as the <strong>pivot</strong> and splits the others into two groups: <strong>smaller</strong> on the left, <strong>larger</strong> on the right. The pivot is already in its final place. Then it does the same to each group.</p>
-        <p>If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but without extra memory. In practice, it&#x27;s usually the fastest.</p>
+        <p>If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but with almost no extra memory: just the recursion stack, O(log n) on average and O(n) in the worst case. In practice, it&#x27;s usually the fastest.</p>
         <p>The danger: always taking the <strong>first</strong> as pivot on an <strong>already sorted</strong> list. One group is empty, the other has n − 1: that&#x27;s n levels, <strong>O(n²)</strong>. The fix is picking the pivot at random or by median of three.</p>
-        <p class="regra">Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n) without extra memory; worst O(n²) with a bad pivot.</p>
+        <p class="regra">Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n), with almost no extra memory (just the recursion stack); worst O(n²) with a bad pivot.</p>
         <p><a href="../../?lang=en#/licao/quicksort">Practise it in the game</a></p>
       </div>
     </details>

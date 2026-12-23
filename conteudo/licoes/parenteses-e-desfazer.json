@@ -101,8 +101,8 @@
   {
    "tipo": "bancada",
    "pergunta": {
-    "pt": "Rastreie a conferência de `([]{})`. Octo vai pedir para você prever a pilha em dois momentos.",
-    "en": "Trace the check of `([]{})`. Octo will ask you to predict the stack at two moments."
+    "pt": "Rastreie a conferência de `([]{})`. Em dois momentos, Octo vai pedir para você prever o tamanho da pilha (a variável `tamanho`).",
+    "en": "Trace the check of `([]{})`. At two moments, Octo will ask you to predict the size of the stack (the variable `tamanho`, Portuguese for size)."
    },
    "bancada": {
     "tipo": "rastrear",
@@ -152,14 +152,16 @@
     ],
     "variaveis": [
      "s",
-     "pilha"
+     "pilha",
+     "tamanho"
     ],
     "passos": [
      {
       "linha": 0,
       "vars": {
        "s": null,
-       "pilha": []
+       "pilha": [],
+       "tamanho": 0
       },
       "nota": {
        "pt": "A pilha começa vazia.",
@@ -170,7 +172,8 @@
       "linha": 1,
       "vars": {
        "s": "(",
-       "pilha": []
+       "pilha": [],
+       "tamanho": 0
       },
       "nota": {
        "pt": "Lê (.",
@@ -183,7 +186,8 @@
        "s": "(",
        "pilha": [
         "("
-       ]
+       ],
+       "tamanho": 1
       },
       "nota": {
        "pt": "( abre: vai para o topo.",
@@ -196,7 +200,8 @@
        "s": "[",
        "pilha": [
         "("
-       ]
+       ],
+       "tamanho": 1
       },
       "nota": {
        "pt": "Lê [.",
@@ -210,7 +215,8 @@
        "pilha": [
         "(",
         "["
-       ]
+       ],
+       "tamanho": 2
       },
       "nota": {
        "pt": "[ abre: vai para o topo.",
@@ -224,7 +230,8 @@
        "pilha": [
         "(",
         "["
-       ]
+       ],
+       "tamanho": 2
       },
       "nota": {
        "pt": "Lê ].",
@@ -237,7 +244,8 @@
        "s": "]",
        "pilha": [
         "("
-       ]
+       ],
+       "tamanho": 1
       },
       "nota": {
        "pt": "] fecha o topo: desempilha.",
@@ -250,7 +258,8 @@
        "s": "{",
        "pilha": [
         "("
-       ]
+       ],
+       "tamanho": 1
       },
       "nota": {
        "pt": "Lê {.",
@@ -264,7 +273,8 @@
        "pilha": [
         "(",
         "{"
-       ]
+       ],
+       "tamanho": 2
       },
       "nota": {
        "pt": "{ abre: vai para o topo.",
@@ -278,7 +288,8 @@
        "pilha": [
         "(",
         "{"
-       ]
+       ],
+       "tamanho": 2
       },
       "nota": {
        "pt": "Lê }.",
@@ -291,7 +302,8 @@
        "s": "}",
        "pilha": [
         "("
-       ]
+       ],
+       "tamanho": 1
       },
       "nota": {
        "pt": "} fecha o topo: desempilha.",
@@ -304,7 +316,8 @@
        "s": ")",
        "pilha": [
         "("
-       ]
+       ],
+       "tamanho": 1
       },
       "nota": {
        "pt": "Lê ).",
@@ -315,7 +328,8 @@
       "linha": 4,
       "vars": {
        "s": ")",
-       "pilha": []
+       "pilha": [],
+       "tamanho": 0
       },
       "nota": {
        "pt": ") fecha o topo: desempilha.",
@@ -326,7 +340,8 @@
       "linha": 5,
       "vars": {
        "s": ")",
-       "pilha": []
+       "pilha": [],
+       "tamanho": 0
       },
       "nota": {
        "pt": "Acabou com a pilha vazia: tudo fechado na ordem certa.",
@@ -334,7 +349,26 @@
       }
      }
     ],
-    "paradas": []
+    "paradas": [
+     {
+      "passo": 4,
+      "var": "tamanho",
+      "valor": 2,
+      "fb": {
+       "pt": "O ( continua lá embaixo e o [ abre: vai para cima dele. Conte os dois.",
+       "en": "The ( is still at the bottom and [ opens: it goes on top of it. Count both."
+      }
+     },
+     {
+      "passo": 10,
+      "var": "tamanho",
+      "valor": 1,
+      "fb": {
+       "pt": "O } fecha o { do topo, que sai. Quem ainda espera para fechar?",
+       "en": "The } closes the { on top, which leaves. Who is still waiting to close?"
+      }
+     }
+    ]
    },
    "pistas": [
     {

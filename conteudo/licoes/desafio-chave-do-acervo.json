@@ -162,21 +162,21 @@
    ],
    "pistas": [
     {
-     "pt": "Ache a menor potência de 2 maior ou igual a 4.000.",
-     "en": "Find the smallest power of 2 greater than or equal to 4,000."
+     "pt": "Ache a menor potência de 2 maior que 4.000.",
+     "en": "Find the smallest power of 2 greater than 4,000."
     },
     {
      "pt": "2¹¹ = 2.048; 2¹² = 4.096.",
      "en": "2¹¹ = 2,048; 2¹² = 4,096."
     },
     {
-     "pt": "Exemplo resolvido: 2¹² = 4.096 ≥ 4.000 → no máximo **12** aberturas.",
-     "en": "Worked example: 2¹² = 4,096 ≥ 4,000 → at most **12** openings."
+     "pt": "Exemplo resolvido: 2¹² = 4.096 > 4.000 → no máximo **12** aberturas.",
+     "en": "Worked example: 2¹² = 4,096 > 4,000 → at most **12** openings."
     }
    ],
    "explicacao": {
-    "pt": "Pior caso da binária: o menor k com 2ᵏ maior que n (arredondando log₂ n para cima).",
-    "en": "Binary search's worst case: the smallest k with 2ᵏ greater than n (log₂ n rounded up)."
+    "pt": "Pior caso da binária: o menor k com 2ᵏ maior que n, ou seja, ⌊log₂ n⌋ + 1 (a parte inteira do log₂ n, mais 1). Com n = 16 são 5, não 4.",
+    "en": "Binary search's worst case: the smallest k with 2ᵏ greater than n, that is, ⌊log₂ n⌋ + 1 (the whole part of log₂ n, plus 1). With n = 16 it is 5, not 4."
    },
    "id": "desafio-chave-do-acervo.3"
   }

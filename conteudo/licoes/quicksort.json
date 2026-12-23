@@ -43,8 +43,8 @@
   },
   {
    "texto": {
-    "pt": "Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas sem memória extra. Na prática, costuma ser o mais rápido.",
-    "en": "If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but without extra memory. In practice, it's usually the fastest."
+    "pt": "Se o pivô cai perto do meio, os grupos têm metade do tamanho e o custo é O(n log n), como o merge sort, mas quase sem memória extra: só a pilha da recursão, O(log n) em média e O(n) no pior caso. Na prática, costuma ser o mais rápido.",
+    "en": "If the pivot lands near the middle, the groups are half the size and the cost is O(n log n), like merge sort, but with almost no extra memory: just the recursion stack, O(log n) on average and O(n) in the worst case. In practice, it's usually the fastest."
    },
    "titulo": {
     "pt": "Quando dá certo",
@@ -251,7 +251,7 @@
   }
  ],
  "diario": {
-  "pt": "Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n) sem memória extra; pior O(n²) com pivô ruim.",
-  "en": "Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n) without extra memory; worst O(n²) with a bad pivot."
+  "pt": "Quicksort: pivô, partição (menores | pivô | maiores), recursão em cada lado. Médio O(n log n), quase sem memória extra (só a pilha da recursão); pior O(n²) com pivô ruim.",
+  "en": "Quicksort: pivot, partition (smaller | pivot | larger), recurse on each side. Average O(n log n), with almost no extra memory (just the recursion stack); worst O(n²) with a bad pivot."
  }
 }

@@ -78,8 +78,8 @@
      "en": "2¹⁰ = 1,024, close to a thousand. And 2²⁰?"
     },
     {
-     "pt": "Exemplo resolvido: 2²⁰ = 1.048.576 ≥ 1.000.000, então no máximo **20** aberturas.",
-     "en": "Worked example: 2²⁰ = 1,048,576 ≥ 1,000,000, so at most **20** openings."
+     "pt": "Exemplo resolvido: 2²⁰ = 1.048.576 > 1.000.000, então no máximo **20** aberturas.",
+     "en": "Worked example: 2²⁰ = 1,048,576 > 1,000,000, so at most **20** openings."
     }
    ],
    "explicacao": {

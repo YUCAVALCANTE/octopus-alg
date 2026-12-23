@@ -90,8 +90,8 @@
   },
   {
    "texto": {
-    "pt": "Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com **menos arestas**. Cada vértice e cada aresta são vistos uma vez: **O(V + A)**.",
-    "en": "Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the **fewest edges**. Each vertex and each edge is seen once: **O(V + E)**."
+    "pt": "Como vai camada por camada, a primeira vez que a BFS chega a um vértice é pelo caminho com **menos arestas**. Cada vértice entra na fila uma vez e, sem direção, cada aresta é olhada duas vezes, uma de cada ponta: o custo cresce com **O(V + A)**.",
+    "en": "Since it goes layer by layer, the first time BFS reaches a vertex is by the path with the **fewest edges**. Each vertex enters the queue once and, with no direction, each edge is looked at twice, once from each end: the cost grows as **O(V + E)**."
    },
    "titulo": {
     "pt": "O que a BFS garante",
