@@ -214,7 +214,7 @@ l_deque = {
             P("Avançar k casas num círculo de c: (i + k) mod c.", "Moving k places around a circle of c: (i + k) mod c."),
             erros=[erro(7, "Sem o mod, passou do fim do vetor. Dê a volta.", "Without the mod, you went past the end of the array. Wrap around."), erro(1, "Conte de novo: 4 → 0 é o primeiro avanço.", "Count again: 4 → 0 is the first step.")]),
         esc(P("Mora quer uma estrutura para o histórico de comandos: volta para o mais recente, mas apaga os mais antigos quando passa de 100. O que usar?", "Mora wants a structure for command history: going back gets the most recent, but the oldest are deleted past 100. What should she use?"), [
-            op("Só uma pilha", "Just a stack", False, "A pilha não deixa tirar o mais antigo, que está no fundo.", "A stack doesn't let you remove the oldest, which is at the bottom."),
+            op("Só uma pilha: quando ela enche, os comandos do fundo somem sozinhos", "Just a stack: when it fills up, the ones at the bottom disappear by themselves", False, "A pilha não deixa tirar o mais antigo, que está no fundo.", "A stack doesn't let you remove the oldest, which is at the bottom."),
             op("Só uma fila", "Just a queue", False, "A fila não devolve o mais recente.", "A queue doesn't give back the most recent."),
             op("Um deque: tira o recente de uma ponta e o antigo da outra", "A deque: take the recent from one end and the old from the other", True, "As duas pontas em O(1).", "Both ends in O(1).")],
             [P("Ela precisa mexer em quantas pontas?", "How many ends does she need to touch?"),
@@ -366,7 +366,7 @@ l_hash = {
         esc(P("Por que a mesma chave precisa cair **sempre** no mesmo balde?", "Why must the same key **always** land in the same bucket?"), [
             op("Para ficar bonito", "To look tidy", False, "É questão de achar de volta, não de estética.", "It's about finding it again, not looks."),
             op("Senão, na hora de consultar, a conta mandaria abrir outro balde e não acharia", "Otherwise, at lookup time, the calculation would send you to another bucket and you wouldn't find it", True, "Guardar e achar usam a mesma conta.", "Storing and finding use the same calculation."),
-            op("Para economizar memória", "To save memory", False, "A memória é a mesma; o problema é achar.", "Memory is the same; the problem is finding.")],
+            op("Para economizar memória: cada chave repetida em outro balde ocuparia mais uma gaveta da tabela", "To save memory: every key repeated in another bucket would take up one more drawer of the whole table", False, "A memória é a mesma; o problema é achar.", "Memory is the same; the problem is finding.")],
             [P("Como se acha uma etiqueta guardada?", "How do you find a stored label?"),
              P("Refazendo a conta.", "By redoing the calculation."),
              P("Exemplo resolvido: guardou ALGA no 6; para achar, 34 mod 7 = 6 de novo. Se desse 2, estaria no balde errado.", "Worked example: stored ALGA in 6; to find it, 34 mod 7 = 6 again. If it gave 2, you'd look in the wrong bucket.")],
@@ -408,7 +408,7 @@ l_colisoes = {
             P("Consultar refaz o caminho da sondagem: aglomerado longo, consulta lenta.", "Lookup retraces the probing path: long cluster, slow lookup."),
             erros=[erro(1, "O balde 5 tem ECO, não AREIA: a consulta continua sondando.", "Bucket 5 holds ECO, not AREIA: the lookup keeps probing.")]),
         esc(P("Lia fez uma função hash que dá sempre o mesmo balde, para qualquer chave. O que acontece?", "Lia wrote a hash function that always gives the same bucket, for any key. What happens?"), [
-            op("Nada: colisões são resolvidas", "Nothing: collisions get resolved", False, "Resolvidas, sim, mas a que preço?", "Resolved, yes, but at what cost?"),
+            op("Nada: colisões são resolvidas e a consulta segue O(1)", "Nothing: collisions get resolved and lookup stays at O(1)", False, "Resolvidas, sim, mas a que preço?", "Resolved, yes, but at what cost?"),
             op("Vira uma lista só: consultar fica O(n)", "It turns into a single list: lookup becomes O(n)", True, "Todas as chaves na mesma corrente: procurar é percorrer tudo.", "Every key in the same chain: finding means walking through everything."),
             op("A tabela para de funcionar", "The table stops working", False, "Ela continua certa, só fica lenta.", "It stays correct, it just gets slow.")],
             [P("Quantas chaves ficam no balde escolhido?", "How many keys end up in that bucket?"),
@@ -499,7 +499,7 @@ l_carga = {
             P("Dobrar mantém as correntes curtas e a consulta em O(1).", "Doubling keeps chains short and lookups O(1)."),
             erros=[erro(6, "6 ÷ 8 é exatamente 0,75: ainda não passou.", "6 ÷ 8 is exactly 0.75: not past yet."), erro(8, "Na 8ª já teria passado antes.", "By the 8th it would already have gone past.")]),
         esc(P("O arquivo precisa responder “quais registros têm código entre 300 e 350?”. O que é melhor?", "The archive must answer “which records have codes between 300 and 350?”. What's better?"), [
-            op("Tabela hash", "Hash table", False, "O hash espalha os códigos: vizinhos ficam em baldes distantes.", "Hashing scatters the codes: neighbours land in distant buckets."),
+            op("Tabela hash, que guarda os códigos vizinhos em baldes vizinhos, de 300 a 350", "Hash table, which keeps neighbouring codes in neighbouring buckets, 300 to 350", False, "O hash espalha os códigos: vizinhos ficam em baldes distantes.", "Hashing scatters the codes: neighbours land in distant buckets."),
             op("Vetor ordenado + busca binária para achar o 300 e andar até o 350", "Sorted array + binary search to find 300 and walk to 350", True, "A ordem deixa os vizinhos juntos.", "Order keeps neighbours together."),
             op("Pilha", "Stack", False, "A pilha só dá acesso ao topo.", "A stack only gives access to the top.")],
             [P("A pergunta é sobre uma faixa, não sobre uma chave.", "The question is about a range, not a key."),
@@ -521,7 +521,7 @@ d_lookup = {
               P("Exemplo resolvido: BOIA 3, REDE 0, ANZOL 3 (corrente com BOIA), VELA 0 (corrente com REDE), REMO 3.", "Worked example: BOIA 3, REDE 0, ANZOL 3 (chain with BOIA), VELA 0 (chain with REDE), REMO 3.")],
              P("Três no balde 3: com mais etiquetas, valeria dobrar a tabela.", "Three in bucket 3: with more labels, it'd be worth doubling the table.")),
         esc(P("O arquivo recebe três tipos de pergunta: “a etiqueta X existe?” (milhões por dia), “qual a menor etiqueta?” (raro) e “liste em ordem” (uma vez por mês). O que montar?", "The archive gets three kinds of question: “does label X exist?” (millions a day), “what's the smallest label?” (rare) and “list in order” (once a month). What should it build?"), [
-            op("Só uma lista, buscando de um em um", "Just a list, searching one by one", False, "Milhões de buscas lineares por dia: lento demais.", "Millions of linear searches a day: far too slow."),
+            op("Só uma lista, buscando de um em um, porque assim ela já fica pronta para ser ordenada", "Just a list, searching one by one, because that way it's already prepared to be sorted", False, "Milhões de buscas lineares por dia: lento demais.", "Millions of linear searches a day: far too slow."),
             op("Um conjunto hash para as consultas e ordenar uma cópia quando precisar da ordem", "A hash set for the lookups and sort a copy when order is needed", True, "Otimiza a pergunta mais frequente; as raras pagam O(n log n) de vez em quando.", "Optimizes the most frequent question; the rare ones pay O(n log n) now and then."),
             op("Uma pilha", "A stack", False, "Não consulta por chave.", "It doesn't look up by key.")],
             [P("Qual pergunta é feita milhões de vezes?", "Which question is asked millions of times?"),
@@ -744,7 +744,7 @@ d_sort = {
         esc(P("Por que nenhum algoritmo que só **compara** pares consegue ordenar em menos que n log n no pior caso?", "Why can't any algorithm that only **compares** pairs sort in less than n log n in the worst case?"), [
             op("Porque os computadores são lentos", "Because computers are slow", False, "É um limite matemático, não de máquina.", "It's a mathematical limit, not a hardware one."),
             op("Há n! ordens possíveis e cada comparação só divide as possibilidades em duas: são precisas cerca de log₂(n!) ≈ n log n perguntas", "There are n! possible orders and each comparison only splits the possibilities in two: you need about log₂(n!) ≈ n log n questions", True, "Como na busca binária: cada pergunta de sim ou não corta no máximo metade.", "Like binary search: each yes-or-no question cuts at most half."),
-            op("Porque o merge sort é o mais rápido possível", "Because merge sort is the fastest possible", False, "Ele atinge o limite, mas não é o motivo do limite.", "It hits the limit, but isn't the reason for it.")],
+            op("Porque o merge sort é o algoritmo mais rápido que já inventaram, e ele faz exatamente n log n comparações em qualquer lista", "Because merge sort is the fastest algorithm ever invented, and it makes exactly n log n comparisons on any list whatsoever", False, "Ele atinge o limite, mas não é o motivo do limite.", "It hits the limit, but isn't the reason for it.")],
             [P("Quantas ordens diferentes n itens podem ter?", "How many different orders can n items have?"),
              P("Cada comparação é uma pergunta de sim ou não.", "Each comparison is a yes-or-no question."),
              P("Exemplo resolvido: 3 itens têm 6 ordens; 2 perguntas separam só 4 casos, então são precisas 3. Em geral, log₂(n!) ≈ n log n.", "Worked example: 3 items have 6 orders; 2 questions separate only 4 cases, so 3 are needed. In general, log₂(n!) ≈ n log n.")],
@@ -794,7 +794,7 @@ l_base = {
             erros=[erro(10, "Somou (4 + 3 + 2 + 1). O fatorial multiplica.", "You added (4 + 3 + 2 + 1). Factorial multiplies."), erro(12, "Faltou multiplicar pelo 2: 4 × 3 × 2 × 1.", "You missed the 2: 4 × 3 × 2 × 1.")],
             codigo=COD_FAT[:3]),
         esc(P("Lia escreveu `conta(n): mostre n; conta(n − 1)`. O que acontece com conta(3)?", "Lia wrote `count(n): show n; count(n − 1)`. What happens with count(3)?"), [
-            op("Mostra 3, 2, 1 e para", "Shows 3, 2, 1 and stops", False, "Nada manda parar no 1.", "Nothing says stop at 1."),
+            op("Mostra 3, 2, 1 e para, porque depois do 1 não há mais nada", "Shows 3, 2, 1 and stops, because there's nothing left after 1", False, "Nada manda parar no 1.", "Nothing says stop at 1."),
             op("Mostra 3, 2, 1, 0, −1, … até estourar a pilha", "Shows 3, 2, 1, 0, −1, … until the stack overflows", True, "Não há caso base: as chamadas nunca acabam.", "There's no base case: the calls never end."),
             op("Não mostra nada", "Shows nothing", False, "A primeira linha mostra n.", "The first line shows n.")],
             [P("Procure a linha que responde sem chamar de novo.", "Look for the line that answers without calling again."),
@@ -936,7 +936,7 @@ l_memo = {
              P("Exemplo resolvido: fib(0) … fib(30), cada um uma vez: 31 cálculos. O(n).", "Worked example: fib(0) … fib(30), each once: 31 computations. O(n).")],
             P("Subproblemas que se repetem + guardar resposta = trabalho linear.", "Repeating subproblems + storing answers = linear work.")),
         esc(P("Lia quer somar 1 + 2 + … + 1.000.000. Recursão `soma(n) = n + soma(n − 1)` ou laço?", "Lia wants to add 1 + 2 + … + 1,000,000. Recursion `sum(n) = n + sum(n − 1)` or a loop?"), [
-            op("Recursão: é mais elegante", "Recursion: it's more elegant", False, "Um milhão de quadros na pilha: estouro na maioria das linguagens.", "A million frames on the stack: overflow in most languages."),
+            op("Recursão: é mais elegante e gasta a mesma memória que o laço", "Recursion: it's more elegant and uses the same memory as the loop", False, "Um milhão de quadros na pilha: estouro na maioria das linguagens.", "A million frames on the stack: overflow in most languages."),
             op("Laço: mesma conta, sem um milhão de quadros na pilha", "Loop: same calculation, without a million frames on the stack", True, "O problema não é aninhado; o laço basta.", "The problem isn't nested; a loop is enough."),
             op("Tanto faz", "It doesn't matter", False, "A profundidade da pilha importa.", "Stack depth matters.")],
             [P("Quantos quadros a recursão empilharia?", "How many frames would the recursion stack up?"),
@@ -969,7 +969,7 @@ d_recursion = {
         esc(P("Mora precisa calcular caminhos(n), que chama caminhos(n − 1) e caminhos(n − 2), para n = 60. O que fazer?", "Mora needs to compute paths(n), which calls paths(n − 1) and paths(n − 2), for n = 60. What should she do?"), [
             op("Rodar a recursão direto", "Run the recursion as is", False, "Exponencial: mais de um trilhão de chamadas.", "Exponential: over a trillion calls."),
             op("Memoizar (ou fazer um laço de baixo para cima)", "Memoize (or write a bottom-up loop)", True, "Cada caminhos(k) uma vez: 61 cálculos.", "Each paths(k) once: 61 computations."),
-            op("Usar um computador mais rápido", "Use a faster computer", False, "Exponencial vence qualquer máquina.", "Exponential beats any machine.")],
+            op("Usar um computador mais rápido, que termina em segundos", "Use a faster computer, which will finish it in seconds", False, "Exponencial vence qualquer máquina.", "Exponential beats any machine.")],
             [P("Quantas vezes caminhos(30) seria recalculado?", "How many times would paths(30) be recomputed?"),
              P("Subproblemas repetidos…", "Repeated subproblems…"),
              P("Exemplo resolvido: guarde cada resposta num mapa; caminhos(60) vira 61 cálculos.", "Worked example: store each answer in a map; paths(60) becomes 61 computations.")],

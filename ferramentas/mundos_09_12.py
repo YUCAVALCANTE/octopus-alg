@@ -377,7 +377,7 @@ l_heap = {
         esc(P("Para os reparos, por que não um vetor ordenado por urgência?", "For the repairs, why not an array sorted by urgency?"), [
             op("Porque inserir no meio desloca muitos: O(n). O heap insere em O(log n)", "Because inserting in the middle shifts many: O(n). The heap inserts in O(log n)", True, "Chegam reparos o tempo todo; inserir precisa ser barato.", "Repairs arrive all the time; inserting must be cheap."),
             op("Porque vetor não guarda números", "Because arrays don't store numbers", False, "Guardam, sim.", "They do."),
-            op("Porque o heap é sempre ordenado", "Because the heap is always sorted", False, "O heap não é ordenado; só garante o mínimo na raiz.", "The heap isn't sorted; it only guarantees the minimum at the root.")],
+            op("Porque o heap é sempre ordenado, do mais urgente ao menos urgente, e o vetor não", "Because the heap is always fully sorted, from the most to the least urgent, and arrays aren't", False, "O heap não é ordenado; só garante o mínimo na raiz.", "The heap isn't sorted; it only guarantees the minimum at the root.")],
             [P("Lembre do Mundo 03: inserir no meio de um vetor.", "Remember World 03: inserting in the middle of an array."),
              P("Quantas inserções a fila de reparos recebe?", "How many insertions does the repair queue get?"),
              P("Exemplo resolvido: vetor ordenado: tirar O(1), inserir O(n). Heap: os dois O(log n). Com muitas inserções, heap vence.", "Worked example: sorted array: remove O(1), insert O(n). Heap: both O(log n). With many insertions, the heap wins.")],
@@ -407,7 +407,7 @@ d_trees = {
              P("Pós-ordem é a ordem de quem só pode agir depois que os de baixo terminaram.", "Post-order is the order of those who can only act after everything below has finished.")),
         esc(P("O arquivo precisa: (1) sempre atender o reparo mais urgente e (2) às vezes listar todos os registros em ordem. Que par de estruturas?", "The archive needs to: (1) always handle the most urgent repair and (2) sometimes list all records in order. Which pair of structures?"), [
             op("Heap para os reparos; árvore de busca balanceada para os registros", "Heap for repairs; balanced search tree for records", True, "Cada pergunta com a estrutura feita para ela.", "Each question with the structure built for it."),
-            op("Uma pilha para tudo", "One stack for everything", False, "A pilha atende o mais recente, não o mais urgente.", "A stack serves the most recent, not the most urgent."),
+            op("Uma pilha para tudo: o reparo mais urgente fica sempre no topo dela", "One stack for everything: the most urgent repair always stays on top", False, "A pilha atende o mais recente, não o mais urgente.", "A stack serves the most recent, not the most urgent."),
             op("Tabela hash para os dois", "Hash table for both", False, "Hash não sabe qual é o mínimo nem a ordem.", "A hash doesn't know the minimum or the order.")],
             [P("“Mais urgente” é um mínimo.", "“Most urgent” is a minimum."),
              P("“Listar em ordem” pede percurso em ordem.", "“List in order” calls for an in-order traversal."),
@@ -508,7 +508,7 @@ l_bfs = {
         esc(P("Por que a BFS marca os vértices já vistos?", "Why does BFS mark vertices already seen?"), [
             op("Para não pôr o mesmo vértice na fila várias vezes e não andar em círculos", "So it doesn't put the same vertex in the queue many times and go in circles", True, "Grafo tem ciclos: sem marca, voltaria sempre.", "Graphs have cycles: without marks, it'd keep coming back."),
             op("Para ficar mais bonito", "To look nicer", False, "É questão de terminar.", "It's about finishing."),
-            op("Só por causa dos pesos", "Only because of the weights", False, "A BFS nem olha pesos.", "BFS doesn't even look at weights.")],
+            op("Só por causa dos pesos: sem a marca, ela somaria o mesmo túnel duas vezes", "Only because of the weights: without the mark, it'd add the same tunnel twice", False, "A BFS nem olha pesos.", "BFS doesn't even look at weights.")],
             [P("O que acontece num ciclo A–C–D–B–A?", "What happens in a cycle A–C–D–B–A?"),
              P("Sem marcas, A voltaria para a fila.", "Without marks, A would go back in the queue."),
              P("Exemplo resolvido: com marcas, cada vértice entra na fila uma vez: O(V + A).", "Worked example: with marks, each vertex enters the queue once: O(V + E).")],
@@ -606,7 +606,7 @@ l_dijkstra = {
         esc(P("Num mapa de túneis com tempo, a BFS (que ignora pesos) acharia sempre o caminho mais rápido?", "On a tunnel map with times, would BFS (which ignores weights) always find the fastest path?"), [
             op("Sim", "Yes", False, "A BFS conta túneis, não minutos.", "BFS counts tunnels, not minutes."),
             op("Não: ela acha o de menos túneis, que pode ser mais lento", "No: it finds the one with fewer tunnels, which may be slower", True, "Como A → B direto (4) contra A → C → B (3).", "Like A → B direct (4) versus A → C → B (3)."),
-            op("Só se o grafo for dirigido", "Only if the graph is directed", False, "A direção não muda o problema dos pesos.", "Direction doesn't change the weight problem.")],
+            op("Só se o grafo for dirigido: com túneis de mão única, os tempos já não importam", "Only if the graph is directed: with one-way tunnels, the times no longer matter", False, "A direção não muda o problema dos pesos.", "Direction doesn't change the weight problem.")],
             [P("O que a BFS mede?", "What does BFS measure?"),
              P("Menos túneis = menos tempo?", "Fewer tunnels = less time?"),
              P("Exemplo resolvido: A → B tem 1 túnel e 4 min; A → C → B tem 2 túneis e 3 min.", "Worked example: A → B is 1 tunnel and 4 min; A → C → B is 2 tunnels and 3 min.")],
@@ -636,7 +636,7 @@ d_graphs = {
             erros=[erro(18, "A → B → D → F = 2 + 7 + 9: há um mais rápido.", "A → B → D → F = 2 + 7 + 9: there's a faster one.")]),
         esc(P("Mora explica por que a BFS sozinha não resolve este desafio. Qual argumento está certo?", "Mora explains why BFS alone doesn't solve this challenge. Which argument is right?"), [
             op("A BFS minimiza túneis; aqui o mais rápido tem mais túneis que o de menos túneis", "BFS minimizes tunnels; here the fastest path has more tunnels than the fewest-tunnel one", True, "A → B → D → F (3 túneis) leva 18; o mais rápido tem 5 túneis e leva 11.", "A → B → D → F (3 tunnels) takes 18; the fastest has 5 tunnels and takes 11."),
-            op("A BFS não funciona em grafos com ciclos", "BFS doesn't work on graphs with cycles", False, "Funciona, graças às marcas.", "It does, thanks to the marks."),
+            op("A BFS não funciona em grafos com ciclos, e o mapa das fontes tem vários deles juntos", "BFS doesn't work on graphs with cycles, and the map of the springs has several of them", False, "Funciona, graças às marcas.", "It does, thanks to the marks."),
             op("A BFS é lenta demais", "BFS is too slow", False, "A BFS é até mais rápida; o problema é a resposta errada.", "BFS is actually faster; the problem is the wrong answer.")],
             [P("Compare o caminho de menos túneis com o de menos tempo.", "Compare the fewest-tunnel path with the least-time one."),
              P("Quantos túneis tem cada um?", "How many tunnels does each have?"),
@@ -684,7 +684,7 @@ l_guloso = {
               P("Exemplo resolvido: 8–9, 9–10, 10–11, 11–13: quatro palestras.", "Worked example: 8–9, 9–10, 10–11, 11–13: four talks.")],
              P("“Termina primeiro” deixa o máximo de tempo livre: aqui o guloso é provadamente ótimo.", "“Ends first” leaves the most free time: here greedy is provably optimal.")),
         esc(P("Lia propõe outro guloso para as palestras: “sempre a **mais curta**”. É sempre ótimo?", "Lia proposes another greedy rule for the talks: “always the **shortest**”. Is it always optimal?"), [
-            op("Sim, curta deixa mais tempo", "Yes, short leaves more time", False, "Uma curta no meio pode bloquear duas longas que caberiam.", "A short one in the middle can block two long ones that would fit."),
+            op("Sim: a mais curta sempre deixa mais tempo livre para as outras", "Yes: the shortest always leaves more free time for the others", False, "Uma curta no meio pode bloquear duas longas que caberiam.", "A short one in the middle can block two long ones that would fit."),
             op("Não: uma curta no meio pode cortar duas outras", "No: a short one in the middle can cut two others", True, "Ex.: 8–11 e 11–14, e uma curta 10–12: escolher a curta perde as duas.", "E.g. 8–11 and 11–14, plus a short 10–12: picking the short one loses both."),
             op("Só quando todas têm a mesma duração", "Only when they all have the same length", False, "Aí “mais curta” nem escolhe nada: todas empatam. O problema aparece com durações diferentes.", "Then “shortest” doesn't choose anything: they all tie. The problem shows up with different lengths.")],
             [P("Tente montar um contraexemplo.", "Try to build a counterexample."),
@@ -730,7 +730,7 @@ l_falha = {
                            [P("Sim", "Yes"), P("Não", "No")], 0 if guloso_razao(CAP_11, CARGA_11) == melhor_mochila(CAP_11, CARGA_11) else 1,
                            P(f"Guloso: {guloso_razao(CAP_11, CARGA_11)}. Ótimo: {melhor_mochila(CAP_11, CARGA_11)}.", f"Greedy: {guloso_razao(CAP_11, CARGA_11)}. Optimum: {melhor_mochila(CAP_11, CARGA_11)}."))),
         esc(P("Qual a melhor atitude diante de uma ideia gulosa nova?", "What's the best attitude towards a new greedy idea?"), [
-            op("Confiar se funcionou em três exemplos", "Trust it if it worked on three examples", False, "Exemplos que funcionam não provam nada; um que falha derruba.", "Examples that work prove nothing; one that fails knocks it down."),
+            op("Confiar se funcionou em três exemplos bem diferentes", "Trust it if it worked on three quite different examples", False, "Exemplos que funcionam não provam nada; um que falha derruba.", "Examples that work prove nothing; one that fails knocks it down."),
             op("Procurar um contraexemplo; se não achar, tentar provar", "Look for a counterexample; if you can't find one, try to prove it", True, "É assim que se separa guloso certo de guloso sortudo.", "That's how you tell correct greedy from lucky greedy."),
             op("Nunca usar guloso", "Never use greedy", False, "Muitos gulosos são ótimos e rápidos (Dijkstra, palestras).", "Many greedy algorithms are optimal and fast (Dijkstra, talks).")],
             [P("O que o caso das moedas 1, 3, 4 ensina?", "What does the 1, 3, 4 coin case teach?"),
@@ -837,7 +837,7 @@ l_backtracking = {
             P("Com 40 equipamentos seria 1 trilhão: a poda (ou a PD) vira obrigatória.", "With 40 pieces it'd be a trillion: pruning (or DP) becomes mandatory."), tol=0.1, unidade=P("milhões", "million"),
             erros=[erro(20, "20 é o número de itens; cada um dobra as possibilidades.", "20 is the number of items; each one doubles the possibilities."), erro(400, "Isso é 20²; aqui é 2²⁰.", "That's 20²; here it's 2²⁰.")]),
         esc(P("Montando a carga do bote (10 kg), a solução parcial já pesa 11 kg. O que o backtracking faz?", "Building the boat's load (10 kg), the partial solution already weighs 11 kg. What does backtracking do?"), [
-            op("Continua acrescentando para ver se melhora", "Keeps adding to see if it improves", False, "Acrescentar só pesa mais: nunca vai caber.", "Adding only weighs more: it'll never fit."),
+            op("Continua acrescentando itens até o fim, para ver se o valor melhora", "Keeps adding items until the end, to see whether the value improves", False, "Acrescentar só pesa mais: nunca vai caber.", "Adding only weighs more: it'll never fit."),
             op("Poda: abandona esse ramo e volta à última escolha", "Prunes: abandons this branch and goes back to the last choice", True, "Nenhuma continuação desse ramo é válida.", "No continuation of this branch is valid."),
             op("Recomeça do zero", "Starts over from scratch", False, "Basta voltar uma escolha, não tudo.", "Backing up one choice is enough, not everything.")],
             [P("Acrescentar itens pode reduzir o peso?", "Can adding items reduce the weight?"),
@@ -928,7 +928,7 @@ l_prova = {
         esc(P("Na busca binária (Mundo 04), qual medida prova que ela termina?", "In binary search (World 04), which measure proves it terminates?"), [
             op("O valor procurado", "The value being searched for", False, "Ele não muda.", "It doesn't change."),
             op("fim − ini + 1, o tamanho do trecho que ainda pode ter o alvo", "end − start + 1, the size of the range that could still hold the target", True, "Cada volta corta pelo menos o meio: diminui sempre, e para em 0.", "Each pass cuts at least the middle: it always decreases, and stops at 0."),
-            op("O número de gavetas do arquivo", "The number of drawers in the archive", False, "É fixo.", "It's fixed.")],
+            op("O número de gavetas do arquivo, que diminui uma a cada volta do laço", "The number of drawers in the archive, which drops by one in each lap of the loop", False, "É fixo.", "It's fixed.")],
             [P("O que diminui a cada volta?", "What decreases every pass?"),
              P("ini sobe ou fim desce.", "start goes up or end goes down."),
              P("Exemplo resolvido: tamanho 15 → 7 → 3 → 1 → 0. Inteiro ≥ 0 que diminui: termina.", "Worked example: size 15 → 7 → 3 → 1 → 0. A non-negative integer that decreases: it stops.")],
@@ -977,7 +977,7 @@ l_borda = {
         esc(P("Qual é uma boa **propriedade** para testar uma função `ordenar(lista)`?", "Which is a good **property** for testing a `sort(list)` function?"), [
             op("ordenar([3, 1, 2]) devolve [1, 2, 3]", "sort([3, 1, 2]) returns [1, 2, 3]", False, "Isso é um exemplo, não uma propriedade geral.", "That's an example, not a general property."),
             op("Para qualquer lista: a saída está em ordem e é uma permutação da entrada", "For any list: the output is in order and is a permutation of the input", True, "Vale sempre e pega muitos bugs (inclusive itens sumindo).", "It always holds and catches many bugs (including items vanishing)."),
-            op("A saída tem o mesmo tamanho", "The output has the same size", False, "Necessário, mas fraco: [9, 9, 9] passaria.", "Necessary, but weak: [9, 9, 9] would pass.")],
+            op("A saída tem o mesmo tamanho da entrada e começa pelo menor número da lista", "The output has the same size as the input and starts with its smallest number", False, "Necessário, mas fraco: [9, 9, 9] passaria.", "Necessary, but weak: [9, 9, 9] would pass.")],
             [P("Propriedade = algo que vale para toda entrada.", "Property = something true for every input."),
              P("Só “em ordem” bastaria? E se a função devolvesse []?", "Would “in order” alone be enough? What if the function returned []?"),
              P("Exemplo resolvido: “em ordem” + “mesmos itens” juntos definem ordenar.", "Worked example: “in order” + “same items” together define sorting.")],
@@ -985,7 +985,7 @@ l_borda = {
         esc(P("A busca binária de Lia passou em 5 testes. Mora sugere comparar com a busca linear em 10.000 listas ordenadas aleatórias. Por quê?", "Lia's binary search passed 5 tests. Mora suggests comparing it with linear search on 10,000 random sorted lists. Why?"), [
             op("Porque a linear é mais rápida", "Because linear is faster", False, "Não é; ela é simples, por isso confiável.", "It isn't; it's simple, which is why it's trustworthy."),
             op("Porque a linear é simples o bastante para servir de referência, e milhares de casos aleatórios acham as bordas que ninguém pensou", "Because linear is simple enough to serve as a reference, and thousands of random cases find the edges nobody thought of", True, "Oráculo confiável + muitos casos = bugs aparecem.", "Trustworthy oracle + many cases = bugs show up."),
-            op("Para medir qual das duas é mais rápida", "To measure which of the two is faster", False, "A velocidade já se sabe; o objetivo é achar respostas diferentes.", "Speed is already known; the goal is to find different answers.")],
+            op("Para medir qual das duas é mais rápida e ficar só com ela, já que as duas dão sempre a mesma resposta em qualquer lista", "To measure which of the two is faster and keep only that one, since both always give the same answer on any list", False, "A velocidade já se sabe; o objetivo é achar respostas diferentes.", "Speed is already known; the goal is to find different answers.")],
             [P("Qual das duas é mais difícil de errar?", "Which of the two is harder to get wrong?"),
              P("5 testes cobrem quantas bordas?", "How many edges do 5 tests cover?"),
              P("Exemplo resolvido: se as duas discordarem em algum caso, a binária tem um bug, e o caso mostra qual.", "Worked example: if the two disagree on any case, the binary one has a bug, and the case shows which.")],
@@ -1078,7 +1078,7 @@ l_defender = {
         esc(P("O Conselho pergunta: “e se o índice não estiver ordenado?”. Qual a melhor resposta?", "The Council asks: “what if the index isn't sorted?”. What's the best answer?"), [
             op("“Isso nunca acontece.”", "“That never happens.”", False, "Sem garantia, é aposta.", "Without a guarantee, it's a bet."),
             op("“Então a binária pode errar sem aviso. Garantimos a ordem na inserção (ou usamos uma árvore balanceada) e testamos essa propriedade.”", "“Then binary search can fail silently. We guarantee order on insertion (or use a balanced tree) and test that property.”", True, "Reconhece o limite, mostra a proteção e a evidência.", "It acknowledges the limit, shows the safeguard and the evidence."),
-            op("“Aí troca para a linear e pronto.”", "“Then we switch to linear and that's it.”", False, "Possível, mas joga fora o ganho sem discutir a causa.", "Possible, but throws away the gain without addressing the cause.")],
+            op("“Aí troca para a linear e pronto: com 1 milhão de registros quase não há diferença, e assim ninguém precisa se preocupar com a ordem deles.”", "“Then we switch to linear and that's it: with 1 million records there's hardly any difference, and nobody has to worry about order.”", False, "Possível, mas joga fora o ganho sem discutir a causa.", "Possible, but throws away the gain without addressing the cause.")],
             [P("Uma boa resposta reconhece o problema.", "A good answer acknowledges the problem."),
              P("E propõe como garantir a pré-condição.", "And proposes how to guarantee the precondition."),
              P("Exemplo resolvido: pré-condição falsa → resposta errada; garanta a ordem e teste.", "Worked example: false precondition → wrong answer; guarantee order and test it.")],
@@ -1094,7 +1094,7 @@ d_proof = {
         esc(P("Octo propõe: “Para achar o caminho mais rápido entre duas câmaras, uso BFS”. Os túneis têm tempos diferentes. Qual crítica é a mais certeira?", "Octo proposes: “To find the fastest path between two chambers, I'll use BFS”. Tunnels have different times. Which critique is most on point?"), [
             op("BFS é lenta", "BFS is slow", False, "BFS é O(V + A), rápida; o problema é outro.", "BFS is O(V + E), fast; the problem is something else."),
             op("BFS minimiza túneis, não tempo: com pesos diferentes, use Dijkstra (pesos não negativos)", "BFS minimizes tunnels, not time: with different weights, use Dijkstra (non-negative weights)", True, "Correção primeiro: o algoritmo otimiza a coisa errada.", "Correctness first: the algorithm optimizes the wrong thing."),
-            op("BFS não funciona com ciclos", "BFS doesn't work with cycles", False, "Funciona, com marcas.", "It does, with marks.")],
+            op("BFS não funciona com ciclos: ela ficaria presa entre as duas câmaras; use uma DFS no lugar", "BFS doesn't work with cycles: it would get stuck between the two chambers; use a DFS instead", False, "Funciona, com marcas.", "It does, with marks.")],
             [P("O que a BFS minimiza?", "What does BFS minimize?"),
              P("O que o problema pede?", "What does the problem ask for?"),
              P("Exemplo resolvido: pede tempo; BFS dá número de túneis. Dijkstra.", "Worked example: it asks for time; BFS gives the number of tunnels. Dijkstra.")],

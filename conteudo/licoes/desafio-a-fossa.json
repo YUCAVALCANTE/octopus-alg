@@ -40,8 +40,8 @@
     },
     {
      "texto": {
-      "pt": "BFS não funciona com ciclos",
-      "en": "BFS doesn't work with cycles"
+      "pt": "BFS não funciona com ciclos: ela ficaria presa entre as duas câmaras; use uma DFS no lugar",
+      "en": "BFS doesn't work with cycles: it would get stuck between the two chambers; use a DFS instead"
      },
      "ok": false,
      "fb": {

@@ -270,8 +270,8 @@
     },
     {
      "texto": {
-      "pt": "Só se o grafo for dirigido",
-      "en": "Only if the graph is directed"
+      "pt": "Só se o grafo for dirigido: com túneis de mão única, os tempos já não importam",
+      "en": "Only if the graph is directed: with one-way tunnels, the times no longer matter"
      },
      "ok": false,
      "fb": {

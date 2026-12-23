@@ -77,7 +77,7 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   await abrir(`#/licao/${IDS[0]}`, estado()); await auditar(p, 'lição: cartão da ideia');
   const esc = achar('escolha');
   await abrir(`#/licao/${esc.id}`, estado(esc));
-  await p.locator('.opcao').nth(esc.ex.opcoes.findIndex(o => !o.ok)).click(); await auditar(p, 'lição: escolha marcada');
+  await p.locator(`.opcao[data-op="${esc.ex.opcoes.findIndex(o => !o.ok)}"]`).click(); await auditar(p, 'lição: escolha marcada');
   await p.click('.foco-btn'); await auditar(p, 'lição: retorno de resposta errada');
   const num = achar('numero');
   await abrir(`#/licao/${num.id}`, estado(num));
@@ -100,7 +100,7 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   const ultimo = IDS.find(id => ['escolha', 'numero'].includes(DEF[id].exercicios.at(-1).tipo));
   const dU = DEF[ultimo], k = IDS.indexOf(ultimo), exU = dU.exercicios.at(-1);
   await abrir(`#/licao/${ultimo}`, estado({ ate: k, id: ultimo, passo: dU.cartoes.length + dU.exercicios.length - 1 }));
-  if (exU.tipo === 'escolha') await p.locator('.opcao').nth(exU.opcoes.findIndex(o => o.ok)).click(); else await p.fill('.campo-num', String(exU.valor));
+  if (exU.tipo === 'escolha') await p.locator(`.opcao[data-op="${exU.opcoes.findIndex(o => o.ok)}"]`).click(); else await p.fill('.campo-num', String(exU.valor));
   await p.click('.foco-btn'); await auditar(p, 'lição: retorno de resposta certa');
   await p.click('.foco-btn'); await p.waitForSelector('.fim-licao'); await auditar(p, 'fim de lição');
 

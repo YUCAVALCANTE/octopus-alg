@@ -173,14 +173,14 @@ async function jogar(id, { errarPrimeira = false } = {}) {
     if (ex.tipo === 'escolha') {
       let k = ex.opcoes.findIndex(o => o.ok);
       if (!errou) { k = ex.opcoes.findIndex(o => !o.ok); errou = true; }
-      await p.locator('.opcao').nth(k).click();
+      await p.locator(`.opcao[data-op="${k}"]`).click();
       await btn().click();
     } else if (ex.tipo === 'numero') {
       await p.locator('.campo-num').fill(String(ex.valor).replace('.', ','));
       await btn().click();
     } else if (ex.tipo === 'bancada') {
       if (ex.previsao) {
-        await p.locator('.pv-op input').nth(ex.previsao.certa).check();
+        await p.locator(`.pv-op input[value="${ex.previsao.certa}"]`).check();
         await p.locator('.pv-conf input').nth(1).check();
         await btn().click();
         await p.waitForSelector('.bancada');
@@ -238,7 +238,7 @@ for (let g = 0; g < 10; g++) {
   if (await p2.locator('.fim-licao').count()) break;
   const exId = await p2.locator('.exercicio').getAttribute('data-ex');
   const ex = EX[exId];
-  if (ex.tipo === 'escolha') await p2.locator('.opcao').nth(ex.opcoes.findIndex(o => o.ok)).click();
+  if (ex.tipo === 'escolha') await p2.locator(`.opcao[data-op="${ex.opcoes.findIndex(o => o.ok)}"]`).click();
   else await p2.locator('.campo-num').fill(String(ex.valor));
   await p2.locator('.foco-btn').click(); await esperar(60);
   await p2.locator('.foco-btn').click(); await esperar(60);

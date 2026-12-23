@@ -186,8 +186,8 @@
     },
     {
      "texto": {
-      "pt": "A saída tem o mesmo tamanho",
-      "en": "The output has the same size"
+      "pt": "A saída tem o mesmo tamanho da entrada e começa pelo menor número da lista",
+      "en": "The output has the same size as the input and starts with its smallest number"
      },
      "ok": false,
      "fb": {
@@ -247,8 +247,8 @@
     },
     {
      "texto": {
-      "pt": "Para medir qual das duas é mais rápida",
-      "en": "To measure which of the two is faster"
+      "pt": "Para medir qual das duas é mais rápida e ficar só com ela, já que as duas dão sempre a mesma resposta em qualquer lista",
+      "en": "To measure which of the two is faster and keep only that one, since both always give the same answer on any list"
      },
      "ok": false,
      "fb": {

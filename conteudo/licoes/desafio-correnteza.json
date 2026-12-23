@@ -165,8 +165,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o merge sort é o mais rápido possível",
-      "en": "Because merge sort is the fastest possible"
+      "pt": "Porque o merge sort é o algoritmo mais rápido que já inventaram, e ele faz exatamente n log n comparações em qualquer lista",
+      "en": "Because merge sort is the fastest algorithm ever invented, and it makes exactly n log n comparisons on any list whatsoever"
      },
      "ok": false,
      "fb": {

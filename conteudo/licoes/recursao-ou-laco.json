@@ -178,8 +178,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Recursão: é mais elegante",
-      "en": "Recursion: it's more elegant"
+      "pt": "Recursão: é mais elegante e gasta a mesma memória que o laço",
+      "en": "Recursion: it's more elegant and uses the same memory as the loop"
      },
      "ok": false,
      "fb": {

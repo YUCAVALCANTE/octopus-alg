@@ -223,8 +223,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Continua acrescentando para ver se melhora",
-      "en": "Keeps adding to see if it improves"
+      "pt": "Continua acrescentando itens até o fim, para ver se o valor melhora",
+      "en": "Keeps adding items until the end, to see whether the value improves"
      },
      "ok": false,
      "fb": {

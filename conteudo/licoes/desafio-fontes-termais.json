@@ -183,8 +183,8 @@
     },
     {
      "texto": {
-      "pt": "A BFS não funciona em grafos com ciclos",
-      "en": "BFS doesn't work on graphs with cycles"
+      "pt": "A BFS não funciona em grafos com ciclos, e o mapa das fontes tem vários deles juntos",
+      "en": "BFS doesn't work on graphs with cycles, and the map of the springs has several of them"
      },
      "ok": false,
      "fb": {

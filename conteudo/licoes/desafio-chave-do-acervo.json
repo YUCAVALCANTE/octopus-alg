@@ -83,8 +83,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "“Ótimo, é mais rápido.”",
-      "en": "“Great, it's faster.”"
+      "pt": "“Ótimo, é mais rápido: a binária ganha da linear em qualquer pilha de fichas.”",
+      "en": "“Great, it's faster: binary search beats linear search on any pile of cards you get.”"
      },
      "ok": false,
      "fb": {

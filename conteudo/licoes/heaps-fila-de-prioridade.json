@@ -203,8 +203,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o heap é sempre ordenado",
-      "en": "Because the heap is always sorted"
+      "pt": "Porque o heap é sempre ordenado, do mais urgente ao menos urgente, e o vetor não",
+      "en": "Because the heap is always fully sorted, from the most to the least urgent, and arrays aren't"
      },
      "ok": false,
      "fb": {

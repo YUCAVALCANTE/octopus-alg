@@ -213,8 +213,8 @@
     },
     {
      "texto": {
-      "pt": "Para economizar memória",
-      "en": "To save memory"
+      "pt": "Para economizar memória: cada chave repetida em outro balde ocuparia mais uma gaveta da tabela",
+      "en": "To save memory: every key repeated in another bucket would take up one more drawer of the whole table"
      },
      "ok": false,
      "fb": {
