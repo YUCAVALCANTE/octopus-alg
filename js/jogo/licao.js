@@ -13,6 +13,7 @@ import { cenaLugar } from './cenas.js';
 import { conferirNumero, XP, nivelPorXP } from './logica.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
+import { ordemNaTela } from './ordem.js';
 
 // ---------- peças ----------
 function pseudo(linhas, rotulo) {
@@ -179,19 +180,22 @@ export function abrirLicao(def, raiz, opts = {}) {
     if (ex.tipo === 'escolha') {
       let escolhida = null;
       const grupo = h('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': L('Alternativas', 'Options') });
-      const botoes = ex.opcoes.map((o, i) => {
-        const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'aria-checked': 'false', onclick: () => escolher(i) },
-          h('span', { class: 'opcao-n', 'aria-hidden': 'true' }, i + 1), rico(o.texto, 'span'));
-        grupo.append(b); return b;
+      const ordem = ordemNaTela(ex.opcoes);
+      const botoes = ex.opcoes.map((o, i) => { // botoes[i] segue o conteúdo; naTela segue a exibição
+        const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'data-op': i, 'aria-checked': 'false', onclick: () => escolher(i) },
+          h('span', { class: 'opcao-n', 'aria-hidden': 'true' }, ordem.indexOf(i) + 1), rico(o.texto, 'span'));
+        return b;
       });
+      const naTela = ordem.map(i => botoes[i]);
+      grupo.append(...naTela);
       grupo.addEventListener('keydown', e => {
         const n = Number(e.key);
-        if (n >= 1 && n <= botoes.length) { e.preventDefault(); escolher(n - 1); botoes[n - 1].focus(); }
+        if (n >= 1 && n <= botoes.length) { e.preventDefault(); escolher(ordem[n - 1]); naTela[n - 1].focus(); }
         if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) {
           e.preventDefault();
-          const atual = Math.max(0, botoes.indexOf(document.activeElement));
+          const atual = Math.max(0, naTela.indexOf(document.activeElement));
           const k = (atual + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : botoes.length - 1)) % botoes.length;
-          botoes[k].focus(); escolher(k);
+          naTela[k].focus(); escolher(ordem[k]);
         }
       });
       function escolher(i) {
@@ -200,7 +204,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         botoes.forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
         principal.disabled = false;
       }
-      botoes.forEach((b, k) => { b.tabIndex = k === 0 ? 0 : -1; });
+      naTela.forEach((b, k) => { b.tabIndex = k === 0 ? 0 : -1; });
       corpo.append(grupo);
       botao(L('Verificar', 'Check'), () => {
         if (escolhida == null || feito) return;
@@ -260,7 +264,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         let op = null, conf = null;
         const nome = `pv-${Math.random().toString(36).slice(2, 7)}`;
         const ops = h('fieldset', { class: 'previsao-ops' }, h('legend', {}, rico(p.pergunta, 'span')),
-          p.opcoes.map((o, i) => h('label', { class: 'pv-op' }, h('input', { type: 'radio', name: nome, value: i, onchange: () => { op = i; som('clique'); pronto(); } }), rico(o, 'span'))));
+          ordemNaTela(p.opcoes).map(i => h('label', { class: 'pv-op' }, h('input', { type: 'radio', name: nome, value: i, onchange: () => { op = i; som('clique'); pronto(); } }), rico(p.opcoes[i], 'span'))));
         const certezas = h('fieldset', { class: 'previsao-conf' }, h('legend', {}, t('certeza')),
           [1, 2, 3].map(c => h('label', { class: 'pv-conf' }, h('input', { type: 'radio', name: `${nome}-c`, value: c, onchange: () => { conf = c; som('clique'); pronto(); } }), h('span', {}, t(`certeza${c}`)))));
         const caixa = h('div', { class: 'previsao' }, h('p', { class: 'previsao-rot' }, L('Antes de mexer, sua previsão', 'Before you touch anything, your prediction')), ops, certezas,

@@ -71,8 +71,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Só uma lista, buscando de um em um",
-      "en": "Just a list, searching one by one"
+      "pt": "Só uma lista, buscando de um em um, porque assim ela já fica pronta para ser ordenada",
+      "en": "Just a list, searching one by one, because that way it's already prepared to be sorted"
      },
      "ok": false,
      "fb": {

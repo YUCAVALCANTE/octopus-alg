@@ -154,8 +154,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Tabela hash",
-      "en": "Hash table"
+      "pt": "Tabela hash, que guarda os códigos vizinhos em baldes vizinhos, de 300 a 350",
+      "en": "Hash table, which keeps neighbouring codes in neighbouring buckets, 300 to 350"
      },
      "ok": false,
      "fb": {

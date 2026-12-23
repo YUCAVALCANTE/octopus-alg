@@ -250,8 +250,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Lia: 1.000·n é maior",
-      "en": "Lia: 1,000·n is bigger"
+      "pt": "Lia: 1.000·n é maior, porque a constante sempre vence",
+      "en": "Lia: 1,000·n is bigger, because the constant always wins"
      },
      "ok": false,
      "fb": {

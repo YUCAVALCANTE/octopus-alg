@@ -173,8 +173,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Mostra 3, 2, 1 e para",
-      "en": "Shows 3, 2, 1 and stops"
+      "pt": "Mostra 3, 2, 1 e para, porque depois do 1 não há mais nada",
+      "en": "Shows 3, 2, 1 and stops, because there's nothing left after 1"
      },
      "ok": false,
      "fb": {

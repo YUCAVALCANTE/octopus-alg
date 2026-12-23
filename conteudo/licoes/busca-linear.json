@@ -208,8 +208,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, já olhou bastante",
-      "en": "Yes, she has looked enough"
+      "pt": "Sim, já olhou mais da metade, e o resto deve ser igual ao que ela viu",
+      "en": "Yes, she has looked at more than half, and the rest must be the same as those"
      },
      "ok": false,
      "fb": {

@@ -170,8 +170,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Só uma pilha",
-      "en": "Just a stack"
+      "pt": "Só uma pilha: quando ela enche, os comandos do fundo somem sozinhos",
+      "en": "Just a stack: when it fills up, the ones at the bottom disappear by themselves"
      },
      "ok": false,
      "fb": {

@@ -185,8 +185,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Confiar se funcionou em três exemplos",
-      "en": "Trust it if it worked on three examples"
+      "pt": "Confiar se funcionou em três exemplos bem diferentes",
+      "en": "Trust it if it worked on three quite different examples"
      },
      "ok": false,
      "fb": {

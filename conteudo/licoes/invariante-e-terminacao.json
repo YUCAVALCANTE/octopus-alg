@@ -311,8 +311,8 @@
     },
     {
      "texto": {
-      "pt": "O número de gavetas do arquivo",
-      "en": "The number of drawers in the archive"
+      "pt": "O número de gavetas do arquivo, que diminui uma a cada volta do laço",
+      "en": "The number of drawers in the archive, which drops by one in each lap of the loop"
      },
      "ok": false,
      "fb": {

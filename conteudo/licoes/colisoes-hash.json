@@ -159,8 +159,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Nada: colisões são resolvidas",
-      "en": "Nothing: collisions get resolved"
+      "pt": "Nada: colisões são resolvidas e a consulta segue O(1)",
+      "en": "Nothing: collisions get resolved and lookup stays at O(1)"
      },
      "ok": false,
      "fb": {

@@ -223,8 +223,8 @@
     },
     {
      "texto": {
-      "pt": "“Aí troca para a linear e pronto.”",
-      "en": "“Then we switch to linear and that's it.”"
+      "pt": "“Aí troca para a linear e pronto: com 1 milhão de registros quase não há diferença, e assim ninguém precisa se preocupar com a ordem deles.”",
+      "en": "“Then we switch to linear and that's it: with 1 million records there's hardly any difference, and nobody has to worry about order.”"
      },
      "ok": false,
      "fb": {

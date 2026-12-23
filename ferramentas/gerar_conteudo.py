@@ -249,7 +249,7 @@ l_invariante = {
              P("Exemplo resolvido: antes da volta com x = 2, maior = 9 e já vimos 4 e 9. “Maior dos já vistos” vale; “maior de todos” ainda não dá para saber.", "Worked example: before the pass with x = 2, maior = 9 and we have seen 4 and 9. “Largest seen so far” holds; “largest of all” can't be known yet.")],
             P("Invariante bom: vale no começo, sobrevive a cada volta e, no fim, vira exatamente o que queremos.", "A good invariant: true at the start, survives every pass and, at the end, becomes exactly what we want."), quem="mora"),
         esc(P("Lia escreveu: `enquanto n > 0: mostre n`. O que vai acontecer com n = 3?", "Lia wrote: `while n > 0: show n`. What will happen with n = 3?"), [
-            op("Mostra 3, 2, 1 e para", "Shows 3, 2, 1 and stops", False, "Nada diminui n: ele continua 3 para sempre.", "Nothing decreases n: it stays 3 forever."),
+            op("Mostra 3, 2, 1 e para, porque o enquanto diminui o n sozinho", "Shows 3, 2, 1 and stops, because the while lowers n by itself", False, "Nada diminui n: ele continua 3 para sempre.", "Nothing decreases n: it stays 3 forever."),
             op("Mostra 3 para sempre: falta n ← n − 1 dentro do laço", "Shows 3 forever: n ← n − 1 is missing inside the loop", True, "Sem avançar em direção ao fim, o laço não termina.", "Without advancing towards the end, the loop never finishes."),
             op("Não mostra nada", "Shows nothing", False, "3 > 0 é verdadeiro, então entra no laço.", "3 > 0 is true, so it enters the loop.")],
             [P("O que muda n dentro do laço?", "What changes n inside the loop?"),
@@ -326,7 +326,7 @@ l_contar = {
     ],
     "exercicios": [
         esc(P("Lia rodou uma rotina no tablet antigo: 2 segundos. Mora rodou outra no computador novo: 1 segundo. Qual rotina é mais eficiente?", "Lia ran one routine on the old tablet: 2 seconds. Mora ran another on the new computer: 1 second. Which routine is more efficient?"), [
-            op("A da Mora, porque levou menos tempo", "Mora's, because it took less time", False, "As máquinas são diferentes: o computador novo pode ser 20 vezes mais rápido.", "The machines are different: the new computer may be 20 times faster."),
+            op("A da Mora, porque levou menos tempo, e o relógio mede as duas do mesmo jeito", "Mora's, because it took less time, and the clock measures both in the same way", False, "As máquinas são diferentes: o computador novo pode ser 20 vezes mais rápido.", "The machines are different: the new computer may be 20 times faster."),
             op("Não dá para saber assim: é preciso contar as operações de cada uma", "You can't tell that way: you need to count each one's operations", True, "Comparar segundos em máquinas diferentes compara as máquinas, não as rotinas.", "Comparing seconds on different machines compares the machines, not the routines."),
             op("A da Lia, porque o tablet é mais lento", "Lia's, because the tablet is slower", False, "A lentidão do tablet não diz nada sobre a rotina.", "The tablet's slowness says nothing about the routine.")],
             [P("O que mudou além da rotina?", "What changed besides the routine?"),
@@ -382,7 +382,7 @@ l_crescimento = {
               P("Exemplo resolvido: n = 10 → A 500, B 100, C ≈ 66. n = 1.000 → A 50.000, B 1.000.000, C ≈ 200. B vira a pior.", "Worked example: n = 10 → A 500, B 100, C ≈ 66. n = 1,000 → A 50,000, B 1,000,000, C ≈ 200. B becomes the worst.")],
              P("Para n grande, quem manda é a forma: log n < n < n², não importa a constante na frente.", "For large n, the shape rules: log n < n < n², no matter the constant in front."),
              previsao=prev(P("Para n = 10, B faz 100 operações e A faz 500. E para **n = 1.000**, quem faz menos?", "For n = 10, B does 100 operations and A does 500. And for **n = 1,000**, who does fewer?"),
-                           [P("B continua melhor que A", "B is still better than A"), P("A passa a ser melhor que B", "A becomes better than B"), P("Ficam iguais", "They end up equal")], 1,
+                           [P("B continua melhor que A, como antes", "B is still better than A, as before"), P("A passa a ser melhor que B", "A becomes better than B"), P("Ficam iguais", "They end up equal")], 1,
                            P("n² cresce muito mais rápido: em n = 1.000, B faz 1.000.000 e A, 50.000.", "n² grows much faster: at n = 1,000, B does 1,000,000 and A, 50,000."))),
         num(P("Quanto é **log₂ 1.024**?", "What is **log₂ 1,024**?"), 10,
             [P("Quantas vezes dá para dividir 1.024 por 2 até chegar a 1?", "How many times can you halve 1,024 until you reach 1?"),
@@ -436,7 +436,7 @@ l_casos = {
              P("Exemplo resolvido: na gaveta 0, a primeira abertura já acha. Melhor caso = 1.", "Worked example: in drawer 0, the first opening finds it. Best case = 1.")],
             P("Melhor caso é sorte; ninguém planeja contando com ele.", "The best case is luck; nobody plans counting on it.")),
         esc(P("Lia diz: “minha busca é ótima, achei a ficha na primeira tentativa!”. O que Mora responde?", "Lia says: “my search is great, I found the card on the first try!”. What does Mora answer?"), [
-            op("“Parabéns, então ela é sempre rápida.”", "“Congratulations, so it's always fast.”", False, "Uma tentativa de sorte não diz nada sobre os outros casos.", "One lucky try says nothing about the other cases."),
+            op("“Parabéns, então ela é sempre rápida: uma tentativa já mostra isso.”", "“Congratulations, so it's always fast: a single try already shows that.”", False, "Uma tentativa de sorte não diz nada sobre os outros casos.", "One lucky try says nothing about the other cases."),
             op("“Isso foi o melhor caso. E se a ficha estivesse na última gaveta?”", "“That was the best case. What if the card were in the last drawer?”", True, "Avaliar pelo melhor caso esconde o problema; a garantia vem do pior.", "Judging by the best case hides the problem; the guarantee comes from the worst."),
             op("“Teste de novo até dar errado.”", "“Test again until it fails.”", False, "Testar ajuda, mas o raciocínio sobre o pior caso responde de uma vez.", "Testing helps, but reasoning about the worst case answers it at once.")],
             [P("Um teste só mostra um caso.", "One test only shows one case."),
@@ -488,7 +488,7 @@ l_bigo = {
              P("Exemplo resolvido: com n = 1.000, 3n² = 3.000.000 e 100n = 100.000. O n² manda: O(n²).", "Worked example: with n = 1,000, 3n² = 3,000,000 and 100n = 100,000. n² rules: O(n²).")],
             P("Big O: fique com o termo que cresce mais rápido e tire a constante.", "Big O: keep the fastest-growing term and drop the constant.")),
         esc(P("Lia: “1.000·n é pior que n², olha o tamanho desse 1.000!”. Para n = 1 milhão, quem tem razão?", "Lia: “1,000·n is worse than n², look at the size of that 1,000!”. For n = 1 million, who is right?"), [
-            op("Lia: 1.000·n é maior", "Lia: 1,000·n is bigger", False, "1.000 × 1 milhão = 1 bilhão; 1 milhão² = 1 trilhão.", "1,000 × 1 million = 1 billion; 1 million² = 1 trillion."),
+            op("Lia: 1.000·n é maior, porque a constante sempre vence", "Lia: 1,000·n is bigger, because the constant always wins", False, "1.000 × 1 milhão = 1 bilhão; 1 milhão² = 1 trilhão.", "1,000 × 1 million = 1 billion; 1 million² = 1 trillion."),
             op("n² é mil vezes maior: a forma vence a constante", "n² is a thousand times bigger: the shape beats the constant", True, "Para n acima de 1.000, n² passa de 1.000·n e nunca mais volta.", "For n above 1,000, n² overtakes 1,000·n and never looks back."),
             op("São iguais", "They're equal", False, "Só são iguais exatamente em n = 1.000.", "They are only equal exactly at n = 1,000.")],
             [P("Calcule os dois para n = 1.000.000.", "Work out both for n = 1,000,000."),
@@ -681,7 +681,7 @@ l_dinamico = {
         esc(P("Lia sugeriu: “quando encher, cria uma prateleira com **uma** gaveta a mais”. Qual é o problema?", "Lia suggested: “when it fills, make a shelf with **one** more drawer”. What's the problem?"), [
             op("Nenhum, gasta menos memória", "None, it uses less memory", False, "Economiza memória, mas copia tudo a cada inserção.", "It saves memory, but copies everything on every insertion."),
             op("Copiaria tudo a cada inserção: n inserções custariam perto de n²", "It would copy everything on every insertion: n insertions would cost close to n²", True, "1 + 2 + 3 + … + n cópias: quadrático. Dobrar dilui a cópia.", "1 + 2 + 3 + … + n copies: quadratic. Doubling spreads the copying out."),
-            op("A prateleira ficaria grande demais", "The shelf would get too big", False, "É o contrário: cresce devagar demais.", "It's the opposite: it grows too slowly.")],
+            op("A prateleira ficaria grande demais: em pouco tempo sobrariam muitas gavetas vazias", "The shelf would get too big: in no time there would be lots of empty drawers left over", False, "É o contrário: cresce devagar demais.", "It's the opposite: it grows too slowly.")],
             [P("Quantas vezes copiaria tudo em 1.000 inserções?", "How many times would it copy everything in 1,000 insertions?"),
              P("Lembre a soma 1 + 2 + … + n do mundo 01.", "Remember the sum 1 + 2 + … + n from world 01."),
              P("Exemplo resolvido: +1 copia 1, 2, 3, …, 999 registros: ≈ 500.000 cópias. Dobrando: ≈ 1.000 cópias no total.", "Worked example: +1 copies 1, 2, 3, …, 999 records: ≈ 500,000 copies. Doubling: ≈ 1,000 copies in total.")],
@@ -814,7 +814,7 @@ l_linear = {
             P("Provar ausência com busca linear exige olhar tudo: O(n).", "Proving absence with linear search requires looking at everything: O(n)."),
             erros=[erro(1250, "Isso é a média quando o código existe. Para provar que não está, é preciso abrir todas.", "That's the average when the code exists. To prove it isn't there, you must open all.")]),
         esc(P("Lia parou a busca na gaveta 6 porque “estava cansada”, sem achar o código. Ela pode dizer que o código não está no acervo?", "Lia stopped the search at drawer 6 because she “was tired”, without finding the code. Can she say the code isn't in the archive?"), [
-            op("Sim, já olhou bastante", "Yes, she has looked enough", False, "O código pode estar na gaveta 7 ou em qualquer uma depois.", "The code could be in drawer 7 or any after it."),
+            op("Sim, já olhou mais da metade, e o resto deve ser igual ao que ela viu", "Yes, she has looked at more than half, and the rest must be the same as those", False, "O código pode estar na gaveta 7 ou em qualquer uma depois.", "The code could be in drawer 7 or any after it."),
             op("Não: só dá para concluir isso depois de olhar todas", "No: she can only conclude that after looking at all of them", True, "As duas paradas válidas são “achou” e “acabaram as gavetas”.", "The two valid stops are “found it” and “ran out of drawers”."),
             op("Sim, se a gaveta 6 era a do meio", "Yes, if drawer 6 was the middle one", False, "Sem ordem, o meio não diz nada sobre o resto.", "Without order, the middle says nothing about the rest.")],
             [P("O que pode estar nas gavetas que ela não abriu?", "What could be in the drawers she didn't open?"),
@@ -848,7 +848,7 @@ l_precondicao = {
               P("Exemplo resolvido: meio = 9 (< 72) → descarta a esquerda, onde o 72 estava. A busca termina sem achar.", "Worked example: middle = 9 (< 72) → discards the left, where 72 was. The search ends without finding it.")],
              P("A busca binária confiou numa ordem que não existia e jogou fora a metade certa. Pré-condição quebrada = resposta errada, sem aviso.", "Binary search trusted an order that didn't exist and threw away the right half. Broken precondition = wrong answer, no warning."),
              previsao=prev(P("Usando a estratégia de abrir o meio e descartar metades nessas gavetas fora de ordem, Octo…", "Using the open-the-middle, discard-half strategy on these unsorted drawers, Octo…"),
-                           [P("acha o 72 do mesmo jeito", "finds 72 anyway"), P("pode descartar justo a metade com o 72 e não achar", "may discard exactly the half with 72 and not find it"), P("fica num laço infinito", "gets stuck in an infinite loop")], 1,
+                           [P("acha o 72 do mesmo jeito, só que abrindo mais gavetas", "finds 72 anyway, only by opening a few more drawers"), P("pode descartar justo a metade com o 72 e não achar", "may discard exactly the half with 72 and not find it"), P("fica num laço infinito", "gets stuck in an infinite loop")], 1,
                            P("Descartar metades só é seguro com ordem; sem ela, a metade descartada pode conter o alvo.", "Discarding halves is only safe with order; without it, the discarded half may contain the target."))),
         esc(P("Qual é a pré-condição da busca binária?", "What is binary search's precondition?"), [
             op("A lista ter um número ímpar de itens", "The list having an odd number of items", False, "Funciona com qualquer quantidade; o meio é arredondado.", "It works with any count; the middle is rounded."),
@@ -976,7 +976,7 @@ d_search = {
               P("Exemplo resolvido: gaveta 15 (52) → 23 (80) → 27 (94) → 25 (87) → 24 (**84**).", "Worked example: drawer 15 (52) → 23 (80) → 27 (94) → 25 (87) → 24 (**84**).")],
              P("31 gavetas, 5 aberturas: log₂ 32 = 5.", "31 drawers, 5 openings: log₂ 32 = 5.")),
         esc(P("Lia achou um atalho: “vou fazer busca binária direto na pilha de fichas que acabou de chegar”. O que Mora diz?", "Lia found a shortcut: “I'll binary search straight in the pile of cards that just arrived”. What does Mora say?"), [
-            op("“Ótimo, é mais rápido.”", "“Great, it's faster.”", False, "A pilha recém-chegada não está em ordem.", "The freshly arrived pile isn't in order."),
+            op("“Ótimo, é mais rápido: a binária ganha da linear em qualquer pilha de fichas.”", "“Great, it's faster: binary search beats linear search on any pile of cards you get.”", False, "A pilha recém-chegada não está em ordem.", "The freshly arrived pile isn't in order."),
             op("“A pilha está em ordem? Se não, a resposta pode sair errada sem aviso.”", "“Is the pile in order? If not, the answer may come out wrong without warning.”", True, "Pré-condição primeiro.", "Precondition first."),
             op("“Só se forem 31 fichas.”", "“Only if there are 31 cards.”", False, "O número não importa; a ordem sim.", "The count doesn't matter; the order does.")],
             [P("O que a busca binária exige?", "What does binary search require?"),

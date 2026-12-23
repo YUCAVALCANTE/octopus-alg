@@ -354,8 +354,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Mostra 3, 2, 1 e para",
-      "en": "Shows 3, 2, 1 and stops"
+      "pt": "Mostra 3, 2, 1 e para, porque o enquanto diminui o n sozinho",
+      "en": "Shows 3, 2, 1 and stops, because the while lowers n by itself"
      },
      "ok": false,
      "fb": {
