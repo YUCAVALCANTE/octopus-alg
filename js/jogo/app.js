@@ -1,7 +1,8 @@
 // Octopus.alg: entrada do jogo, no formato do Coral.py e do Silk.web.
 // O endereço raiz abre o jogo: cena viva do Octo, cartão "Começar a jornada", nível, XP e sequência, e o mapa
 // com os 12 mundos (os que ainda não chegaram aparecem travados, com as aulas previstas).
-// Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
+// Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado e o
+// nível avançado: #/octopolis e #/octopolis/<aNN> (js/octopolis).
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, rico, octoVivo, octoNadando, reagir, movimentoOcto } from './ui.js';
 import * as E from './estado.js';
@@ -15,6 +16,7 @@ import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
 import { ZONAS, metros, oceano, cenaArquivo } from './mar.js';
 import { cenaLugar, desenharCabo, boia, ondas } from './cenas.js';
+import { telaCidade, faixaCidade, colecaoCidade } from '../octopolis/cidade.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -27,7 +29,9 @@ async function carregarConteudo() {
   const jogaveis = j.mundos.filter(m => m.jogavel);
   const ordem = jogaveis.flatMap(m => [...m.licoes, m.desafio]);
   const licoes = Object.fromEntries(await Promise.all(ordem.map(async id => [id, await pega(`licoes/${id}.json`)])));
-  return { mundos: j.mundos, licoes, ordem };
+  // o nível avançado é à parte: se o índice não chegar, o curso abre do mesmo jeito
+  const avancado = await pega('avancado/indice.json').catch(() => null);
+  return { mundos: j.mundos, licoes, ordem, avancado };
 }
 
 function aplicarAjustes() {
@@ -68,6 +72,9 @@ const proxima = () => C.ordem.find(id => !feita(id)) || null;
 const mundoDe = id => C.mundos.find(m => m.jogavel && (m.licoes.includes(id) || m.desafio === id));
 const rotuloMundo = m => `${t('mundo', { n: m.numero })} · ${tx(m.titulo)}`;
 
+// O que Octópolis (nível avançado) precisa saber do curso
+const CURSO = { mundoCompleto: n => { const m = C.mundos.find(x => x.numero === n); return !!m && completo(m); }, cursoCompleto: () => cursoCompleto(C), mundo: n => C.mundos.find(x => x.numero === n), proximaDo: n => idsMundo(C.mundos.find(x => x.numero === n)).find(id => !feita(id)), liberada };
+
 // ---------- topo ----------
 const ICONE_SOM = on => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ic' },
   s('path', { d: 'M4 9h4l5-4v14l-5-4H4z', fill: 'currentColor' }),
@@ -76,7 +83,7 @@ const ICONE_SOM = on => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', 
 function montarTopo() {
   const topo = document.getElementById('topo');
   const st = E.estado();
-  const btnSom = h('button', { class: 'botao-icone', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
+  const btnSom = h('button', { class: 'botao-icone so-largo', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
     const v = !somLigado(); ligarSom(v); E.ajustar('sons', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
   } }, ICONE_SOM(somLigado()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
@@ -171,6 +178,7 @@ function telaInicio() {
     h('section', { class: 'inicio envelope' }, cenaInicio(), cartao),
     cursoCompleto(C) ? h('div', { class: 'envelope' }, h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os 12 mundos! Ver e emitir o certificado', 'You completed all 12 worlds! View and issue the certificate'))) : null,
     h('div', { class: 'envelope' }, cartaoRevisao(C)),
+    C.avancado ? h('div', { class: 'envelope' }, faixaCidade(C.avancado, CURSO)) : null,
     secaoMundos(),
     rodape());
   raiz.querySelector('.zona.aqui')?.classList.add('chegou');
@@ -219,7 +227,8 @@ function secaoMundos() {
         ids.includes(prox) || (!prox && k === C.mundos.length - 1) ? h('div', { class: 'octo-aqui', 'aria-hidden': 'true' }, octoNadando()) : null,
         h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
     })),
-    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada lição concluída acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.')));
+    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada mundo concluído acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.'),
+      C.avancado ? [' ', h('a', { href: '#/octopolis' }, L('Quer ir além? Visite Octópolis, o nível avançado.', 'Want to go further? Visit Octopolis, the advanced level.'))] : null));
 }
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));
 
@@ -280,7 +289,8 @@ function telaColecao() {
   limpar(raiz).append(h('article', { class: 'pagina envelope' },
     h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
     h('h1', { tabindex: '-1' }, L('Coleção', 'Collection')),
-    secaoConquistas(C, E.estado())));
+    secaoConquistas(C, E.estado()),
+    C.avancado ? colecaoCidade(C.avancado, CURSO) : null));
 }
 
 // ---------- diagnóstico "Já sei um pouco" ----------
@@ -368,6 +378,17 @@ function rota() {
   } else if (tela === 'certificado') {
     document.title = `${L('Certificado', 'Certificate')} · Octopus.alg`;
     telaCertificado(C, raiz);
+  } else if (tela === 'octopolis' && C.avancado) {
+    const m = C.avancado.missoes.find(x => x.id === id);
+    document.title = `${m ? tx(m.titulo) : L('Octópolis', 'Octopolis')} · Octopus.alg`;
+    if (!m) encerrarTela = telaCidade(C.avancado, raiz, CURSO);
+    else {
+      let vivo = true, fim = null;
+      encerrarTela = () => { vivo = false; fim?.(); };
+      limpar(raiz).append(h('p', { class: 'envelope carregando', role: 'status' }, L('Abrindo a obra…', 'Opening the site…')));
+      import('../octopolis/missao.js').then(async M => { const f = await M.abrirMissao(m, C.avancado, raiz, { ...CURSO, aoSalvar: montarTopo }); if (vivo) { fim = f; raiz.querySelector('h1')?.focus({ preventScroll: true }); } else f?.(); })
+        .catch(() => { if (vivo) limpar(raiz).append(h('div', { class: 'envelope vazio' }, h('p', {}, t('erroCarregar')), h('button', { class: 'btn primario', type: 'button', onclick: () => location.reload() }, L('Tentar de novo', 'Try again')))); });
+    }
   } else telaInicio();
   const foco = raiz.querySelector('h1');
   if (foco) foco.focus({ preventScroll: true });
@@ -387,7 +408,8 @@ async function iniciar() {
   iniciarConta(() => {
     montarTopo();
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
-    if (!['licao', 'revisao', 'diagnostico'].includes(tela)) rota();
+    // quem está escrevendo não perde a tela quando a conta responde
+    if (!['licao', 'revisao', 'diagnostico'].includes(tela) && !/^#\/octopolis\/a/.test(location.hash)) rota();
   });
 }
 iniciar();

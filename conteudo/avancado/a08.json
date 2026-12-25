@@ -1,0 +1,839 @@
+{
+ "id": "a08",
+ "mundo": "06",
+ "predio": "armazem",
+ "minutos": 55,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Qual estrutura aguenta?",
+  "en": "Which structure holds up?"
+ },
+ "resumo": {
+  "pt": "Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha.",
+  "en": "Look at the operations a case repeats, choose the structure by them, and measure the difference made by a single line."
+ },
+ "caso": [
+  {
+   "pt": "O armazém central tem quatro programas lentos. Nenhum tem defeito de lógica: todos dão a resposta certa. O que está errado é **onde** eles guardam as coisas.",
+   "en": "The central warehouse has four slow programs. None has a logic bug: they all give the right answer. What is wrong is **where** they keep things."
+  },
+  {
+   "pt": "Escolher estrutura é responder a uma pergunta: que operação se repete dentro do laço? É ela que precisa ser barata, mesmo que as outras fiquem um pouco mais caras.",
+   "en": "Choosing a structure means answering one question: which operation is repeated inside the loop? That is the one that must be cheap, even if the others get a little more expensive."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "O que cada operação custa",
+    "en": "What each operation costs"
+   }
+  },
+  {
+   "b": "tabela",
+   "colunas": [
+    {
+     "pt": "Operação",
+     "en": "Operation"
+    },
+    {
+     "pt": "lista",
+     "en": "list"
+    },
+    {
+     "pt": "conjunto / mapa",
+     "en": "set / map"
+    },
+    {
+     "pt": "fila",
+     "en": "queue"
+    },
+    {
+     "pt": "heap",
+     "en": "heap"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "pôr no fim",
+      "en": "add at the end"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "log n",
+      "en": "log n"
+     }
+    ],
+    [
+     {
+      "pt": "tirar do fim",
+      "en": "take from the end"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     }
+    ],
+    [
+     {
+      "pt": "tirar da frente",
+      "en": "take from the front"
+     },
+     {
+      "pt": "**n**",
+      "en": "**n**"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "log n (o menor)",
+      "en": "log n (the smallest)"
+     }
+    ],
+    [
+     {
+      "pt": "ler a posição i",
+      "en": "read position i"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     }
+    ],
+    [
+     {
+      "pt": "perguntar “x está aqui?”",
+      "en": "ask “is x here?”"
+     },
+     {
+      "pt": "**n**",
+      "en": "**n**"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "**n**",
+      "en": "**n**"
+     },
+     {
+      "pt": "**n**",
+      "en": "**n**"
+     }
+    ]
+   ],
+   "legenda": {
+    "pt": "Os números em negrito são os que afundam programas. Hash: em média, como você viu no Mundo 06",
+    "en": "The numbers in bold are the ones that sink programs. Hash: on average, as you saw in World 06"
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Uma linha, mil vezes",
+    "en": "One line, a thousand times"
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função em_comum(a, b):\n  la ← conjunto(b)          # troque por  la ← b  e rode de novo\n  conta ← 0\n  para cada x em a:\n    se x em la: conta ← conta + 1\n  devolva conta",
+    "en": "function in_common(a, b):\n  there ← set(b)          # change to  there ← b  and run again\n  count ← 0\n  for each x in a:\n    if x in there: count ← count + 1\n  return count"
+   },
+   "chamada": {
+    "pt": "em_comum([4, 8, 15, 16], [16, 23, 42, 4, 9, 11])",
+    "en": "in_common([4, 8, 15, 16], [16, 23, 42, 4, 9, 11])"
+   },
+   "legenda": {
+    "pt": "A pergunta `x em la` está dentro do laço. Com lista, cada pergunta percorre `b`; com conjunto, ela vai direto ao balde.",
+    "en": "The question `x in there` is inside the loop. With a list, each question walks through `b`; with a set, it goes straight to the bucket."
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "Memória também é custo. O conjunto acima guarda `b` inteiro mais uma vez. Quando isso não cabe, a saída costuma ser ordenar e usar dois ponteiros.",
+    "en": "Memory is a cost too. The set above stores all of `b` once more. When that doesn't fit, the usual way out is to sort and use two pointers."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a08.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O primeiro crachá repetido",
+    "en": "The first repeated badge"
+   },
+   "pede": {
+    "pt": "`primeiro_repetido(v)` percorre os crachás na ordem de entrada e devolve o primeiro que **já tinha passado** antes. Se ninguém repete, devolve `nada`. O programa abaixo acerta e é lento. Descubra qual linha custa caro e troque a estrutura.",
+    "en": "`first_repeat(v)` goes through the badges in order of entry and returns the first one that **had already passed** before. If nobody repeats, it returns `none`. The program below is right and slow. Find out which line is expensive and change the structure."
+   },
+   "base": {
+    "pt": "função primeiro_repetido(v):\n  vistos ← []\n  para cada x em v:\n    se x em vistos: devolva x\n    acrescente(vistos, x)\n  devolva nada",
+    "en": "function first_repeat(v):\n  seen ← []\n  for each x in v:\n    if x in seen: return x\n    append(seen, x)\n  return none"
+   },
+   "solucao": {
+    "pt": "função primeiro_repetido(v):\n  vistos ← conjunto()\n  para cada x em v:\n    se x em vistos: devolva x\n    acrescente(vistos, x)\n  devolva nada",
+    "en": "function first_repeat(v):\n  seen ← set()\n  for each x in v:\n    if x in seen: return x\n    append(seen, x)\n  return none"
+   },
+   "chama": {
+    "pt": "primeiro_repetido",
+    "en": "first_repeat"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "repete no meio",
+      "en": "repeats in the middle"
+     },
+     "args": {
+      "pt": "[4, 7, 2, 7, 4]",
+      "en": "[4, 7, 2, 7, 4]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ninguém repete",
+      "en": "nobody repeats"
+     },
+     "args": {
+      "pt": "[1, 2, 3]",
+      "en": "[1, 2, 3]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "textos",
+      "en": "texts"
+     },
+     "args": {
+      "pt": "[\"lia\", \"mora\", \"lia\"]",
+      "en": "[\"lia\", \"mora\", \"lia\"]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "vazia",
+      "en": "empty"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "crachas",
+    "n": [
+     0,
+     9
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "sem_repetir",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     15
+    ]
+   },
+   "exemplo": {
+    "pt": "primeiro_repetido([4, 7, 2, 9, 7, 4])",
+    "en": "first_repeat([4, 7, 2, 9, 7, 4])"
+   },
+   "dicas": [
+    {
+     "pt": "O laço anda `n` vezes. Que linha de dentro dele também anda pela lista toda, sem parecer?",
+     "en": "The loop runs `n` times. Which line inside it also walks through the whole list, without looking like it?"
+    },
+    {
+     "pt": "`x em vistos` com lista compara um por um. Que estrutura responde a essa pergunta em um passo?",
+     "en": "`x in seen` with a list compares one by one. Which structure answers that question in one step?"
+    },
+    {
+     "pt": "Troque `vistos ← []` por `vistos ← conjunto()`. O resto do programa continua igual.",
+     "en": "Change `seen ← []` to `seen ← set()`. The rest of the program stays the same."
+    }
+   ],
+   "explica": {
+    "pt": "Uma linha mudou o programa de quadrático para linear. O `em` parece um comando só, mas quem decide o preço dele é o que está do lado direito.",
+    "en": "One line took the program from quadratic to linear. `in` looks like a single command, but its price is set by what stands on its right."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função primeiro_repetido(v):\n  vistos ← []\n  para cada x em v:\n    se x em vistos: devolva x\n    acrescente(vistos, x)\n  devolva nada",
+      "en": "function first_repeat(v):\n  seen ← []\n  for each x in v:\n    if x in seen: return x\n    append(seen, x)\n  return none"
+     },
+     "fb": {
+      "pt": "O laço de dentro está escondido no `x em vistos`: com lista, ele compara item por item.",
+      "en": "The inner loop is hidden in `x in seen`: with a list, it compares item by item."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função primeiro_repetido(v):\n  quantos ← mapa()\n  para cada x em v:\n    se x em quantos: quantos[x] ← quantos[x] + 1\n    senão: quantos[x] ← 1\n  para cada x em v:\n    se quantos[x] > 1: devolva x\n  devolva nada",
+      "en": "function first_repeat(v):\n  counts ← map()\n  for each x in v:\n    if x in counts: counts[x] ← counts[x] + 1\n    else: counts[x] ← 1\n  for each x in v:\n    if counts[x] > 1: return x\n  return none"
+     },
+     "fb": {
+      "pt": "Você devolve o primeiro que **vai** repetir. O pedido é o primeiro que, ao passar, já tinha passado: em `[4, 7, 2, 7, 4]`, é o 7.",
+      "en": "You return the first one that **will** repeat. The task asks for the first one that, on passing, had already passed: in `[4, 7, 2, 7, 4]`, it is 7."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a08.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "A roda do plantão",
+    "en": "The duty wheel"
+   },
+   "pede": {
+    "pt": "`n` guardas, de 0 a `n - 1`, formam uma roda. A cada rodada, `k - 1` guardas passam da frente para o fim da fila, e o seguinte vai para casa. `ultimo_da_roda(n, k)` devolve quem fica por último. O programa está certo e fica quadrático com a roda grande. Conserte trocando a estrutura.",
+    "en": "`n` guards, from 0 to `n - 1`, form a wheel. In each round, `k - 1` guards move from the front to the back of the line, and the next one goes home. `last_on_duty(n, k)` returns who is left at the end. The program is right and becomes quadratic with a large wheel. Fix it by changing the structure."
+   },
+   "base": {
+    "pt": "função ultimo_da_roda(n, k):\n  roda ← []\n  para i de 0 até n - 1: acrescente(roda, i)\n  enquanto tamanho(roda) > 1:\n    repita k - 1 vezes:\n      acrescente(roda, retire_frente(roda))\n    retire_frente(roda)\n  devolva retire_frente(roda)",
+    "en": "function last_on_duty(n, k):\n  wheel ← []\n  for i from 0 to n - 1: append(wheel, i)\n  while size(wheel) > 1:\n    repeat k - 1 times:\n      append(wheel, pop_front(wheel))\n    pop_front(wheel)\n  return pop_front(wheel)"
+   },
+   "solucao": {
+    "pt": "função ultimo_da_roda(n, k):\n  roda ← fila()\n  para i de 0 até n - 1: acrescente(roda, i)\n  enquanto tamanho(roda) > 1:\n    repita k - 1 vezes:\n      acrescente(roda, retire_frente(roda))\n    retire_frente(roda)\n  devolva retire_frente(roda)",
+    "en": "function last_on_duty(n, k):\n  wheel ← queue()\n  for i from 0 to n - 1: append(wheel, i)\n  while size(wheel) > 1:\n    repeat k - 1 times:\n      append(wheel, pop_front(wheel))\n    pop_front(wheel)\n  return pop_front(wheel)"
+   },
+   "chama": {
+    "pt": "ultimo_da_roda",
+    "en": "last_on_duty"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "sete guardas",
+      "en": "seven guards"
+     },
+     "args": {
+      "pt": "7, 3",
+      "en": "7, 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um guarda só",
+      "en": "a single guard"
+     },
+     "args": {
+      "pt": "1, 5",
+      "en": "1, 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "k igual a 1",
+      "en": "k equal to 1"
+     },
+     "args": {
+      "pt": "4, 1",
+      "en": "4, 1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "k maior que n",
+      "en": "k larger than n"
+     },
+     "args": {
+      "pt": "3, 8",
+      "en": "3, 8"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "roda",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 40
+   },
+   "grande": {
+    "g": "roda_grande",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     40
+    ]
+   },
+   "exemplo": {
+    "pt": "ultimo_da_roda(7, 3)",
+    "en": "last_on_duty(7, 3)"
+   },
+   "dicas": [
+    {
+     "pt": "Tirar da **frente** de uma lista empurra todos os outros uma casa. Veja na tabela do guia.",
+     "en": "Taking from the **front** of a list pushes everyone else one slot. See the table in the guide."
+    },
+    {
+     "pt": "Que estrutura tira da frente em um passo?",
+     "en": "Which structure takes from the front in one step?"
+    },
+    {
+     "pt": "Só a primeira linha muda: `roda ← fila()`.",
+     "en": "Only the first line changes: `wheel ← queue()`."
+    }
+   ],
+   "explica": {
+    "pt": "A fila só anda com a marca de “onde começa”, sem empurrar ninguém. É a fila circular do Mundo 05 em ação. Em Python, a troca é de `list` para `collections.deque`.",
+    "en": "The queue just moves its “where it starts” mark, without pushing anyone. It is World 05's circular queue in action. In Python, the change is from `list` to `collections.deque`."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função ultimo_da_roda(n, k):\n  roda ← []\n  para i de 0 até n - 1: acrescente(roda, i)\n  enquanto tamanho(roda) > 1:\n    repita k - 1 vezes:\n      acrescente(roda, retire_frente(roda))\n    retire_frente(roda)\n  devolva retire_frente(roda)",
+      "en": "function last_on_duty(n, k):\n  wheel ← []\n  for i from 0 to n - 1: append(wheel, i)\n  while size(wheel) > 1:\n    repeat k - 1 times:\n      append(wheel, pop_front(wheel))\n    pop_front(wheel)\n  return pop_front(wheel)"
+     },
+     "fb": {
+      "pt": "`retire_frente` numa lista custa o tamanho dela, e acontece `n × k` vezes.",
+      "en": "`pop_front` on a list costs its whole length, and it happens `n × k` times."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função ultimo_da_roda(n, k):\n  roda ← fila()\n  para i de 0 até n - 1: acrescente(roda, i)\n  enquanto tamanho(roda) > 1:\n    repita k vezes:\n      acrescente(roda, retire_frente(roda))\n    retire_frente(roda)\n  devolva retire_frente(roda)",
+      "en": "function last_on_duty(n, k):\n  wheel ← queue()\n  for i from 0 to n - 1: append(wheel, i)\n  while size(wheel) > 1:\n    repeat k times:\n      append(wheel, pop_front(wheel))\n    pop_front(wheel)\n  return pop_front(wheel)"
+     },
+     "fb": {
+      "pt": "Passam para o fim `k - 1` guardas, e o `k`-ésimo sai. Você deixou passar um a mais.",
+      "en": "`k - 1` guards move to the back, and the `k`-th leaves. You let one too many pass."
+     }
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função ultimo_da_roda(n, k):\n  r ← 0\n  para m de 2 até n: r ← (r + k) mod m\n  devolva r",
+     "en": "function last_on_duty(n, k):\n  r ← 0\n  for m from 2 to n: r ← (r + k) mod m\n  return r"
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "roda",
+     "en": "wheel"
+    }
+   }
+  },
+  {
+   "id": "a08.3",
+   "tipo": "decisao",
+   "titulo": {
+    "pt": "Três pedidos, uma estrutura",
+    "en": "Three requests, one structure"
+   },
+   "pede": {
+    "pt": "O catálogo de naufrágios cresce o dia todo. As telas pedem: achar um registro pelo código, listar os registros **entre dois códigos** em ordem e mostrar o de menor código. Qual estrutura atende bem aos três?",
+    "en": "The shipwreck catalogue grows all day. The screens need to: find a record by code, list the records **between two codes** in order, and show the one with the smallest code. Which structure handles all three well?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um mapa com o código como chave, porque a busca exata custa um passo e o resto se resolve ordenando as chaves na hora",
+      "en": "A map keyed by code, because an exact lookup takes one step and the rest is solved by sorting the keys on the spot"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A busca exata fica ótima. Mas cada listagem ordena o catálogo inteiro, O(n log n), porque o hash espalha as chaves de propósito.",
+      "en": "Exact lookups are great. But every listing sorts the whole catalogue, O(n log n), because the hash scatters the keys on purpose."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma árvore de busca equilibrada, em que achar, inserir, ver o menor e entrar num intervalo custam O(log n)",
+      "en": "A balanced search tree, where finding, inserting, seeing the smallest and entering a range all cost O(log n)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Nenhuma operação é a mais rápida possível, e nenhuma é ruim. Depois de achar o começo do intervalo, listar custa um passo por registro.",
+      "en": "No operation is as fast as possible, and none is bad. Once you find the start of the range, listing costs one step per record."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um heap de mínimo, que entrega o menor código em um passo e aceita registros novos em O(log n) o dia inteiro",
+      "en": "A min-heap, which hands over the smallest code in one step and takes new records in O(log n) all day long"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele resolve um dos três pedidos. Achar um código qualquer ou listar um intervalo obriga a olhar tudo.",
+      "en": "It solves one of the three requests. Finding an arbitrary code or listing a range means looking at everything."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Faça uma linha para cada pedido e uma coluna para cada estrutura. Onde aparece um O(n)?",
+     "en": "Make a row for each request and a column for each structure. Where does an O(n) show up?"
+    },
+    {
+     "pt": "O pedido que elimina candidatos é o do intervalo em ordem.",
+     "en": "The request that eliminates candidates is the range in order."
+    },
+    {
+     "pt": "Quem mantém as chaves em ordem **enquanto** o catálogo cresce?",
+     "en": "Which one keeps the keys in order **while** the catalogue grows?"
+    }
+   ],
+   "explica": {
+    "pt": "Escolha pelo conjunto das operações, e não pela mais frequente isolada. É o motivo de os bancos de dados criarem índices em árvore por padrão, mesmo o hash sendo mais rápido na busca exata.",
+    "en": "Choose by the whole set of operations, not just the most frequent one. That is why databases create tree indexes by default, even though a hash is faster for exact lookups."
+   }
+  },
+  {
+   "id": "a08.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Os avisos que mais tocam",
+    "en": "The loudest alerts"
+   },
+   "pede": {
+    "pt": "`mais_frequentes(avisos, k)` recebe nomes de avisos e devolve os `k` nomes que mais aparecem, do mais frequente para o menos. Empate se resolve por ordem alfabética. Se houver menos de `k` nomes diferentes, devolva todos.",
+    "en": "`most_frequent(alerts, k)` receives alert names and returns the `k` names that appear most, from the most to the least frequent. Ties are settled alphabetically. If there are fewer than `k` distinct names, return them all."
+   },
+   "base": {
+    "pt": "função mais_frequentes(avisos, k):\n  devolva []",
+    "en": "function most_frequent(alerts, k):\n  return []"
+   },
+   "solucao": {
+    "pt": "função mais_frequentes(avisos, k):\n  quantos ← mapa()\n  para cada x em avisos:\n    se x em quantos: quantos[x] ← quantos[x] + 1\n    senão: quantos[x] ← 1\n  pares ← []\n  para cada x em quantos: acrescente(pares, [0 - quantos[x], x])\n  saida ← []\n  para cada c, x em ordenada(pares):\n    se tamanho(saida) = k: pare\n    acrescente(saida, x)\n  devolva saida",
+    "en": "function most_frequent(alerts, k):\n  counts ← map()\n  for each x in alerts:\n    if x in counts: counts[x] ← counts[x] + 1\n    else: counts[x] ← 1\n  pairs ← []\n  for each x in counts: append(pairs, [0 - counts[x], x])\n  out ← []\n  for each c, x in sorted(pairs):\n    if size(out) = k: break\n    append(out, x)\n  return out"
+   },
+   "chama": {
+    "pt": "mais_frequentes",
+    "en": "most_frequent"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "com empate",
+      "en": "with a tie"
+     },
+     "args": {
+      "pt": "[\"mare\", \"luz\", \"luz\", \"sal\", \"mare\", \"gelo\"], 3",
+      "en": "[\"mare\", \"luz\", \"luz\", \"sal\", \"mare\", \"gelo\"], 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "k maior que os nomes",
+      "en": "k larger than the names"
+     },
+     "args": {
+      "pt": "[\"luz\", \"luz\"], 5",
+      "en": "[\"luz\", \"luz\"], 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhum aviso",
+      "en": "no alerts"
+     },
+     "args": {
+      "pt": "[], 2",
+      "en": "[], 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "k zero",
+      "en": "k zero"
+     },
+     "args": {
+      "pt": "[\"luz\"], 0",
+      "en": "[\"luz\"], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "avisos",
+    "n": [
+     0,
+     14
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "avisos_grande",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "nlog",
+     25
+    ]
+   },
+   "exemplo": {
+    "pt": "mais_frequentes([\"mare\", \"luz\", \"luz\", \"sal\", \"mare\"], 2)",
+    "en": "most_frequent([\"mare\", \"luz\", \"luz\", \"sal\", \"mare\"], 2)"
+   },
+   "dicas": [
+    {
+     "pt": "São dois problemas: contar cada nome e depois escolher os maiores. Que estrutura conta por nome?",
+     "en": "There are two problems: counting each name and then picking the largest. Which structure counts by name?"
+    },
+    {
+     "pt": "Conte num mapa. Depois monte pares `[contagem, nome]` e use `ordenada`, que compara o primeiro valor e desempata pelo segundo.",
+     "en": "Count in a map. Then build pairs `[count, name]` and use `sorted`, which compares the first value and breaks ties by the second."
+    },
+    {
+     "pt": "`ordenada` vai do menor para o maior, e você quer a contagem **maior** primeiro com o nome em ordem normal. Guarde `0 - contagem`.",
+     "en": "`sorted` goes from smallest to largest, and you want the **largest** count first with names in normal order. Store `0 - count`."
+    }
+   ],
+   "explica": {
+    "pt": "Cada estrutura fez o que sabe: o mapa juntou, a ordenação classificou. O truque do sinal trocado inverte uma chave sem inverter a outra. Com muitos nomes e `k` pequeno, um heap de tamanho `k` seria ainda melhor.",
+    "en": "Each structure did what it is good at: the map grouped, the sort ranked. The flipped-sign trick reverses one key without reversing the other. With many names and a small `k`, a heap of size `k` would be even better."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função mais_frequentes(avisos, k):\n  quantos ← mapa()\n  para cada x em avisos:\n    se x em quantos: quantos[x] ← quantos[x] + 1\n    senão: quantos[x] ← 1\n  pares ← []\n  para cada x em quantos: acrescente(pares, [quantos[x], x])\n  saida ← []\n  para cada c, x em invertida(ordenada(pares)):\n    se tamanho(saida) = k: pare\n    acrescente(saida, x)\n  devolva saida",
+      "en": "function most_frequent(alerts, k):\n  counts ← map()\n  for each x in alerts:\n    if x in counts: counts[x] ← counts[x] + 1\n    else: counts[x] ← 1\n  pairs ← []\n  for each x in counts: append(pairs, [counts[x], x])\n  out ← []\n  for each c, x in reversed(sorted(pairs)):\n    if size(out) = k: break\n    append(out, x)\n  return out"
+     },
+     "fb": {
+      "pt": "As contagens estão certas, mas inverter a lista toda também inverteu a ordem alfabética dos empates.",
+      "en": "The counts are right, but reversing the whole list also reversed the alphabetical order of the ties."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função mais_frequentes(avisos, k):\n  pares ← []; vistos ← []\n  para cada x em avisos:\n    se não (x em vistos):\n      acrescente(vistos, x)\n      conta ← 0\n      para cada y em avisos:\n        se y = x: conta ← conta + 1\n      acrescente(pares, [0 - conta, x])\n  saida ← []\n  para cada c, x em ordenada(pares):\n    se tamanho(saida) = k: pare\n    acrescente(saida, x)\n  devolva saida",
+      "en": "function most_frequent(alerts, k):\n  pairs ← []; seen ← []\n  for each x in alerts:\n    if not (x in seen):\n      append(seen, x)\n      count ← 0\n      for each y in alerts:\n        if y = x: count ← count + 1\n      append(pairs, [0 - count, x])\n  out ← []\n  for each c, x in sorted(pairs):\n    if size(out) = k: break\n    append(out, x)\n  return out"
+     },
+     "fb": {
+      "pt": "Certo, mas para cada nome você relê todos os avisos. Um mapa conta todos os nomes em uma passada.",
+      "en": "Right, but for each name you reread every alert. A map counts all the names in a single pass."
+     },
+     "lenta": true
+    }
+   ]
+  },
+  {
+   "id": "a08.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O cofre dos recentes",
+    "en": "The vault of recent items"
+   },
+   "pede": {
+    "pt": "Um cache guarda no máximo `cap` páginas. Quando pedem uma página que **está** nele, é um acerto, e ela passa a ser a mais recente. Quando não está, ela entra; se o cache já está cheio, sai a página usada **há mais tempo**. Escreva `acertos(cap, pedidos)`: quantos acertos houve. `cap` é pelo menos 1. O trabalho precisa ser linear no número de pedidos, qualquer que seja `cap`.",
+    "en": "A cache holds at most `cap` pages. When a page that **is** in it is requested, that is a hit, and the page becomes the most recent. When it isn't, it goes in; if the cache is already full, the page used **longest ago** leaves. Write `hits(cap, requests)`: how many hits there were. `cap` is at least 1. The work must be linear in the number of requests, whatever `cap` is."
+   },
+   "base": {
+    "pt": "função acertos(cap, pedidos):\n  devolva 0",
+    "en": "function hits(cap, requests):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função acertos(cap, pedidos):\n  hora ← mapa()          # página -> quando foi usada pela última vez\n  ordem ← fila()         # [página, quando], do mais antigo ao mais novo\n  conta ← 0; agora ← 0\n  para cada x em pedidos:\n    agora ← agora + 1\n    se x em hora: conta ← conta + 1\n    hora[x] ← agora\n    acrescente(ordem, [x, agora])\n    enquanto tamanho(hora) > cap:\n      q ← retire_frente(ordem)\n      se hora[q[0]] = q[1]: remova(hora, q[0])\n  devolva conta",
+    "en": "function hits(cap, requests):\n  last_used ← map()          # page -> when it was last used\n  order ← queue()         # [page, when], oldest to newest\n  count ← 0; now ← 0\n  for each x in requests:\n    now ← now + 1\n    if x in last_used: count ← count + 1\n    last_used[x] ← now\n    append(order, [x, now])\n    while size(last_used) > cap:\n      q ← pop_front(order)\n      if last_used[q[0]] = q[1]: remove(last_used, q[0])\n  return count"
+   },
+   "chama": {
+    "pt": "acertos",
+    "en": "hits"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "usar renova",
+      "en": "using renews"
+     },
+     "args": {
+      "pt": "2, [1, 2, 1, 3, 1, 2]",
+      "en": "2, [1, 2, 1, 3, 1, 2]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "cabe uma só",
+      "en": "room for one"
+     },
+     "args": {
+      "pt": "1, [5, 5, 6, 5]",
+      "en": "1, [5, 5, 6, 5]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "cabe tudo",
+      "en": "everything fits"
+     },
+     "args": {
+      "pt": "9, [1, 2, 3, 1, 2, 3]",
+      "en": "9, [1, 2, 3, 1, 2, 3]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhum pedido",
+      "en": "no requests"
+     },
+     "args": {
+      "pt": "3, []",
+      "en": "3, []"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "cache",
+    "n": [
+     0,
+     12
+    ],
+    "vezes": 80
+   },
+   "grande": {
+    "g": "cache_grande",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     50
+    ]
+   },
+   "exemplo": {
+    "pt": "acertos(2, [1, 2, 1, 3, 1, 2])",
+    "en": "hits(2, [1, 2, 1, 3, 1, 2])"
+   },
+   "dicas": [
+    {
+     "pt": "O mapa responde “está aqui?”. Falta responder “quem é o mais antigo?” sem procurar em todos.",
+     "en": "The map answers “is it here?”. What is missing is “which is the oldest?” without searching them all."
+    },
+    {
+     "pt": "Ponha cada uso no fim de uma fila, com a hora. A mesma página pode aparecer várias vezes nela, e só o registro **mais novo** vale.",
+     "en": "Put every use at the back of a queue, with the time. The same page may appear in it several times, and only the **newest** record counts."
+    },
+    {
+     "pt": "Para tirar o mais antigo, retire da frente. Se a hora do registro não é a última hora daquela página, ele está vencido: jogue fora e retire o próximo.",
+     "en": "To remove the oldest, take from the front. If the record's time is not that page's last time, it is stale: throw it away and take the next one."
+    }
+   ],
+   "explica": {
+    "pt": "Há um `enquanto` dentro do laço, e o total é linear: cada registro entra uma vez na fila e sai no máximo uma vez. Deixar o vencido na fila e só conferir na saída é uma técnica com nome, remoção preguiçosa. A solução clássica usa um mapa com uma lista duplamente encadeada.",
+    "en": "There is a `while` inside the loop, and the total is linear: each record enters the queue once and leaves at most once. Leaving stale records in and only checking on the way out is a technique with a name, lazy deletion. The classic solution uses a map with a doubly linked list."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função acertos(cap, pedidos):\n  dentro ← conjunto(); ordem ← fila(); conta ← 0\n  para cada x em pedidos:\n    se x em dentro: conta ← conta + 1\n    senão:\n      se tamanho(dentro) = cap: remova(dentro, retire_frente(ordem))\n      acrescente(dentro, x); acrescente(ordem, x)\n  devolva conta",
+      "en": "function hits(cap, requests):\n  inside ← set(); order ← queue(); count ← 0\n  for each x in requests:\n    if x in inside: count ← count + 1\n    else:\n      if size(inside) = cap: remove(inside, pop_front(order))\n      append(inside, x); append(order, x)\n  return count"
+     },
+     "fb": {
+      "pt": "Você tira quem **entrou** há mais tempo, mesmo que tenha sido usado agora há pouco. Um acerto também precisa renovar a página.",
+      "en": "You remove whichever **came in** longest ago, even if it was used just now. A hit must renew the page too."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função acertos(cap, pedidos):\n  hora ← mapa(); conta ← 0; agora ← 0\n  para cada x em pedidos:\n    agora ← agora + 1\n    se x em hora: conta ← conta + 1\n    senão se tamanho(hora) = cap:\n      velho ← nada\n      para cada y em hora:\n        se velho = nada ou hora[y] < hora[velho]: velho ← y\n      remova(hora, velho)\n    hora[x] ← agora\n  devolva conta",
+      "en": "function hits(cap, requests):\n  last_used ← map(); count ← 0; now ← 0\n  for each x in requests:\n    now ← now + 1\n    if x in last_used: count ← count + 1\n    else if size(last_used) = cap:\n      oldest ← none\n      for each y in last_used:\n        if oldest = none or last_used[y] < last_used[oldest]: oldest ← y\n      remove(last_used, oldest)\n    last_used[x] ← now\n  return count"
+     },
+     "fb": {
+      "pt": "Os acertos estão certos, mas achar o mais antigo percorre o cache inteiro a cada troca. Mantenha os usos numa fila.",
+      "en": "The hits are right, but finding the oldest walks the whole cache at every replacement. Keep the uses in a queue."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "ordem",
+     "en": "order"
+    }
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "As contas da tabela são médias e supõem uma boa função hash. E, com 30 itens, tudo é rápido: uma lista simples vence por ser fácil de ler. Troque de estrutura quando a **medida** mostrar, não por palpite.",
+  "en": "The figures in the table are averages and assume a good hash function. And with 30 items everything is fast: a plain list wins for being easy to read. Change structures when a **measurement** says so, not on a hunch."
+ },
+ "trabalho": {
+  "pt": "O cache da última etapa (LRU) está em navegadores, bancos de dados e no `functools.lru_cache` do Python. Procurar `in` com lista dentro de laço é um dos primeiros itens de qualquer revisão de código por desempenho.",
+  "en": "The cache in the last stage (LRU) is found in browsers, databases and Python's `functools.lru_cache`. Looking for `in` on a list inside a loop is one of the first items in any performance code review."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 06: conjuntos e mapas",
+    "en": "World 06 lesson: sets and maps"
+   },
+   "url": "#/licao/conjuntos-e-mapas"
+  },
+  {
+   "texto": {
+    "pt": "Bison.sys: caches e filas em sistemas",
+    "en": "Bison.sys: caches and queues in systems"
+   },
+   "url": "/bison-sys/"
+  }
+ ],
+ "fontes": []
+}

@@ -1,0 +1,401 @@
+{
+ "bairros": [
+  {
+   "nome": {
+    "pt": "Rua das Conchas",
+    "en": "Shell Street"
+   },
+   "assunto": {
+    "pt": "Técnicas de lista",
+    "en": "List techniques"
+   },
+   "missoes": [
+    "a01",
+    "a02",
+    "a03",
+    "a04"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Terraço dos Construtores",
+    "en": "Builders' Terrace"
+   },
+   "assunto": {
+    "pt": "Estruturas por dentro",
+    "en": "Structures from the inside"
+   },
+   "missoes": [
+    "a05",
+    "a06",
+    "a07",
+    "a08"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Ladeira das Pontes",
+    "en": "Bridges' Slope"
+   },
+   "assunto": {
+    "pt": "Grafos e recorrências",
+    "en": "Graphs and recurrences"
+   },
+   "missoes": [
+    "a09",
+    "a10",
+    "a11",
+    "a12"
+   ]
+  },
+  {
+   "nome": {
+    "pt": "Praça do Farol",
+    "en": "Lighthouse Square"
+   },
+   "assunto": {
+    "pt": "Problemas difíceis e o projeto",
+    "en": "Hard problems and the project"
+   },
+   "missoes": [
+    "a13",
+    "a14",
+    "a15"
+   ]
+  }
+ ],
+ "missoes": [
+  {
+   "id": "a01",
+   "mundo": "04",
+   "predio": "comporta",
+   "minutos": 45,
+   "titulo": {
+    "pt": "Primeira e última ocorrência",
+    "en": "First and last occurrence"
+   },
+   "resumo": {
+    "pt": "Buscar a fronteira numa lista com repetidos, provar que a busca está certa e usar a mesma ideia para achar a menor resposta que serve.",
+    "en": "Search for the boundary in a list with repeats, prove the search right, and use the same idea to find the smallest answer that works."
+   },
+   "etapas": [
+    "a01.1",
+    "a01.2",
+    "a01.3",
+    "a01.4"
+   ],
+   "v": "e9b2d6a2"
+  },
+  {
+   "id": "a02",
+   "mundo": "03",
+   "predio": "janela",
+   "minutos": 50,
+   "titulo": {
+    "pt": "Dois ponteiros e janela",
+    "en": "Two pointers and a window"
+   },
+   "resumo": {
+    "pt": "Trocar dois laços encaixados por dois índices que só andam para a frente, e saber dizer por que nenhum par bom é pulado.",
+    "en": "Swap two nested loops for two indices that only move forward, and be able to say why no good pair is skipped."
+   },
+   "etapas": [
+    "a02.1",
+    "a02.2",
+    "a02.3",
+    "a02.4",
+    "a02.5"
+   ],
+   "v": "26bba983"
+  },
+  {
+   "id": "a03",
+   "mundo": "03",
+   "predio": "escadaria",
+   "minutos": 45,
+   "titulo": {
+    "pt": "Soma de prefixos",
+    "en": "Prefix sums"
+   },
+   "resumo": {
+    "pt": "Gastar uma passada de preparo para responder milhares de perguntas de soma com uma subtração cada.",
+    "en": "Spend one pass of preparation to answer thousands of sum questions with one subtraction each."
+   },
+   "etapas": [
+    "a03.1",
+    "a03.2",
+    "a03.3",
+    "a03.4",
+    "a03.5"
+   ],
+   "v": "01102e74"
+  },
+  {
+   "id": "a04",
+   "mundo": "04",
+   "predio": "guindaste",
+   "minutos": 55,
+   "titulo": {
+    "pt": "Conserte o programa",
+    "en": "Fix the program"
+   },
+   "resumo": {
+    "pt": "Receber código de outra pessoa, achar a entrada que o derruba, provar o conserto e reconhecer o defeito que se esconde na memória compartilhada.",
+    "en": "Take over someone else's code, find the input that breaks it, prove the fix, and recognise the bug that hides in shared memory."
+   },
+   "etapas": [
+    "a04.1",
+    "a04.2",
+    "a04.3",
+    "a04.4",
+    "a04.5",
+    "a04.6"
+   ],
+   "v": "278a5d15"
+  },
+  {
+   "id": "a05",
+   "mundo": "09",
+   "predio": "piramide",
+   "minutos": 55,
+   "titulo": {
+    "pt": "Heap por dentro",
+    "en": "Inside a heap"
+   },
+   "resumo": {
+    "pt": "Escrever o sobe e desce que mantém uma fila de prioridade, montar um heap em tempo linear e achar os maiores de um fluxo sem guardar tudo.",
+    "en": "Write the sift up and sift down that keep a priority queue going, build a heap in linear time and find the largest values in a stream without storing it all."
+   },
+   "etapas": [
+    "a05.1",
+    "a05.2",
+    "a05.3",
+    "a05.4"
+   ],
+   "v": "c1a8449f"
+  },
+  {
+   "id": "a06",
+   "mundo": "09",
+   "predio": "mobile",
+   "minutos": 65,
+   "titulo": {
+    "pt": "A árvore que se equilibra",
+    "en": "The tree that balances itself"
+   },
+   "resumo": {
+    "pt": "Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos.",
+    "en": "Make a search tree that stays short even when keys arrive in order, with two rotations and four cases."
+   },
+   "etapas": [
+    "a06.1",
+    "a06.2",
+    "a06.3",
+    "a06.4",
+    "a06.5"
+   ],
+   "v": "1bd8eb99"
+  },
+  {
+   "id": "a07",
+   "mundo": "07",
+   "predio": "silos",
+   "minutos": 50,
+   "titulo": {
+    "pt": "Contagem e o limite n log n",
+    "en": "Counting and the n log n limit"
+   },
+   "resumo": {
+    "pt": "Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos.",
+    "en": "Understand why no comparison sort can beat n log n in the worst case, and how to sort faster when there are few possible values."
+   },
+   "etapas": [
+    "a07.1",
+    "a07.2",
+    "a07.3",
+    "a07.4",
+    "a07.5"
+   ],
+   "v": "d210c67b"
+  },
+  {
+   "id": "a08",
+   "mundo": "06",
+   "predio": "armazem",
+   "minutos": 55,
+   "titulo": {
+    "pt": "Qual estrutura aguenta?",
+    "en": "Which structure holds up?"
+   },
+   "resumo": {
+    "pt": "Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha.",
+    "en": "Look at the operations a case repeats, choose the structure by them, and measure the difference made by a single line."
+   },
+   "etapas": [
+    "a08.1",
+    "a08.2",
+    "a08.3",
+    "a08.4",
+    "a08.5"
+   ],
+   "v": "f8481f29"
+  },
+  {
+   "id": "a09",
+   "mundo": "10",
+   "predio": "pontes",
+   "minutos": 50,
+   "titulo": {
+    "pt": "Quem está com quem",
+    "en": "Who is with whom"
+   },
+   "resumo": {
+    "pt": "Construir a estrutura de conjuntos disjuntos e responder, quase de graça, se dois pontos já estão ligados.",
+    "en": "Build the disjoint set structure and answer, almost for free, whether two points are already connected."
+   },
+   "etapas": [
+    "a09.1",
+    "a09.2",
+    "a09.3",
+    "a09.4",
+    "a09.5"
+   ],
+   "v": "5ebdecaf"
+  },
+  {
+   "id": "a10",
+   "mundo": "10",
+   "predio": "torres",
+   "minutos": 55,
+   "titulo": {
+    "pt": "A rede mais barata",
+    "en": "The cheapest network"
+   },
+   "resumo": {
+    "pt": "Ligar tudo gastando o mínimo, por dois caminhos diferentes, e entender por que escolher sempre o mais barato dá certo aqui.",
+    "en": "Connect everything at minimum cost, in two different ways, and understand why always picking the cheapest works here."
+   },
+   "etapas": [
+    "a10.1",
+    "a10.2",
+    "a10.3",
+    "a10.4",
+    "a10.5"
+   ],
+   "v": "a31075ed"
+  },
+  {
+   "id": "a11",
+   "mundo": "10",
+   "predio": "canal",
+   "minutos": 60,
+   "titulo": {
+    "pt": "Quando o peso é negativo",
+    "en": "When weights go negative"
+   },
+   "resumo": {
+    "pt": "Ver o Dijkstra errar, escrever o Bellman-Ford, detectar ciclos que rendem para sempre e usar isso para achar lucro no câmbio.",
+    "en": "Watch Dijkstra fail, write Bellman-Ford, detect cycles that pay forever and use that to find profit in currency exchange."
+   },
+   "etapas": [
+    "a11.1",
+    "a11.2",
+    "a11.3",
+    "a11.4",
+    "a11.5"
+   ],
+   "v": "32e38d9f"
+  },
+  {
+   "id": "a12",
+   "mundo": "08",
+   "predio": "caracol",
+   "minutos": 60,
+   "titulo": {
+    "pt": "O preço da recursão",
+    "en": "The price of recursion"
+   },
+   "resumo": {
+    "pt": "Calcular quanto custa um algoritmo que chama a si mesmo e criar os seus próprios: potência rápida, contagem de inversões e o k-ésimo menor.",
+    "en": "Work out how much an algorithm that calls itself costs, and create your own: fast power, inversion counting and the k-th smallest."
+   },
+   "etapas": [
+    "a12.1",
+    "a12.2",
+    "a12.3",
+    "a12.4",
+    "a12.5",
+    "a12.6"
+   ],
+   "v": "6fb00cbb"
+  },
+  {
+   "id": "a13",
+   "mundo": "11",
+   "predio": "tear",
+   "minutos": 65,
+   "titulo": {
+    "pt": "Tabelas que lembram",
+    "en": "Tables that remember"
+   },
+   "resumo": {
+    "pt": "Montar programação dinâmica em duas dimensões e percorrer a tabela de volta para dizer qual foi a escolha, e não só quanto ela vale.",
+    "en": "Build dynamic programming in two dimensions and walk the table back to say which choice was made, not just what it is worth."
+   },
+   "etapas": [
+    "a13.1",
+    "a13.2",
+    "a13.3",
+    "a13.4",
+    "a13.5"
+   ],
+   "v": "0133f6d1"
+  },
+  {
+   "id": "a14",
+   "mundo": "11",
+   "predio": "bussola",
+   "minutos": 65,
+   "titulo": {
+    "pt": "Quando ninguém sabe resolver rápido",
+    "en": "When nobody knows a fast way"
+   },
+   "resumo": {
+    "pt": "Reconhecer um problema difícil de verdade, resolvê-lo exato quando é pequeno e chegar perto quando é grande, sabendo o que se perde.",
+    "en": "Recognise a truly hard problem, solve it exactly when it is small and get close when it is large, knowing what you give up."
+   },
+   "etapas": [
+    "a14.1",
+    "a14.2",
+    "a14.3",
+    "a14.4",
+    "a14.5",
+    "a14.6"
+   ],
+   "v": "75ce63ae"
+  },
+  {
+   "id": "a15",
+   "mundo": "12",
+   "predio": "farol",
+   "minutos": 80,
+   "titulo": {
+    "pt": "O Grande Farol: índice e rotas do recife",
+    "en": "The Great Lighthouse: the reef's index and routes"
+   },
+   "resumo": {
+    "pt": "Projeto final: juntar índice, cruzamento de listas, menor caminho e ordenação num programa só, atacar o próprio programa e defender as escolhas.",
+    "en": "Final project: combine an index, list intersection, shortest path and sorting in one program, attack your own program and defend your choices."
+   },
+   "etapas": [
+    "a15.1",
+    "a15.2",
+    "a15.3",
+    "a15.4",
+    "a15.5",
+    "a15.6"
+   ],
+   "v": "0f6d9468"
+  }
+ ]
+}

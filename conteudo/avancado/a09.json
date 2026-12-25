@@ -1,0 +1,889 @@
+{
+ "id": "a09",
+ "mundo": "10",
+ "predio": "pontes",
+ "minutos": 50,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Quem está com quem",
+  "en": "Who is with whom"
+ },
+ "resumo": {
+  "pt": "Construir a estrutura de conjuntos disjuntos e responder, quase de graça, se dois pontos já estão ligados.",
+  "en": "Build the disjoint set structure and answer, almost for free, whether two points are already connected."
+ },
+ "caso": [
+  {
+   "pt": "Octópolis instala um cabo por vez entre as ilhas. Depois de cada cabo, a central pergunta: as ilhas 3 e 8 já conversam? Quantas redes separadas ainda existem?",
+   "en": "Octopolis lays one cable at a time between the islands. After each cable, the control room asks: can islands 3 and 8 talk yet? How many separate networks are left?"
+  },
+  {
+   "pt": "Uma busca em largura responde, mas recomeça do zero a cada pergunta. Com 100 mil cabos, são 100 mil buscas.",
+   "en": "A breadth-first search can answer, but it starts from scratch at every question. With 100 thousand cables, that is 100 thousand searches."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Cada grupo tem um representante",
+    "en": "Every group has a representative"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Guarde uma lista `pai`, em que cada ilha aponta para outra do mesmo grupo. Quem aponta para si mesma é a **raiz**, o representante. Duas ilhas estão no mesmo grupo quando chegam à mesma raiz.",
+    "en": "Keep a list `parent` in which each island points to another one in the same group. The one that points to itself is the **root**, the representative. Two islands are in the same group when they reach the same root."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função juntos(pai, a, b):\n  enquanto pai[a] ≠ a: a ← pai[a]\n  enquanto pai[b] ≠ b: b ← pai[b]\n  devolva a = b",
+    "en": "function together(parent, a, b):\n  while parent[a] ≠ a: a ← parent[a]\n  while parent[b] ≠ b: b ← parent[b]\n  return a = b"
+   },
+   "chamada": {
+    "pt": "juntos([0, 0, 1, 3, 3], 2, 4)",
+    "en": "together([0, 0, 1, 3, 3], 2, 4)"
+   },
+   "legenda": {
+    "pt": "Aqui 0, 1 e 2 formam um grupo de raiz 0; 3 e 4 formam outro, de raiz 3. A ilha 2 sobe até 0, a ilha 4 sobe até 3: grupos diferentes.",
+    "en": "Here 0, 1 and 2 form a group with root 0; 3 and 4 form another, with root 3. Island 2 climbs to 0, island 4 climbs to 3: different groups."
+   },
+   "desenho": {
+    "tipo": "floresta",
+    "de": {
+     "pt": "pai",
+     "en": "parent"
+    }
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Unir é mudar uma casa",
+    "en": "Joining means changing one slot"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Para unir dois grupos, faça a raiz de um apontar para a raiz do outro. O cuidado é não criar uma corrente comprida. Se a raiz do grupo **menor** aponta para a do **maior**, quem afunda um nível passa a morar num grupo pelo menos duas vezes maior. Isso só pode acontecer `log₂ n` vezes.",
+    "en": "To join two groups, make the root of one point to the root of the other. The care needed is not to create a long chain. If the root of the **smaller** group points to that of the **larger**, whoever sinks a level now lives in a group at least twice the size. That can only happen `log₂ n` times."
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "O nome em livros e entrevistas é “union-find” ou “conjuntos disjuntos”. Ele só junta. Separar um grupo ou apagar um cabo não faz parte do acordo.",
+    "en": "In books and interviews the name is “union-find” or “disjoint sets”. It only joins. Splitting a group or removing a cable is not part of the deal."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a09.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Suba até a raiz",
+    "en": "Climb to the root"
+   },
+   "pede": {
+    "pt": "`raiz(pai, i)` devolve o representante do grupo da ilha `i`: a ilha que aponta para si mesma no fim do caminho. Não mude a lista `pai`.",
+    "en": "`root(parent, i)` returns the representative of island `i`'s group: the island that points to itself at the end of the path. Don't change the list `parent`."
+   },
+   "base": {
+    "pt": "função raiz(pai, i):\n  devolva pai[i]",
+    "en": "function root(parent, i):\n  return parent[i]"
+   },
+   "solucao": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i"
+   },
+   "chama": {
+    "pt": "raiz",
+    "en": "root"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "dois níveis",
+      "en": "two levels"
+     },
+     "args": {
+      "pt": "[0, 0, 1, 3, 3], 2",
+      "en": "[0, 0, 1, 3, 3], 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "já é raiz",
+      "en": "already a root"
+     },
+     "args": {
+      "pt": "[0, 0, 1, 3, 3], 3",
+      "en": "[0, 0, 1, 3, 3], 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "corrente comprida",
+      "en": "a long chain"
+     },
+     "args": {
+      "pt": "[1, 2, 3, 4, 4], 0",
+      "en": "[1, 2, 3, 4, 4], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ilha sozinha",
+      "en": "a lone island"
+     },
+     "args": {
+      "pt": "[0], 0",
+      "en": "[0], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "floresta",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 40
+   },
+   "exemplo": {
+    "pt": "raiz([0, 0, 1, 3, 3], 2)",
+    "en": "root([0, 0, 1, 3, 3], 2)"
+   },
+   "intacta": true,
+   "dicas": [
+    {
+     "pt": "Um passo leva ao pai. Quantos passos são precisos? Não se sabe antes de começar.",
+     "en": "One step takes you to the parent. How many steps are needed? You can't know before starting."
+    },
+    {
+     "pt": "Sem saber quantas voltas, use `enquanto`. A raiz é quem aponta para si mesma.",
+     "en": "Without knowing how many passes, use `while`. The root is the one that points to itself."
+    },
+    {
+     "pt": "`enquanto pai[i] ≠ i:` suba um nível com `i ← pai[i]`.",
+     "en": "`while parent[i] ≠ i:` climb one level with `i ← parent[i]`."
+    }
+   ],
+   "explica": {
+    "pt": "O laço termina porque cada passo sobe um nível e não há ciclos: só a raiz aponta para si mesma. O custo é a profundidade da ilha, e a próxima etapa cuida para que ela seja pequena.",
+    "en": "The loop ends because each step climbs one level and there are no cycles: only the root points to itself. The cost is the island's depth, and the next stage makes sure it stays small."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  devolva pai[i]",
+      "en": "function root(parent, i):\n  return parent[i]"
+     },
+     "fb": {
+      "pt": "Você subiu um nível só. O pai também pode ter pai.",
+      "en": "You climbed a single level. The parent may have a parent too."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ 0: i ← pai[i]\n  devolva i",
+      "en": "function root(parent, i):\n  while parent[i] ≠ 0: i ← parent[i]\n  return i"
+     },
+     "fb": {
+      "pt": "A raiz não é sempre a ilha 0. É a ilha que aponta para **si mesma**: `pai[i] = i`.",
+      "en": "The root is not always island 0. It is the island that points to **itself**: `parent[i] = i`."
+     }
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função raiz(pai, i):\n  se pai[i] = i: devolva i\n  devolva raiz(pai, pai[i])",
+     "en": "function root(parent, i):\n  if parent[i] = i: return i\n  return root(parent, parent[i])"
+    }
+   ],
+   "desenho": {
+    "tipo": "floresta",
+    "de": {
+     "pt": "pai",
+     "en": "parent"
+    },
+    "marca": {
+     "pt": "i",
+     "en": "i"
+    }
+   }
+  },
+  {
+   "id": "a09.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Una sem criar correntes",
+    "en": "Join without making chains"
+   },
+   "pede": {
+    "pt": "`una(pai, tam, a, b)` junta os grupos de `a` e de `b`. `tam[r]` guarda o tamanho do grupo de raiz `r`. Devolva verdadeiro se juntou e falso se já estavam juntos. As provas fazem milhares de uniões, conferem os grupos e medem a **profundidade**: ela não pode passar de `log₂ n`.",
+    "en": "`join(parent, sizes, a, b)` joins the groups of `a` and `b`. `sizes[r]` holds the size of the group with root `r`. Return true if you joined them and false if they were already together. The tests make thousands of joins, check the groups and measure the **depth**: it must not exceed `log₂ n`."
+   },
+   "base": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  pai[ra] ← rb\n  devolva verdadeiro",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  parent[ra] ← rb\n  return true"
+   },
+   "solucao": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true"
+   },
+   "chama": {
+    "pt": "una",
+    "en": "join"
+   },
+   "prova": {
+    "pt": "prova_una",
+    "en": "test_join"
+   },
+   "motor": {
+    "pt": "função prova_una(n, cabos):\n  pai ← []; tam ← lista(n, 1); juntou ← []\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada a, b em cabos: acrescente(juntou, una(pai, tam, a, b))\n  grupo ← []; fundo ← 0\n  para i de 0 até n - 1:\n    r ← i; p ← 0\n    enquanto pai[r] ≠ r e p ≤ n:\n      r ← pai[r]; p ← p + 1\n    acrescente(grupo, r); fundo ← máximo(fundo, p)\n  devolva [juntou, grupo, fundo]",
+    "en": "function test_join(n, cables):\n  parent ← []; sizes ← list(n, 1); joined ← []\n  for i from 0 to n - 1: append(parent, i)\n  for each a, b in cables: append(joined, join(parent, sizes, a, b))\n  group ← []; depth ← 0\n  for i from 0 to n - 1:\n    r ← i; p ← 0\n    while parent[r] ≠ r and p ≤ n:\n      r ← parent[r]; p ← p + 1\n    append(group, r); depth ← max(depth, p)\n  return [joined, group, depth]"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "três ilhas em fila",
+      "en": "three islands in a row"
+     },
+     "args": {
+      "pt": "3, [[0, 1], [1, 2]]",
+      "en": "3, [[0, 1], [1, 2]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "cabo repetido",
+      "en": "a repeated cable"
+     },
+     "args": {
+      "pt": "2, [[0, 1], [1, 0]]",
+      "en": "2, [[0, 1], [1, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "dois grupos de dois",
+      "en": "two groups of two"
+     },
+     "args": {
+      "pt": "4, [[0, 1], [2, 3], [1, 3]]",
+      "en": "4, [[0, 1], [2, 3], [1, 3]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhum cabo",
+      "en": "no cables"
+     },
+     "args": {
+      "pt": "3, []",
+      "en": "3, []"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "cabos",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "cabos_fila",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     90
+    ],
+    "onde": {
+     "pt": "para `n` cabos ligados em fila",
+     "en": "for `n` cables laid in a row"
+    }
+   },
+   "exemplo": {
+    "pt": "una([0, 0, 2, 2, 2], [2, 1, 3, 1, 1], 1, 4)",
+    "en": "join([0, 0, 2, 2, 2], [2, 1, 3, 1, 1], 1, 4)"
+   },
+   "confere": "grupos_fundo",
+   "dicas": [
+    {
+     "pt": "Se as duas raízes são iguais, não há o que unir: devolva falso.",
+     "en": "If both roots are the same, there is nothing to join: return false."
+    },
+    {
+     "pt": "Compare `tam[ra]` com `tam[rb]`. Quem deve apontar para quem?",
+     "en": "Compare `sizes[ra]` with `sizes[rb]`. Which should point to which?"
+    },
+    {
+     "pt": "Deixe em `ra` a raiz do grupo maior, trocando se preciso: `ra, rb ← rb, ra`. Depois `pai[rb] ← ra` e some os tamanhos em `tam[ra]`.",
+     "en": "Keep the root of the larger group in `ra`, swapping if needed: `ra, rb ← rb, ra`. Then `parent[rb] ← ra` and add the sizes into `sizes[ra]`."
+    }
+   ],
+   "explica": {
+    "pt": "Uma comparação garante a altura logarítmica para sempre, com cabos em qualquer ordem. O valor devolvido não é enfeite: na próxima missão, “já estavam juntos” quer dizer “este cabo fecharia um ciclo”.",
+    "en": "One comparison guarantees logarithmic height for good, with cables in any order. The returned value is not decoration: in the next mission, “already together” means “this cable would close a cycle”."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  pai[ra] ← rb\n  tam[rb] ← tam[ra] + tam[rb]\n  devolva verdadeiro",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  parent[ra] ← rb\n  sizes[rb] ← sizes[ra] + sizes[rb]\n  return true"
+     },
+     "fb": {
+      "pt": "Os grupos estão certos, mas a raiz de `a` sempre aponta para a de `b`. Com cabos em sequência isso vira uma corrente. Compare os tamanhos antes.",
+      "en": "The groups are right, but the root of `a` always points to that of `b`. With cables in sequence that becomes a chain. Compare the sizes first."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  devolva verdadeiro",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  return true"
+     },
+     "fb": {
+      "pt": "Faltou atualizar `tam[ra]`. Sem isso, todos os grupos parecem ter tamanho 1 e a comparação não serve para nada.",
+      "en": "`sizes[ra]` was not updated. Without that, every group looks like it has size 1 and the comparison is useless."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true"
+     },
+     "fb": {
+      "pt": "Quando as duas ilhas já estão juntas, `ra` e `rb` são a mesma: não some o tamanho de novo e devolva falso.",
+      "en": "When both islands are already together, `ra` and `rb` are the same: don't add the size again, and return false."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  pai[b] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  parent[b] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true"
+     },
+     "fb": {
+      "pt": "Você mudou o pai de `b`, e quem estava acima de `b` ficou para trás. Quem muda é a **raiz**: `pai[rb]`.",
+      "en": "You changed the parent of `b`, and whoever was above `b` was left behind. The one to change is the **root**: `parent[rb]`."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "floresta",
+    "de": {
+     "pt": "pai",
+     "en": "parent"
+    }
+   }
+  },
+  {
+   "id": "a09.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O atalho",
+    "en": "The shortcut"
+   },
+   "pede": {
+    "pt": "Uma corrente antiga chegou de outra central: `pai = [0, 0, 1, 2, 3...]`. A primeira subida é longa e não há como evitar. As seguintes podem ser curtas, se a primeira **deixar o caminho arrumado**. Escreva `raiz_curta(pai, i)`: devolve a raiz e faz as ilhas do caminho apontarem mais perto dela. Muitas perguntas seguidas precisam custar O(n) no total.",
+    "en": "An old chain came from another control room: `parent = [0, 0, 1, 2, 3...]`. The first climb is long and there is no avoiding it. The next ones can be short, if the first **leaves the path tidy**. Write `short_root(parent, i)`: it returns the root and makes the islands on the path point closer to it. Many questions in a row must cost O(n) in total."
+   },
+   "base": {
+    "pt": "função raiz_curta(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i",
+    "en": "function short_root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i"
+   },
+   "solucao": {
+    "pt": "função raiz_curta(pai, i):\n  r ← i\n  enquanto pai[r] ≠ r: r ← pai[r]\n  enquanto pai[i] ≠ i:\n    acima ← pai[i]\n    pai[i] ← r\n    i ← acima\n  devolva r",
+    "en": "function short_root(parent, i):\n  r ← i\n  while parent[r] ≠ r: r ← parent[r]\n  while parent[i] ≠ i:\n    above ← parent[i]\n    parent[i] ← r\n    i ← above\n  return r"
+   },
+   "chama": {
+    "pt": "raiz_curta",
+    "en": "short_root"
+   },
+   "prova": {
+    "pt": "prova_atalho",
+    "en": "test_shortcut"
+   },
+   "motor": {
+    "pt": "função prova_atalho(pai, perguntas):\n  achou ← []\n  para cada i em perguntas: acrescente(achou, raiz_curta(pai, i))\n  grupo ← []\n  para i de 0 até tamanho(pai) - 1:\n    r ← i; p ← 0\n    enquanto pai[r] ≠ r e p ≤ tamanho(pai):\n      r ← pai[r]; p ← p + 1\n    acrescente(grupo, r)\n  devolva [achou, grupo]",
+    "en": "function test_shortcut(parent, questions):\n  found ← []\n  for each i in questions: append(found, short_root(parent, i))\n  group ← []\n  for i from 0 to size(parent) - 1:\n    r ← i; p ← 0\n    while parent[r] ≠ r and p ≤ size(parent):\n      r ← parent[r]; p ← p + 1\n    append(group, r)\n  return [found, group]"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "corrente",
+      "en": "a chain"
+     },
+     "args": {
+      "pt": "[0, 0, 1, 2, 3], [4, 4, 2]",
+      "en": "[0, 0, 1, 2, 3], [4, 4, 2]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "duas raízes",
+      "en": "two roots"
+     },
+     "args": {
+      "pt": "[0, 0, 2, 2, 3], [4, 1, 4]",
+      "en": "[0, 0, 2, 2, 3], [4, 1, 4]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "pergunta à raiz",
+      "en": "asking the root"
+     },
+     "args": {
+      "pt": "[0, 0], [0, 0]",
+      "en": "[0, 0], [0, 0]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "atalho",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "atalho_grande",
+    "ns": [
+     100,
+     300,
+     800
+    ],
+    "lim": [
+     "n",
+     90
+    ],
+    "onde": {
+     "pt": "para `n` perguntas seguidas",
+     "en": "for `n` questions in a row"
+    }
+   },
+   "exemplo": {
+    "pt": "raiz_curta([0, 0, 1, 2, 3], 4)",
+    "en": "short_root([0, 0, 1, 2, 3], 4)"
+   },
+   "dicas": [
+    {
+     "pt": "Faça primeiro a subida normal, guardando a raiz em `r`. Falta uma segunda passada pelo mesmo caminho.",
+     "en": "Do the normal climb first, keeping the root in `r`. What is missing is a second pass over the same path."
+    },
+    {
+     "pt": "Na segunda passada, cada ilha passa a apontar para `r`. Cuidado: ao mudar `pai[i]`, você perde o próximo do caminho.",
+     "en": "On the second pass, each island starts pointing to `r`. Careful: when you change `parent[i]`, you lose the next one on the path."
+    },
+    {
+     "pt": "Guarde antes: `acima ← pai[i]`, depois `pai[i] ← r`, e então `i ← acima`.",
+     "en": "Save it first: `above ← parent[i]`, then `parent[i] ← r`, and then `i ← above`."
+    }
+   ],
+   "explica": {
+    "pt": "A subida cara paga pelas próximas. Isso se chama custo **amortizado**: uma pergunta sozinha ainda pode ser cara, e a soma de todas é barata. Com a união por tamanho e este atalho **juntos**, a média por operação é O(α(n)). Essa função, a inversa de Ackermann, cresce tão devagar que não passa de 4 em nenhuma entrada que caiba num computador.",
+    "en": "The expensive climb pays for the next ones. This is called **amortised** cost: a single question can still be expensive, and the total is cheap. With union by size and this shortcut **together**, the average per operation is O(α(n)). That function, the inverse Ackermann, grows so slowly that it never exceeds 4 for any input that fits in a computer."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função raiz_curta(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i",
+      "en": "function short_root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i"
+     },
+     "fb": {
+      "pt": "A raiz está certa, mas o caminho continua comprido: a próxima pergunta anda tudo de novo. Faça as ilhas do caminho apontarem para a raiz.",
+      "en": "The root is right, but the path is still long: the next question walks it all again. Make the islands on the path point to the root."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função raiz_curta(pai, i):\n  pai[i] ← pai[pai[i]]\n  devolva pai[i]",
+      "en": "function short_root(parent, i):\n  parent[i] ← parent[parent[i]]\n  return parent[i]"
+     },
+     "fb": {
+      "pt": "O atalho está certo, mas você subiu só dois níveis e parou. A raiz é quem aponta para si mesma: falta o laço.",
+      "en": "The shortcut is right, but you climbed just two levels and stopped. The root is the one that points to itself: the loop is missing."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz_curta(pai, i):\n  r ← i\n  enquanto pai[r] ≠ r: r ← pai[r]\n  enquanto pai[i] ≠ i:\n    pai[i] ← i\n    i ← r\n  devolva r",
+      "en": "function short_root(parent, i):\n  r ← i\n  while parent[r] ≠ r: r ← parent[r]\n  while parent[i] ≠ i:\n    parent[i] ← i\n    i ← r\n  return r"
+     },
+     "fb": {
+      "pt": "A ilha passou a apontar para si mesma e saiu do grupo. Ela deve apontar para a raiz `r`.",
+      "en": "The island started pointing to itself and left the group. It must point to the root `r`."
+     }
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função raiz_curta(pai, i):\n  enquanto pai[i] ≠ i:\n    pai[i] ← pai[pai[i]]\n    i ← pai[i]\n  devolva i",
+     "en": "function short_root(parent, i):\n  while parent[i] ≠ i:\n    parent[i] ← parent[parent[i]]\n    i ← parent[i]\n  return i"
+    }
+   ],
+   "desenho": {
+    "tipo": "floresta",
+    "de": {
+     "pt": "pai",
+     "en": "parent"
+    },
+    "marca": {
+     "pt": "i",
+     "en": "i"
+    }
+   }
+  },
+  {
+   "id": "a09.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Quantas redes?",
+    "en": "How many networks?"
+   },
+   "pede": {
+    "pt": "`redes(n, cabos)` recebe as ilhas de 0 a `n - 1` e a lista de cabos `[a, b]`, e devolve quantas redes separadas existem. Uma ilha sem cabo é uma rede de uma ilha só. O arquivo começa vazio: decida você o que ele precisa ter.",
+    "en": "`networks(n, cables)` takes the islands from 0 to `n - 1` and the list of cables `[a, b]`, and returns how many separate networks there are. An island with no cable is a network of one. The file starts empty: you decide what it needs."
+   },
+   "base": {
+    "pt": "função redes(n, cabos):\n  devolva n",
+    "en": "function networks(n, cables):\n  return n"
+   },
+   "solucao": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção redes(n, cabos):\n  pai ← []; tam ← lista(n, 1)\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada a, b em cabos:\n    se una(pai, tam, a, b): n ← n - 1\n  devolva n",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction networks(n, cables):\n  parent ← []; sizes ← list(n, 1)\n  for i from 0 to n - 1: append(parent, i)\n  for each a, b in cables:\n    if join(parent, sizes, a, b): n ← n - 1\n  return n"
+   },
+   "chama": {
+    "pt": "redes",
+    "en": "networks"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "duas redes",
+      "en": "two networks"
+     },
+     "args": {
+      "pt": "5, [[0, 1], [1, 2], [3, 4]]",
+      "en": "5, [[0, 1], [1, 2], [3, 4]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "cabo que não muda nada",
+      "en": "a cable that changes nothing"
+     },
+     "args": {
+      "pt": "3, [[0, 1], [1, 2], [2, 0]]",
+      "en": "3, [[0, 1], [1, 2], [2, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sem cabos",
+      "en": "no cables"
+     },
+     "args": {
+      "pt": "4, []",
+      "en": "4, []"
+     }
+    },
+    {
+     "nome": {
+      "pt": "cabo da ilha para ela mesma",
+      "en": "a cable from an island to itself"
+     },
+     "args": {
+      "pt": "2, [[1, 1]]",
+      "en": "2, [[1, 1]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "cabos",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "cabos_muitos",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "nlog",
+     30
+    ],
+    "nome": {
+     "pt": "O(n + m log n)",
+     "en": "O(n + m log n)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
+   },
+   "exemplo": {
+    "pt": "redes(5, [[0, 1], [1, 2], [3, 4]])",
+    "en": "networks(5, [[0, 1], [1, 2], [3, 4]])"
+   },
+   "dicas": [
+    {
+     "pt": "Sem nenhum cabo, são `n` redes. O que cada cabo pode fazer com esse número?",
+     "en": "With no cables there are `n` networks. What can each cable do to that number?"
+    },
+    {
+     "pt": "Um cabo que junta dois grupos tira 1 da conta. Um cabo dentro do mesmo grupo não muda nada.",
+     "en": "A cable that joins two groups takes 1 off the count. A cable inside a single group changes nothing."
+    },
+    {
+     "pt": "Traga `raiz` e `una` das etapas anteriores. Monte `pai` com `0, 1, 2...` e `tam` com `lista(n, 1)`, e diminua a conta quando `una` devolver verdadeiro.",
+     "en": "Bring `root` and `join` from the previous stages. Build `parent` as `0, 1, 2...` and `sizes` with `list(n, 1)`, and lower the count when `join` returns true."
+    }
+   ],
+   "explica": {
+    "pt": "Você não contou grupos no fim: manteve a conta certa a cada cabo. É isso que permite responder no meio da obra. Uma busca em largura também resolve esta etapa; a próxima mostra onde ela não chega.",
+    "en": "You didn't count groups at the end: you kept the count right at every cable. That is what lets you answer while the works are still going on. A breadth-first search solves this stage too; the next one shows where it falls short."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função redes(n, cabos):\n  devolva n - tamanho(cabos)",
+      "en": "function networks(n, cables):\n  return n - size(cables)"
+     },
+     "fb": {
+      "pt": "Nem todo cabo junta duas redes. O que fecha um ciclo liga ilhas que já estavam juntas.",
+      "en": "Not every cable joins two networks. One that closes a cycle links islands that were already together."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função redes(n, cabos):\n  tem ← conjunto()\n  para cada a, b em cabos:\n    acrescente(tem, a); acrescente(tem, b)\n  devolva n - tamanho(tem) + 1",
+      "en": "function networks(n, cables):\n  wired ← set()\n  for each a, b in cables:\n    append(wired, a); append(wired, b)\n  return n - size(wired) + 1"
+     },
+     "fb": {
+      "pt": "Ter cabo não quer dizer estar na mesma rede: pode haver dois grupos com cabos, separados um do outro.",
+      "en": "Having a cable doesn't mean being in the same network: there may be two cabled groups, apart from each other."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função redes(n, cabos):\n  grupo ← []\n  para i de 0 até n - 1: acrescente(grupo, i)\n  para cada a, b em cabos:\n    velho ← grupo[b]; novo ← grupo[a]\n    para i de 0 até n - 1:\n      se grupo[i] = velho: grupo[i] ← novo\n  devolva tamanho(conjunto(grupo))",
+      "en": "function networks(n, cables):\n  group ← []\n  for i from 0 to n - 1: append(group, i)\n  for each a, b in cables:\n    old ← group[b]; new_one ← group[a]\n    for i from 0 to n - 1:\n      if group[i] = old: group[i] ← new_one\n  return size(set(group))"
+     },
+     "fb": {
+      "pt": "Certo, mas repintar todas as ilhas a cada cabo custa `n × cabos`. Mude só a raiz.",
+      "en": "Right, but repainting every island at each cable costs `n × cables`. Change only the root."
+     },
+     "lenta": true
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função redes(n, cabos):\n  viz ← []\n  repita n vezes: acrescente(viz, lista())\n  para cada a, b em cabos:\n    acrescente(viz[a], b); acrescente(viz[b], a)\n  vistos ← lista(n, falso); conta ← 0\n  para s de 0 até n - 1:\n    se não vistos[s]:\n      conta ← conta + 1; vistos[s] ← verdadeiro; f ← fila([s])\n      enquanto tamanho(f) > 0:\n        x ← retire_frente(f)\n        para cada y em viz[x]:\n          se não vistos[y]:\n            vistos[y] ← verdadeiro; acrescente(f, y)\n  devolva conta",
+     "en": "function networks(n, cables):\n  adj ← []\n  repeat n times: append(adj, list())\n  for each a, b in cables:\n    append(adj[a], b); append(adj[b], a)\n  seen ← list(n, false); count ← 0\n  for s from 0 to n - 1:\n    if not seen[s]:\n      count ← count + 1; seen[s] ← true; f ← queue([s])\n      while size(f) > 0:\n        x ← pop_front(f)\n        for each y in adj[x]:\n          if not seen[y]:\n            seen[y] ← true; append(f, y)\n  return count"
+    }
+   ],
+   "desenho": {
+    "tipo": "floresta",
+    "de": {
+     "pt": "pai",
+     "en": "parent"
+    }
+   }
+  },
+  {
+   "id": "a09.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O cabo que fechou a rede",
+    "en": "The cable that completed the network"
+   },
+   "pede": {
+    "pt": "Os cabos vão sendo ligados na ordem da lista. `quando_conecta(n, cabos)` devolve **quantos cabos** foram ligados até o momento em que todas as ilhas passaram a formar uma rede só. Com uma ilha, a resposta é 0. Se nunca acontece, devolva -1.",
+    "en": "Cables are switched on in the order of the list. `when_connected(n, cables)` returns **how many cables** had been switched on by the moment all the islands formed a single network. With one island, the answer is 0. If it never happens, return -1."
+   },
+   "base": {
+    "pt": "função quando_conecta(n, cabos):\n  devolva -1",
+    "en": "function when_connected(n, cables):\n  return -1"
+   },
+   "solucao": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção quando_conecta(n, cabos):\n  pai ← []; tam ← lista(n, 1); redes ← n; ligados ← 0\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada a, b em cabos:\n    se redes = 1: pare\n    ligados ← ligados + 1\n    se una(pai, tam, a, b): redes ← redes - 1\n  se redes = 1: devolva ligados\n  devolva -1",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction when_connected(n, cables):\n  parent ← []; sizes ← list(n, 1); networks ← n; switched_on ← 0\n  for i from 0 to n - 1: append(parent, i)\n  for each a, b in cables:\n    if networks = 1: break\n    switched_on ← switched_on + 1\n    if join(parent, sizes, a, b): networks ← networks - 1\n  if networks = 1: return switched_on\n  return -1"
+   },
+   "chama": {
+    "pt": "quando_conecta",
+    "en": "when_connected"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "o último fecha",
+      "en": "the last one completes it"
+     },
+     "args": {
+      "pt": "4, [[0, 1], [2, 3], [1, 0], [1, 2]]",
+      "en": "4, [[0, 1], [2, 3], [1, 0], [1, 2]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sobram cabos",
+      "en": "cables to spare"
+     },
+     "args": {
+      "pt": "3, [[0, 1], [1, 2], [0, 2], [2, 1]]",
+      "en": "3, [[0, 1], [1, 2], [0, 2], [2, 1]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nunca fecha",
+      "en": "never complete"
+     },
+     "args": {
+      "pt": "4, [[0, 1], [2, 3]]",
+      "en": "4, [[0, 1], [2, 3]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma ilha",
+      "en": "one island"
+     },
+     "args": {
+      "pt": "1, []",
+      "en": "1, []"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "cabos",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 80
+   },
+   "grande": {
+    "g": "cabos_ordem",
+    "ns": [
+     64,
+     256,
+     1024
+    ],
+    "lim": [
+     "nlog",
+     90
+    ],
+    "nome": {
+     "pt": "O(n + m log n)",
+     "en": "O(n + m log n)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
+   },
+   "exemplo": {
+    "pt": "quando_conecta(4, [[0, 1], [2, 3], [1, 0], [1, 2]])",
+    "en": "when_connected(4, [[0, 1], [2, 3], [1, 0], [1, 2]])"
+   },
+   "dicas": [
+    {
+     "pt": "Você já tem uma conta de redes que fica certa a cada cabo. Qual é o valor dela no momento procurado?",
+     "en": "You already have a network count that is right after every cable. What is its value at the moment you are after?"
+    },
+    {
+     "pt": "Pare assim que a conta chegar a 1. Conte também os cabos inúteis que vieram antes: eles foram ligados.",
+     "en": "Stop as soon as the count reaches 1. Also count the useless cables that came before: they were switched on."
+    },
+    {
+     "pt": "Confira se a conta é 1 **antes** de ligar o próximo cabo. Assim o caso de uma ilha só devolve 0 sem tratamento especial.",
+     "en": "Check whether the count is 1 **before** switching on the next cable. That way a single island returns 0 with no special case."
+    }
+   ],
+   "explica": {
+    "pt": "Refazer uma busca em largura a cada cabo seria `cabos × (n + cabos)`. Aqui cada cabo custa quase nada, porque a estrutura guarda o que já se sabe. Outra solução boa é a busca binária na resposta: conectar é monótono, como na Missão 1.",
+    "en": "Redoing a breadth-first search at each cable would be `cables × (n + cables)`. Here each cable costs almost nothing, because the structure keeps what is already known. Another good solution is binary search on the answer: being connected is monotonic, as in Mission 1."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função quando_conecta(n, cabos):\n  se tamanho(cabos) < n - 1: devolva -1\n  devolva n - 1",
+      "en": "function when_connected(n, cables):\n  if size(cables) < n - 1: return -1\n  return n - 1"
+     },
+     "fb": {
+      "pt": "`n - 1` cabos só bastam quando nenhum é desperdiçado. Os que ligam ilhas já juntas também foram ligados e entram na conta.",
+      "en": "`n - 1` cables are only enough when none is wasted. Those linking islands already together were switched on too, and they count."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção quando_conecta(n, cabos):\n  pai ← []; tam ← lista(n, 1); redes ← n; ligados ← 0\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada a, b em cabos:\n    ligados ← ligados + 1\n    se una(pai, tam, a, b): redes ← redes - 1\n  se redes = 1: devolva ligados\n  devolva -1",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction when_connected(n, cables):\n  parent ← []; sizes ← list(n, 1); networks ← n; switched_on ← 0\n  for i from 0 to n - 1: append(parent, i)\n  for each a, b in cables:\n    switched_on ← switched_on + 1\n    if join(parent, sizes, a, b): networks ← networks - 1\n  if networks = 1: return switched_on\n  return -1"
+     },
+     "fb": {
+      "pt": "Você devolve o total de cabos, mesmo quando a rede já tinha fechado antes. Pare no momento em que resta uma rede.",
+      "en": "You return the total number of cables, even when the network was complete earlier. Stop at the moment a single network remains."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função conectado(n, cabos, q):\n  viz ← []\n  repita n vezes: acrescente(viz, lista())\n  para k de 0 até q - 1:\n    a ← cabos[k][0]; b ← cabos[k][1]\n    acrescente(viz[a], b); acrescente(viz[b], a)\n  vistos ← lista(n, falso); vistos[0] ← verdadeiro; conta ← 1; f ← fila([0])\n  enquanto tamanho(f) > 0:\n    x ← retire_frente(f)\n    para cada y em viz[x]:\n      se não vistos[y]:\n        vistos[y] ← verdadeiro; conta ← conta + 1; acrescente(f, y)\n  devolva conta = n\n\nfunção quando_conecta(n, cabos):\n  para q de 0 até tamanho(cabos):\n    se conectado(n, cabos, q): devolva q\n  devolva -1",
+      "en": "function connected(n, cables, q):\n  adj ← []\n  repeat n times: append(adj, list())\n  for k from 0 to q - 1:\n    a ← cables[k][0]; b ← cables[k][1]\n    append(adj[a], b); append(adj[b], a)\n  seen ← list(n, false); seen[0] ← true; count ← 1; f ← queue([0])\n  while size(f) > 0:\n    x ← pop_front(f)\n    for each y in adj[x]:\n      if not seen[y]:\n        seen[y] ← true; count ← count + 1; append(f, y)\n  return count = n\n\nfunction when_connected(n, cables):\n  for q from 0 to size(cables):\n    if connected(n, cables, q): return q\n  return -1"
+     },
+     "fb": {
+      "pt": "Certo, mas você refaz a busca inteira depois de cada cabo. Guarde os grupos e atualize só o que o cabo novo muda.",
+      "en": "Right, but you redo the whole search after every cable. Keep the groups and update only what the new cable changes."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "tipo": "floresta",
+    "de": {
+     "pt": "pai",
+     "en": "parent"
+    }
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "O union-find responde se há caminho, e não **qual** é o caminho. Também não sabe desfazer uma união. Para mostrar a rota, volte à busca em largura; para cabos que são removidos, uma saída é processar a história de trás para a frente.",
+  "en": "Union-find answers whether a path exists, not **which** path it is. Nor can it undo a join. To show the route, go back to breadth-first search; for cables that get removed, one way out is to process the history backwards."
+ },
+ "trabalho": {
+  "pt": "Aparece em redes (quem alcança quem), em juntar cadastros duplicados da mesma pessoa, em segmentar imagens por regiões e no Kruskal, que é a próxima missão. São umas 15 linhas que vale a pena saber de cor.",
+  "en": "It shows up in networks (who reaches whom), in merging duplicate records of the same person, in splitting images into regions and in Kruskal's algorithm, which is the next mission. It is about 15 lines worth knowing by heart."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 10: busca em largura",
+    "en": "World 10 lesson: breadth-first search"
+   },
+   "url": "#/licao/bfs-em-camadas"
+  }
+ ],
+ "fontes": []
+}

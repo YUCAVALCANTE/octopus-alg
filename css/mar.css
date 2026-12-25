@@ -308,3 +308,9 @@ html.alto-contraste .foco-lugar, html.alto-contraste .zona > .lugar { opacity: .
   .pc-no { width: 38px; height: 38px; font-size: .9rem; }
   .br-barra { width: 40px; }
 }
+
+/* telas estreitas: o nome do jogo fica; o som vai para os Ajustes, e o idioma vira um botão só, com a língua para onde troca */
+@media (max-width: 640px) { .controles > .so-largo { display: none; } .idioma button[aria-pressed="true"] { display: none; } .idioma button { min-width: 40px; } }
+@media (max-width: 439px) { .marca { gap: .25rem; font-size: .93rem; } .marca-icone { width: 28px; height: 28px; } .voltar-cf { min-width: 30px; } .xp-pil { font-size: .8rem; padding: .3rem .4rem; } .topo-linha { gap: .2rem; } }
+@media (max-width: 384px) { .xp-pil { display: none; } }
+@media (max-width: 339px) { .marca-icone { display: none; } }

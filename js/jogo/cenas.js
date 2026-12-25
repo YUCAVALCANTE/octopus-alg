@@ -159,3 +159,6 @@ export function desenharCabo(lista) {
     z.querySelector('.lugar').after(svg);
   });
 }
+
+// peças da mesma técnica para outros lugares (Octópolis)
+export { pol, ret, circ, lin, monte, leque, alga, peixe, ramos, arco, mix, sorteio };

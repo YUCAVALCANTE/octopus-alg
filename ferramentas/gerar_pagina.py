@@ -71,6 +71,13 @@ def json_ld():
     for ato in ATOS:
         for no, nome, cont, _m, aulas in ato["mundos"]:
             secoes.append({"@type": "Syllabus", "name": f"Mundo {no}: {nome}", "description": cont[0]})
+    # o nível avançado é opcional e tem duração própria: a do curso continua a dos 12 mundos
+    avancado = json.load(open(os.path.join(RAIZ, "conteudo", "avancado", "indice.json"), encoding="utf-8"))
+    por = {m["id"]: m for m in avancado["missoes"]}
+    minutos = sum(m["minutos"] for m in avancado["missoes"])
+    for b in avancado["bairros"]:
+        secoes.append({"@type": "Syllabus", "name": f"Nível avançado (opcional) · {b['nome']['pt']}: {b['assunto']['pt']}",
+                       "description": ", ".join(por[i]["titulo"]["pt"] for i in b["missoes"]), "timeRequired": f"PT{sum(por[i]['minutos'] for i in b['missoes'])}M"})
     dado = {
         "@context": "https://schema.org",
         "@type": "Course",
@@ -86,7 +93,11 @@ def json_ld():
         "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT36H"},
+        "hasCourseInstance": [
+            {"@type": "CourseInstance", "name": "Curso: 12 mundos, com certificado", "courseMode": "Online", "courseWorkload": "PT36H"},
+            {"@type": "CourseInstance", "name": f"Nível avançado opcional: Octópolis, {len(por)} missões", "courseMode": "Online",
+             "courseWorkload": f"PT{round(minutos / 60)}H"},
+        ],
         "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "syllabusSections": secoes,
     }
@@ -106,6 +117,29 @@ def aulas_html():
             f'        <h3>{T("Aulas abertas dos 12 mundos", "Open lessons from all 12 worlds")}</h3>\n'
             f'        <p>{T("Cada aula explica a ideia com exemplos e leva direto para a lição jogável.", "Each lesson explains the idea with examples and takes you straight to the playable lesson.")}</p>\n'
             '        <ul>\n' + "\n".join(itens) + '\n        </ul>\n      </div>')
+
+
+def avancado_html():
+    """Octópolis na ementa: os quatro bairros e as quinze missões, a partir do índice gerado."""
+    dado = json.load(open(os.path.join(RAIZ, "conteudo", "avancado", "indice.json"), encoding="utf-8"))
+    por = {m["id"]: m for m in dado["missoes"]}
+    blocos, n = [], 0
+    for b in dado["bairros"]:
+        itens = []
+        for mid in b["missoes"]:
+            m = por[mid]
+            n += 1
+            itens.append(f'''          <li value="{n}"><h4>{T(m["titulo"]["pt"], m["titulo"]["en"])}</h4>
+            {T(m["resumo"]["pt"], m["resumo"]["en"], "p")}
+            {T(f"Abre com o Mundo {m['mundo']}. {len(m['etapas'])} etapas, uns {m['minutos']} min.", f"Opens with World {m['mundo']}. {len(m['etapas'])} stages, about {m['minutos']} min.", "p", "av-abre")}</li>''')
+        blocos.append(f'''        <h3>{T(b["nome"]["pt"], b["nome"]["en"])} <small>{T(b["assunto"]["pt"], b["assunto"]["en"])}</small></h3>
+        <ol>
+''' + "\n".join(itens) + "\n        </ol>")
+    return '''      <section class="avancado revela" id="avancado" aria-labelledby="avancado-tit">
+        <div class="secao-cab">
+''' + "          " + T("Nível avançado", "Advanced level", "p", "rotulo") + "\n          " + T("Octópolis: quinze missões de escrever algoritmos", "Octopolis: fifteen missions of writing algorithms", "h2", "h2-menor", ' id="avancado-tit"') + "\n          " + T(
+        "Depois do curso, quem quiser ir além escreve o programa inteiro no pseudocódigo do jogo. Ele roda de verdade, passo a passo, e enfrenta casos de borda, entradas sorteadas e listas grandes, com o trabalho contado em operações. Cada missão abre quando o mundo ligado a ela termina. O certificado do curso não depende desta parte.",
+        "After the course, anyone who wants to go further writes the whole program in the game's pseudocode. It really runs, step by step, and faces edge cases, random inputs and large lists, with the work counted in operations. Each mission opens when the world linked to it is complete. The course certificate does not depend on this part.", "p") + "\n        </div>\n" + "\n".join(blocos) + "\n      </section>"
 
 
 def mundo_html(no, nome, cont, missao, aulas, jogavel):
@@ -155,6 +189,7 @@ def cabeca_comum(prefixo=""):
 def pagina():
     atos = "\n".join(ato_html(k, a) for k, a in enumerate(ATOS))
     aulas = aulas_html()
+    avancado = avancado_html()
     ciclo = "\n".join(f'''        <li class="etapa revela"><span class="etapa-no">{k + 1}</span>{P(n, "h3")}{P(a, "p", "acao")}<p class="retorno">{P(r, "span", "ret-txt")}</p></li>'''
                       for k, (n, a, r) in enumerate(CICLO))
     missoes = "\n".join(f'''        <article class="missao revela">
@@ -202,7 +237,7 @@ def pagina():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/octopus.css?v=1">
+<link rel="stylesheet" href="css/octopus.css?v=2">
 <script type="application/ld+json">
 {json_ld()}
 </script>
@@ -306,6 +341,7 @@ def pagina():
       </div>
 {atos}
 {aulas}
+{avancado}
     </div>
   </section>
 
@@ -448,8 +484,9 @@ def jogo():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/jogo.css?v=2">
-<link rel="stylesheet" href="css/mar.css?v=2">
+<link rel="stylesheet" href="css/jogo.css?v=3">
+<link rel="stylesheet" href="css/mar.css?v=4">
+<link rel="stylesheet" href="css/octopolis.css?v=2">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {json_ld()}

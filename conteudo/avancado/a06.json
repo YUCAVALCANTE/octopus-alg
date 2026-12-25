@@ -1,0 +1,883 @@
+{
+ "id": "a06",
+ "mundo": "09",
+ "predio": "mobile",
+ "minutos": 65,
+ "quem": "lia",
+ "titulo": {
+  "pt": "A árvore que se equilibra",
+  "en": "The tree that balances itself"
+ },
+ "resumo": {
+  "pt": "Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos.",
+  "en": "Make a search tree that stays short even when keys arrive in order, with two rotations and four cases."
+ },
+ "caso": [
+  {
+   "pt": "O índice do arquivo usa uma árvore binária de busca. Nos testes, com chaves embaralhadas, ela tinha 20 níveis. Em produção as chaves são **datas**, que chegam em ordem. Cada nova chave foi para a direita da anterior, e a árvore virou uma fila de 200 mil nós.",
+   "en": "The archive's index uses a binary search tree. In testing, with shuffled keys, it had 20 levels. In production the keys are **dates**, which arrive in order. Each new key went to the right of the previous one, and the tree became a line of 200 thousand nodes."
+  },
+  {
+   "pt": "A árvore AVL, de 1962, resolve isso com uma promessa simples: em todo nó, a altura dos dois lados difere em **no máximo 1**.",
+   "en": "The AVL tree, from 1962, solves this with a simple promise: at every node, the heights of the two sides differ by **at most 1**."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Nós como registros",
+    "en": "Nodes as records"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Um nó é um registro com campos: `{chave: 5, esq: nada, dir: nada, alt: 1}`. Para ler, use ponto: `no.esq`. A árvore vazia é `nada`, e a altura dela é 0. Uma folha tem altura 1.",
+    "en": "A node is a record with fields: `{key: 5, left: none, right: none, height: 1}`. To read one, use a dot: `node.left`. The empty tree is `none`, and its height is 0. A leaf has height 1."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função procure(no, x):\n  passos ← 0\n  enquanto no ≠ nada:\n    passos ← passos + 1\n    se no.chave = x: devolva passos\n    se x < no.chave: no ← no.esq\n    senão: no ← no.dir\n  devolva 0",
+    "en": "function find(node, x):\n  steps ← 0\n  while node ≠ none:\n    steps ← steps + 1\n    if node.key = x: return steps\n    if x < node.key: node ← node.left\n    else: node ← node.right\n  return 0"
+   },
+   "chamada": {
+    "pt": "procure({chave: 5, esq: {chave: 2, esq: nada, dir: nada}, dir: {chave: 8, esq: {chave: 7, esq: nada, dir: nada}, dir: nada}}, 7)",
+    "en": "find({key: 5, left: {key: 2, left: none, right: none}, right: {key: 8, left: {key: 7, left: none, right: none}, right: none}}, 7)"
+   },
+   "legenda": {
+    "pt": "Buscar custa a **altura** da árvore. Com um milhão de chaves, a altura vai de 20, quando ela está cheia, a um milhão, quando virou fila.",
+    "en": "Searching costs the **height** of the tree. With a million keys, the height ranges from 20, when it is full, to a million, when it has become a line."
+   },
+   "desenho": {
+    "tipo": "arvore",
+    "de": {
+     "pt": "no",
+     "en": "node"
+    }
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "O giro que muda a altura e não muda a ordem",
+    "en": "The turn that changes the height and keeps the order"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "No giro para a direita, o filho da esquerda vira a nova raiz, e a raiz antiga desce para a direita dele. Um pedaço troca de pai: o que estava **entre** os dois. Antes ele estava à direita do filho; depois fica à esquerda da raiz antiga. A leitura em ordem é a mesma nas duas figuras.",
+    "en": "In a right rotation, the left child becomes the new root, and the old root moves down to its right. One piece changes parent: the one that was **between** the two. Before, it was to the right of the child; after, it is to the left of the old root. Reading in order gives the same result in both pictures."
+   }
+  },
+  {
+   "b": "tabela",
+   "colunas": [
+    {
+     "pt": "Antes",
+     "en": "Before"
+    },
+    {
+     "pt": "Depois",
+     "en": "After"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "`y(x(A, B), C)`",
+      "en": "`y(x(A, B), C)`"
+     },
+     {
+      "pt": "`x(A, y(B, C))`",
+      "en": "`x(A, y(B, C))`"
+     }
+    ],
+    [
+     {
+      "pt": "em ordem: A x B y C",
+      "en": "in order: A x B y C"
+     },
+     {
+      "pt": "em ordem: A x B y C",
+      "en": "in order: A x B y C"
+     }
+    ]
+   ],
+   "legenda": {
+    "pt": "O giro para a direita, com três pedaços A, B e C",
+    "en": "The right rotation, with three pieces A, B and C"
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "O caso do joelho: se o lado pesado está “para dentro” (filho esquerdo com o lado **direito** mais alto), um giro só troca o peso de lado. Gire primeiro o filho e depois a raiz.",
+    "en": "The bent-knee case: if the heavy side is “inward” (a left child whose **right** side is taller), a single rotation just moves the weight across. Rotate the child first and then the root."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a06.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Quem está torto?",
+    "en": "Who is lopsided?"
+   },
+   "pede": {
+    "pt": "`equilibrada(no)` devolve verdadeiro se, em **todos** os nós, a altura dos dois lados difere em no máximo 1. Aqui os nós têm só `chave`, `esq` e `dir`: a altura é por sua conta. A árvore vazia é equilibrada.",
+    "en": "`balanced(node)` returns true if, at **every** node, the heights of the two sides differ by at most 1. Here the nodes only have `key`, `left` and `right`: the height is up to you. The empty tree is balanced."
+   },
+   "base": {
+    "pt": "função altura(no):\n  se no = nada: devolva 0\n  devolva 1 + máximo(altura(no.esq), altura(no.dir))\n\nfunção equilibrada(no):\n  devolva verdadeiro",
+    "en": "function height_of(node):\n  if node = none: return 0\n  return 1 + max(height_of(node.left), height_of(node.right))\n\nfunction balanced(node):\n  return true"
+   },
+   "solucao": {
+    "pt": "função altura(no):\n  se no = nada: devolva 0\n  devolva 1 + máximo(altura(no.esq), altura(no.dir))\n\nfunção equilibrada(no):\n  se no = nada: devolva verdadeiro\n  se abs(altura(no.esq) - altura(no.dir)) > 1: devolva falso\n  devolva equilibrada(no.esq) e equilibrada(no.dir)",
+    "en": "function height_of(node):\n  if node = none: return 0\n  return 1 + max(height_of(node.left), height_of(node.right))\n\nfunction balanced(node):\n  if node = none: return true\n  if abs(height_of(node.left) - height_of(node.right)) > 1: return false\n  return balanced(node.left) and balanced(node.right)"
+   },
+   "chama": {
+    "pt": "equilibrada",
+    "en": "balanced"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "uma fila de três",
+      "en": "a line of three"
+     },
+     "args": {
+      "pt": "{chave: 1, esq: nada, dir: {chave: 2, esq: nada, dir: {chave: 3, esq: nada, dir: nada}}}",
+      "en": "{key: 1, left: none, right: {key: 2, left: none, right: {key: 3, left: none, right: none}}}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "diferença de 1",
+      "en": "a difference of 1"
+     },
+     "args": {
+      "pt": "{chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: nada}",
+      "en": "{key: 2, left: {key: 1, left: none, right: none}, right: none}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "a raiz está boa, o neto não",
+      "en": "the root is fine, a grandchild isn't"
+     },
+     "args": {
+      "pt": "{chave: 5, esq: {chave: 3, esq: {chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: nada}, dir: nada}, dir: {chave: 8, esq: {chave: 7, esq: nada, dir: nada}, dir: {chave: 9, esq: nada, dir: nada}}}",
+      "en": "{key: 5, left: {key: 3, left: {key: 2, left: {key: 1, left: none, right: none}, right: none}, right: none}, right: {key: 8, left: {key: 7, left: none, right: none}, right: {key: 9, left: none, right: none}}}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "vazia",
+      "en": "empty"
+     },
+     "args": {
+      "pt": "nada",
+      "en": "none"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "arvore_solta",
+    "n": [
+     0,
+     9
+    ],
+    "vezes": 80
+   },
+   "exemplo": {
+    "pt": "equilibrada({chave: 1, esq: nada, dir: {chave: 2, esq: nada, dir: {chave: 3, esq: nada, dir: nada}}})",
+    "en": "balanced({key: 1, left: none, right: {key: 2, left: none, right: {key: 3, left: none, right: none}}})"
+   },
+   "dicas": [
+    {
+     "pt": "Comece pelo nó atual: compare `altura(no.esq)` com `altura(no.dir)`.",
+     "en": "Start with the current node: compare `height_of(node.left)` with `height_of(node.right)`."
+    },
+    {
+     "pt": "A promessa vale para **todos** os nós, então a pergunta precisa descer para os dois filhos.",
+     "en": "The promise covers **every** node, so the question has to go down to both children."
+    },
+    {
+     "pt": "Se a diferença (com `abs`) passa de 1, devolva falso. Senão, `equilibrada(no.esq) e equilibrada(no.dir)`.",
+     "en": "If the difference (with `abs`) exceeds 1, return false. Otherwise, `balanced(node.left) and balanced(node.right)`."
+    }
+   ],
+   "explica": {
+    "pt": "Esta versão recalcula alturas a cada nível. É por isso que a árvore AVL **guarda** a altura em cada nó: no resto da missão, saber a altura custa um passo.",
+    "en": "This version recomputes heights at every level. That is why an AVL tree **stores** the height in each node: in the rest of the mission, knowing the height takes one step."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função altura(no):\n  se no = nada: devolva 0\n  devolva 1 + máximo(altura(no.esq), altura(no.dir))\n\nfunção equilibrada(no):\n  se no = nada: devolva verdadeiro\n  devolva abs(altura(no.esq) - altura(no.dir)) ≤ 1",
+      "en": "function height_of(node):\n  if node = none: return 0\n  return 1 + max(height_of(node.left), height_of(node.right))\n\nfunction balanced(node):\n  if node = none: return true\n  return abs(height_of(node.left) - height_of(node.right)) ≤ 1"
+     },
+     "fb": {
+      "pt": "Você só conferiu a raiz. Os dois lados podem ter a mesma altura e, mesmo assim, esconder um galho torto.",
+      "en": "You only checked the root. Both sides can have the same height and still hide a lopsided branch."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função altura(no):\n  se no = nada: devolva 0\n  devolva 1 + máximo(altura(no.esq), altura(no.dir))\n\nfunção equilibrada(no):\n  se no = nada: devolva verdadeiro\n  se altura(no.esq) - altura(no.dir) > 1: devolva falso\n  devolva equilibrada(no.esq) e equilibrada(no.dir)",
+      "en": "function height_of(node):\n  if node = none: return 0\n  return 1 + max(height_of(node.left), height_of(node.right))\n\nfunction balanced(node):\n  if node = none: return true\n  if height_of(node.left) - height_of(node.right) > 1: return false\n  return balanced(node.left) and balanced(node.right)"
+     },
+     "fb": {
+      "pt": "Sem `abs`, só o lado esquerdo é vigiado. Uma fila para a direita dá diferença negativa e passa.",
+      "en": "Without `abs`, only the left side is watched. A line to the right gives a negative difference and slips through."
+     }
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função medida(no):\n  se no = nada: devolva 0\n  a ← medida(no.esq); b ← medida(no.dir)\n  se a < 0 ou b < 0 ou abs(a - b) > 1: devolva -1\n  devolva 1 + máximo(a, b)\n\nfunção equilibrada(no):\n  devolva medida(no) ≥ 0",
+     "en": "function measure(node):\n  if node = none: return 0\n  a ← measure(node.left); b ← measure(node.right)\n  if a < 0 or b < 0 or abs(a - b) > 1: return -1\n  return 1 + max(a, b)\n\nfunction balanced(node):\n  return measure(node) ≥ 0"
+    }
+   ],
+   "desenho": {
+    "tipo": "arvore",
+    "de": {
+     "pt": "no",
+     "en": "node"
+    }
+   },
+   "campos": {
+    "chave": "key",
+    "esq": "left",
+    "dir": "right",
+    "alt": "height"
+   }
+  },
+  {
+   "id": "a06.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O giro para a direita",
+    "en": "The right rotation"
+   },
+   "pede": {
+    "pt": "Escreva `gire_direita(no)`: o filho da esquerda sobe, a raiz antiga desce para a direita dele, e a função devolve a **nova raiz**. Não perca nenhum pedaço e deixe o campo `alt` dos dois nós certo. `atualize(no)` recalcula o `alt` a partir dos filhos.",
+    "en": "Write `rotate_right(node)`: the left child goes up, the old root moves down to its right, and the function returns the **new root**. Don't lose any piece, and leave the `height` field of both nodes right. `update(node)` recomputes `height` from the children."
+   },
+   "base": {
+    "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  devolva novo",
+    "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  return new_one"
+   },
+   "solucao": {
+    "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo",
+    "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one"
+   },
+   "chama": {
+    "pt": "gire_direita",
+    "en": "rotate_right"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "fila de três",
+      "en": "a line of three"
+     },
+     "args": {
+      "pt": "{chave: 3, alt: 3, esq: {chave: 2, alt: 2, esq: {chave: 1, alt: 1, esq: nada, dir: nada}, dir: nada}, dir: nada}",
+      "en": "{key: 3, height: 3, left: {key: 2, height: 2, left: {key: 1, height: 1, left: none, right: none}, right: none}, right: none}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com pedaço no meio",
+      "en": "with a piece in the middle"
+     },
+     "args": {
+      "pt": "{chave: 5, alt: 3, esq: {chave: 2, alt: 2, esq: {chave: 1, alt: 1, esq: nada, dir: nada}, dir: {chave: 4, alt: 1, esq: nada, dir: nada}}, dir: {chave: 6, alt: 1, esq: nada, dir: nada}}",
+      "en": "{key: 5, height: 3, left: {key: 2, height: 2, left: {key: 1, height: 1, left: none, right: none}, right: {key: 4, height: 1, left: none, right: none}}, right: {key: 6, height: 1, left: none, right: none}}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "só dois nós",
+      "en": "just two nodes"
+     },
+     "args": {
+      "pt": "{chave: 2, alt: 2, esq: {chave: 1, alt: 1, esq: nada, dir: nada}, dir: nada}",
+      "en": "{key: 2, height: 2, left: {key: 1, height: 1, left: none, right: none}, right: none}"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "avl_girar",
+    "n": [
+     2,
+     4
+    ],
+    "vezes": 40
+   },
+   "exemplo": {
+    "pt": "gire_direita({chave: 5, alt: 3, esq: {chave: 2, alt: 2, esq: {chave: 1, alt: 1, esq: nada, dir: nada}, dir: {chave: 4, alt: 1, esq: nada, dir: nada}}, dir: {chave: 6, alt: 1, esq: nada, dir: nada}})",
+    "en": "rotate_right({key: 5, height: 3, left: {key: 2, height: 2, left: {key: 1, height: 1, left: none, right: none}, right: {key: 4, height: 1, left: none, right: none}}, right: {key: 6, height: 1, left: none, right: none}})"
+   },
+   "dicas": [
+    {
+     "pt": "Desenhe os três nós e diga quem muda de pai. São só duas ligações novas.",
+     "en": "Draw the three nodes and say who changes parent. There are only two new links."
+    },
+    {
+     "pt": "O pedaço do meio é `novo.dir`. Ele precisa ir para `no.esq` **antes** de `novo.dir` receber a raiz antiga.",
+     "en": "The middle piece is `new_one.right`. It has to go to `node.left` **before** `new_one.right` receives the old root."
+    },
+    {
+     "pt": "Depois das ligações, atualize as alturas de baixo para cima: primeiro `no`, depois `novo`.",
+     "en": "After the links, update the heights from the bottom up: first `node`, then `new_one`."
+    }
+   ],
+   "explica": {
+    "pt": "O giro mexe em duas ligações, seja a árvore de 3 ou de 3 milhões de nós. A ordem das alturas importa: `novo` agora depende de `no`, então `no` vem primeiro.",
+    "en": "The rotation changes two links, whether the tree has 3 nodes or 3 million. The order of the heights matters: `new_one` now depends on `node`, so `node` comes first."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  novo.dir ← no\n  no.esq ← nada\n  atualize(no); atualize(novo)\n  devolva novo",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  new_one.right ← node\n  node.left ← none\n  update(node); update(new_one)\n  return new_one"
+     },
+     "fb": {
+      "pt": "O pedaço do meio sumiu. O que estava à direita do novo topo precisa virar o lado esquerdo da raiz antiga.",
+      "en": "The middle piece is gone. What was to the right of the new top must become the left side of the old root."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(novo); atualize(no)\n  devolva novo",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(new_one); update(node)\n  return new_one"
+     },
+     "fb": {
+      "pt": "As ligações estão certas, mas as alturas foram atualizadas na ordem errada: o topo usou a altura **velha** do nó que desceu.",
+      "en": "The links are right, but the heights were updated in the wrong order: the top used the **old** height of the node that moved down."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  devolva novo",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  return new_one"
+     },
+     "fb": {
+      "pt": "As ligações estão certas. Faltou atualizar o campo da altura dos dois nós que mudaram de lugar.",
+      "en": "The links are right. The height field of the two nodes that changed places was not updated."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "arvore",
+    "de": {
+     "pt": "no",
+     "en": "node"
+    }
+   },
+   "campos": {
+    "chave": "key",
+    "esq": "left",
+    "dir": "right",
+    "alt": "height"
+   }
+  },
+  {
+   "id": "a06.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Os quatro casos",
+    "en": "The four cases"
+   },
+   "pede": {
+    "pt": "Depois de uma mudança, um nó pode ficar com um lado **2** mais alto que o outro; os filhos dele já estão equilibrados. Escreva `equilibre(no)`: atualiza a altura, faz os giros necessários e devolve a raiz (nova ou a mesma). Os dois giros estão prontos.",
+    "en": "After a change, a node may end up with one side **2** taller than the other; its children are already balanced. Write `rebalance(node)`: it updates the height, does the rotations needed and returns the root (new or unchanged). Both rotations are ready."
+   },
+   "base": {
+    "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    devolva gire_direita(no)\n  devolva no",
+    "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    return rotate_right(node)\n  return node"
+   },
+   "solucao": {
+    "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1:\n    se alt(no.dir.esq) > alt(no.dir.dir): no.dir ← gire_direita(no.dir)\n    devolva gire_esquerda(no)\n  devolva no",
+    "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  if height(node.right) > height(node.left) + 1:\n    if height(node.right.left) > height(node.right.right): node.right ← rotate_right(node.right)\n    return rotate_left(node)\n  return node"
+   },
+   "chama": {
+    "pt": "equilibre",
+    "en": "rebalance"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "esquerda por fora",
+      "en": "left, outer"
+     },
+     "args": {
+      "pt": "{chave: 3, alt: 3, esq: {chave: 2, alt: 2, esq: {chave: 1, alt: 1, esq: nada, dir: nada}, dir: nada}, dir: nada}",
+      "en": "{key: 3, height: 3, left: {key: 2, height: 2, left: {key: 1, height: 1, left: none, right: none}, right: none}, right: none}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "esquerda por dentro (joelho)",
+      "en": "left, inner (bent knee)"
+     },
+     "args": {
+      "pt": "{chave: 3, alt: 3, esq: {chave: 1, alt: 2, esq: nada, dir: {chave: 2, alt: 1, esq: nada, dir: nada}}, dir: nada}",
+      "en": "{key: 3, height: 3, left: {key: 1, height: 2, left: none, right: {key: 2, height: 1, left: none, right: none}}, right: none}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "direita por fora",
+      "en": "right, outer"
+     },
+     "args": {
+      "pt": "{chave: 1, alt: 3, esq: nada, dir: {chave: 2, alt: 2, esq: nada, dir: {chave: 3, alt: 1, esq: nada, dir: nada}}}",
+      "en": "{key: 1, height: 3, left: none, right: {key: 2, height: 2, left: none, right: {key: 3, height: 1, left: none, right: none}}}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "direita por dentro (joelho)",
+      "en": "right, inner (bent knee)"
+     },
+     "args": {
+      "pt": "{chave: 1, alt: 3, esq: nada, dir: {chave: 3, alt: 2, esq: {chave: 2, alt: 1, esq: nada, dir: nada}, dir: nada}}",
+      "en": "{key: 1, height: 3, left: none, right: {key: 3, height: 2, left: {key: 2, height: 1, left: none, right: none}, right: none}}"
+     }
+    },
+    {
+     "nome": {
+      "pt": "já equilibrado",
+      "en": "already balanced"
+     },
+     "args": {
+      "pt": "{chave: 2, alt: 2, esq: {chave: 1, alt: 1, esq: nada, dir: nada}, dir: nada}",
+      "en": "{key: 2, height: 2, left: {key: 1, height: 1, left: none, right: none}, right: none}"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "avl_torta",
+    "n": [
+     0,
+     3
+    ],
+    "vezes": 80
+   },
+   "exemplo": {
+    "pt": "equilibre({chave: 3, alt: 3, esq: {chave: 1, alt: 2, esq: nada, dir: {chave: 2, alt: 1, esq: nada, dir: nada}}, dir: nada})",
+    "en": "rebalance({key: 3, height: 3, left: {key: 1, height: 2, left: none, right: {key: 2, height: 1, left: none, right: none}}, right: none})"
+   },
+   "confere": "avl",
+   "dicas": [
+    {
+     "pt": "Falta o lado direito: é o espelho do que está escrito, com `gire_esquerda`.",
+     "en": "The right side is missing: it mirrors what is written, with `rotate_left`."
+    },
+    {
+     "pt": "No joelho, o filho esquerdo é mais alto do lado **direito**. Endireite o filho antes: `no.esq ← gire_esquerda(no.esq)`.",
+     "en": "In the bent knee, the left child is taller on its **right** side. Straighten the child first: `node.left ← rotate_left(node.left)`."
+    },
+    {
+     "pt": "A pergunta do joelho é `se alt(no.esq.dir) > alt(no.esq.esq)`. Com empate, um giro só basta.",
+     "en": "The bent-knee question is `if height(node.left.right) > height(node.left.left)`. On a tie, a single rotation is enough."
+    }
+   ],
+   "explica": {
+    "pt": "São quatro casos, mas duas ideias: endireitar o joelho, se houver, e girar para o lado leve. Cada inserção pede no máximo um conserto desses, e ele custa um número fixo de passos.",
+    "en": "There are four cases but two ideas: straighten the knee, if there is one, and rotate towards the light side. Each insertion needs at most one such repair, and it takes a fixed number of steps."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1: devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1: devolva gire_esquerda(no)\n  devolva no",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1: return rotate_right(node)\n  if height(node.right) > height(node.left) + 1: return rotate_left(node)\n  return node"
+     },
+     "fb": {
+      "pt": "Nos casos por fora está certo. No joelho, um giro só passa o peso para o outro lado, e a árvore continua torta.",
+      "en": "The outer cases are right. In the bent knee, a single rotation just moves the weight across, and the tree stays lopsided."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  devolva no",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  return node"
+     },
+     "fb": {
+      "pt": "Falta o lado direito inteiro. É o espelho do esquerdo, e é justamente o caso das chaves que chegam em ordem.",
+      "en": "The whole right side is missing. It mirrors the left, and it is exactly the case of keys arriving in order."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "arvore",
+    "de": {
+     "pt": "no",
+     "en": "node"
+    }
+   },
+   "campos": {
+    "chave": "key",
+    "esq": "left",
+    "dir": "right",
+    "alt": "height"
+   }
+  },
+  {
+   "id": "a06.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Inserir sem deixar entortar",
+    "en": "Insert without going lopsided"
+   },
+   "pede": {
+    "pt": "Escreva `insira_chave(no, x)`: põe `x` na árvore e devolve a raiz. Se `x` já existe, nada muda. A cada volta da recursão, passe o nó por `equilibre`. As provas inserem milhares de chaves **em ordem** e medem a altura no fim.",
+    "en": "Write `insert_key(node, x)`: it puts `x` in the tree and returns the root. If `x` is already there, nothing changes. On the way back up the recursion, pass each node through `rebalance`. The tests insert thousands of keys **in order** and measure the height at the end."
+   },
+   "base": {
+    "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1:\n    se alt(no.dir.esq) > alt(no.dir.dir): no.dir ← gire_direita(no.dir)\n    devolva gire_esquerda(no)\n  devolva no\n\nfunção insira_chave(no, x):\n  devolva no",
+    "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  if height(node.right) > height(node.left) + 1:\n    if height(node.right.left) > height(node.right.right): node.right ← rotate_right(node.right)\n    return rotate_left(node)\n  return node\n\nfunction insert_key(node, x):\n  return node"
+   },
+   "solucao": {
+    "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1:\n    se alt(no.dir.esq) > alt(no.dir.dir): no.dir ← gire_direita(no.dir)\n    devolva gire_esquerda(no)\n  devolva no\n\nfunção insira_chave(no, x):\n  se no = nada: devolva {chave: x, esq: nada, dir: nada, alt: 1}\n  se x < no.chave: no.esq ← insira_chave(no.esq, x)\n  senão se x > no.chave: no.dir ← insira_chave(no.dir, x)\n  senão: devolva no\n  devolva equilibre(no)",
+    "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  if height(node.right) > height(node.left) + 1:\n    if height(node.right.left) > height(node.right.right): node.right ← rotate_right(node.right)\n    return rotate_left(node)\n  return node\n\nfunction insert_key(node, x):\n  if node = none: return {key: x, left: none, right: none, height: 1}\n  if x < node.key: node.left ← insert_key(node.left, x)\n  else if x > node.key: node.right ← insert_key(node.right, x)\n  else: return node\n  return rebalance(node)"
+   },
+   "chama": {
+    "pt": "insira_chave",
+    "en": "insert_key"
+   },
+   "prova": {
+    "pt": "prova_insira",
+    "en": "test_insert"
+   },
+   "motor": {
+    "pt": "função em_ordem(no, saida):\n  se no ≠ nada:\n    em_ordem(no.esq, saida); acrescente(saida, no.chave); em_ordem(no.dir, saida)\n  devolva saida\n\nfunção prova_insira(v):\n  r ← nada\n  para cada x em v: r ← insira_chave(r, x)\n  devolva [em_ordem(r, []), alt(r)]",
+    "en": "function in_order(node, out):\n  if node ≠ none:\n    in_order(node.left, out); append(out, node.key); in_order(node.right, out)\n  return out\n\nfunction test_insert(v):\n  r ← none\n  for each x in v: r ← insert_key(r, x)\n  return [in_order(r, []), height(r)]"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "em ordem crescente",
+      "en": "in increasing order"
+     },
+     "args": {
+      "pt": "[1, 2, 3, 4, 5, 6, 7]",
+      "en": "[1, 2, 3, 4, 5, 6, 7]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "em ordem decrescente",
+      "en": "in decreasing order"
+     },
+     "args": {
+      "pt": "[7, 6, 5, 4, 3]",
+      "en": "[7, 6, 5, 4, 3]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ziguezague",
+      "en": "zigzag"
+     },
+     "args": {
+      "pt": "[5, 1, 4, 2, 3]",
+      "en": "[5, 1, 4, 2, 3]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com repetidas",
+      "en": "with repeats"
+     },
+     "args": {
+      "pt": "[3, 3, 1, 3, 1]",
+      "en": "[3, 3, 1, 3, 1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhuma",
+      "en": "none"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "chaves",
+    "n": [
+     0,
+     12
+    ],
+    "vezes": 40
+   },
+   "grande": {
+    "g": "em_fila",
+    "ns": [
+     127,
+     511,
+     2047
+    ],
+    "lim": [
+     "nlog",
+     130
+    ],
+    "onde": {
+     "pt": "para inserir `n` chaves",
+     "en": "to insert `n` keys"
+    }
+   },
+   "exemplo": {
+    "pt": "insira_chave({chave: 1, alt: 2, esq: nada, dir: {chave: 2, alt: 1, esq: nada, dir: nada}}, 3)",
+    "en": "insert_key({key: 1, height: 2, left: none, right: {key: 2, height: 1, left: none, right: none}}, 3)"
+   },
+   "confere": "ordem_altura",
+   "dicas": [
+    {
+     "pt": "Árvore vazia: devolva um nó novo, com altura 1. Senão, decida o lado e insira **naquele filho**.",
+     "en": "Empty tree: return a new node, with height 1. Otherwise, choose the side and insert into **that child**."
+    },
+    {
+     "pt": "A raiz daquele lado pode mudar. Guarde o que voltou: `no.esq ← insira_chave(no.esq, x)`.",
+     "en": "That side's root may change. Store what came back: `node.left ← insert_key(node.left, x)`."
+    },
+    {
+     "pt": "Termine com `devolva equilibre(no)`. É a volta da recursão que conserta o caminho, de baixo para cima.",
+     "en": "Finish with `return rebalance(node)`. The way back up the recursion repairs the path, from the bottom up."
+    }
+   ],
+   "explica": {
+    "pt": "Com 1.023 chaves em ordem, a árvore comum teria 1.023 níveis; a sua tem 10. A altura de uma AVL não passa de cerca de 1,44 × log₂ n, no pior caso possível.",
+    "en": "With 1,023 keys in order, a plain tree would have 1,023 levels; yours has 10. An AVL tree's height never exceeds about 1.44 × log₂ n, in the worst possible case."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1:\n    se alt(no.dir.esq) > alt(no.dir.dir): no.dir ← gire_direita(no.dir)\n    devolva gire_esquerda(no)\n  devolva no\n\nfunção insira_chave(no, x):\n  se no = nada: devolva {chave: x, esq: nada, dir: nada, alt: 1}\n  se x < no.chave: no.esq ← insira_chave(no.esq, x)\n  senão se x > no.chave: no.dir ← insira_chave(no.dir, x)\n  atualize(no)\n  devolva no",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  if height(node.right) > height(node.left) + 1:\n    if height(node.right.left) > height(node.right.right): node.right ← rotate_right(node.right)\n    return rotate_left(node)\n  return node\n\nfunction insert_key(node, x):\n  if node = none: return {key: x, left: none, right: none, height: 1}\n  if x < node.key: node.left ← insert_key(node.left, x)\n  else if x > node.key: node.right ← insert_key(node.right, x)\n  update(node)\n  return node"
+     },
+     "fb": {
+      "pt": "As chaves estão todas lá, mas a árvore cresceu para um lado só. Faltou equilibrar cada nó na volta.",
+      "en": "All the keys are there, but the tree grew to one side only. Each node still has to be rebalanced on the way back."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1:\n    se alt(no.dir.esq) > alt(no.dir.dir): no.dir ← gire_direita(no.dir)\n    devolva gire_esquerda(no)\n  devolva no\n\nfunção insira_chave(no, x):\n  se no = nada: devolva {chave: x, esq: nada, dir: nada, alt: 1}\n  se x < no.chave: no.esq ← insira_chave(no.esq, x)\n  senão: no.dir ← insira_chave(no.dir, x)\n  devolva equilibre(no)",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  if height(node.right) > height(node.left) + 1:\n    if height(node.right.left) > height(node.right.right): node.right ← rotate_right(node.right)\n    return rotate_left(node)\n  return node\n\nfunction insert_key(node, x):\n  if node = none: return {key: x, left: none, right: none, height: 1}\n  if x < node.key: node.left ← insert_key(node.left, x)\n  else: node.right ← insert_key(node.right, x)\n  return rebalance(node)"
+     },
+     "fb": {
+      "pt": "Chave repetida não entra de novo. Quando `x = no.chave`, devolva o nó como está.",
+      "en": "A repeated key doesn't go in again. When `x = node.key`, return the node as it is."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função alt(no):\n  se no = nada: devolva 0\n  devolva no.alt\n\nfunção atualize(no):\n  no.alt ← 1 + máximo(alt(no.esq), alt(no.dir))\n\nfunção gire_direita(no):\n  novo ← no.esq\n  no.esq ← novo.dir\n  novo.dir ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção gire_esquerda(no):\n  novo ← no.dir\n  no.dir ← novo.esq\n  novo.esq ← no\n  atualize(no); atualize(novo)\n  devolva novo\n\nfunção equilibre(no):\n  atualize(no)\n  se alt(no.esq) > alt(no.dir) + 1:\n    se alt(no.esq.dir) > alt(no.esq.esq): no.esq ← gire_esquerda(no.esq)\n    devolva gire_direita(no)\n  se alt(no.dir) > alt(no.esq) + 1:\n    se alt(no.dir.esq) > alt(no.dir.dir): no.dir ← gire_direita(no.dir)\n    devolva gire_esquerda(no)\n  devolva no\n\nfunção insira_chave(no, x):\n  se no = nada: devolva {chave: x, esq: nada, dir: nada, alt: 1}\n  se x < no.chave: insira_chave(no.esq, x)\n  senão se x > no.chave: insira_chave(no.dir, x)\n  devolva equilibre(no)",
+      "en": "function height(node):\n  if node = none: return 0\n  return node.height\n\nfunction update(node):\n  node.height ← 1 + max(height(node.left), height(node.right))\n\nfunction rotate_right(node):\n  new_one ← node.left\n  node.left ← new_one.right\n  new_one.right ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rotate_left(node):\n  new_one ← node.right\n  node.right ← new_one.left\n  new_one.left ← node\n  update(node); update(new_one)\n  return new_one\n\nfunction rebalance(node):\n  update(node)\n  if height(node.left) > height(node.right) + 1:\n    if height(node.left.right) > height(node.left.left): node.left ← rotate_left(node.left)\n    return rotate_right(node)\n  if height(node.right) > height(node.left) + 1:\n    if height(node.right.left) > height(node.right.right): node.right ← rotate_right(node.right)\n    return rotate_left(node)\n  return node\n\nfunction insert_key(node, x):\n  if node = none: return {key: x, left: none, right: none, height: 1}\n  if x < node.key: insert_key(node.left, x)\n  else if x > node.key: insert_key(node.right, x)\n  return rebalance(node)"
+     },
+     "fb": {
+      "pt": "A chamada recursiva devolve a nova raiz daquele lado, e você jogou o valor fora. Sem ligar o que voltou, a chave nova se perde.",
+      "en": "The recursive call returns that side's new root, and you threw the value away. Unless you link what came back, the new key is lost."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "arvore",
+    "de": {
+     "pt": "no",
+     "en": "node"
+    }
+   }
+  },
+  {
+   "id": "a06.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Tudo entre duas datas",
+    "en": "Everything between two dates"
+   },
+   "pede": {
+    "pt": "É para isto que os bancos de dados usam árvores e não tabelas hash. Escreva `entre(no, a, b)`: a lista, **em ordem**, das chaves de `a` até `b`, incluindo as duas pontas. Visite só o necessário: numa árvore com milhares de chaves e meia dúzia no intervalo, ler tudo não passa.",
+    "en": "This is why databases use trees rather than hash tables. Write `between(node, a, b)`: the list, **in order**, of the keys from `a` to `b`, both ends included. Visit only what you need: in a tree with thousands of keys and half a dozen in the range, reading everything won't pass."
+   },
+   "base": {
+    "pt": "função entre(no, a, b):\n  devolva []",
+    "en": "function between(node, a, b):\n  return []"
+   },
+   "solucao": {
+    "pt": "função colha(no, a, b, saida):\n  se no = nada: devolva nada\n  se a < no.chave: colha(no.esq, a, b, saida)\n  se a ≤ no.chave e no.chave ≤ b: acrescente(saida, no.chave)\n  se no.chave < b: colha(no.dir, a, b, saida)\n\nfunção entre(no, a, b):\n  saida ← []\n  colha(no, a, b, saida)\n  devolva saida",
+    "en": "function collect(node, a, b, out):\n  if node = none: return none\n  if a < node.key: collect(node.left, a, b, out)\n  if a ≤ node.key and node.key ≤ b: append(out, node.key)\n  if node.key < b: collect(node.right, a, b, out)\n\nfunction between(node, a, b):\n  out ← []\n  collect(node, a, b, out)\n  return out"
+   },
+   "chama": {
+    "pt": "entre",
+    "en": "between"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "um pedaço do meio",
+      "en": "a middle piece"
+     },
+     "args": {
+      "pt": "{chave: 5, esq: {chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: {chave: 3, esq: nada, dir: nada}}, dir: {chave: 8, esq: {chave: 7, esq: nada, dir: nada}, dir: nada}}, 2, 7",
+      "en": "{key: 5, left: {key: 2, left: {key: 1, left: none, right: none}, right: {key: 3, left: none, right: none}}, right: {key: 8, left: {key: 7, left: none, right: none}, right: none}}, 2, 7"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ninguém",
+      "en": "nobody"
+     },
+     "args": {
+      "pt": "{chave: 5, esq: nada, dir: nada}, 6, 9",
+      "en": "{key: 5, left: none, right: none}, 6, 9"
+     }
+    },
+    {
+     "nome": {
+      "pt": "árvore vazia",
+      "en": "empty tree"
+     },
+     "args": {
+      "pt": "nada, 1, 2",
+      "en": "none, 1, 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "as pontas contam",
+      "en": "the ends count"
+     },
+     "args": {
+      "pt": "{chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: {chave: 3, esq: nada, dir: nada}}, 1, 3",
+      "en": "{key: 2, left: {key: 1, left: none, right: none}, right: {key: 3, left: none, right: none}}, 1, 3"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "arvore_entre",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "arvore_entre_grande",
+    "ns": [
+     255,
+     1023,
+     4095
+    ],
+    "lim": [
+     "log",
+     45
+    ],
+    "nome": {
+     "pt": "O(log n + r)",
+     "en": "O(log n + r)"
+    },
+    "onde": {
+     "pt": "`r` é o número de chaves no resultado",
+     "en": "`r` is the number of keys in the result"
+    }
+   },
+   "exemplo": {
+    "pt": "entre({chave: 5, esq: {chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: {chave: 3, esq: nada, dir: nada}}, dir: {chave: 8, esq: {chave: 7, esq: nada, dir: nada}, dir: nada}}, 2, 7)",
+    "en": "between({key: 5, left: {key: 2, left: {key: 1, left: none, right: none}, right: {key: 3, left: none, right: none}}, right: {key: 8, left: {key: 7, left: none, right: none}, right: none}}, 2, 7)"
+   },
+   "dicas": [
+    {
+     "pt": "A leitura em ordem é: lado esquerdo, a própria chave, lado direito. Comece por ela.",
+     "en": "Reading in order goes: left side, the key itself, right side. Start from that."
+    },
+    {
+     "pt": "Se `no.chave` já é menor ou igual a `a`, vale a pena descer à esquerda? O que há lá é menor ainda.",
+     "en": "If `node.key` is already less than or equal to `a`, is it worth going left? Everything there is even smaller."
+    },
+    {
+     "pt": "Use uma função auxiliar que recebe a lista `saida` e acrescenta nela. Desça à esquerda só se `a < no.chave`, e à direita só se `no.chave < b`.",
+     "en": "Use a helper function that takes the list `out` and appends to it. Go left only if `a < node.key`, and right only if `node.key < b`."
+    }
+   ],
+   "explica": {
+    "pt": "Na árvore equilibrada, o custo é O(log n + r), com `r` chaves no resultado: duas descidas até as pontas do intervalo e uma visita a cada chave que entra. Uma tabela hash teria de testar data por data.",
+    "en": "On a balanced tree the cost is O(log n + r), with `r` keys in the result: two descents to the ends of the range and one visit to each key that goes in. A hash table would have to test date by date."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função colha(no, a, b, saida):\n  se no = nada: devolva nada\n  colha(no.esq, a, b, saida)\n  se a ≤ no.chave e no.chave ≤ b: acrescente(saida, no.chave)\n  colha(no.dir, a, b, saida)\n\nfunção entre(no, a, b):\n  saida ← []\n  colha(no, a, b, saida)\n  devolva saida",
+      "en": "function collect(node, a, b, out):\n  if node = none: return none\n  collect(node.left, a, b, out)\n  if a ≤ node.key and node.key ≤ b: append(out, node.key)\n  collect(node.right, a, b, out)\n\nfunction between(node, a, b):\n  out ← []\n  collect(node, a, b, out)\n  return out"
+     },
+     "fb": {
+      "pt": "Certo, mas você visitou a árvore inteira. A chave do nó já diz se vale a pena descer para cada lado.",
+      "en": "Right, but you visited the whole tree. The node's key already tells you whether each side is worth visiting."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função colha(no, a, b, saida):\n  se no = nada: devolva nada\n  se a ≤ no.chave e no.chave ≤ b:\n    colha(no.esq, a, b, saida)\n    acrescente(saida, no.chave)\n    colha(no.dir, a, b, saida)\n\nfunção entre(no, a, b):\n  saida ← []\n  colha(no, a, b, saida)\n  devolva saida",
+      "en": "function collect(node, a, b, out):\n  if node = none: return none\n  if a ≤ node.key and node.key ≤ b:\n    collect(node.left, a, b, out)\n    append(out, node.key)\n    collect(node.right, a, b, out)\n\nfunction between(node, a, b):\n  out ← []\n  collect(node, a, b, out)\n  return out"
+     },
+     "fb": {
+      "pt": "Quando a raiz está fora do intervalo você para, mas um dos lados ainda pode ter chaves boas. Decida lado a lado.",
+      "en": "When the root is outside the range you stop, but one of the sides may still hold good keys. Decide side by side."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "arvore",
+    "de": {
+     "pt": "no",
+     "en": "node"
+    }
+   },
+   "campos": {
+    "chave": "key",
+    "esq": "left",
+    "dir": "right",
+    "alt": "height"
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "Para buscas exatas, sem intervalo nem ordem, a tabela hash é mais rápida e mais simples. E em disco os bancos usam árvores B, que guardam centenas de chaves por nó para fazer poucas leituras. A ideia de se reequilibrar é a mesma.",
+  "en": "For exact lookups, with no range or order, a hash table is faster and simpler. And on disk databases use B-trees, which hold hundreds of keys per node so as to do few reads. The idea of rebalancing is the same."
+ },
+ "trabalho": {
+  "pt": "Você raramente escreve uma dessas no trabalho: usa a `TreeMap` do Java, o `std::map` do C++ ou o índice do banco (a `TreeMap` é uma árvore rubro-negra, parente da AVL, e o `std::map` costuma ser também). O que se cobra é saber **quando** a ordem vale o custo.",
+  "en": "You will rarely write one of these at work: you use Java's `TreeMap`, C++'s `std::map` or the database index (`TreeMap` is a red-black tree, a cousin of the AVL, and `std::map` usually is too). What is expected is knowing **when** order is worth its cost."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 09: árvore binária de busca",
+    "en": "World 09 lesson: binary search tree"
+   },
+   "url": "#/licao/arvore-binaria-de-busca"
+  },
+  {
+   "texto": {
+    "pt": "Mole.sql: índices",
+    "en": "Mole.sql: indexes"
+   },
+   "url": "/mole-sql/"
+  }
+ ],
+ "fontes": []
+}

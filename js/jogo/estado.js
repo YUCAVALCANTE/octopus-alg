@@ -7,6 +7,7 @@ const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, sons: true, metricas: true },
   licoes: {}, xp: 0, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: false,
+  avancado: {}, // Octópolis: { a01: { etapas: { 'a01.1': { ok, em, dicas } }, vista, concluida, concluidaEm } }
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -35,8 +36,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto } = E;
-  return { v: VERSAO, licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto };
+  const { licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto, avancado } = E;
+  return { v: VERSAO, licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto, avancado };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -62,10 +63,45 @@ export function juntarProgresso(nuvem) {
   if ((nuvem.previsoes || []).length > (E.previsoes || []).length) E.previsoes = nuvem.previsoes;
   E.diagnostico = E.diagnostico || nuvem.diagnostico || null;
   E.antesVisto = E.antesVisto || nuvem.antesVisto;
+  // nível avançado: vale o que foi feito em qualquer um dos lados
+  if (!E.avancado) E.avancado = {};
+  for (const [id, m] of Object.entries(nuvem.avancado || {})) {
+    const l = E.avancado[id] || (E.avancado[id] = { etapas: {} });
+    l.vista = l.vista || m.vista || false;
+    if (!l.etapas) l.etapas = {};
+    for (const [e, x] of Object.entries(m.etapas || {})) {
+      const y = l.etapas[e];
+      if (!y || (x.ok && !y.ok)) l.etapas[e] = x;
+      else if (x.ok && y.ok) { y.em = Math.min(y.em || Infinity, x.em || Infinity); y.dicas = Math.min(y.dicas ?? 9, x.dicas ?? 9); }
+    }
+    if (m.concluida) { l.concluida = true; l.concluidaEm = Math.min(l.concluidaEm || Infinity, m.concluidaEm || Infinity); }
+  }
   salvar();
 }
 
-export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; salvar(); }
+const RASCUNHOS = 'octopus-alg:octopolis'; // o código em andamento fica só no aparelho
+export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; try { localStorage.removeItem(RASCUNHOS); } catch { /* sem armazenamento */ } salvar(); }
+
+// ---------- Octópolis (nível avançado): fora da ordem, dos 100% e do certificado ----------
+export const avancado = id => (E.avancado ||= {})[id] || (E.avancado[id] = { etapas: {} });
+export function visitarAvancado(id) { const a = avancado(id); if (!a.vista) { a.vista = true; salvar(); } }
+// Devolve { nova, pronta }: se a etapa foi vencida agora e se ela terminou a missão
+export function vencerEtapa(id, etapa, dicas, todas) {
+  const a = avancado(id), antes = a.etapas[etapa]?.ok, jaPronta = !!a.concluida;
+  if (!antes) a.etapas[etapa] = { ok: true, em: Date.now(), dicas };
+  if (todas.every(e => a.etapas[e]?.ok) && !a.concluida) { a.concluida = true; a.concluidaEm = Date.now(); }
+  registrarAtividade(); salvar();
+  return { nova: !antes, pronta: !!a.concluida && !jaPronta };
+}
+export function rascunho(chave, valor) {
+  try {
+    const r = JSON.parse(localStorage.getItem(RASCUNHOS) || '{}');
+    if (valor === undefined) return r[chave] ?? null;
+    if (valor === null) delete r[chave]; else r[chave] = valor;
+    localStorage.setItem(RASCUNHOS, JSON.stringify(r));
+  } catch { /* sem armazenamento */ }
+  return null;
+}
 
 export const licao = id => E.licoes[id] || (E.licoes[id] = { concluida: false, passo: 0, pistas: 0 });
 export const concluida = id => !!E.licoes[id]?.concluida;

@@ -27,8 +27,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/jogo.css?v=2">
-<link rel="stylesheet" href="css/mar.css?v=2">
+<link rel="stylesheet" href="css/jogo.css?v=3">
+<link rel="stylesheet" href="css/mar.css?v=4">
+<link rel="stylesheet" href="css/octopolis.css?v=2">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {
@@ -73,11 +74,20 @@
   "priceCurrency": "BRL",
   "category": "Free"
  },
- "hasCourseInstance": {
-  "@type": "CourseInstance",
-  "courseMode": "Online",
-  "courseWorkload": "PT36H"
- },
+ "hasCourseInstance": [
+  {
+   "@type": "CourseInstance",
+   "name": "Curso: 12 mundos, com certificado",
+   "courseMode": "Online",
+   "courseWorkload": "PT36H"
+  },
+  {
+   "@type": "CourseInstance",
+   "name": "Nível avançado opcional: Octópolis, 15 missões",
+   "courseMode": "Online",
+   "courseWorkload": "PT14H"
+  }
+ ],
  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "syllabusSections": [
   {
@@ -139,6 +149,30 @@
    "@type": "Syllabus",
    "name": "Mundo 12: Proof",
    "description": "Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Rua das Conchas: Técnicas de lista",
+   "description": "Primeira e última ocorrência, Dois ponteiros e janela, Soma de prefixos, Conserte o programa",
+   "timeRequired": "PT195M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Terraço dos Construtores: Estruturas por dentro",
+   "description": "Heap por dentro, A árvore que se equilibra, Contagem e o limite n log n, Qual estrutura aguenta?",
+   "timeRequired": "PT225M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Ladeira das Pontes: Grafos e recorrências",
+   "description": "Quem está com quem, A rede mais barata, Quando o peso é negativo, O preço da recursão",
+   "timeRequired": "PT225M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Praça do Farol: Problemas difíceis e o projeto",
+   "description": "Tabelas que lembram, Quando ninguém sabe resolver rápido, O Grande Farol: índice e rotas do recife",
+   "timeRequired": "PT210M"
   }
  ]
 }

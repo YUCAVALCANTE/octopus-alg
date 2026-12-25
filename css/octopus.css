@@ -309,3 +309,10 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 18px; }
   .topo, .bancada, .labirinto, .bolhas { display: none; }
   .heroi { background: #fff; color: var(--tinta); }
 }
+
+/* nível avançado: os quatro bairros de Octópolis */
+.avancado { margin-top: 72px; border-top: 3px solid var(--ameixa); padding-top: 28px; }
+.avancado > h3 { font-size: 1.5rem; margin: 34px 0 6px; } .avancado > h3 small { font: 600 .84rem var(--mono); color: var(--rosa-txt); margin-left: 10px; }
+.avancado > ol { margin: 0; padding-left: 2.8rem; columns: 2; column-gap: 56px; } .avancado li { break-inside: avoid; padding: 10px 0 10px 6px; } .avancado li::marker { font: 700 1.05rem var(--mono); color: var(--rosa-txt); }
+.avancado h4 { font-size: 1.12rem; margin: 0; } .avancado li p { margin: 4px 0 0; max-width: 58ch; } .avancado .av-abre { color: var(--tinta-2); font-size: .94rem; }
+@media (max-width: 820px) { .avancado > ol { columns: 1; } }

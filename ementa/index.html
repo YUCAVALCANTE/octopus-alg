@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/octopus.css?v=1">
+<link rel="stylesheet" href="../css/octopus.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -73,11 +73,20 @@
   "priceCurrency": "BRL",
   "category": "Free"
  },
- "hasCourseInstance": {
-  "@type": "CourseInstance",
-  "courseMode": "Online",
-  "courseWorkload": "PT36H"
- },
+ "hasCourseInstance": [
+  {
+   "@type": "CourseInstance",
+   "name": "Curso: 12 mundos, com certificado",
+   "courseMode": "Online",
+   "courseWorkload": "PT36H"
+  },
+  {
+   "@type": "CourseInstance",
+   "name": "Nível avançado opcional: Octópolis, 15 missões",
+   "courseMode": "Online",
+   "courseWorkload": "PT14H"
+  }
+ ],
  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "syllabusSections": [
   {
@@ -139,6 +148,30 @@
    "@type": "Syllabus",
    "name": "Mundo 12: Proof",
    "description": "Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Rua das Conchas: Técnicas de lista",
+   "description": "Primeira e última ocorrência, Dois ponteiros e janela, Soma de prefixos, Conserte o programa",
+   "timeRequired": "PT195M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Terraço dos Construtores: Estruturas por dentro",
+   "description": "Heap por dentro, A árvore que se equilibra, Contagem e o limite n log n, Qual estrutura aguenta?",
+   "timeRequired": "PT225M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Ladeira das Pontes: Grafos e recorrências",
+   "description": "Quem está com quem, A rede mais barata, Quando o peso é negativo, O preço da recursão",
+   "timeRequired": "PT225M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Praça do Farol: Problemas difíceis e o projeto",
+   "description": "Tabelas que lembram, Quando ninguém sabe resolver rápido, O Grande Farol: índice e rotas do recife",
+   "timeRequired": "PT210M"
   }
  ]
 }
@@ -522,6 +555,70 @@
           <li><span class="aula-no">12</span> <a href="../aulas/como-explicar-um-algoritmo/"><span data-pt="Como explicar e defender um algoritmo" data-en="How to explain and defend an algorithm">Como explicar e defender um algoritmo</span></a></li>
         </ul>
       </div>
+      <section class="avancado revela" id="avancado" aria-labelledby="avancado-tit">
+        <div class="secao-cab">
+          <p class="rotulo" data-pt="Nível avançado" data-en="Advanced level">Nível avançado</p>
+          <h2 class="h2-menor" id="avancado-tit" data-pt="Octópolis: quinze missões de escrever algoritmos" data-en="Octopolis: fifteen missions of writing algorithms">Octópolis: quinze missões de escrever algoritmos</h2>
+          <p data-pt="Depois do curso, quem quiser ir além escreve o programa inteiro no pseudocódigo do jogo. Ele roda de verdade, passo a passo, e enfrenta casos de borda, entradas sorteadas e listas grandes, com o trabalho contado em operações. Cada missão abre quando o mundo ligado a ela termina. O certificado do curso não depende desta parte." data-en="After the course, anyone who wants to go further writes the whole program in the game&#x27;s pseudocode. It really runs, step by step, and faces edge cases, random inputs and large lists, with the work counted in operations. Each mission opens when the world linked to it is complete. The course certificate does not depend on this part.">Depois do curso, quem quiser ir além escreve o programa inteiro no pseudocódigo do jogo. Ele roda de verdade, passo a passo, e enfrenta casos de borda, entradas sorteadas e listas grandes, com o trabalho contado em operações. Cada missão abre quando o mundo ligado a ela termina. O certificado do curso não depende desta parte.</p>
+        </div>
+        <h3><span data-pt="Rua das Conchas" data-en="Shell Street">Rua das Conchas</span> <small><span data-pt="Técnicas de lista" data-en="List techniques">Técnicas de lista</span></small></h3>
+        <ol>
+          <li value="1"><h4><span data-pt="Primeira e última ocorrência" data-en="First and last occurrence">Primeira e última ocorrência</span></h4>
+            <p data-pt="Buscar a fronteira numa lista com repetidos, provar que a busca está certa e usar a mesma ideia para achar a menor resposta que serve." data-en="Search for the boundary in a list with repeats, prove the search right, and use the same idea to find the smallest answer that works.">Buscar a fronteira numa lista com repetidos, provar que a busca está certa e usar a mesma ideia para achar a menor resposta que serve.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 04. 4 etapas, uns 45 min." data-en="Opens with World 04. 4 stages, about 45 min.">Abre com o Mundo 04. 4 etapas, uns 45 min.</p></li>
+          <li value="2"><h4><span data-pt="Dois ponteiros e janela" data-en="Two pointers and a window">Dois ponteiros e janela</span></h4>
+            <p data-pt="Trocar dois laços encaixados por dois índices que só andam para a frente, e saber dizer por que nenhum par bom é pulado." data-en="Swap two nested loops for two indices that only move forward, and be able to say why no good pair is skipped.">Trocar dois laços encaixados por dois índices que só andam para a frente, e saber dizer por que nenhum par bom é pulado.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 03. 5 etapas, uns 50 min." data-en="Opens with World 03. 5 stages, about 50 min.">Abre com o Mundo 03. 5 etapas, uns 50 min.</p></li>
+          <li value="3"><h4><span data-pt="Soma de prefixos" data-en="Prefix sums">Soma de prefixos</span></h4>
+            <p data-pt="Gastar uma passada de preparo para responder milhares de perguntas de soma com uma subtração cada." data-en="Spend one pass of preparation to answer thousands of sum questions with one subtraction each.">Gastar uma passada de preparo para responder milhares de perguntas de soma com uma subtração cada.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 03. 5 etapas, uns 45 min." data-en="Opens with World 03. 5 stages, about 45 min.">Abre com o Mundo 03. 5 etapas, uns 45 min.</p></li>
+          <li value="4"><h4><span data-pt="Conserte o programa" data-en="Fix the program">Conserte o programa</span></h4>
+            <p data-pt="Receber código de outra pessoa, achar a entrada que o derruba, provar o conserto e reconhecer o defeito que se esconde na memória compartilhada." data-en="Take over someone else&#x27;s code, find the input that breaks it, prove the fix, and recognise the bug that hides in shared memory.">Receber código de outra pessoa, achar a entrada que o derruba, provar o conserto e reconhecer o defeito que se esconde na memória compartilhada.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 04. 6 etapas, uns 55 min." data-en="Opens with World 04. 6 stages, about 55 min.">Abre com o Mundo 04. 6 etapas, uns 55 min.</p></li>
+        </ol>
+        <h3><span data-pt="Terraço dos Construtores" data-en="Builders&#x27; Terrace">Terraço dos Construtores</span> <small><span data-pt="Estruturas por dentro" data-en="Structures from the inside">Estruturas por dentro</span></small></h3>
+        <ol>
+          <li value="5"><h4><span data-pt="Heap por dentro" data-en="Inside a heap">Heap por dentro</span></h4>
+            <p data-pt="Escrever o sobe e desce que mantém uma fila de prioridade, montar um heap em tempo linear e achar os maiores de um fluxo sem guardar tudo." data-en="Write the sift up and sift down that keep a priority queue going, build a heap in linear time and find the largest values in a stream without storing it all.">Escrever o sobe e desce que mantém uma fila de prioridade, montar um heap em tempo linear e achar os maiores de um fluxo sem guardar tudo.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 09. 4 etapas, uns 55 min." data-en="Opens with World 09. 4 stages, about 55 min.">Abre com o Mundo 09. 4 etapas, uns 55 min.</p></li>
+          <li value="6"><h4><span data-pt="A árvore que se equilibra" data-en="The tree that balances itself">A árvore que se equilibra</span></h4>
+            <p data-pt="Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos." data-en="Make a search tree that stays short even when keys arrive in order, with two rotations and four cases.">Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 09. 5 etapas, uns 65 min." data-en="Opens with World 09. 5 stages, about 65 min.">Abre com o Mundo 09. 5 etapas, uns 65 min.</p></li>
+          <li value="7"><h4><span data-pt="Contagem e o limite n log n" data-en="Counting and the n log n limit">Contagem e o limite n log n</span></h4>
+            <p data-pt="Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos." data-en="Understand why no comparison sort can beat n log n in the worst case, and how to sort faster when there are few possible values.">Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 07. 5 etapas, uns 50 min." data-en="Opens with World 07. 5 stages, about 50 min.">Abre com o Mundo 07. 5 etapas, uns 50 min.</p></li>
+          <li value="8"><h4><span data-pt="Qual estrutura aguenta?" data-en="Which structure holds up?">Qual estrutura aguenta?</span></h4>
+            <p data-pt="Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha." data-en="Look at the operations a case repeats, choose the structure by them, and measure the difference made by a single line.">Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 06. 5 etapas, uns 55 min." data-en="Opens with World 06. 5 stages, about 55 min.">Abre com o Mundo 06. 5 etapas, uns 55 min.</p></li>
+        </ol>
+        <h3><span data-pt="Ladeira das Pontes" data-en="Bridges&#x27; Slope">Ladeira das Pontes</span> <small><span data-pt="Grafos e recorrências" data-en="Graphs and recurrences">Grafos e recorrências</span></small></h3>
+        <ol>
+          <li value="9"><h4><span data-pt="Quem está com quem" data-en="Who is with whom">Quem está com quem</span></h4>
+            <p data-pt="Construir a estrutura de conjuntos disjuntos e responder, quase de graça, se dois pontos já estão ligados." data-en="Build the disjoint set structure and answer, almost for free, whether two points are already connected.">Construir a estrutura de conjuntos disjuntos e responder, quase de graça, se dois pontos já estão ligados.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 10. 5 etapas, uns 50 min." data-en="Opens with World 10. 5 stages, about 50 min.">Abre com o Mundo 10. 5 etapas, uns 50 min.</p></li>
+          <li value="10"><h4><span data-pt="A rede mais barata" data-en="The cheapest network">A rede mais barata</span></h4>
+            <p data-pt="Ligar tudo gastando o mínimo, por dois caminhos diferentes, e entender por que escolher sempre o mais barato dá certo aqui." data-en="Connect everything at minimum cost, in two different ways, and understand why always picking the cheapest works here.">Ligar tudo gastando o mínimo, por dois caminhos diferentes, e entender por que escolher sempre o mais barato dá certo aqui.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 10. 5 etapas, uns 55 min." data-en="Opens with World 10. 5 stages, about 55 min.">Abre com o Mundo 10. 5 etapas, uns 55 min.</p></li>
+          <li value="11"><h4><span data-pt="Quando o peso é negativo" data-en="When weights go negative">Quando o peso é negativo</span></h4>
+            <p data-pt="Ver o Dijkstra errar, escrever o Bellman-Ford, detectar ciclos que rendem para sempre e usar isso para achar lucro no câmbio." data-en="Watch Dijkstra fail, write Bellman-Ford, detect cycles that pay forever and use that to find profit in currency exchange.">Ver o Dijkstra errar, escrever o Bellman-Ford, detectar ciclos que rendem para sempre e usar isso para achar lucro no câmbio.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 10. 5 etapas, uns 60 min." data-en="Opens with World 10. 5 stages, about 60 min.">Abre com o Mundo 10. 5 etapas, uns 60 min.</p></li>
+          <li value="12"><h4><span data-pt="O preço da recursão" data-en="The price of recursion">O preço da recursão</span></h4>
+            <p data-pt="Calcular quanto custa um algoritmo que chama a si mesmo e criar os seus próprios: potência rápida, contagem de inversões e o k-ésimo menor." data-en="Work out how much an algorithm that calls itself costs, and create your own: fast power, inversion counting and the k-th smallest.">Calcular quanto custa um algoritmo que chama a si mesmo e criar os seus próprios: potência rápida, contagem de inversões e o k-ésimo menor.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 08. 6 etapas, uns 60 min." data-en="Opens with World 08. 6 stages, about 60 min.">Abre com o Mundo 08. 6 etapas, uns 60 min.</p></li>
+        </ol>
+        <h3><span data-pt="Praça do Farol" data-en="Lighthouse Square">Praça do Farol</span> <small><span data-pt="Problemas difíceis e o projeto" data-en="Hard problems and the project">Problemas difíceis e o projeto</span></small></h3>
+        <ol>
+          <li value="13"><h4><span data-pt="Tabelas que lembram" data-en="Tables that remember">Tabelas que lembram</span></h4>
+            <p data-pt="Montar programação dinâmica em duas dimensões e percorrer a tabela de volta para dizer qual foi a escolha, e não só quanto ela vale." data-en="Build dynamic programming in two dimensions and walk the table back to say which choice was made, not just what it is worth.">Montar programação dinâmica em duas dimensões e percorrer a tabela de volta para dizer qual foi a escolha, e não só quanto ela vale.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 11. 5 etapas, uns 65 min." data-en="Opens with World 11. 5 stages, about 65 min.">Abre com o Mundo 11. 5 etapas, uns 65 min.</p></li>
+          <li value="14"><h4><span data-pt="Quando ninguém sabe resolver rápido" data-en="When nobody knows a fast way">Quando ninguém sabe resolver rápido</span></h4>
+            <p data-pt="Reconhecer um problema difícil de verdade, resolvê-lo exato quando é pequeno e chegar perto quando é grande, sabendo o que se perde." data-en="Recognise a truly hard problem, solve it exactly when it is small and get close when it is large, knowing what you give up.">Reconhecer um problema difícil de verdade, resolvê-lo exato quando é pequeno e chegar perto quando é grande, sabendo o que se perde.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 11. 6 etapas, uns 65 min." data-en="Opens with World 11. 6 stages, about 65 min.">Abre com o Mundo 11. 6 etapas, uns 65 min.</p></li>
+          <li value="15"><h4><span data-pt="O Grande Farol: índice e rotas do recife" data-en="The Great Lighthouse: the reef&#x27;s index and routes">O Grande Farol: índice e rotas do recife</span></h4>
+            <p data-pt="Projeto final: juntar índice, cruzamento de listas, menor caminho e ordenação num programa só, atacar o próprio programa e defender as escolhas." data-en="Final project: combine an index, list intersection, shortest path and sorting in one program, attack your own program and defend your choices.">Projeto final: juntar índice, cruzamento de listas, menor caminho e ordenação num programa só, atacar o próprio programa e defender as escolhas.</p>
+            <p class="av-abre" data-pt="Abre com o Mundo 12. 6 etapas, uns 80 min." data-en="Opens with World 12. 6 stages, about 80 min.">Abre com o Mundo 12. 6 etapas, uns 80 min.</p></li>
+        </ol>
+      </section>
     </div>
   </section>
 

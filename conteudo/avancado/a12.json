@@ -1,0 +1,1005 @@
+{
+ "id": "a12",
+ "mundo": "08",
+ "predio": "caracol",
+ "minutos": 60,
+ "quem": "lia",
+ "titulo": {
+  "pt": "O preço da recursão",
+  "en": "The price of recursion"
+ },
+ "resumo": {
+  "pt": "Calcular quanto custa um algoritmo que chama a si mesmo e criar os seus próprios: potência rápida, contagem de inversões e o k-ésimo menor.",
+  "en": "Work out how much an algorithm that calls itself costs, and create your own: fast power, inversion counting and the k-th smallest."
+ },
+ "caso": [
+  {
+   "pt": "Duas equipes entregaram soluções recursivas para o mesmo problema. A primeira divide em **duas** metades; a segunda também, mas faz **três** chamadas. Com 8 itens, são 32 passos contra 65, e ninguém nota. Com um milhão, uma faz 19 milhões de passos e a outra passa de 5 bilhões.",
+   "en": "Two teams handed in recursive solutions to the same problem. The first splits into **two** halves; the second does too, but makes **three** calls. With 8 items it is 32 steps against 65, and nobody notices. With a million, one takes 19 million steps and the other goes past 5 billion."
+  },
+  {
+   "pt": "Para saber disso **antes** de rodar, escreva a conta da recursão, que também chama a si mesma.",
+   "en": "To know this **before** running, write down the recursion's cost, which also calls itself."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "A conta que chama a si mesma",
+    "en": "A cost that calls itself"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "O merge sort de `n` itens resolve duas metades e gasta uns `n` passos para juntar: `T(n) = 2 × T(n div 2) + n`. Isso é uma **recorrência**. Para resolvê-la, desenhe os níveis e some o trabalho de cada um.",
+    "en": "Merge sort on `n` items solves two halves and spends about `n` steps merging: `T(n) = 2 × T(n div 2) + n`. That is a **recurrence**. To solve it, draw the levels and add up the work in each."
+   }
+  },
+  {
+   "b": "tabela",
+   "colunas": [
+    {
+     "pt": "Nível",
+     "en": "Level"
+    },
+    {
+     "pt": "2 chamadas",
+     "en": "2 calls"
+    },
+    {
+     "pt": "3 chamadas",
+     "en": "3 calls"
+    },
+    {
+     "pt": "1 chamada",
+     "en": "1 call"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "0",
+      "en": "0"
+     },
+     {
+      "pt": "n",
+      "en": "n"
+     },
+     {
+      "pt": "n",
+      "en": "n"
+     },
+     {
+      "pt": "n",
+      "en": "n"
+     }
+    ],
+    [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "2 × n/2 = n",
+      "en": "2 × n/2 = n"
+     },
+     {
+      "pt": "3 × n/2 = 1,5 n",
+      "en": "3 × n/2 = 1,5 n"
+     },
+     {
+      "pt": "n/2",
+      "en": "n/2"
+     }
+    ],
+    [
+     {
+      "pt": "2",
+      "en": "2"
+     },
+     {
+      "pt": "4 × n/4 = n",
+      "en": "4 × n/4 = n"
+     },
+     {
+      "pt": "9 × n/4 = 2,25 n",
+      "en": "9 × n/4 = 2,25 n"
+     },
+     {
+      "pt": "n/4",
+      "en": "n/4"
+     }
+    ],
+    [
+     {
+      "pt": "soma dos níveis",
+      "en": "sum of the levels"
+     },
+     {
+      "pt": "**n × log n**",
+      "en": "**n × log n**"
+     },
+     {
+      "pt": "**n^1,58**",
+      "en": "**n^1,58**"
+     },
+     {
+      "pt": "**2n**",
+      "en": "**2n**"
+     }
+    ]
+   ],
+   "legenda": {
+    "pt": "Mesma divisão ao meio e mesmo trabalho n por nível; só muda o número de chamadas",
+    "en": "Same halving and same work n per level; only the number of calls changes"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Três finais possíveis. Se todos os níveis pesam igual, multiplique pelo número deles. Se o trabalho **cresce** para baixo, quem manda são as folhas. Se **encolhe**, manda o topo.",
+    "en": "Three possible endings. If every level weighs the same, multiply by the number of levels. If the work **grows** downwards, the leaves are in charge. If it **shrinks**, the top is."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função chamadas(n):\n  se n ≤ 1: devolva 1\n  devolva 1 + chamadas(n div 2) + chamadas(n div 2)",
+    "en": "function calls(n):\n  if n ≤ 1: return 1\n  return 1 + calls(n div 2) + calls(n div 2)"
+   },
+   "chamada": {
+    "pt": "chamadas(8)",
+    "en": "calls(8)"
+   },
+   "legenda": {
+    "pt": "Conta quantas chamadas acontecem com duas metades. Rode com 8 e com 16 e compare. Depois acrescente uma terceira `chamadas(n div 2)`.",
+    "en": "It counts how many calls happen with two halves. Run it with 8 and with 16 and compare. Then add a third `calls(n div 2)`."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a12.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Calcule a recorrência",
+    "en": "Compute the recurrence"
+   },
+   "pede": {
+    "pt": "Um algoritmo segue `T(n) = 3 × T(n div 2) + n`, com `T(0) = 0`. Escreva `trabalho(n)`, que calcula esse valor. O seu programa não pode gastar o que ele mede: precisa responder para `n` enorme com poucos passos.",
+    "en": "An algorithm follows `T(n) = 3 × T(n div 2) + n`, with `T(0) = 0`. Write `work(n)`, which computes that value. Your program must not spend what it measures: it has to answer for a huge `n` in few steps."
+   },
+   "base": {
+    "pt": "função trabalho(n):\n  se n = 0: devolva 0\n  devolva trabalho(n div 2) + trabalho(n div 2) + trabalho(n div 2) + n",
+    "en": "function work(n):\n  if n = 0: return 0\n  return work(n div 2) + work(n div 2) + work(n div 2) + n"
+   },
+   "solucao": {
+    "pt": "função trabalho(n):\n  se n = 0: devolva 0\n  devolva 3 × trabalho(n div 2) + n",
+    "en": "function work(n):\n  if n = 0: return 0\n  return 3 × work(n div 2) + n"
+   },
+   "chama": {
+    "pt": "trabalho",
+    "en": "work"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "quatro",
+      "en": "four"
+     },
+     "args": {
+      "pt": "4",
+      "en": "4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ímpar",
+      "en": "odd"
+     },
+     "args": {
+      "pt": "7",
+      "en": "7"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um",
+      "en": "one"
+     },
+     "args": {
+      "pt": "1",
+      "en": "1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "zero",
+      "en": "zero"
+     },
+     "args": {
+      "pt": "0",
+      "en": "0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "ate",
+    "n": [
+     0,
+     60
+    ],
+    "vezes": 40
+   },
+   "grande": {
+    "g": "ate",
+    "ns": [
+     1000,
+     30000,
+     1000000
+    ],
+    "lim": [
+     "log",
+     15
+    ]
+   },
+   "exemplo": {
+    "pt": "trabalho(4)",
+    "en": "work(4)"
+   },
+   "dicas": [
+    {
+     "pt": "O programa está certo e lento. Quantas vezes ele calcula `T(n div 2)`? O resultado muda de uma vez para outra?",
+     "en": "The program is right and slow. How many times does it compute `T(n div 2)`? Does the result change from one time to the next?"
+    },
+    {
+     "pt": "As três chamadas são idênticas. Calcule uma vez só e multiplique.",
+     "en": "The three calls are identical. Compute once and multiply."
+    },
+    {
+     "pt": "Escreva como na fórmula: `3 × trabalho(n div 2) + n`.",
+     "en": "Write it as in the formula: `3 × work(n div 2) + n`."
+    }
+   ],
+   "explica": {
+    "pt": "Com três chamadas, o programa fazia `n^1,58` passos; com uma, faz `log n`. O algoritmo **medido** continua caro, porque nele as três chamadas resolvem pedaços diferentes. Aqui eram o mesmo pedaço.",
+    "en": "With three calls the program took `n^1.58` steps; with one it takes `log n`. The algorithm being **measured** is still expensive, because its three calls solve different pieces. Here they were the same piece."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função trabalho(n):\n  se n = 0: devolva 0\n  devolva trabalho(n div 2) + trabalho(n div 2) + trabalho(n div 2) + n",
+      "en": "function work(n):\n  if n = 0: return 0\n  return work(n div 2) + work(n div 2) + work(n div 2) + n"
+     },
+     "fb": {
+      "pt": "Três chamadas iguais refazem o mesmo cálculo três vezes, em todos os níveis. Chame uma vez e multiplique por 3.",
+      "en": "Three identical calls redo the same calculation three times, at every level. Call once and multiply by 3."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função trabalho(n):\n  se n = 0: devolva 0\n  devolva 3 × (trabalho(n div 2) + n)",
+      "en": "function work(n):\n  if n = 0: return 0\n  return 3 × (work(n div 2) + n)"
+     },
+     "fb": {
+      "pt": "O `+ n` é o trabalho deste nível e entra uma vez só. Os parênteses o multiplicaram por 3.",
+      "en": "The `+ n` is this level's work and goes in only once. The brackets multiplied it by 3."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função trabalho(n):\n  se n ≤ 1: devolva 0\n  devolva 3 × trabalho(n div 2) + n",
+      "en": "function work(n):\n  if n ≤ 1: return 0\n  return 3 × work(n div 2) + n"
+     },
+     "fb": {
+      "pt": "`T(1) = 3 × T(0) + 1 = 1`. O caso base dado é `T(0) = 0`, e você parou um nível antes.",
+      "en": "`T(1) = 3 × T(0) + 1 = 1`. The base case given is `T(0) = 0`, and you stopped one level early."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a12.2",
+   "tipo": "conta",
+   "titulo": {
+    "pt": "Some os níveis",
+    "en": "Add up the levels"
+   },
+   "pede": {
+    "pt": "Um merge sort faz exatamente `T(n) = 2 × T(n div 2) + n` passos, com `T(1) = 1`. Quanto dá `T(1024)`? Lembre que 1024 = 2¹⁰.",
+    "en": "A merge sort takes exactly `T(n) = 2 × T(n div 2) + n` steps, with `T(1) = 1`. How much is `T(1024)`? Remember that 1024 = 2¹⁰."
+   },
+   "valor": 11264,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 10240,
+     "fb": {
+      "pt": "Você somou os 10 níveis que dividem, 10 × 1024. Faltaram as folhas: 1024 pedaços de tamanho 1, com 1 passo cada.",
+      "en": "You added the 10 levels that split, 10 × 1024. The leaves are missing: 1024 pieces of size 1, with 1 step each."
+     }
+    },
+    {
+     "valor": 2048,
+     "fb": {
+      "pt": "Você contou só o primeiro nível e as folhas. Cada um dos 10 níveis gasta 1024 passos.",
+      "en": "You counted only the first level and the leaves. Each of the 10 levels takes 1024 steps."
+     }
+    },
+    {
+     "valor": 1024,
+     "fb": {
+      "pt": "Esse é o trabalho de um nível só.",
+      "en": "That is the work of a single level."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Quanto custa cada nível? No nível 1 são 2 pedaços de 512; no nível 2, 4 pedaços de 256.",
+     "en": "How much does each level cost? At level 1 there are 2 pieces of 512; at level 2, 4 pieces of 256."
+    },
+    {
+     "pt": "Todo nível soma 1024. Quantas vezes dá para dividir 1024 ao meio até chegar a 1?",
+     "en": "Every level adds up to 1024. How many times can you halve 1024 until you get to 1?"
+    },
+    {
+     "pt": "São 10 níveis de divisão com 1024 cada, mais o nível das folhas, com 1024 × 1.",
+     "en": "There are 10 splitting levels with 1024 each, plus the level of the leaves, with 1024 × 1."
+    }
+   ],
+   "explica": {
+    "pt": "`1024 × 10 + 1024 = 11.264`. Em geral, `T(n) = n × log₂ n + n`. O `+ n` das folhas é o termo que o Big-O deixa de lado, porque o outro cresce mais.",
+    "en": "`1024 × 10 + 1024 = 11,264`. In general, `T(n) = n × log₂ n + n`. The `+ n` from the leaves is the term Big-O leaves out, because the other one grows faster."
+   }
+  },
+  {
+   "id": "a12.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Potência pela metade",
+    "en": "Power by halves"
+   },
+   "pede": {
+    "pt": "`potencia(b, e, m)` devolve o resto de `b` elevado a `e` na divisão por `m`. Com `e` igual a 1 bilhão, multiplicar um por um não termina. Use `b^e = (b^(e div 2))²`, com um `b` a mais se `e` for ímpar. Tire o `mod m` a cada multiplicação, para os números não crescerem. `m` vai de 1 a 30.000.",
+    "en": "`power(b, e, m)` returns the remainder of `b` raised to `e` when divided by `m`. With `e` equal to 1 billion, multiplying one by one never ends. Use `b^e = (b^(e div 2))²`, with one extra `b` if `e` is odd. Take `mod m` at every multiplication, so that the numbers don't grow. `m` goes from 1 to 30,000."
+   },
+   "base": {
+    "pt": "função potencia(b, e, m):\n  r ← 1\n  repita e vezes: r ← r × b mod m\n  devolva r",
+    "en": "function power(b, and, m):\n  r ← 1\n  repeat and times: r ← r × b mod m\n  return r"
+   },
+   "solucao": {
+    "pt": "função potencia(b, e, m):\n  se e = 0: devolva 1 mod m\n  x ← potencia(b, e div 2, m)\n  x ← x × x mod m\n  se e mod 2 = 1: x ← x × (b mod m) mod m\n  devolva x",
+    "en": "function power(b, and, m):\n  if and = 0: return 1 mod m\n  x ← power(b, and div 2, m)\n  x ← x × x mod m\n  if and mod 2 = 1: x ← x × (b mod m) mod m\n  return x"
+   },
+   "chama": {
+    "pt": "potencia",
+    "en": "power"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "expoente ímpar",
+      "en": "odd exponent"
+     },
+     "args": {
+      "pt": "3, 5, 100",
+      "en": "3, 5, 100"
+     }
+    },
+    {
+     "nome": {
+      "pt": "expoente par",
+      "en": "even exponent"
+     },
+     "args": {
+      "pt": "2, 10, 1000",
+      "en": "2, 10, 1000"
+     }
+    },
+    {
+     "nome": {
+      "pt": "elevado a zero",
+      "en": "to the power of zero"
+     },
+     "args": {
+      "pt": "7, 0, 5",
+      "en": "7, 0, 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "resto por 1",
+      "en": "remainder by 1"
+     },
+     "args": {
+      "pt": "7, 0, 1",
+      "en": "7, 0, 1"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "potencias",
+    "n": [
+     0,
+     30
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "potencias",
+    "ns": [
+     1000,
+     1000000,
+     1000000000
+    ],
+    "lim": [
+     "log",
+     25
+    ],
+    "nome": {
+     "pt": "O(log e)",
+     "en": "O(log e)"
+    },
+    "eixo": {
+     "pt": "e",
+     "en": "e"
+    }
+   },
+   "exemplo": {
+    "pt": "potencia(3, 5, 100)",
+    "en": "power(3, 5, 100)"
+   },
+   "dicas": [
+    {
+     "pt": "Quanto é `3^8`, se você já sabe que `3^4 = 81`? Uma multiplicação basta.",
+     "en": "How much is `3^8` if you already know that `3^4 = 81`? One multiplication is enough."
+    },
+    {
+     "pt": "Chame `potencia(b, e div 2, m)` **uma vez**, guarde em `x` e use `x × x`.",
+     "en": "Call `power(b, e div 2, m)` **once**, store it in `x` and use `x × x`."
+    },
+    {
+     "pt": "Se `e` é ímpar, falta um `b`. O caso base é `e = 0`, com resultado `1 mod m`, que dá 0 quando `m` é 1.",
+     "en": "If `e` is odd, one `b` is missing. The base case is `e = 0`, with result `1 mod m`, which gives 0 when `m` is 1."
+    }
+   ],
+   "explica": {
+    "pt": "Um bilhão de multiplicações viram umas 30 voltas. É assim que as chaves de segurança da internet são calculadas, com números de centenas de algarismos. Guardar em `x` é essencial: chamar duas vezes devolve o custo linear.",
+    "en": "A billion multiplications become about 30 rounds. This is how the internet's security keys are computed, with numbers of hundreds of digits. Storing in `x` is essential: calling twice brings the linear cost back."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função potencia(b, e, m):\n  se e = 0: devolva 1 mod m\n  x ← potencia(b, e div 2, m) × potencia(b, e div 2, m) mod m\n  se e mod 2 = 1: x ← x × (b mod m) mod m\n  devolva x",
+      "en": "function power(b, and, m):\n  if and = 0: return 1 mod m\n  x ← power(b, and div 2, m) × power(b, and div 2, m) mod m\n  if and mod 2 = 1: x ← x × (b mod m) mod m\n  return x"
+     },
+     "fb": {
+      "pt": "Você divide pela metade, mas chama **duas** vezes: `T(e) = 2 × T(e div 2) + 1` volta a ser linear. Guarde o resultado em `x`.",
+      "en": "You halve, but you call **twice**: `T(e) = 2 × T(e div 2) + 1` is linear again. Store the result in `x`."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função potencia(b, e, m):\n  se e = 0: devolva 1 mod m\n  x ← potencia(b, e div 2, m)\n  devolva x × x mod m",
+      "en": "function power(b, and, m):\n  if and = 0: return 1 mod m\n  x ← power(b, and div 2, m)\n  return x × x mod m"
+     },
+     "fb": {
+      "pt": "Quando `e` é ímpar, `e div 2` perde uma unidade: falta multiplicar por `b` mais uma vez.",
+      "en": "When `e` is odd, `e div 2` loses one unit: you still have to multiply by `b` once more."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função potencia(b, e, m):\n  se e = 0: devolva 0\n  x ← potencia(b, e div 2, m)\n  x ← x × x mod m\n  se e mod 2 = 1: x ← x × (b mod m) mod m\n  devolva x",
+      "en": "function power(b, and, m):\n  if and = 0: return 0\n  x ← power(b, and div 2, m)\n  x ← x × x mod m\n  if and mod 2 = 1: x ← x × (b mod m) mod m\n  return x"
+     },
+     "fb": {
+      "pt": "Todo número elevado a 0 dá 1. Com 0 no caso base, tudo o que vem depois é multiplicado por 0.",
+      "en": "Every number to the power of 0 is 1. With 0 in the base case, everything after it is multiplied by 0."
+     }
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função potencia(b, e, m):\n  r ← 1 mod m; b ← b mod m\n  enquanto e > 0:\n    se e mod 2 = 1: r ← r × b mod m\n    b ← b × b mod m\n    e ← e div 2\n  devolva r",
+     "en": "function power(b, and, m):\n  r ← 1 mod m; b ← b mod m\n  while and > 0:\n    if and mod 2 = 1: r ← r × b mod m\n    b ← b × b mod m\n    and ← and div 2\n  return r"
+    }
+   ]
+  },
+  {
+   "id": "a12.4",
+   "tipo": "invariante",
+   "titulo": {
+    "pt": "O que se conserva na versão com laço",
+    "en": "What is preserved in the loop version"
+   },
+   "pede": {
+    "pt": "Dá para fazer a potência sem recursão. `e0` guarda o expoente do começo e `b0`, a base. A cada volta, `b`, `e` e `r` mudam ao mesmo tempo, e uma quantidade fica **parada**. Escreva essa igualdade; `elevado(x, y)` está pronta para você usar.",
+    "en": "The power can be computed without recursion. `e0` keeps the starting exponent and `b0`, the base. On every pass, `b`, `e` and `r` change at once, and one quantity stays **still**. Write that equality; `raised(x, y)` is ready for you to use."
+   },
+   "codigo": {
+    "pt": "função elevado(x, y):\n  p ← 1\n  repita y vezes: p ← p × x\n  devolva p\n\nfunção potencia(b, e):\n  b0 ← b; e0 ← e; r ← 1\n  enquanto e > 0:\n    garanta ___\n    se e mod 2 = 1: r ← r × b\n    b ← b × b\n    e ← e div 2\n  garanta ___\n  devolva r",
+    "en": "function raised(x, y):\n  p ← 1\n  repeat y times: p ← p × x\n  return p\n\nfunction power(b, and):\n  b0 ← b; e0 ← and; r ← 1\n  while and > 0:\n    assert ___\n    if and mod 2 = 1: r ← r × b\n    b ← b × b\n    and ← and div 2\n  assert ___\n  return r"
+   },
+   "solucao": {
+    "pt": "r × elevado(b, e) = elevado(b0, e0)",
+    "en": "r × raised(b, and) = raised(b0, e0)"
+   },
+   "chama": {
+    "pt": "potencia",
+    "en": "power"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "ímpar",
+      "en": "odd"
+     },
+     "args": {
+      "pt": "3, 5",
+      "en": "3, 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "par",
+      "en": "even"
+     },
+     "args": {
+      "pt": "2, 8",
+      "en": "2, 8"
+     }
+    },
+    {
+     "nome": {
+      "pt": "zero",
+      "en": "zero"
+     },
+     "args": {
+      "pt": "4, 0",
+      "en": "4, 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um",
+      "en": "one"
+     },
+     "args": {
+      "pt": "6, 1",
+      "en": "6, 1"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "base_expoente",
+    "n": [
+     0,
+     9
+    ],
+    "vezes": 40
+   },
+   "dicas": [
+    {
+     "pt": "Rode com `3, 5` e anote `r`, `b` e `e` em cada volta: `1, 3, 5`, depois `3, 9, 2`, depois `3, 81, 1`. O que dá sempre 243?",
+     "en": "Run it with `3, 5` and note `r`, `b` and `e` on each pass: `1, 3, 5`, then `3, 9, 2`, then `3, 81, 1`. What is always 243?"
+    },
+    {
+     "pt": "`r` é o que já foi feito. `elevado(b, e)` é o que falta fazer. Juntos, dão o total.",
+     "en": "`r` is what has been done. `raised(b, e)` is what is left to do. Together they give the total."
+    },
+    {
+     "pt": "Do outro lado do `=` está o que a função promete: `elevado(b0, e0)`.",
+     "en": "On the other side of the `=` is what the function promises: `raised(b0, e0)`."
+    }
+   ],
+   "explica": {
+    "pt": "**Começo:** `r = 1` e falta tudo. **Volta:** se `e` é par, `b^e = (b²)^(e/2)`; se é ímpar, um `b` passa para `r`. **Fim:** com `e = 0`, falta `elevado(b, 0) = 1`, então `r` é a resposta. “Feito × falta = total” é um molde que serve para muitos laços.",
+    "en": "**Start:** `r = 1` and everything is left. **Pass:** if `e` is even, `b^e = (b²)^(e/2)`; if it is odd, one `b` moves into `r`. **End:** with `e = 0`, what is left is `raised(b, 0) = 1`, so `r` is the answer. “Done × left = total” is a mould that fits many loops."
+   },
+   "mutantes": [
+    {
+     "codigo": {
+      "pt": "função elevado(x, y):\n  p ← 1\n  repita y vezes: p ← p × x\n  devolva p\n\nfunção potencia(b, e):\n  b0 ← b; e0 ← e; r ← 1\n  enquanto e > 0:\n    garanta ___\n    b ← b × b\n    se e mod 2 = 1: r ← r × b\n    e ← e div 2\n  garanta ___\n  devolva r",
+      "en": "function raised(x, y):\n  p ← 1\n  repeat y times: p ← p × x\n  return p\n\nfunction power(b, and):\n  b0 ← b; e0 ← and; r ← 1\n  while and > 0:\n    assert ___\n    b ← b × b\n    if and mod 2 = 1: r ← r × b\n    and ← and div 2\n  assert ___\n  return r"
+     },
+     "fb": {
+      "pt": "a versão que eleva `b` ao quadrado antes de multiplicar `r`",
+      "en": "the version that squares `b` before multiplying `r`"
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função elevado(x, y):\n  p ← 1\n  repita y vezes: p ← p × x\n  devolva p\n\nfunção potencia(b, e):\n  b0 ← b; e0 ← e; r ← 1\n  enquanto e > 0:\n    garanta ___\n    b ← b × b\n    e ← e div 2\n  garanta ___\n  devolva r",
+      "en": "function raised(x, y):\n  p ← 1\n  repeat y times: p ← p × x\n  return p\n\nfunction power(b, and):\n  b0 ← b; e0 ← and; r ← 1\n  while and > 0:\n    assert ___\n    b ← b × b\n    and ← and div 2\n  assert ___\n  return r"
+     },
+     "fb": {
+      "pt": "a versão que esquece o expoente ímpar",
+      "en": "the version that forgets the odd exponent"
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função elevado(x, y):\n  p ← 1\n  repita y vezes: p ← p × x\n  devolva p\n\nfunção potencia(b, e):\n  b0 ← b; e0 ← e; r ← 1\n  enquanto e > 1:\n    garanta ___\n    se e mod 2 = 1: r ← r × b\n    b ← b × b\n    e ← e div 2\n  garanta ___ e e = 0\n  devolva r",
+      "en": "function raised(x, y):\n  p ← 1\n  repeat y times: p ← p × x\n  return p\n\nfunction power(b, and):\n  b0 ← b; e0 ← and; r ← 1\n  while and > 1:\n    assert ___\n    if and mod 2 = 1: r ← r × b\n    b ← b × b\n    and ← and div 2\n  assert ___ and and = 0\n  return r"
+     },
+     "fb": {
+      "pt": "a versão que para com `e = 1`, uma volta antes",
+      "en": "the version that stops at `e = 1`, one pass early"
+     }
+    }
+   ],
+   "fracas": [
+    {
+     "pt": "r ≥ 1",
+     "en": "r ≥ 1"
+    },
+    {
+     "pt": "e ≤ e0",
+     "en": "and ≤ e0"
+    }
+   ],
+   "outras": [
+    {
+     "pt": "elevado(b0, e0) = elevado(b, e) × r",
+     "en": "raised(b0, e0) = raised(b, and) × r"
+    }
+   ],
+   "exemplo": {
+    "pt": "potencia(3, 5)",
+    "en": "power(3, 5)"
+   }
+  },
+  {
+   "id": "a12.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Quão fora de ordem?",
+    "en": "How out of order?"
+   },
+   "pede": {
+    "pt": "Uma **inversão** é um par de posições `i < j` com `v[i] > v[j]`. Zero quer dizer em ordem. `inversoes(v)` conta quantas há. Olhar todos os pares é quadrático; o merge sort esbarra em todas elas enquanto junta, e dá para contar de carona em O(n log n).",
+    "en": "An **inversion** is a pair of positions `i < j` with `v[i] > v[j]`. Zero means sorted. `inversions(v)` counts how many there are. Looking at every pair is quadratic; merge sort bumps into all of them as it merges, and you can count them along the way in O(n log n)."
+   },
+   "base": {
+    "pt": "função conte(v):\n  n ← tamanho(v)\n  se n ≤ 1: devolva [0, v]\n  meio ← n div 2\n  ca, a ← conte(pedaço(v, 0, meio - 1))\n  cb, b ← conte(pedaço(v, meio, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; saida ← []\n  enquanto i < tamanho(a) ou j < tamanho(b):\n    se j = tamanho(b) ou (i < tamanho(a) e a[i] ≤ b[j]):\n      acrescente(saida, a[i]); i ← i + 1\n    senão:\n      acrescente(saida, b[j]); j ← j + 1\n      total ← total + 0          # quantas inversões este item revela?\n  devolva [total, saida]\n\nfunção inversoes(v):\n  devolva conte(v)[0]",
+    "en": "function count_in(v):\n  n ← size(v)\n  if n ≤ 1: return [0, v]\n  mid ← n div 2\n  ca, a ← count_in(slice(v, 0, mid - 1))\n  cb, b ← count_in(slice(v, mid, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; out ← []\n  while i < size(a) or j < size(b):\n    if j = size(b) or (i < size(a) and a[i] ≤ b[j]):\n      append(out, a[i]); i ← i + 1\n    else:\n      append(out, b[j]); j ← j + 1\n      total ← total + 0          # how many inversions does this item reveal?\n  return [total, out]\n\nfunction inversions(v):\n  return count_in(v)[0]"
+   },
+   "solucao": {
+    "pt": "função conte(v):\n  n ← tamanho(v)\n  se n ≤ 1: devolva [0, v]\n  meio ← n div 2\n  ca, a ← conte(pedaço(v, 0, meio - 1))\n  cb, b ← conte(pedaço(v, meio, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; saida ← []\n  enquanto i < tamanho(a) ou j < tamanho(b):\n    se j = tamanho(b) ou (i < tamanho(a) e a[i] ≤ b[j]):\n      acrescente(saida, a[i]); i ← i + 1\n    senão:\n      acrescente(saida, b[j]); j ← j + 1\n      total ← total + tamanho(a) - i\n  devolva [total, saida]\n\nfunção inversoes(v):\n  devolva conte(v)[0]",
+    "en": "function count_in(v):\n  n ← size(v)\n  if n ≤ 1: return [0, v]\n  mid ← n div 2\n  ca, a ← count_in(slice(v, 0, mid - 1))\n  cb, b ← count_in(slice(v, mid, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; out ← []\n  while i < size(a) or j < size(b):\n    if j = size(b) or (i < size(a) and a[i] ≤ b[j]):\n      append(out, a[i]); i ← i + 1\n    else:\n      append(out, b[j]); j ← j + 1\n      total ← total + size(a) - i\n  return [total, out]\n\nfunction inversions(v):\n  return count_in(v)[0]"
+   },
+   "chama": {
+    "pt": "inversoes",
+    "en": "inversions"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "todas possíveis",
+      "en": "every possible one"
+     },
+     "args": {
+      "pt": "[4, 3, 2, 1]",
+      "en": "[4, 3, 2, 1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "em ordem",
+      "en": "in order"
+     },
+     "args": {
+      "pt": "[1, 2, 3]",
+      "en": "[1, 2, 3]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "iguais não contam",
+      "en": "equal ones don't count"
+     },
+     "args": {
+      "pt": "[2, 2, 2]",
+      "en": "[2, 2, 2]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "misturada",
+      "en": "mixed"
+     },
+     "args": {
+      "pt": "[3, 1, 4, 1, 5]",
+      "en": "[3, 1, 4, 1, 5]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "vazia",
+      "en": "empty"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "inteiros",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "inteiros_grandes",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "nlog",
+     75
+    ]
+   },
+   "exemplo": {
+    "pt": "inversoes([3, 1, 4, 1, 5])",
+    "en": "inversions([3, 1, 4, 1, 5])"
+   },
+   "dicas": [
+    {
+     "pt": "Quando um item da metade direita entra na saída, quais itens da metade esquerda ainda estão esperando?",
+     "en": "When an item from the right half goes to the output, which items of the left half are still waiting?"
+    },
+    {
+     "pt": "Todos os que esperam na esquerda são maiores que ele, e vinham antes. Cada um forma uma inversão.",
+     "en": "All those waiting on the left are larger than it, and came before it. Each one forms an inversion."
+    },
+    {
+     "pt": "São os itens de `i` até o fim de `a`: `tamanho(a) - i`.",
+     "en": "They are the items from `i` to the end of `a`: `size(a) - i`."
+    }
+   ],
+   "explica": {
+    "pt": "Uma inversão está inteira na esquerda, inteira na direita ou **atravessa** o meio. As duas primeiras a recursão conta; a terceira é contada na junção. Esse molde, “esquerda, direita e o que atravessa”, resolve muitos problemas.",
+    "en": "An inversion lies entirely on the left, entirely on the right, or **crosses** the middle. The recursion counts the first two; the third is counted while merging. This mould, “left, right and what crosses”, solves many problems."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função conte(v):\n  n ← tamanho(v)\n  se n ≤ 1: devolva [0, v]\n  meio ← n div 2\n  ca, a ← conte(pedaço(v, 0, meio - 1))\n  cb, b ← conte(pedaço(v, meio, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; saida ← []\n  enquanto i < tamanho(a) ou j < tamanho(b):\n    se j = tamanho(b) ou (i < tamanho(a) e a[i] ≤ b[j]):\n      acrescente(saida, a[i]); i ← i + 1\n    senão:\n      acrescente(saida, b[j]); j ← j + 1\n      total ← total + 1\n  devolva [total, saida]\n\nfunção inversoes(v):\n  devolva conte(v)[0]",
+      "en": "function count_in(v):\n  n ← size(v)\n  if n ≤ 1: return [0, v]\n  mid ← n div 2\n  ca, a ← count_in(slice(v, 0, mid - 1))\n  cb, b ← count_in(slice(v, mid, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; out ← []\n  while i < size(a) or j < size(b):\n    if j = size(b) or (i < size(a) and a[i] ≤ b[j]):\n      append(out, a[i]); i ← i + 1\n    else:\n      append(out, b[j]); j ← j + 1\n      total ← total + 1\n  return [total, out]\n\nfunction inversions(v):\n  return count_in(v)[0]"
+     },
+     "fb": {
+      "pt": "Você soma 1 por item da direita, mas ele passa na frente de **todos** os que ainda esperam na esquerda.",
+      "en": "You add 1 per item from the right, but it jumps ahead of **all** those still waiting on the left."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função conte(v):\n  n ← tamanho(v)\n  se n ≤ 1: devolva [0, v]\n  meio ← n div 2\n  ca, a ← conte(pedaço(v, 0, meio - 1))\n  cb, b ← conte(pedaço(v, meio, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; saida ← []\n  enquanto i < tamanho(a) ou j < tamanho(b):\n    se j = tamanho(b) ou (i < tamanho(a) e a[i] ≤ b[j]):\n      acrescente(saida, a[i]); i ← i + 1\n    senão:\n      acrescente(saida, b[j]); j ← j + 1\n      total ← total + i\n  devolva [total, saida]\n\nfunção inversoes(v):\n  devolva conte(v)[0]",
+      "en": "function count_in(v):\n  n ← size(v)\n  if n ≤ 1: return [0, v]\n  mid ← n div 2\n  ca, a ← count_in(slice(v, 0, mid - 1))\n  cb, b ← count_in(slice(v, mid, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; out ← []\n  while i < size(a) or j < size(b):\n    if j = size(b) or (i < size(a) and a[i] ≤ b[j]):\n      append(out, a[i]); i ← i + 1\n    else:\n      append(out, b[j]); j ← j + 1\n      total ← total + i\n  return [total, out]\n\nfunction inversions(v):\n  return count_in(v)[0]"
+     },
+     "fb": {
+      "pt": "`i` conta os da esquerda que já saíram, e esses são menores ou iguais. As inversões são com os que **faltam** sair.",
+      "en": "`i` counts the left ones already out, and those are smaller or equal. The inversions are with the ones **still to** come out."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função conte(v):\n  n ← tamanho(v)\n  se n ≤ 1: devolva [0, v]\n  meio ← n div 2\n  ca, a ← conte(pedaço(v, 0, meio - 1))\n  cb, b ← conte(pedaço(v, meio, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; saida ← []\n  enquanto i < tamanho(a) ou j < tamanho(b):\n    se j = tamanho(b) ou (i < tamanho(a) e a[i] < b[j]):\n      acrescente(saida, a[i]); i ← i + 1\n    senão:\n      acrescente(saida, b[j]); j ← j + 1\n      total ← total + tamanho(a) - i\n  devolva [total, saida]\n\nfunção inversoes(v):\n  devolva conte(v)[0]",
+      "en": "function count_in(v):\n  n ← size(v)\n  if n ≤ 1: return [0, v]\n  mid ← n div 2\n  ca, a ← count_in(slice(v, 0, mid - 1))\n  cb, b ← count_in(slice(v, mid, n - 1))\n  total ← ca + cb\n  i ← 0; j ← 0; out ← []\n  while i < size(a) or j < size(b):\n    if j = size(b) or (i < size(a) and a[i] < b[j]):\n      append(out, a[i]); i ← i + 1\n    else:\n      append(out, b[j]); j ← j + 1\n      total ← total + size(a) - i\n  return [total, out]\n\nfunction inversions(v):\n  return count_in(v)[0]"
+     },
+     "fb": {
+      "pt": "Com `<`, um item igual da direita passa na frente e conta como inversão. No empate, a esquerda sai primeiro.",
+      "en": "With `<`, an equal item from the right goes first and counts as an inversion. On a tie, the left goes first."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função inversoes(v):\n  conta ← 0\n  para i de 0 até tamanho(v) - 1:\n    para j de i + 1 até tamanho(v) - 1:\n      se v[i] > v[j]: conta ← conta + 1\n  devolva conta",
+      "en": "function inversions(v):\n  count ← 0\n  for i from 0 to size(v) - 1:\n    for j from i + 1 to size(v) - 1:\n      if v[i] > v[j]: count ← count + 1\n  return count"
+     },
+     "fb": {
+      "pt": "Certo, comparando todos os pares: `n × (n - 1) / 2`. Conte durante a junção do merge sort.",
+      "en": "Right, by comparing every pair: `n × (n - 1) / 2`. Count during merge sort's merging."
+     },
+     "lenta": true
+    }
+   ]
+  },
+  {
+   "id": "a12.6",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O k-ésimo menor, sem ordenar",
+    "en": "The k-th smallest, without sorting"
+   },
+   "pede": {
+    "pt": "`kesimo(v, k)` devolve o item que estaria na posição `k` se a lista fosse ordenada; `k = 0` é o menor. Ordenar tudo custa O(n log n) e faz mais do que foi pedido. Escreva uma versão que trabalhe O(n) em média, sem `ordenada` e sem `heap`. A lista pode ter **muitos repetidos**.",
+    "en": "`kth(v, k)` returns the item that would be at position `k` if the list were sorted; `k = 0` is the smallest. Sorting everything costs O(n log n) and does more than was asked. Write a version that works in O(n) on average, without `sorted` and without `heap`. The list may have **many repeats**."
+   },
+   "base": {
+    "pt": "função kesimo(v, k):\n  devolva v[k]",
+    "en": "function kth(v, k):\n  return v[k]"
+   },
+   "solucao": {
+    "pt": "função kesimo(v, k):\n  enquanto verdadeiro:\n    p ← v[tamanho(v) div 2]\n    menores ← []; iguais ← 0; maiores ← []\n    para cada x em v:\n      se x < p: acrescente(menores, x)\n      senão se x > p: acrescente(maiores, x)\n      senão: iguais ← iguais + 1\n    se k < tamanho(menores): v ← menores\n    senão se k < tamanho(menores) + iguais: devolva p\n    senão:\n      k ← k - tamanho(menores) - iguais\n      v ← maiores",
+    "en": "function kth(v, k):\n  while true:\n    p ← v[size(v) div 2]\n    smaller ← []; equal ← 0; larger ← []\n    for each x in v:\n      if x < p: append(smaller, x)\n      else if x > p: append(larger, x)\n      else: equal ← equal + 1\n    if k < size(smaller): v ← smaller\n    else if k < size(smaller) + equal: return p\n    else:\n      k ← k - size(smaller) - equal\n      v ← larger"
+   },
+   "chama": {
+    "pt": "kesimo",
+    "en": "kth"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "o do meio",
+      "en": "the middle one"
+     },
+     "args": {
+      "pt": "[7, 2, 9, 4, 1], 2",
+      "en": "[7, 2, 9, 4, 1], 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "o menor",
+      "en": "the smallest"
+     },
+     "args": {
+      "pt": "[5, 3, 8], 0",
+      "en": "[5, 3, 8], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "o maior",
+      "en": "the largest"
+     },
+     "args": {
+      "pt": "[5, 3, 8], 2",
+      "en": "[5, 3, 8], 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "todos iguais",
+      "en": "all equal"
+     },
+     "args": {
+      "pt": "[4, 4, 4, 4], 3",
+      "en": "[4, 4, 4, 4], 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um item",
+      "en": "one item"
+     },
+     "args": {
+      "pt": "[6], 0",
+      "en": "[6], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "kesimo",
+    "n": [
+     1,
+     10
+    ],
+    "vezes": 80
+   },
+   "grande": {
+    "g": "kesimo",
+    "ns": [
+     256,
+     1024,
+     4096
+    ],
+    "lim": [
+     "n",
+     100
+    ],
+    "onde": {
+     "pt": "em média",
+     "en": "on average"
+    }
+   },
+   "exemplo": {
+    "pt": "kesimo([7, 2, 9, 4, 1], 2)",
+    "en": "kth([7, 2, 9, 4, 1], 2)"
+   },
+   "proibe": [
+    "ordenada",
+    "heap"
+   ],
+   "dicas": [
+    {
+     "pt": "O quicksort escolhe um pivô e separa menores e maiores. Depois disso, em qual dos lados está o item da posição `k`?",
+     "en": "Quicksort picks a pivot and separates smaller from larger. After that, on which side is the item at position `k`?"
+    },
+    {
+     "pt": "Só um lado interessa: jogue o outro fora. Se for o lado dos maiores, quantos itens ficaram para trás? Desconte de `k`.",
+     "en": "Only one side matters: throw the other away. If it is the larger side, how many items were left behind? Subtract them from `k`."
+    },
+    {
+     "pt": "Separe em três: menores, iguais, maiores. Se `k < tamanho(menores)`, siga nos menores; se cair entre os iguais, a resposta é o pivô; senão, siga nos maiores com `k` descontado.",
+     "en": "Split into three: smaller, equal, larger. If `k < size(smaller)`, go on with the smaller; if it falls among the equal ones, the answer is the pivot; otherwise, go on with the larger, with `k` reduced."
+    }
+   ],
+   "explica": {
+    "pt": "O quicksort segue os dois lados; aqui segue-se um só: `n + n/2 + n/4 + ...`, que não passa de `2n` quando o pivô divide bem. Com azar, a cada volta sai um item e o custo é quadrático. Um pivô sorteado torna esse azar raro em qualquer entrada. O `nth_element` do C++ costuma usar a mediana de alguns itens e trocar de método se a divisão vai mal.",
+    "en": "Quicksort follows both sides; here you follow only one: `n + n/2 + n/4 + ...`, which never exceeds `2n` when the pivot splits well. With bad luck, one item goes per pass and the cost is quadratic. A random pivot makes that bad luck rare on any input. C++'s `nth_element` usually takes the median of a few items and switches method if the splits go badly."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função kesimo(v, k):\n  enquanto verdadeiro:\n    p ← v[tamanho(v) div 2]\n    menores ← []; iguais ← 0; maiores ← []\n    para cada x em v:\n      se x < p: acrescente(menores, x)\n      senão se x > p: acrescente(maiores, x)\n      senão: iguais ← iguais + 1\n    se k < tamanho(menores): v ← menores\n    senão se k < tamanho(menores) + iguais: devolva p\n    senão se k < tamanho(maiores): v ← maiores\n    senão: devolva p",
+      "en": "function kth(v, k):\n  while true:\n    p ← v[size(v) div 2]\n    smaller ← []; equal ← 0; larger ← []\n    for each x in v:\n      if x < p: append(smaller, x)\n      else if x > p: append(larger, x)\n      else: equal ← equal + 1\n    if k < size(smaller): v ← smaller\n    else if k < size(smaller) + equal: return p\n    else if k < size(larger): v ← larger\n    else: return p"
+     },
+     "fb": {
+      "pt": "Ao seguir pelos maiores, a posição procurada mudou: os menores e os iguais ficaram para trás. Desconte-os de `k`.",
+      "en": "When you go on with the larger ones, the position you want has changed: the smaller and the equal ones stayed behind. Subtract them from `k`."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função kesimo(v, k):\n  v ← copie(v)\n  para i de 0 até k:\n    m ← i\n    para j de i + 1 até tamanho(v) - 1:\n      se v[j] < v[m]: m ← j\n    troque(v, i, m)\n  devolva v[k]",
+      "en": "function kth(v, k):\n  v ← copy(v)\n  for i from 0 to k:\n    m ← i\n    for j from i + 1 to size(v) - 1:\n      if v[j] < v[m]: m ← j\n    swap(v, i, m)\n  return v[k]"
+     },
+     "fb": {
+      "pt": "Certo: você escolheu o menor `k` vezes, o que custa `k × n`. Com `k` no meio da lista, é quadrático.",
+      "en": "Right: you picked the smallest `k` times, which costs `k × n`. With `k` in the middle of the list, that is quadratic."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função kesimo(v, k):\n  para cada p em v:\n    menores ← 0\n    para cada x em v:\n      se x < p: menores ← menores + 1\n    se menores = k: devolva p\n  devolva v[0]",
+      "en": "function kth(v, k):\n  for each p in v:\n    smaller ← 0\n    for each x in v:\n      if x < p: smaller ← smaller + 1\n    if smaller = k: return p\n  return v[0]"
+     },
+     "fb": {
+      "pt": "Com repetidos, pode não haver ninguém com exatamente `k` menores antes: em `[4, 4, 4, 4]`, todos têm zero. Conte também os iguais.",
+      "en": "With repeats, there may be nobody with exactly `k` smaller ones before it: in `[4, 4, 4, 4]`, they all have zero. Count the equal ones too."
+     }
+    }
+   ],
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "Dividir só compensa quando juntar é barato e os pedaços são independentes. Quando os mesmos pedaços se repetem, dividir explode, e o remédio é guardar respostas: programação dinâmica, na próxima missão. Para listas pequenas, um laço simples ganha.",
+  "en": "Dividing only pays when merging is cheap and the pieces are independent. When the same pieces repeat, dividing explodes, and the cure is to store answers: dynamic programming, in the next mission. For small lists, a simple loop wins."
+ },
+ "trabalho": {
+  "pt": "Multiplicar números enormes com três chamadas em vez de quatro (Karatsuba) está dentro do Python. A potência rápida está em toda conexão segura. O k-ésimo é a mediana e os percentis dos painéis, como o `nth_element` do C++.",
+  "en": "Multiplying huge numbers with three calls instead of four (Karatsuba) is inside Python. Fast power is in every secure connection. The k-th smallest is the median and the percentiles on dashboards, like C++'s `nth_element`."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 08: dividir e conquistar",
+    "en": "World 08 lesson: divide and conquer"
+   },
+   "url": "#/licao/dividir-e-conquistar"
+  },
+  {
+   "texto": {
+    "pt": "Nautilus.math: potências e logaritmos",
+    "en": "Nautilus.math: powers and logarithms"
+   },
+   "url": "/nautilus-math/"
+  }
+ ],
+ "fontes": []
+}
