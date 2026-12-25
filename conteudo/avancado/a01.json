@@ -1,0 +1,718 @@
+{
+ "id": "a01",
+ "mundo": "04",
+ "predio": "comporta",
+ "minutos": 45,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Primeira e última ocorrência",
+  "en": "First and last occurrence"
+ },
+ "resumo": {
+  "pt": "Buscar a fronteira numa lista com repetidos, provar que a busca está certa e usar a mesma ideia para achar a menor resposta que serve.",
+  "en": "Search for the boundary in a list with repeats, prove the search right, and use the same idea to find the smallest answer that works."
+ },
+ "caso": [
+  {
+   "pt": "O marégrafo de Octópolis anota o minuto de cada leitura, em ordem. São quatro milhões de linhas, e muitas repetem o mesmo minuto. A pergunta do plantão é sempre a mesma: **quantas leituras caíram entre 8h e 9h?**",
+   "en": "Octopolis's tide gauge writes down the minute of every reading, in order. That is four million lines, and many repeat the same minute. The night shift always asks the same thing: **how many readings fell between 8 and 9 o'clock?**"
+  },
+  {
+   "pt": "A busca binária do Mundo 04 responde se 480 está na lista. Aqui isso não basta: é preciso saber onde os 480 **começam** e onde eles **acabam**.",
+   "en": "The binary search from World 04 tells you whether 480 is in the list. That is not enough here: you need to know where the 480s **start** and where they **end**."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Procure a fronteira",
+    "en": "Look for the boundary"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Imagine cada item respondendo a uma pergunta de sim ou não: “você é pelo menos 480?”. Numa lista ordenada, as respostas saem assim: não, não, não, **sim**, sim, sim. Existe um único ponto em que o não vira sim. Achar esse ponto resolve o problema, com ou sem repetidos.",
+    "en": "Picture every item answering a yes or no question: “are you at least 480?”. In a sorted list the answers come out as: no, no, no, **yes**, yes, yes. There is a single point where no turns into yes. Finding that point solves the problem, repeats or not."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função primeira_acesa(luzes):\n  ini ← 0; fim ← tamanho(luzes)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se luzes[meio] = 0: ini ← meio + 1   # a fronteira está à direita\n    senão: fim ← meio                    # meio pode ser a fronteira: fica\n  devolva ini",
+    "en": "function first_lit(lights):\n  lo ← 0; hi ← size(lights)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if lights[mid] = 0: lo ← mid + 1   # the boundary is to the right\n    else: hi ← mid                    # mid may be the boundary: keep it\n  return lo"
+   },
+   "chamada": {
+    "pt": "primeira_acesa([0, 0, 0, 0, 1, 1, 1])",
+    "en": "first_lit([0, 0, 0, 0, 1, 1, 1])"
+   },
+   "legenda": {
+    "pt": "Um corredor com luzes apagadas (0) e depois acesas (1). Rode e acompanhe `ini` e `fim`: eles se fecham sobre a primeira acesa.",
+    "en": "A corridor with lights off (0) and then on (1). Run it and follow `lo` and `hi`: they close in on the first one that is on."
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Por que o intervalo é meio aberto",
+    "en": "Why the interval is half open"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Aqui `fim` começa em `tamanho(v)`, uma casa **depois** da última. O intervalo `ini..fim` guarda todas as respostas que ainda são possíveis, e `tamanho(v)` é uma delas: quer dizer “ninguém respondeu sim”. Por isso o laço para com `ini = fim`, quando sobra uma resposta só.",
+    "en": "Here `hi` starts at `size(v)`, one slot **past** the last. The interval `lo..hi` holds every answer still possible, and `size(v)` is one of them: it means “nobody said yes”. That is why the loop stops when `lo = hi`, with a single answer left."
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "Regra de bolso contra o laço infinito: a cada volta o intervalo precisa **encolher**. Com `div`, `meio` pode ser igual a `ini`. Então `ini ← meio` pode não mudar nada, e `ini ← meio + 1` sempre muda.",
+    "en": "Rule of thumb against infinite loops: on every pass the interval must **shrink**. With `div`, `mid` can equal `lo`. So `lo ← mid` may change nothing, while `lo ← mid + 1` always does."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a01.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "A primeira de todas",
+    "en": "The very first one"
+   },
+   "pede": {
+    "pt": "`primeira(v, alvo)` devolve a posição da **primeira** vez que `alvo` aparece na lista ordenada `v`, ou `-1` se ele não aparece. O programa abaixo é a busca clássica: acha alguma ocorrência e para nela. Conserte sem perder a velocidade.",
+    "en": "`first(v, target)` returns the position of the **first** time `target` appears in the sorted list `v`, or `-1` if it doesn't. The program below is the classic search: it finds some occurrence and stops there. Fix it without losing speed."
+   },
+   "base": {
+    "pt": "função primeira(v, alvo):\n  ini ← 0; fim ← tamanho(v) - 1\n  enquanto ini ≤ fim:\n    meio ← (ini + fim) div 2\n    se v[meio] = alvo: devolva meio\n    se v[meio] < alvo: ini ← meio + 1\n    senão: fim ← meio - 1\n  devolva -1",
+    "en": "function first(v, target):\n  lo ← 0; hi ← size(v) - 1\n  while lo ≤ hi:\n    mid ← (lo + hi) div 2\n    if v[mid] = target: return mid\n    if v[mid] < target: lo ← mid + 1\n    else: hi ← mid - 1\n  return -1"
+   },
+   "solucao": {
+    "pt": "função primeira(v, alvo):\n  ini ← 0; fim ← tamanho(v) - 1; achou ← -1\n  enquanto ini ≤ fim:\n    meio ← (ini + fim) div 2\n    se v[meio] = alvo: achou ← meio\n    se v[meio] < alvo: ini ← meio + 1\n    senão: fim ← meio - 1\n  devolva achou",
+    "en": "function first(v, target):\n  lo ← 0; hi ← size(v) - 1; found ← -1\n  while lo ≤ hi:\n    mid ← (lo + hi) div 2\n    if v[mid] = target: found ← mid\n    if v[mid] < target: lo ← mid + 1\n    else: hi ← mid - 1\n  return found"
+   },
+   "chama": {
+    "pt": "primeira",
+    "en": "first"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "três repetidos no meio",
+      "en": "three repeats in the middle"
+     },
+     "args": {
+      "pt": "[1, 4, 4, 4, 9], 4",
+      "en": "[1, 4, 4, 4, 9], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "todos iguais",
+      "en": "all the same"
+     },
+     "args": {
+      "pt": "[7, 7, 7, 7, 7, 7], 7",
+      "en": "[7, 7, 7, 7, 7, 7], 7"
+     }
+    },
+    {
+     "nome": {
+      "pt": "não está",
+      "en": "not there"
+     },
+     "args": {
+      "pt": "[1, 3, 5], 4",
+      "en": "[1, 3, 5], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "lista vazia",
+      "en": "empty list"
+     },
+     "args": {
+      "pt": "[], 4",
+      "en": "[], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "o último",
+      "en": "the last one"
+     },
+     "args": {
+      "pt": "[1, 2, 3, 8], 8",
+      "en": "[1, 2, 3, 8], 8"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "ordenada_alvo",
+    "n": [
+     0,
+     12
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "muitos_iguais",
+    "ns": [
+     256,
+     1024,
+     4096,
+     16384
+    ],
+    "lim": [
+     "log",
+     45
+    ]
+   },
+   "exemplo": {
+    "pt": "primeira([1, 4, 4, 4, 4, 9], 4)",
+    "en": "first([1, 4, 4, 4, 4, 9], 4)"
+   },
+   "intacta": true,
+   "dicas": [
+    {
+     "pt": "Quando `v[meio] = alvo`, você já sabe de uma posição boa. O que pode haver de melhor, e de que lado?",
+     "en": "When `v[mid] = target`, you already know one good position. What could be better, and on which side?"
+    },
+    {
+     "pt": "Guarde a posição achada numa variável e continue procurando à esquerda: `fim ← meio - 1`.",
+     "en": "Store the position you found in a variable and keep searching to the left: `hi ← mid - 1`."
+    },
+    {
+     "pt": "Crie `achou ← -1` antes do laço. No lugar de devolver, faça `achou ← meio` e deixe o `senão` encolher para a esquerda. No fim, devolva `achou`.",
+     "en": "Create `found ← -1` before the loop. Instead of returning, do `found ← mid` and let the `else` shrink to the left. At the end, return `found`."
+    }
+   ],
+   "explica": {
+    "pt": "Achar não é motivo para parar: a ocorrência encontrada só melhora se houver outra à esquerda. Como o intervalo continua caindo pela metade, o custo segue O(log n), mesmo com um milhão de repetidos.",
+    "en": "Finding one is no reason to stop: it can only be improved by another one to its left. Since the interval keeps halving, the cost stays O(log n), even with a million repeats."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função primeira(v, alvo):\n  ini ← 0; fim ← tamanho(v) - 1\n  enquanto ini ≤ fim:\n    meio ← (ini + fim) div 2\n    se v[meio] = alvo: devolva meio\n    se v[meio] < alvo: ini ← meio + 1\n    senão: fim ← meio - 1\n  devolva -1",
+      "en": "function first(v, target):\n  lo ← 0; hi ← size(v) - 1\n  while lo ≤ hi:\n    mid ← (lo + hi) div 2\n    if v[mid] = target: return mid\n    if v[mid] < target: lo ← mid + 1\n    else: hi ← mid - 1\n  return -1"
+     },
+     "fb": {
+      "pt": "Seu programa devolve a ocorrência em que o `meio` tropeçou, que pode ser qualquer uma. Depois de achar, ainda falta olhar à esquerda.",
+      "en": "Your program returns whichever occurrence `mid` stumbled on. After finding one, you still have to look to the left."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função primeira(v, alvo):\n  ini ← 0; fim ← tamanho(v) - 1; achou ← -1\n  enquanto ini ≤ fim:\n    meio ← (ini + fim) div 2\n    se v[meio] ≤ alvo:\n      se v[meio] = alvo: achou ← meio\n      ini ← meio + 1\n    senão: fim ← meio - 1\n  devolva achou",
+      "en": "function first(v, target):\n  lo ← 0; hi ← size(v) - 1; found ← -1\n  while lo ≤ hi:\n    mid ← (lo + hi) div 2\n    if v[mid] ≤ target:\n      if v[mid] = target: found ← mid\n      lo ← mid + 1\n    else: hi ← mid - 1\n  return found"
+     },
+     "fb": {
+      "pt": "Essa é a **última** ocorrência. Ao achar, você continua para a direita; aqui o lado é o outro.",
+      "en": "That is the **last** occurrence. After finding one you keep going right; here it is the other side."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função primeira(v, alvo):\n  ini ← 0; fim ← tamanho(v) - 1\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se v[meio] < alvo: ini ← meio + 1\n    senão: fim ← meio\n  se ini < tamanho(v) e v[ini] = alvo: devolva ini\n  devolva 0",
+      "en": "function first(v, target):\n  lo ← 0; hi ← size(v) - 1\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if v[mid] < target: lo ← mid + 1\n    else: hi ← mid\n  if lo < size(v) and v[lo] = target: return lo\n  return 0"
+     },
+     "fb": {
+      "pt": "Quando o alvo não está na lista, a resposta é `-1`. Zero é uma posição de verdade: quem chamou vai acreditar nela.",
+      "en": "When the target is not in the list, the answer is `-1`. Zero is a real position: whoever called it will believe it."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função primeira(v, alvo):\n  ini ← 0; fim ← tamanho(v) - 1\n  enquanto ini ≤ fim:\n    meio ← (ini + fim) div 2\n    se v[meio] = alvo:\n      enquanto meio > 0 e v[meio - 1] = alvo: meio ← meio - 1\n      devolva meio\n    se v[meio] < alvo: ini ← meio + 1\n    senão: fim ← meio - 1\n  devolva -1",
+      "en": "function first(v, target):\n  lo ← 0; hi ← size(v) - 1\n  while lo ≤ hi:\n    mid ← (lo + hi) div 2\n    if v[mid] = target:\n      while mid > 0 and v[mid - 1] = target: mid ← mid - 1\n      return mid\n    if v[mid] < target: lo ← mid + 1\n    else: hi ← mid - 1\n  return -1"
+     },
+     "fb": {
+      "pt": "Voltar de um em um funciona, mas numa lista cheia de repetidos vira uma busca linear. Continue cortando pela metade.",
+      "en": "Walking back one by one works, but in a list full of repeats it becomes a linear search. Keep halving instead."
+     },
+     "lenta": true
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  devolva ini\n\nfunção primeira(v, alvo):\n  p ← limite(v, alvo)\n  se p < tamanho(v) e v[p] = alvo: devolva p\n  devolva -1",
+     "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  return lo\n\nfunction first(v, target):\n  p ← bound(v, target)\n  if p < size(v) and v[p] = target: return p\n  return -1"
+    }
+   ]
+  },
+  {
+   "id": "a01.2",
+   "tipo": "invariante",
+   "titulo": {
+    "pt": "O que nunca deixa de valer",
+    "en": "What never stops being true"
+   },
+   "pede": {
+    "pt": "Esta é a busca da fronteira que as bibliotecas usam: `limite(v, x)` devolve a primeira posição com valor maior ou igual a `x`. Para provar que ela está certa, escreva o **invariante**: o que se sabe sobre a casa logo antes de `ini` e sobre a casa `fim`, em toda volta. A condição é testada a cada passagem pelos dois `garanta`, e precisa também denunciar três versões com defeito.",
+    "en": "This is the boundary search that libraries use: `bound(v, x)` returns the first position whose value is greater than or equal to `x`. To prove it right, write the **invariant**: what is known about the slot just before `lo` and about slot `hi`, on every pass. The condition is tested each time the two `assert` lines run, and it must also expose three faulty versions."
+   },
+   "codigo": {
+    "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    garanta ___\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  garanta ___\n  devolva ini",
+    "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    assert ___\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  assert ___\n  return lo"
+   },
+   "solucao": {
+    "pt": "(ini = 0 ou v[ini - 1] < x) e (fim = tamanho(v) ou v[fim] ≥ x)",
+    "en": "(lo = 0 or v[lo - 1] < x) and (hi = size(v) or v[hi] ≥ x)"
+   },
+   "chama": {
+    "pt": "limite",
+    "en": "bound"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "com repetidos",
+      "en": "with repeats"
+     },
+     "args": {
+      "pt": "[1, 4, 4, 4, 9], 4",
+      "en": "[1, 4, 4, 4, 9], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "todos menores",
+      "en": "all smaller"
+     },
+     "args": {
+      "pt": "[1, 2, 3], 9",
+      "en": "[1, 2, 3], 9"
+     }
+    },
+    {
+     "nome": {
+      "pt": "todos maiores",
+      "en": "all larger"
+     },
+     "args": {
+      "pt": "[5, 6, 7], 1",
+      "en": "[5, 6, 7], 1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "vazia",
+      "en": "empty"
+     },
+     "args": {
+      "pt": "[], 3",
+      "en": "[], 3"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "ordenada_alvo",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 60
+   },
+   "dicas": [
+    {
+     "pt": "Olhe para o que já foi descartado. O que se sabe sobre **todos** os itens à esquerda de `ini`? E sobre os que estão de `fim` em diante?",
+     "en": "Look at what has been discarded. What do you know about **all** the items to the left of `lo`? And about those from `hi` on?"
+    },
+    {
+     "pt": "Como a lista está ordenada, basta falar da casa vizinha: `v[ini - 1] < x` e `v[fim] ≥ x`. Mas cuidado com as pontas, onde essas casas não existem.",
+     "en": "Since the list is sorted, it is enough to talk about the neighbouring slot: `v[lo - 1] < x` and `v[hi] ≥ x`. Mind the ends, where those slots don't exist."
+    },
+    {
+     "pt": "Proteja cada lado com um `ou`: `(ini = 0 ou v[ini - 1] < x) e (fim = tamanho(v) ou ...)`.",
+     "en": "Guard each side with an `or`: `(lo = 0 or v[lo - 1] < x) and (hi = size(v) or ...)`."
+    }
+   ],
+   "explica": {
+    "pt": "A prova inteira cabe em três frases. **Começo:** com `ini = 0` e `fim = tamanho(v)`, nada foi descartado e a condição vale. **Volta:** só se descarta à esquerda o que é menor que `x`, e à direita o que é maior ou igual. **Fim:** quando `ini = fim`, a casa antes é menor e a casa em si é maior ou igual, ou seja, ela é a fronteira.",
+    "en": "The whole proof fits in three sentences. **Start:** with `lo = 0` and `hi = size(v)` nothing has been discarded, so the condition holds. **Pass:** only values below `x` are discarded on the left, and only values at or above `x` on the right. **End:** when `lo = hi`, the slot before is smaller and the slot itself is at least `x`, so it is the boundary."
+   },
+   "mutantes": [
+    {
+     "codigo": {
+      "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    garanta ___\n    meio ← (ini + fim) div 2\n    se v[meio] ≤ x: ini ← meio + 1\n    senão: fim ← meio\n  garanta ___\n  devolva ini",
+      "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    assert ___\n    mid ← (lo + hi) div 2\n    if v[mid] ≤ x: lo ← mid + 1\n    else: hi ← mid\n  assert ___\n  return lo"
+     },
+     "fb": {
+      "pt": "a versão que usa `≤` e pula os valores iguais a `x`",
+      "en": "the version that uses `≤` and skips values equal to `x`"
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    garanta ___\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio - 1\n  garanta ___\n  devolva ini",
+      "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    assert ___\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid - 1\n  assert ___\n  return lo"
+     },
+     "fb": {
+      "pt": "a versão que faz `fim ← meio - 1` e joga fora a própria fronteira",
+      "en": "the version that does `hi ← mid - 1` and throws the boundary itself away"
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v) - 1\n  enquanto ini < fim:\n    garanta ___\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  garanta ___\n  devolva ini",
+      "en": "function bound(v, x):\n  lo ← 0; hi ← size(v) - 1\n  while lo < hi:\n    assert ___\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  assert ___\n  return lo"
+     },
+     "fb": {
+      "pt": "a versão que começa com `fim ← tamanho(v) - 1` e esquece a resposta “ninguém”",
+      "en": "the version that starts with `hi ← size(v) - 1` and forgets the “nobody” answer"
+     }
+    }
+   ],
+   "fracas": [
+    {
+     "pt": "ini ≤ fim",
+     "en": "lo ≤ hi"
+    },
+    {
+     "pt": "verdadeiro",
+     "en": "true"
+    },
+    {
+     "pt": "ini = 0 ou v[ini - 1] < x",
+     "en": "lo = 0 or v[lo - 1] < x"
+    },
+    {
+     "pt": "0 ≤ ini e fim ≤ tamanho(v)",
+     "en": "0 ≤ lo and hi ≤ size(v)"
+    }
+   ],
+   "exemplo": {
+    "pt": "limite([1, 4, 4, 4, 9], 4)",
+    "en": "bound([1, 4, 4, 4, 9], 4)"
+   }
+  },
+  {
+   "id": "a01.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Quantas entre 8h e 9h",
+    "en": "How many between 8 and 9"
+   },
+   "pede": {
+    "pt": "Escreva `quantos_entre(v, a, b)`: quantos itens da lista ordenada `v` (números inteiros) estão entre `a` e `b`, **contando os dois**. A função `limite`, que você acabou de provar, já está no arquivo.",
+    "en": "Write `how_many(v, a, b)`: how many items of the sorted list `v` (whole numbers) lie between `a` and `b`, **both included**. The `bound` function you have just proved is already in the file."
+   },
+   "base": {
+    "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  devolva ini\n\nfunção quantos_entre(v, a, b):\n  devolva 0",
+    "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  return lo\n\nfunction how_many(v, a, b):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  devolva ini\n\nfunção quantos_entre(v, a, b):\n  se a > b: devolva 0\n  devolva limite(v, b + 1) - limite(v, a)",
+    "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  return lo\n\nfunction how_many(v, a, b):\n  if a > b: return 0\n  return bound(v, b + 1) - bound(v, a)"
+   },
+   "chama": {
+    "pt": "quantos_entre",
+    "en": "how_many"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "as duas pontas contam",
+      "en": "both ends count"
+     },
+     "args": {
+      "pt": "[470, 480, 480, 500, 540, 540, 545], 480, 540",
+      "en": "[470, 480, 480, 500, 540, 540, 545], 480, 540"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ninguém no intervalo",
+      "en": "nobody in the interval"
+     },
+     "args": {
+      "pt": "[1, 2, 30, 40], 5, 20",
+      "en": "[1, 2, 30, 40], 5, 20"
+     }
+    },
+    {
+     "nome": {
+      "pt": "todos",
+      "en": "everyone"
+     },
+     "args": {
+      "pt": "[5, 5, 5], 5, 5",
+      "en": "[5, 5, 5], 5, 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "lista vazia",
+      "en": "empty list"
+     },
+     "args": {
+      "pt": "[], 1, 9",
+      "en": "[], 1, 9"
+     }
+    },
+    {
+     "nome": {
+      "pt": "intervalo invertido",
+      "en": "interval the wrong way round"
+     },
+     "args": {
+      "pt": "[1, 2, 3], 3, 1",
+      "en": "[1, 2, 3], 3, 1"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "ordenada_faixa",
+    "n": [
+     0,
+     14
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "ordenada_faixa",
+    "ns": [
+     256,
+     1024,
+     4096,
+     16384
+    ],
+    "lim": [
+     "log",
+     45
+    ]
+   },
+   "exemplo": {
+    "pt": "quantos_entre([470, 480, 480, 500, 540, 545], 480, 540)",
+    "en": "how_many([470, 480, 480, 500, 540, 545], 480, 540)"
+   },
+   "dicas": [
+    {
+     "pt": "São duas fronteiras: onde o intervalo começa e onde ele acaba. A resposta é a distância entre elas.",
+     "en": "There are two boundaries: where the interval starts and where it ends. The answer is the distance between them."
+    },
+    {
+     "pt": "`limite(v, a)` dá o começo. Para o fim, você quer a primeira posição com valor **maior** que `b`.",
+     "en": "`bound(v, a)` gives the start. For the end, you want the first position with a value **greater** than `b`."
+    },
+    {
+     "pt": "Com números inteiros, o primeiro maior que `b` é o primeiro que é pelo menos `b + 1`.",
+     "en": "With whole numbers, the first one greater than `b` is the first one that is at least `b + 1`."
+    }
+   ],
+   "explica": {
+    "pt": "Duas buscas de 22 passos respondem sobre quatro milhões de linhas. É assim que um banco de dados com índice conta um intervalo: acha as duas pontas e mede a distância.",
+    "en": "Two searches of 22 steps answer a question about four million lines. This is how an indexed database counts a range: it finds both ends and measures the distance."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  devolva ini\n\nfunção quantos_entre(v, a, b):\n  se a > b: devolva 0\n  devolva limite(v, b) - limite(v, a)",
+      "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  return lo\n\nfunction how_many(v, a, b):\n  if a > b: return 0\n  return bound(v, b) - bound(v, a)"
+     },
+     "fb": {
+      "pt": "Os itens iguais a `b` ficaram de fora: `limite(v, b)` para **antes** deles.",
+      "en": "The items equal to `b` were left out: `bound(v, b)` stops **before** them."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função limite(v, x):\n  ini ← 0; fim ← tamanho(v)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se v[meio] < x: ini ← meio + 1\n    senão: fim ← meio\n  devolva ini\n\nfunção quantos_entre(v, a, b):\n  se a > b: devolva 0\n  devolva limite(v, b + 1) - limite(v, a) + 1",
+      "en": "function bound(v, x):\n  lo ← 0; hi ← size(v)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if v[mid] < x: lo ← mid + 1\n    else: hi ← mid\n  return lo\n\nfunction how_many(v, a, b):\n  if a > b: return 0\n  return bound(v, b + 1) - bound(v, a) + 1"
+     },
+     "fb": {
+      "pt": "Há um a mais em toda resposta. A segunda fronteira já está uma casa depois do último: a subtração sozinha dá a quantidade.",
+      "en": "Every answer is one too many. The second boundary is already one slot past the last item: the subtraction alone gives the count."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função quantos_entre(v, a, b):\n  conta ← 0\n  para cada x em v:\n    se a ≤ x e x ≤ b: conta ← conta + 1\n  devolva conta",
+      "en": "function how_many(v, a, b):\n  count ← 0\n  for each x in v:\n    if a ≤ x and x ≤ b: count ← count + 1\n  return count"
+     },
+     "fb": {
+      "pt": "O resultado está certo, mas você leu a lista inteira. Ela está ordenada: use isso.",
+      "en": "The result is right, but you read the whole list. It is sorted: use that."
+     },
+     "lenta": true
+    }
+   ]
+  },
+  {
+   "id": "a01.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "A menor bomba que dá conta",
+    "en": "The smallest pump that copes"
+   },
+   "pede": {
+    "pt": "Agora a lista ordenada não existe: você vai buscar na própria **resposta**. Uma bomba esvazia um tanque por vez, e em cada hora trabalha em um tanque só. Com vazão `q`, um tanque de `t` litros leva `teto(t / q)` horas. Escreva `vazao_minima(tanques, horas)`: a menor vazão **inteira** que esvazia todos em até `horas` horas. Sempre há pelo menos uma hora por tanque, e todo tanque tem água.",
+    "en": "Now there is no sorted list: you will search the **answer** itself. A pump empties one tank at a time, and each hour it works on one tank only. At rate `q`, a tank of `t` litres takes `ceil(t / q)` hours. Write `min_rate(tanks, hours)`: the smallest **whole** rate that empties them all within `hours` hours. There is always at least one hour per tank, and every tank has water in it."
+   },
+   "base": {
+    "pt": "função vazao_minima(tanques, horas):\n  devolva 0",
+    "en": "function min_rate(tanks, hours):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função horas_com(tanques, q):\n  t ← 0\n  para cada x em tanques: t ← t + teto(x / q)\n  devolva t\n\nfunção vazao_minima(tanques, horas):\n  ini ← 1; fim ← máximo(tanques)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    se horas_com(tanques, meio) ≤ horas: fim ← meio\n    senão: ini ← meio + 1\n  devolva ini",
+    "en": "function hours_at(tanks, q):\n  t ← 0\n  for each x in tanks: t ← t + ceil(x / q)\n  return t\n\nfunction min_rate(tanks, hours):\n  lo ← 1; hi ← max(tanks)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    if hours_at(tanks, mid) ≤ hours: hi ← mid\n    else: lo ← mid + 1\n  return lo"
+   },
+   "chama": {
+    "pt": "vazao_minima",
+    "en": "min_rate"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "tempo justo",
+      "en": "just enough time"
+     },
+     "args": {
+      "pt": "[3, 6, 7, 11], 8",
+      "en": "[3, 6, 7, 11], 8"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma hora por tanque",
+      "en": "one hour per tank"
+     },
+     "args": {
+      "pt": "[30, 11, 23, 4, 20], 5",
+      "en": "[30, 11, 23, 4, 20], 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "tempo de sobra",
+      "en": "time to spare"
+     },
+     "args": {
+      "pt": "[5, 5], 100",
+      "en": "[5, 5], 100"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um tanque só",
+      "en": "a single tank"
+     },
+     "args": {
+      "pt": "[10], 3",
+      "en": "[10], 3"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "tanques",
+    "n": [
+     1,
+     6
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "tanques_grandes",
+    "ns": [
+     16,
+     64,
+     256
+    ],
+    "lim": [
+     "n",
+     200
+    ]
+   },
+   "exemplo": {
+    "pt": "vazao_minima([3, 6, 7, 11], 8)",
+    "en": "min_rate([3, 6, 7, 11], 8)"
+   },
+   "dicas": [
+    {
+     "pt": "Pergunte a cada vazão: “você dá conta?”. As respostas saem não, não, não, sim, sim. Já viu esse desenho?",
+     "en": "Ask every rate: “can you cope?”. The answers come out no, no, no, yes, yes. Seen that shape before?"
+    },
+    {
+     "pt": "A menor vazão possível é 1. A maior que faz sentido é o tamanho do maior tanque: acima disso, nenhuma hora é economizada. Faça a busca da fronteira entre esses dois números.",
+     "en": "The smallest possible rate is 1. The largest that makes sense is the size of the biggest tank: beyond it no hour is saved. Run the boundary search between those two numbers."
+    },
+    {
+     "pt": "Escreva antes uma função que soma as horas para uma vazão `q`. No laço: se `meio` dá conta, `fim ← meio`; se não dá, `ini ← meio + 1`.",
+     "en": "First write a function that adds up the hours for a rate `q`. In the loop: if `mid` copes, `hi ← mid`; if not, `lo ← mid + 1`."
+    }
+   ],
+   "explica": {
+    "pt": "A lista de respostas possíveis existe só na imaginação: cada consulta a ela roda uma conta. O que autoriza a busca binária é a resposta virar de não para sim **uma vez só**. Se uma bomba maior pudesse piorar o tempo, a técnica daria resultado errado sem avisar.",
+    "en": "The list of possible answers only exists in the imagination: each lookup runs a computation. What allows the binary search is that the answer flips from no to yes **only once**. If a larger pump could make the time worse, the technique would give a wrong result without warning."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função vazao_minima(tanques, horas):\n  devolva teto(soma(tanques) / horas)",
+      "en": "function min_rate(tanks, hours):\n  return ceil(sum(tanks) / hours)"
+     },
+     "fb": {
+      "pt": "Essa conta supõe que a bomba passa de um tanque para outro no meio da hora. Aqui cada tanque ocupa horas inteiras.",
+      "en": "That formula assumes the pump can move to another tank mid-hour. Here each tank takes up whole hours."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função vazao_minima(tanques, horas):\n  q ← 1\n  enquanto verdadeiro:\n    t ← 0\n    para cada x em tanques: t ← t + teto(x / q)\n    se t ≤ horas: devolva q\n    q ← q + 1",
+      "en": "function min_rate(tanks, hours):\n  q ← 1\n  while true:\n    t ← 0\n    for each x in tanks: t ← t + ceil(x / q)\n    if t ≤ hours: return q\n    q ← q + 1"
+     },
+     "fb": {
+      "pt": "Testar uma vazão de cada vez dá a resposta certa, mas com tanques grandes são milhares de tentativas. As respostas são ordenadas: corte pela metade.",
+      "en": "Trying one rate at a time gives the right answer, but with large tanks that means thousands of attempts. The answers are ordered: halve them."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função vazao_minima(tanques, horas):\n  ini ← 1; fim ← máximo(tanques)\n  enquanto ini < fim:\n    meio ← (ini + fim) div 2\n    t ← 0\n    para cada x em tanques: t ← t + x div meio\n    se t ≤ horas: fim ← meio\n    senão: ini ← meio + 1\n  devolva ini",
+      "en": "function min_rate(tanks, hours):\n  lo ← 1; hi ← max(tanks)\n  while lo < hi:\n    mid ← (lo + hi) div 2\n    t ← 0\n    for each x in tanks: t ← t + x div mid\n    if t ≤ hours: hi ← mid\n    else: lo ← mid + 1\n  return lo"
+     },
+     "fb": {
+      "pt": "Um resto de água também ocupa uma hora inteira. Com `div` você perdeu esse pedaço: a conta das horas arredonda para **cima**.",
+      "en": "Leftover water also takes a whole hour. With `div` you lost that part: the hours round **up**."
+     }
+    }
+   ],
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "A busca binária exige ordem, ou uma pergunta que vire de não para sim uma vez só. Se os dados mudam o tempo todo, manter a lista ordenada custa O(n) por inserção, e aí uma árvore equilibrada (missão “A árvore que se equilibra”) serve melhor.",
+  "en": "Binary search needs order, or a question that flips from no to yes only once. If the data changes all the time, keeping the list sorted costs O(n) per insertion, and a balanced tree (the “The tree that balances itself” mission) is a better fit."
+ },
+ "trabalho": {
+  "pt": "Em Python, `bisect_left` e `bisect_right` são exatamente estas fronteiras. O `git bisect` usa a mesma ideia para achar a primeira versão com defeito. “Buscar na resposta” aparece no dimensionamento de servidores, filas e prazos.",
+  "en": "In Python, `bisect_left` and `bisect_right` are exactly these boundaries. `git bisect` uses the same idea to find the first faulty version. “Searching the answer” shows up when sizing servers, queues and deadlines."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 04: a busca binária",
+    "en": "World 04 lesson: binary search"
+   },
+   "url": "#/licao/busca-binaria"
+  },
+  {
+   "texto": {
+    "pt": "Coral.py: a mesma busca em Python",
+    "en": "Coral.py: the same search in Python"
+   },
+   "url": "/coral-py/"
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Python: módulo bisect",
+   "url": "https://docs.python.org/3/library/bisect.html"
+  }
+ ]
+}

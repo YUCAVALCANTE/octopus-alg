@@ -1,0 +1,842 @@
+{
+ "id": "a03",
+ "mundo": "03",
+ "predio": "escadaria",
+ "minutos": 45,
+ "quem": "mora",
+ "titulo": {
+  "pt": "Soma de prefixos",
+  "en": "Prefix sums"
+ },
+ "resumo": {
+  "pt": "Gastar uma passada de preparo para responder milhares de perguntas de soma com uma subtração cada.",
+  "en": "Spend one pass of preparation to answer thousands of sum questions with one subtraction each."
+ },
+ "caso": [
+  {
+   "pt": "A usina das fontes termais mede a energia gerada a cada minuto. O painel mostra a soma de qualquer período que a pessoa escolher: das 7h às 9h, só a madrugada, o mês inteiro. São 5 mil consultas por hora sobre 40 mil medições.",
+   "en": "The hot-spring power plant measures the energy produced every minute. The dashboard shows the sum of any period a person picks: 7 to 9 in the morning, just the small hours, the whole month. That is 5 thousand queries an hour over 40 thousand readings."
+  },
+  {
+   "pt": "Somar de novo a cada consulta relê as mesmas medições o dia inteiro. E se a soma já estivesse pronta, esperando só uma conta de menos?",
+   "en": "Adding everything up again for each query rereads the same readings all day long. What if the sum were already there, waiting for a single subtraction?"
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "A escada das somas",
+    "en": "The staircase of sums"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Monte uma lista `p` em que `p[i]` é a soma dos `i` **primeiros** itens. Então `p[0] = 0`, porque a soma de nenhum item é zero, e `p` tem uma casa a mais que `v`.",
+    "en": "Build a list `p` where `p[i]` is the sum of the **first** `i` items. So `p[0] = 0`, because the sum of no items is zero, and `p` has one more slot than `v`."
+   }
+  },
+  {
+   "b": "tabela",
+   "colunas": [
+    {
+     "pt": "i",
+     "en": "i"
+    },
+    {
+     "pt": "0",
+     "en": "0"
+    },
+    {
+     "pt": "1",
+     "en": "1"
+    },
+    {
+     "pt": "2",
+     "en": "2"
+    },
+    {
+     "pt": "3",
+     "en": "3"
+    },
+    {
+     "pt": "4",
+     "en": "4"
+    },
+    {
+     "pt": "5",
+     "en": "5"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "v[i]",
+      "en": "v[i]"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "5",
+      "en": "5"
+     },
+     {
+      "pt": "–",
+      "en": "–"
+     }
+    ],
+    [
+     {
+      "pt": "p[i]",
+      "en": "p[i]"
+     },
+     {
+      "pt": "0",
+      "en": "0"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "8",
+      "en": "8"
+     },
+     {
+      "pt": "9",
+      "en": "9"
+     },
+     {
+      "pt": "14",
+      "en": "14"
+     }
+    ]
+   ],
+   "legenda": {
+    "pt": "Cada degrau soma mais um item",
+    "en": "Each step adds one more item"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "A soma de `v[1]` até `v[3]` é tudo o que está antes da casa 4 menos tudo o que está antes da casa 1: `p[4] - p[1] = 9 - 3 = 6`. Confira: 1 + 4 + 1 = 6. Em geral, a soma de `a` até `b`, com as duas pontas, é `p[b + 1] - p[a]`.",
+    "en": "The sum from `v[1]` to `v[3]` is everything before slot 4 minus everything before slot 1: `p[4] - p[1] = 9 - 3 = 6`. Check: 1 + 4 + 1 = 6. In general, the sum from `a` to `b`, both included, is `p[b + 1] - p[a]`."
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Quando o preparo se paga",
+    "en": "When the preparation pays off"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Somar do zero custa o tamanho do trecho. O preparo custa `n`, uma vez só. Com trechos de `n/2` em média, a partir da terceira consulta o preparo já saiu mais barato.",
+    "en": "Adding from scratch costs the length of the stretch. The preparation costs `n`, once. With stretches of `n/2` on average, from the third query on the preparation is already cheaper."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função media_ate(v):\n  # a mesma ideia, guardando só o último degrau\n  saida ← []; total ← 0\n  para i de 0 até tamanho(v) - 1:\n    total ← total + v[i]\n    acrescente(saida, total / (i + 1))\n  devolva saida",
+    "en": "function mean_so_far(v):\n  # the same idea, keeping only the last step\n  out ← []; total ← 0\n  for i from 0 to size(v) - 1:\n    total ← total + v[i]\n    append(out, total / (i + 1))\n  return out"
+   },
+   "chamada": {
+    "pt": "media_ate([4, 8, 6, 2])",
+    "en": "mean_so_far([4, 8, 6, 2])"
+   },
+   "legenda": {
+    "pt": "A soma que cresce junto com o laço evita recomeçar a conta a cada item.",
+    "en": "A sum that grows along with the loop avoids starting over at every item."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a03.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Monte a escada",
+    "en": "Build the staircase"
+   },
+   "pede": {
+    "pt": "`prefixos(v)` devolve a lista `p` com `tamanho(v) + 1` casas, em que `p[i]` é a soma dos `i` primeiros itens de `v`. Faça em uma passada.",
+    "en": "`prefixes(v)` returns the list `p` with `size(v) + 1` slots, where `p[i]` is the sum of the first `i` items of `v`. Do it in one pass."
+   },
+   "base": {
+    "pt": "função prefixos(v):\n  p ← [0]\n  devolva p",
+    "en": "function prefixes(v):\n  p ← [0]\n  return p"
+   },
+   "solucao": {
+    "pt": "função prefixos(v):\n  p ← [0]\n  para i de 0 até tamanho(v) - 1:\n    acrescente(p, p[i] + v[i])\n  devolva p",
+    "en": "function prefixes(v):\n  p ← [0]\n  for i from 0 to size(v) - 1:\n    append(p, p[i] + v[i])\n  return p"
+   },
+   "chama": {
+    "pt": "prefixos",
+    "en": "prefixes"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "o exemplo da tabela",
+      "en": "the example in the table"
+     },
+     "args": {
+      "pt": "[3, 1, 4, 1, 5]",
+      "en": "[3, 1, 4, 1, 5]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "lista vazia",
+      "en": "empty list"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com negativos",
+      "en": "with negatives"
+     },
+     "args": {
+      "pt": "[5, -5, 2]",
+      "en": "[5, -5, 2]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um item",
+      "en": "one item"
+     },
+     "args": {
+      "pt": "[7]",
+      "en": "[7]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "inteiros",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 40
+   },
+   "grande": {
+    "g": "inteiros",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     20
+    ]
+   },
+   "exemplo": {
+    "pt": "prefixos([3, 1, 4, 1, 5])",
+    "en": "prefixes([3, 1, 4, 1, 5])"
+   },
+   "intacta": true,
+   "dicas": [
+    {
+     "pt": "O degrau novo aproveita o anterior. O que falta somar a `p[i]` para chegar em `p[i + 1]`?",
+     "en": "The new step reuses the previous one. What do you add to `p[i]` to get `p[i + 1]`?"
+    },
+    {
+     "pt": "`p[i + 1] = p[i] + v[i]`.",
+     "en": "`p[i + 1] = p[i] + v[i]`."
+    },
+    {
+     "pt": "Para `i` de 0 até `tamanho(v) - 1`, acrescente `p[i] + v[i]` ao fim de `p`.",
+     "en": "For `i` from 0 to `size(v) - 1`, append `p[i] + v[i]` to `p`."
+    }
+   ],
+   "explica": {
+    "pt": "Cada degrau custa uma soma, porque o trabalho dos anteriores está guardado. É a mesma troca da memoização: um pouco de memória no lugar de contas repetidas.",
+    "en": "Each step costs one addition, because the work of the previous ones is stored. It is the same trade as memoization: a little memory in place of repeated sums."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função prefixos(v):\n  p ← []; total ← 0\n  para cada x em v:\n    total ← total + x\n    acrescente(p, total)\n  devolva p",
+      "en": "function prefixes(v):\n  p ← []; total ← 0\n  for each x in v:\n    total ← total + x\n    append(p, total)\n  return p"
+     },
+     "fb": {
+      "pt": "Falta o degrau zero. Sem `p[0] = 0`, a soma que começa no primeiro item vira um caso especial.",
+      "en": "Step zero is missing. Without `p[0] = 0`, a sum starting at the first item becomes a special case."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função prefixos(v):\n  p ← []\n  para i de 0 até tamanho(v):\n    acrescente(p, soma(pedaço(v, 0, i - 1)))\n  devolva p",
+      "en": "function prefixes(v):\n  p ← []\n  for i from 0 to size(v):\n    append(p, sum(slice(v, 0, i - 1)))\n  return p"
+     },
+     "fb": {
+      "pt": "Os valores estão certos, mas cada degrau soma tudo desde o começo. O degrau anterior já tem essa conta.",
+      "en": "The values are right, but each step adds everything from the start. The previous step already has that sum."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "p",
+     "en": "p"
+    }
+   }
+  },
+  {
+   "id": "a03.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Cinco mil consultas",
+    "en": "Five thousand queries"
+   },
+   "pede": {
+    "pt": "`somas(v, consultas)` recebe as medições e uma lista de pares `[a, b]`. Devolve, na mesma ordem, a soma de `v[a]` até `v[b]`, **com as duas pontas**. O trabalho todo precisa caber em uma passada pelas medições mais uma conta por consulta.",
+    "en": "`sums(v, queries)` receives the readings and a list of pairs `[a, b]`. It returns, in the same order, the sum from `v[a]` to `v[b]`, **both ends included**. All the work must fit in one pass over the readings plus one calculation per query."
+   },
+   "base": {
+    "pt": "função somas(v, consultas):\n  saida ← []\n  para cada a, b em consultas:\n    acrescente(saida, soma(pedaço(v, a, b)))\n  devolva saida",
+    "en": "function sums(v, queries):\n  out ← []\n  for each a, b in queries:\n    append(out, sum(slice(v, a, b)))\n  return out"
+   },
+   "solucao": {
+    "pt": "função somas(v, consultas):\n  p ← [0]\n  para cada x em v: acrescente(p, p[tamanho(p) - 1] + x)\n  saida ← []\n  para cada a, b em consultas:\n    acrescente(saida, p[b + 1] - p[a])\n  devolva saida",
+    "en": "function sums(v, queries):\n  p ← [0]\n  for each x in v: append(p, p[size(p) - 1] + x)\n  out ← []\n  for each a, b in queries:\n    append(out, p[b + 1] - p[a])\n  return out"
+   },
+   "chama": {
+    "pt": "somas",
+    "en": "sums"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "três períodos",
+      "en": "three periods"
+     },
+     "args": {
+      "pt": "[3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]]",
+      "en": "[3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "começa no primeiro",
+      "en": "starts at the first"
+     },
+     "args": {
+      "pt": "[10, 20, 30], [[0, 0], [0, 1]]",
+      "en": "[10, 20, 30], [[0, 0], [0, 1]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sem consultas",
+      "en": "no queries"
+     },
+     "args": {
+      "pt": "[1, 2, 3], []",
+      "en": "[1, 2, 3], []"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com negativos",
+      "en": "with negatives"
+     },
+     "args": {
+      "pt": "[5, -5, 2], [[0, 1], [1, 2]]",
+      "en": "[5, -5, 2], [[0, 1], [1, 2]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "consultas",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 40
+   },
+   "grande": {
+    "g": "consultas",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     50
+    ]
+   },
+   "exemplo": {
+    "pt": "somas([3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]])",
+    "en": "sums([3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]])"
+   },
+   "dicas": [
+    {
+     "pt": "Prepare os prefixos **antes** do laço das consultas, uma vez só.",
+     "en": "Prepare the prefixes **before** the query loop, just once."
+    },
+    {
+     "pt": "A soma de `a` até `b` é `p[b + 1] - p[a]`.",
+     "en": "The sum from `a` to `b` is `p[b + 1] - p[a]`."
+    },
+    {
+     "pt": "Se preparar os prefixos dentro do laço, cada consulta paga `n` de novo, e nada melhora.",
+     "en": "If you build the prefixes inside the loop, each query pays `n` again and nothing improves."
+    }
+   ],
+   "explica": {
+    "pt": "O custo passou de `n × q` para `n + q`. Com 40 mil medições e 5 mil consultas, são cerca de 45 mil passos no lugar de até 200 milhões.",
+    "en": "The cost went from `n × q` to `n + q`. With 40 thousand readings and 5 thousand queries, that is about 45 thousand steps instead of up to 200 million."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função somas(v, consultas):\n  p ← [0]\n  para cada x em v: acrescente(p, p[tamanho(p) - 1] + x)\n  saida ← []\n  para cada a, b em consultas:\n    acrescente(saida, p[b] - p[a])\n  devolva saida",
+      "en": "function sums(v, queries):\n  p ← [0]\n  for each x in v: append(p, p[size(p) - 1] + x)\n  out ← []\n  for each a, b in queries:\n    append(out, p[b] - p[a])\n  return out"
+     },
+     "fb": {
+      "pt": "O item `v[b]` ficou de fora de toda soma. `p[b]` para antes dele: o fim do período é `p[b + 1]`.",
+      "en": "Item `v[b]` was left out of every sum. `p[b]` stops before it: the end of the period is `p[b + 1]`."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função somas(v, consultas):\n  saida ← []\n  para cada a, b em consultas:\n    acrescente(saida, soma(pedaço(v, a, b)))\n  devolva saida",
+      "en": "function sums(v, queries):\n  out ← []\n  for each a, b in queries:\n    append(out, sum(slice(v, a, b)))\n  return out"
+     },
+     "fb": {
+      "pt": "Cada consulta ainda relê o trecho inteiro. Prepare os prefixos uma vez, antes do laço.",
+      "en": "Each query still rereads the whole stretch. Build the prefixes once, before the loop."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "p",
+     "en": "p"
+    }
+   }
+  },
+  {
+   "id": "a03.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O caminho de volta: reservas",
+    "en": "The way back: bookings"
+   },
+   "pede": {
+    "pt": "Agora o problema ao contrário. O observatório tem `n` dias e recebe reservas `[a, b, x]`: do dia `a` ao dia `b`, os dois incluídos, mais `x` visitantes. `visitas(n, reservas)` devolve quantos visitantes há em cada dia. Há milhares de reservas longas, então somar dia por dia não serve.",
+    "en": "Now the problem in reverse. The observatory has `n` days and takes bookings `[a, b, x]`: from day `a` to day `b`, both included, `x` more visitors. `visits(n, bookings)` returns how many visitors there are each day. There are thousands of long bookings, so adding day by day won't do."
+   },
+   "base": {
+    "pt": "função visitas(n, reservas):\n  dias ← lista(n, 0)\n  para cada a, b, x em reservas:\n    para i de a até b: dias[i] ← dias[i] + x\n  devolva dias",
+    "en": "function visits(n, bookings):\n  days ← list(n, 0)\n  for each a, b, x in bookings:\n    for i from a to b: days[i] ← days[i] + x\n  return days"
+   },
+   "solucao": {
+    "pt": "função visitas(n, reservas):\n  muda ← lista(n + 1, 0)\n  para cada a, b, x em reservas:\n    muda[a] ← muda[a] + x\n    muda[b + 1] ← muda[b + 1] - x\n  dias ← []; total ← 0\n  para i de 0 até n - 1:\n    total ← total + muda[i]\n    acrescente(dias, total)\n  devolva dias",
+    "en": "function visits(n, bookings):\n  change ← list(n + 1, 0)\n  for each a, b, x in bookings:\n    change[a] ← change[a] + x\n    change[b + 1] ← change[b + 1] - x\n  days ← []; total ← 0\n  for i from 0 to n - 1:\n    total ← total + change[i]\n    append(days, total)\n  return days"
+   },
+   "chama": {
+    "pt": "visitas",
+    "en": "visits"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "duas que se cruzam",
+      "en": "two that overlap"
+     },
+     "args": {
+      "pt": "5, [[0, 2, 10], [1, 4, 3]]",
+      "en": "5, [[0, 2, 10], [1, 4, 3]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "até o último dia",
+      "en": "up to the last day"
+     },
+     "args": {
+      "pt": "3, [[2, 2, 7]]",
+      "en": "3, [[2, 2, 7]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhuma reserva",
+      "en": "no bookings"
+     },
+     "args": {
+      "pt": "4, []",
+      "en": "4, []"
+     }
+    },
+    {
+     "nome": {
+      "pt": "a mesma faixa duas vezes",
+      "en": "the same range twice"
+     },
+     "args": {
+      "pt": "3, [[0, 2, 1], [0, 2, 1]]",
+      "en": "3, [[0, 2, 1], [0, 2, 1]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "reservas",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "reservas",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     50
+    ]
+   },
+   "exemplo": {
+    "pt": "visitas(6, [[0, 2, 10], [1, 4, 3]])",
+    "en": "visits(6, [[0, 2, 10], [1, 4, 3]])"
+   },
+   "dicas": [
+    {
+     "pt": "De um dia para o outro, o número só **muda** quando uma reserva começa ou acaba. Anote só as mudanças.",
+     "en": "From one day to the next, the number only **changes** when a booking starts or ends. Write down only the changes."
+    },
+    {
+     "pt": "Crie `muda` com uma casa a mais. A reserva `[a, b, x]` soma `x` em `muda[a]` e tira `x` em `muda[b + 1]`.",
+     "en": "Create `change` with one extra slot. The booking `[a, b, x]` adds `x` at `change[a]` and subtracts `x` at `change[b + 1]`."
+    },
+    {
+     "pt": "Depois, a soma dos prefixos de `muda` reconstrói os dias, em uma passada.",
+     "en": "Then the prefix sums of `change` rebuild the days, in one pass."
+    }
+   ],
+   "explica": {
+    "pt": "Prefixo e diferença são operações inversas, como somar e subtrair. Cada reserva custa duas contas, seja de um dia ou de um ano. A casa extra existe para a reserva que vai até o último dia.",
+    "en": "Prefix and difference are inverse operations, like adding and subtracting. Each booking costs two calculations, whether it lasts a day or a year. The extra slot is there for the booking that runs to the last day."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função visitas(n, reservas):\n  muda ← lista(n + 1, 0)\n  para cada a, b, x em reservas:\n    muda[a] ← muda[a] + x\n    muda[b] ← muda[b] - x\n  dias ← []; total ← 0\n  para i de 0 até n - 1:\n    total ← total + muda[i]\n    acrescente(dias, total)\n  devolva dias",
+      "en": "function visits(n, bookings):\n  change ← list(n + 1, 0)\n  for each a, b, x in bookings:\n    change[a] ← change[a] + x\n    change[b] ← change[b] - x\n  days ← []; total ← 0\n  for i from 0 to n - 1:\n    total ← total + change[i]\n    append(days, total)\n  return days"
+     },
+     "fb": {
+      "pt": "O dia `b` ainda está dentro da reserva. A saída acontece no dia seguinte: `b + 1`.",
+      "en": "Day `b` is still inside the booking. The guests leave on the next day: `b + 1`."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função visitas(n, reservas):\n  dias ← lista(n, 0)\n  para cada a, b, x em reservas:\n    para i de a até b: dias[i] ← dias[i] + x\n  devolva dias",
+      "en": "function visits(n, bookings):\n  days ← list(n, 0)\n  for each a, b, x in bookings:\n    for i from a to b: days[i] ← days[i] + x\n  return days"
+     },
+     "fb": {
+      "pt": "Certo, mas uma reserva de um ano custa um ano de somas. Anote só onde o número muda.",
+      "en": "Right, but a year-long booking costs a year of additions. Write down only where the number changes."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "muda",
+     "en": "change"
+    }
+   }
+  },
+  {
+   "id": "a03.4",
+   "tipo": "decisao",
+   "titulo": {
+    "pt": "O sensor que se corrige",
+    "en": "The sensor that corrects itself"
+   },
+   "pede": {
+    "pt": "Um lote novo de sensores **corrige medições antigas** o tempo todo: a cada consulta de soma, chega também uma correção em um minuto qualquer. São 40 mil medições. O que fazer com a lista de prefixos?",
+    "en": "A new batch of sensors **corrects old readings** all the time: for every sum query there is also a correction to some past minute. There are 40 thousand readings. What do you do with the prefix list?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Manter os prefixos e, a cada correção, refazer a partir do minuto corrigido, já que a consulta continua custando uma subtração",
+      "en": "Keep the prefixes and, on each correction, rebuild from the corrected minute on, since a query still costs a single subtraction"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A consulta fica barata, mas uma correção no começo do mês refaz 40 mil degraus. Com uma correção por consulta, o custo médio volta a ser O(n).",
+      "en": "Queries stay cheap, but a correction early in the month rebuilds 40 thousand steps. With one correction per query, the average cost is back to O(n)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar por uma árvore de somas, em que cada nó guarda a soma da sua metade: consulta e correção custam O(log n)",
+      "en": "Switch to a sum tree, where each node holds the sum of its half: query and correction both cost O(log n)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada correção mexe só nos nós do caminho até a raiz, uns 16 para 40 mil medições, e a consulta junta poucos nós.",
+      "en": "Each correction only touches the nodes on the path to the root, about 16 for 40 thousand readings, and a query combines a few nodes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Largar os prefixos e somar o período a cada consulta, porque a correção passa a custar uma gravação só e o código fica menor",
+      "en": "Drop the prefixes and add the period up on each query, because a correction then costs a single write and the code gets shorter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A correção fica ótima, e a consulta volta a ler até 40 mil medições. Com as duas em igual quantidade, você só mudou o problema de lugar.",
+      "en": "Corrections become great, and queries go back to reading up to 40 thousand readings. With both equally frequent, you only moved the problem elsewhere."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Faça a conta do **pior** dos dois lados: quanto custa uma consulta e quanto custa uma correção em cada opção?",
+     "en": "Work out the **worse** of the two sides: what does a query cost and what does a correction cost in each option?"
+    },
+    {
+     "pt": "Uma opção é ótima na consulta, outra é ótima na correção. Aqui as duas acontecem na mesma quantidade.",
+     "en": "One option is great for queries, another is great for corrections. Here both happen equally often."
+    },
+    {
+     "pt": "Procure a opção em que nenhuma das duas operações custa O(n).",
+     "en": "Look for the option where neither operation costs O(n)."
+    }
+   ],
+   "explica": {
+    "pt": "Prefixos são perfeitos para dados **parados**. Quando os dados mudam no mesmo ritmo das perguntas, a árvore de somas (ou a árvore de Fenwick, uma versão compacta dela) equilibra os dois lados em O(log n).",
+    "en": "Prefixes are perfect for data that **stands still**. When data changes as fast as it is queried, a sum tree (or the Fenwick tree, a compact version of it) balances both sides at O(log n)."
+   }
+  },
+  {
+   "id": "a03.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Trechos com saldo exato",
+    "en": "Stretches with an exact balance"
+   },
+   "pede": {
+    "pt": "A usina também **gasta** energia, então há medições negativas. Escreva `trechos_com_soma(v, alvo)`: **quantos** trechos seguidos (com pelo menos um item) somam exatamente `alvo`. A janela da missão anterior não serve aqui, e testar todos os trechos é quadrático.",
+    "en": "The plant also **uses** energy, so some readings are negative. Write `runs_with_sum(v, target)`: **how many** consecutive stretches (with at least one item) add up to exactly `target`. The window from the previous mission does not work here, and trying every stretch is quadratic."
+   },
+   "base": {
+    "pt": "função trechos_com_soma(v, alvo):\n  devolva 0",
+    "en": "function runs_with_sum(v, target):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função trechos_com_soma(v, alvo):\n  vezes_visto ← mapa(); vezes_visto[0] ← 1\n  total ← 0; conta ← 0\n  para cada x em v:\n    total ← total + x\n    se total - alvo em vezes_visto: conta ← conta + vezes_visto[total - alvo]\n    se total em vezes_visto: vezes_visto[total] ← vezes_visto[total] + 1\n    senão: vezes_visto[total] ← 1\n  devolva conta",
+    "en": "function runs_with_sum(v, target):\n  times_seen ← map(); times_seen[0] ← 1\n  total ← 0; count ← 0\n  for each x in v:\n    total ← total + x\n    if total - target in times_seen: count ← count + times_seen[total - target]\n    if total in times_seen: times_seen[total] ← times_seen[total] + 1\n    else: times_seen[total] ← 1\n  return count"
+   },
+   "chama": {
+    "pt": "trechos_com_soma",
+    "en": "runs_with_sum"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "com negativos",
+      "en": "with negatives"
+     },
+     "args": {
+      "pt": "[3, 4, -7, 1, 3, 3, 1, -4], 7",
+      "en": "[3, 4, -7, 1, 3, 3, 1, -4], 7"
+     }
+    },
+    {
+     "nome": {
+      "pt": "começa no primeiro item",
+      "en": "starts at the first item"
+     },
+     "args": {
+      "pt": "[5, 1], 5",
+      "en": "[5, 1], 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "alvo zero",
+      "en": "target zero"
+     },
+     "args": {
+      "pt": "[0, 0, 0], 0",
+      "en": "[0, 0, 0], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhum",
+      "en": "none"
+     },
+     "args": {
+      "pt": "[1, 2, 3], 100",
+      "en": "[1, 2, 3], 100"
+     }
+    },
+    {
+     "nome": {
+      "pt": "lista vazia",
+      "en": "empty list"
+     },
+     "args": {
+      "pt": "[], 0",
+      "en": "[], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "saldos",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "saldos",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     45
+    ]
+   },
+   "exemplo": {
+    "pt": "trechos_com_soma([3, 4, -7, 1, 3, 3], 7)",
+    "en": "runs_with_sum([3, 4, -7, 1, 3, 3], 7)"
+   },
+   "dicas": [
+    {
+     "pt": "Um trecho de `a` até `b` soma `alvo` quando `p[b + 1] - p[a] = alvo`. Fixe o fim: que valor `p[a]` precisa ter?",
+     "en": "A stretch from `a` to `b` adds up to `target` when `p[b + 1] - p[a] = target`. Fix the end: what value must `p[a]` have?"
+    },
+    {
+     "pt": "Percorra somando. A cada item, a pergunta é: **quantos** prefixos anteriores valem `total - alvo`? Um mapa de “quantas vezes já vi esta soma” responde na hora.",
+     "en": "Walk along, adding. At each item the question is: **how many** earlier prefixes equal `total - target`? A map of “how many times have I seen this sum” answers at once."
+    },
+    {
+     "pt": "Comece o mapa com a soma 0 vista uma vez: é o prefixo vazio, usado pelos trechos que começam no primeiro item. E consulte **antes** de anotar o total atual.",
+     "en": "Start the map with sum 0 seen once: it is the empty prefix, used by stretches that start at the first item. And look up **before** recording the current total."
+    }
+   ],
+   "explica": {
+    "pt": "Você juntou duas ferramentas: o prefixo transforma “soma de um trecho” em diferença de dois números, e o mapa acha o par na hora. É o problema do par da balsa outra vez, agora entre prefixos.",
+    "en": "You combined two tools: the prefix turns “sum of a stretch” into the difference of two numbers, and the map finds the pair at once. It is the ferry pair problem again, this time among prefixes."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função trechos_com_soma(v, alvo):\n  vezes_visto ← mapa()\n  total ← 0; conta ← 0\n  para cada x em v:\n    total ← total + x\n    se total - alvo em vezes_visto: conta ← conta + vezes_visto[total - alvo]\n    se total em vezes_visto: vezes_visto[total] ← vezes_visto[total] + 1\n    senão: vezes_visto[total] ← 1\n  devolva conta",
+      "en": "function runs_with_sum(v, target):\n  times_seen ← map()\n  total ← 0; count ← 0\n  for each x in v:\n    total ← total + x\n    if total - target in times_seen: count ← count + times_seen[total - target]\n    if total in times_seen: times_seen[total] ← times_seen[total] + 1\n    else: times_seen[total] ← 1\n  return count"
+     },
+     "fb": {
+      "pt": "Os trechos que começam no **primeiro** item não foram contados: falta o prefixo vazio, de soma 0, no mapa inicial.",
+      "en": "Stretches that start at the **first** item were not counted: the empty prefix, with sum 0, is missing from the initial map."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função trechos_com_soma(v, alvo):\n  vistos ← conjunto([0])\n  total ← 0; conta ← 0\n  para cada x em v:\n    total ← total + x\n    se total - alvo em vistos: conta ← conta + 1\n    acrescente(vistos, total)\n  devolva conta",
+      "en": "function runs_with_sum(v, target):\n  seen ← set([0])\n  total ← 0; count ← 0\n  for each x in v:\n    total ← total + x\n    if total - target in seen: count ← count + 1\n    append(seen, total)\n  return count"
+     },
+     "fb": {
+      "pt": "Um conjunto diz **se** a soma já apareceu, não quantas vezes. Com zeros e negativos, a mesma soma se repete, e cada vez é um trecho diferente.",
+      "en": "A set tells you **whether** the sum has appeared, not how many times. With zeros and negatives the same sum comes back, and each time is a different stretch."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função trechos_com_soma(v, alvo):\n  vezes_visto ← mapa(); vezes_visto[0] ← 1\n  total ← 0; conta ← 0\n  para cada x em v:\n    total ← total + x\n    se total em vezes_visto: vezes_visto[total] ← vezes_visto[total] + 1\n    senão: vezes_visto[total] ← 1\n    se total - alvo em vezes_visto: conta ← conta + vezes_visto[total - alvo]\n  devolva conta",
+      "en": "function runs_with_sum(v, target):\n  times_seen ← map(); times_seen[0] ← 1\n  total ← 0; count ← 0\n  for each x in v:\n    total ← total + x\n    if total in times_seen: times_seen[total] ← times_seen[total] + 1\n    else: times_seen[total] ← 1\n    if total - target in times_seen: count ← count + times_seen[total - target]\n  return count"
+     },
+     "fb": {
+      "pt": "Você anotou o total atual antes de consultar. Com alvo 0, ele conta a si mesmo: um trecho sem nenhum item.",
+      "en": "You recorded the current total before looking up. With target 0 it counts itself: a stretch with no items at all."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função trechos_com_soma(v, alvo):\n  conta ← 0\n  para i de 0 até tamanho(v) - 1:\n    total ← 0\n    para j de i até tamanho(v) - 1:\n      total ← total + v[j]\n      se total = alvo: conta ← conta + 1\n  devolva conta",
+      "en": "function runs_with_sum(v, target):\n  count ← 0\n  for i from 0 to size(v) - 1:\n    total ← 0\n    for j from i to size(v) - 1:\n      total ← total + v[j]\n      if total = target: count ← count + 1\n  return count"
+     },
+     "fb": {
+      "pt": "Certo, mas testa todos os trechos. Pergunte a um mapa quantos prefixos anteriores servem.",
+      "en": "Right, but it tries every stretch. Ask a map how many earlier prefixes will do."
+     },
+     "lenta": true
+    }
+   ],
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "Prefixo funciona para operações que se desfazem: soma se desfaz com subtração. Para o **máximo** de um trecho não há como “descontar” o começo, e a ferramenta é outra (árvore de segmentos ou tabela esparsa). E, se os dados mudam, os prefixos vencem.",
+  "en": "Prefixes work for operations that can be undone: a sum is undone by subtracting. For the **maximum** of a stretch there is no way to “discount” the start, and the tool is another one (segment tree or sparse table). And when the data changes, the prefixes go stale."
+ },
+ "trabalho": {
+  "pt": "Painéis de métricas guardam somas acumuladas por essa razão. Em imagens, a versão de duas dimensões se chama imagem integral e foi a base dos primeiros detectores de rosto em tempo real. Em SQL, é o `SUM(...) OVER (ORDER BY ...)`.",
+  "en": "Metrics dashboards store running totals for this reason. In images, the two-dimensional version is called an integral image and was the basis of the first real-time face detectors. In SQL, it is `SUM(...) OVER (ORDER BY ...)`."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 08: guardar para não refazer",
+    "en": "World 08 lesson: store instead of redoing"
+   },
+   "url": "#/licao/recursao-ou-laco"
+  },
+  {
+   "texto": {
+    "pt": "Mole.sql: funções de janela",
+    "en": "Mole.sql: window functions"
+   },
+   "url": "/mole-sql/"
+  }
+ ],
+ "fontes": []
+}

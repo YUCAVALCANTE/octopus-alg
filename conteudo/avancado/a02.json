@@ -1,0 +1,825 @@
+{
+ "id": "a02",
+ "mundo": "03",
+ "predio": "janela",
+ "minutos": 50,
+ "quem": "lia",
+ "titulo": {
+  "pt": "Dois ponteiros e janela",
+  "en": "Two pointers and a window"
+ },
+ "resumo": {
+  "pt": "Trocar dois laços encaixados por dois índices que só andam para a frente, e saber dizer por que nenhum par bom é pulado.",
+  "en": "Swap two nested loops for two indices that only move forward, and be able to say why no good pair is skipped."
+ },
+ "caso": [
+  {
+   "pt": "A balsa de Octópolis leva duas caixas por viagem, e só parte quando as duas somam exatamente o peso de equilíbrio. Com 20 mil caixas na doca, testar todos os pares dá quase **200 milhões** de somas.",
+   "en": "Octopolis's ferry carries two crates per trip, and it only leaves when the two add up to exactly the balance weight. With 20 thousand crates on the dock, trying every pair takes almost **200 million** sums."
+  },
+  {
+   "pt": "As caixas já estão em ordem de peso. Com dois ponteiros, um em cada ponta da fila, bastam 20 mil passos.",
+   "en": "The crates are already sorted by weight. With two pointers, one at each end of the line, 20 thousand steps are enough."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Dois ponteiros: cada soma descarta uma caixa",
+    "en": "Two pointers: every sum rules out a crate"
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função existe_par(v, alvo):\n  i ← 0; j ← tamanho(v) - 1\n  enquanto i < j:\n    total ← v[i] + v[j]\n    se total = alvo: devolva verdadeiro\n    se total < alvo: i ← i + 1   # v[i] é leve demais até com a mais pesada\n    senão: j ← j - 1             # v[j] é pesada demais até com a mais leve\n  devolva falso",
+    "en": "function pair_exists(v, target):\n  i ← 0; j ← size(v) - 1\n  while i < j:\n    total ← v[i] + v[j]\n    if total = target: return true\n    if total < target: i ← i + 1   # v[i] is too light even with the heaviest\n    else: j ← j - 1             # v[j] is too heavy even with the lightest\n  return false"
+   },
+   "chamada": {
+    "pt": "existe_par([2, 3, 5, 8, 13, 21], 16)",
+    "en": "pair_exists([2, 3, 5, 8, 13, 21], 16)"
+   },
+   "legenda": {
+    "pt": "A soma 2 + 21 passa de 16. Se 21 não cabe nem com a caixa **mais leve** que resta, ela não cabe com nenhuma: sai da busca com um teste só.",
+    "en": "The sum 2 + 21 exceeds 16. If 21 does not fit even with the **lightest** crate left, it fits with none: it leaves the search after a single test."
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Esse é o argumento que faz a técnica valer: cada passo elimina um item com **todos** os seus pares. São no máximo `n` passos, porque os ponteiros nunca voltam.",
+    "en": "That is the argument that makes the technique work: each step rules out an item together with **all** of its pairs. There are at most `n` steps, because the pointers never go back."
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Janela: um trecho que estica e encolhe",
+    "en": "Window: a stretch that grows and shrinks"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Para perguntas sobre **trechos seguidos**, os dois ponteiros andam no mesmo sentido. A ponta da direita estica o trecho; quando ele quebra a regra, a ponta da esquerda anda até a regra voltar a valer. O laço de dentro assusta, mas somando a execução toda a ponta esquerda anda no máximo `n` casas. O total fica perto de `2n`, e não de `n²`.",
+    "en": "For questions about **consecutive stretches**, both pointers move the same way. The right end grows the stretch; when it breaks the rule, the left end moves until the rule holds again. The inner loop looks scary, but over the whole run the left end moves at most `n` slots. The total is close to `2n`, nowhere near `n²`."
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "Quando não usar: a janela só funciona se esticar sempre empurra a medida para um lado e encolher sempre empurra para o outro. Na etapa 4 você vai derrubar um programa que esqueceu isso.",
+    "en": "When not to use it: the window only works if growing always pushes the measure one way and shrinking always pushes it the other. In stage 4 you will break a program that forgot this."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a02.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O par da balsa",
+    "en": "The ferry pair"
+   },
+   "pede": {
+    "pt": "`par(v, alvo)` recebe os pesos em ordem crescente e devolve `[i, j]`, com `i < j`, de duas caixas que somam `alvo`. Se não houver, devolve `[]`. Qualquer par certo serve. O programa abaixo acerta, mas testa tudo: deixe-o linear, sem criar outra lista.",
+    "en": "`pair(v, target)` receives the weights in increasing order and returns `[i, j]`, with `i < j`, for two crates that add up to `target`. If there are none, it returns `[]`. Any correct pair will do. The program below is right but tries everything: make it linear, without building another list."
+   },
+   "base": {
+    "pt": "função par(v, alvo):\n  para i de 0 até tamanho(v) - 1:\n    para j de i + 1 até tamanho(v) - 1:\n      se v[i] + v[j] = alvo: devolva [i, j]\n  devolva []",
+    "en": "function pair(v, target):\n  for i from 0 to size(v) - 1:\n    for j from i + 1 to size(v) - 1:\n      if v[i] + v[j] = target: return [i, j]\n  return []"
+   },
+   "solucao": {
+    "pt": "função par(v, alvo):\n  i ← 0; j ← tamanho(v) - 1\n  enquanto i < j:\n    total ← v[i] + v[j]\n    se total = alvo: devolva [i, j]\n    se total < alvo: i ← i + 1\n    senão: j ← j - 1\n  devolva []",
+    "en": "function pair(v, target):\n  i ← 0; j ← size(v) - 1\n  while i < j:\n    total ← v[i] + v[j]\n    if total = target: return [i, j]\n    if total < target: i ← i + 1\n    else: j ← j - 1\n  return []"
+   },
+   "chama": {
+    "pt": "par",
+    "en": "pair"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "par no meio",
+      "en": "pair in the middle"
+     },
+     "args": {
+      "pt": "[1, 3, 4, 6, 10], 10",
+      "en": "[1, 3, 4, 6, 10], 10"
+     }
+    },
+    {
+     "nome": {
+      "pt": "a mesma caixa não vale duas vezes",
+      "en": "the same crate can't count twice"
+     },
+     "args": {
+      "pt": "[1, 5, 9], 18",
+      "en": "[1, 5, 9], 18"
+     }
+    },
+    {
+     "nome": {
+      "pt": "pesos iguais",
+      "en": "equal weights"
+     },
+     "args": {
+      "pt": "[4, 4], 8",
+      "en": "[4, 4], 8"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sem par",
+      "en": "no pair"
+     },
+     "args": {
+      "pt": "[1, 2, 3], 100",
+      "en": "[1, 2, 3], 100"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma caixa só",
+      "en": "a single crate"
+     },
+     "args": {
+      "pt": "[5], 10",
+      "en": "[5], 10"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "ordenada_soma",
+    "n": [
+     0,
+     9
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "sem_par",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     30
+    ],
+    "cel": [
+     "1",
+     30
+    ]
+   },
+   "exemplo": {
+    "pt": "par([1, 3, 4, 6, 10, 15], 13)",
+    "en": "pair([1, 3, 4, 6, 10, 15], 13)"
+   },
+   "confere": "par",
+   "intacta": true,
+   "dicas": [
+    {
+     "pt": "Comece com um ponteiro em cada ponta. Se a soma é pequena, qual dos dois precisa andar?",
+     "en": "Start with a pointer at each end. If the sum is too small, which one has to move?"
+    },
+    {
+     "pt": "Soma menor que o alvo: `i` anda para a direita. Soma maior: `j` anda para a esquerda.",
+     "en": "Sum below the target: `i` moves right. Sum above it: `j` moves left."
+    },
+    {
+     "pt": "O laço é `enquanto i < j:`. Com `≤`, a mesma caixa seria somada a ela mesma.",
+     "en": "The loop is `while i < j:`. With `≤`, a crate would be added to itself."
+    }
+   ],
+   "explica": {
+    "pt": "Cada comparação elimina uma caixa de vez. A lista em ordem é o que autoriza o descarte: sem ela, uma soma pequena não diz nada sobre os outros pares.",
+    "en": "Each comparison rules a crate out for good. The sorted order is what allows it: without it, a small sum says nothing about the other pairs."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função par(v, alvo):\n  i ← 0; j ← tamanho(v) - 1\n  enquanto i ≤ j:\n    total ← v[i] + v[j]\n    se total = alvo: devolva [i, j]\n    se total < alvo: i ← i + 1\n    senão: j ← j - 1\n  devolva []",
+      "en": "function pair(v, target):\n  i ← 0; j ← size(v) - 1\n  while i ≤ j:\n    total ← v[i] + v[j]\n    if total = target: return [i, j]\n    if total < target: i ← i + 1\n    else: j ← j - 1\n  return []"
+     },
+     "fb": {
+      "pt": "Com `i ≤ j`, os dois ponteiros chegam a apontar para a mesma caixa, e ela é somada a si mesma.",
+      "en": "With `i ≤ j`, both pointers end up on the same crate, and it gets added to itself."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função par(v, alvo):\n  para i de 0 até tamanho(v) - 1:\n    para j de i + 1 até tamanho(v) - 1:\n      se v[i] + v[j] = alvo: devolva [i, j]\n  devolva []",
+      "en": "function pair(v, target):\n  for i from 0 to size(v) - 1:\n    for j from i + 1 to size(v) - 1:\n      if v[i] + v[j] = target: return [i, j]\n  return []"
+     },
+     "fb": {
+      "pt": "Certo, mas testa todos os pares. A lista está em ordem: uma soma já diz qual ponta pode ser descartada.",
+      "en": "Right, but it tries every pair. The list is sorted: one sum already tells you which end can be ruled out."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função par(v, alvo):\n  i ← 0; j ← tamanho(v) - 1\n  enquanto i < j:\n    total ← v[i] + v[j]\n    se total = alvo: devolva [i, j]\n    se total < alvo: j ← j - 1\n    senão: i ← i + 1\n  devolva []",
+      "en": "function pair(v, target):\n  i ← 0; j ← size(v) - 1\n  while i < j:\n    total ← v[i] + v[j]\n    if total = target: return [i, j]\n    if total < target: j ← j - 1\n    else: i ← i + 1\n  return []"
+     },
+     "fb": {
+      "pt": "Os lados estão trocados: soma pequena pede uma caixa mais pesada, e as mais pesadas estão à direita de `i`.",
+      "en": "The sides are swapped: a small sum calls for a heavier crate, and the heavier ones are to the right of `i`."
+     }
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "v",
+     "en": "v"
+    }
+   }
+  },
+  {
+   "id": "a02.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O maior trecho sem repetir",
+    "en": "The longest stretch with no repeat"
+   },
+   "pede": {
+    "pt": "Uma mensagem chega como texto. Escreva `maior_sem_repetir(s)`: o tamanho do maior trecho **seguido** em que nenhuma letra aparece duas vezes. Em `\"abba\"`, a resposta é 2.",
+    "en": "A message arrives as text. Write `longest_unique(s)`: the size of the longest **consecutive** stretch in which no letter appears twice. In `\"abba\"`, the answer is 2."
+   },
+   "base": {
+    "pt": "função maior_sem_repetir(s):\n  dentro ← conjunto()\n  ini ← 0; melhor ← 0\n  para fim de 0 até tamanho(s) - 1:\n    # s[fim] quer entrar. O que precisa sair antes?\n    acrescente(dentro, s[fim])\n    melhor ← máximo(melhor, fim - ini + 1)\n  devolva melhor",
+    "en": "function longest_unique(s):\n  inside ← set()\n  lo ← 0; best ← 0\n  for hi from 0 to size(s) - 1:\n    # s[hi] wants in. What has to leave first?\n    append(inside, s[hi])\n    best ← max(best, hi - lo + 1)\n  return best"
+   },
+   "solucao": {
+    "pt": "função maior_sem_repetir(s):\n  dentro ← conjunto()\n  ini ← 0; melhor ← 0\n  para fim de 0 até tamanho(s) - 1:\n    enquanto s[fim] em dentro:\n      remova(dentro, s[ini])\n      ini ← ini + 1\n    acrescente(dentro, s[fim])\n    melhor ← máximo(melhor, fim - ini + 1)\n  devolva melhor",
+    "en": "function longest_unique(s):\n  inside ← set()\n  lo ← 0; best ← 0\n  for hi from 0 to size(s) - 1:\n    while s[hi] in inside:\n      remove(inside, s[lo])\n      lo ← lo + 1\n    append(inside, s[hi])\n    best ← max(best, hi - lo + 1)\n  return best"
+   },
+   "chama": {
+    "pt": "maior_sem_repetir",
+    "en": "longest_unique"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "o repetido está colado",
+      "en": "the repeat is right next to it"
+     },
+     "args": {
+      "pt": "\"abba\"",
+      "en": "\"abba\""
+     }
+    },
+    {
+     "nome": {
+      "pt": "nada repete",
+      "en": "nothing repeats"
+     },
+     "args": {
+      "pt": "\"coral\"",
+      "en": "\"coral\""
+     }
+    },
+    {
+     "nome": {
+      "pt": "tudo igual",
+      "en": "all the same"
+     },
+     "args": {
+      "pt": "\"aaaa\"",
+      "en": "\"aaaa\""
+     }
+    },
+    {
+     "nome": {
+      "pt": "texto vazio",
+      "en": "empty text"
+     },
+     "args": {
+      "pt": "\"\"",
+      "en": "\"\""
+     }
+    },
+    {
+     "nome": {
+      "pt": "o melhor está no fim",
+      "en": "the best is at the end"
+     },
+     "args": {
+      "pt": "\"aabacde\"",
+      "en": "\"aabacde\""
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "palavra",
+    "n": [
+     0,
+     12
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "texto_variado",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     45
+    ]
+   },
+   "exemplo": {
+    "pt": "maior_sem_repetir(\"abcbdaef\")",
+    "en": "longest_unique(\"abcbdaef\")"
+   },
+   "dicas": [
+    {
+     "pt": "Se `s[fim]` já está na janela, a janela precisa encolher pela esquerda até essa letra sair.",
+     "en": "If `s[hi]` is already in the window, the window must shrink from the left until that letter leaves."
+    },
+    {
+     "pt": "Um `se` tira uma letra só. Pode ser preciso tirar várias: use `enquanto s[fim] em dentro`.",
+     "en": "An `if` removes a single letter. You may need to remove several: use `while s[hi] in inside`."
+    },
+    {
+     "pt": "Dentro do laço: `remova(dentro, s[ini])` e `ini ← ini + 1`. Depois dele, a letra nova entra.",
+     "en": "Inside the loop: `remove(inside, s[lo])` and `lo ← lo + 1`. After it, the new letter comes in."
+    }
+   ],
+   "explica": {
+    "pt": "O conjunto guarda exatamente as letras de `s[ini..fim]`: esse é o invariante. Cada letra entra uma vez e sai no máximo uma vez, então o trabalho todo é proporcional a `n`.",
+    "en": "The set holds exactly the letters of `s[lo..hi]`: that is the invariant. Each letter comes in once and leaves at most once, so the total work is proportional to `n`."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função maior_sem_repetir(s):\n  dentro ← conjunto()\n  ini ← 0; melhor ← 0\n  para fim de 0 até tamanho(s) - 1:\n    se s[fim] em dentro:\n      remova(dentro, s[ini])\n      ini ← ini + 1\n    acrescente(dentro, s[fim])\n    melhor ← máximo(melhor, fim - ini + 1)\n  devolva melhor",
+      "en": "function longest_unique(s):\n  inside ← set()\n  lo ← 0; best ← 0\n  for hi from 0 to size(s) - 1:\n    if s[hi] in inside:\n      remove(inside, s[lo])\n      lo ← lo + 1\n    append(inside, s[hi])\n    best ← max(best, hi - lo + 1)\n  return best"
+     },
+     "fb": {
+      "pt": "Seu programa tira uma letra só quando acha repetição. A repetida pode estar mais à frente, e a janela continua com duas iguais.",
+      "en": "Your program removes a single letter when it finds a repeat. The repeated one may be further along, and the window still holds two of the same."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função maior_sem_repetir(s):\n  ultimo ← mapa()\n  ini ← 0; melhor ← 0\n  para fim de 0 até tamanho(s) - 1:\n    se s[fim] em ultimo: ini ← ultimo[s[fim]] + 1\n    ultimo[s[fim]] ← fim\n    melhor ← máximo(melhor, fim - ini + 1)\n  devolva melhor",
+      "en": "function longest_unique(s):\n  last ← map()\n  lo ← 0; best ← 0\n  for hi from 0 to size(s) - 1:\n    if s[hi] in last: lo ← last[s[hi]] + 1\n    last[s[hi]] ← hi\n    best ← max(best, hi - lo + 1)\n  return best"
+     },
+     "fb": {
+      "pt": "Pular para depois da última vez é uma boa ideia, mas assim `ini` pode andar para **trás**. Em \"abba\", o segundo `a` leva a janela de volta ao começo. Use o maior entre os dois.",
+      "en": "Jumping past the last time is a good idea, but this way `lo` can move **backwards**. In \"abba\", the second `a` takes the window back to the start. Use the larger of the two."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função maior_sem_repetir(s):\n  vistos ← conjunto(); conta ← 0; melhor ← 0\n  para cada c em s:\n    se c em vistos:\n      vistos ← conjunto(); conta ← 0\n    acrescente(vistos, c)\n    conta ← conta + 1\n    melhor ← máximo(melhor, conta)\n  devolva melhor",
+      "en": "function longest_unique(s):\n  seen ← set(); count ← 0; best ← 0\n  for each c in s:\n    if c in seen:\n      seen ← set(); count ← 0\n    append(seen, c)\n    count ← count + 1\n    best ← max(best, count)\n  return best"
+     },
+     "fb": {
+      "pt": "Ao achar uma repetição você joga a janela inteira fora. As letras entre a repetida antiga e a nova continuam boas.",
+      "en": "When you find a repeat you throw the whole window away. The letters between the old one and the new one are still good."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função maior_sem_repetir(s):\n  melhor ← 0\n  para i de 0 até tamanho(s) - 1:\n    vistos ← conjunto()\n    j ← i\n    enquanto j < tamanho(s) e não (s[j] em vistos):\n      acrescente(vistos, s[j]); j ← j + 1\n    melhor ← máximo(melhor, j - i)\n  devolva melhor",
+      "en": "function longest_unique(s):\n  best ← 0\n  for i from 0 to size(s) - 1:\n    seen ← set()\n    j ← i\n    while j < size(s) and not (s[j] in seen):\n      append(seen, s[j]); j ← j + 1\n    best ← max(best, j - i)\n  return best"
+     },
+     "fb": {
+      "pt": "Certo, mas recomeça do zero a cada letra. Aproveite a janela que já estava montada.",
+      "en": "Right, but it starts over at every letter. Reuse the window you had already built."
+     },
+     "lenta": true
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função maior_sem_repetir(s):\n  ultimo ← mapa()\n  ini ← 0; melhor ← 0\n  para fim de 0 até tamanho(s) - 1:\n    se s[fim] em ultimo: ini ← máximo(ini, ultimo[s[fim]] + 1)\n    ultimo[s[fim]] ← fim\n    melhor ← máximo(melhor, fim - ini + 1)\n  devolva melhor",
+     "en": "function longest_unique(s):\n  last ← map()\n  lo ← 0; best ← 0\n  for hi from 0 to size(s) - 1:\n    if s[hi] in last: lo ← max(lo, last[s[hi]] + 1)\n    last[s[hi]] ← hi\n    best ← max(best, hi - lo + 1)\n  return best"
+    }
+   ]
+  },
+  {
+   "id": "a02.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O menor trecho que enche o porão",
+    "en": "The shortest stretch that fills the hold"
+   },
+   "pede": {
+    "pt": "As caixas agora vêm na ordem de chegada, todas com peso maior que zero. Escreva `menor_trecho(v, alvo)`: o tamanho do menor trecho seguido com soma **maior ou igual** a `alvo`. Se nem a lista toda chega lá, devolva 0.",
+    "en": "The crates now come in order of arrival, all heavier than zero. Write `shortest_run(v, target)`: the size of the shortest consecutive stretch whose sum is **greater than or equal to** `target`. If not even the whole list gets there, return 0."
+   },
+   "base": {
+    "pt": "função menor_trecho(v, alvo):\n  devolva 0",
+    "en": "function shortest_run(v, target):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função menor_trecho(v, alvo):\n  ini ← 0; total ← 0; melhor ← 0\n  para fim de 0 até tamanho(v) - 1:\n    total ← total + v[fim]\n    enquanto total ≥ alvo:\n      se melhor = 0 ou fim - ini + 1 < melhor: melhor ← fim - ini + 1\n      total ← total - v[ini]\n      ini ← ini + 1\n  devolva melhor",
+    "en": "function shortest_run(v, target):\n  lo ← 0; total ← 0; best ← 0\n  for hi from 0 to size(v) - 1:\n    total ← total + v[hi]\n    while total ≥ target:\n      if best = 0 or hi - lo + 1 < best: best ← hi - lo + 1\n      total ← total - v[lo]\n      lo ← lo + 1\n  return best"
+   },
+   "chama": {
+    "pt": "menor_trecho",
+    "en": "shortest_run"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "vários trechos servem",
+      "en": "several stretches work"
+     },
+     "args": {
+      "pt": "[2, 3, 1, 2, 4, 3], 7",
+      "en": "[2, 3, 1, 2, 4, 3], 7"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma caixa resolve",
+      "en": "one crate is enough"
+     },
+     "args": {
+      "pt": "[1, 1, 9, 1], 8",
+      "en": "[1, 1, 9, 1], 8"
+     }
+    },
+    {
+     "nome": {
+      "pt": "precisa de todas",
+      "en": "it takes them all"
+     },
+     "args": {
+      "pt": "[1, 1, 1, 1], 4",
+      "en": "[1, 1, 1, 1], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "não chega",
+      "en": "never gets there"
+     },
+     "args": {
+      "pt": "[1, 2], 10",
+      "en": "[1, 2], 10"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sem caixas",
+      "en": "no crates"
+     },
+     "args": {
+      "pt": "[], 3",
+      "en": "[], 3"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "positivos_alvo",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "positivos_grande",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     45
+    ],
+    "cel": [
+     "1",
+     30
+    ]
+   },
+   "exemplo": {
+    "pt": "menor_trecho([2, 3, 1, 2, 4, 3], 7)",
+    "en": "shortest_run([2, 3, 1, 2, 4, 3], 7)"
+   },
+   "dicas": [
+    {
+     "pt": "Estique pela direita somando. Quando a soma alcança o alvo, a janela serve: dá para fazer o mesmo com menos caixas?",
+     "en": "Grow to the right, adding. When the sum reaches the target the window works: could fewer crates do the same?"
+    },
+    {
+     "pt": "Enquanto a soma continuar maior ou igual ao alvo, anote o tamanho e tire a caixa da esquerda.",
+     "en": "While the sum stays at or above the target, record the size and remove the crate on the left."
+    },
+    {
+     "pt": "O tamanho da janela é `fim - ini + 1`. Use `melhor = 0` para dizer “ainda não achei nenhuma”.",
+     "en": "The window size is `hi - lo + 1`. Use `best = 0` to mean “none found yet”."
+    }
+   ],
+   "explica": {
+    "pt": "Aqui a janela encolhe enquanto **serve**, e não quando quebra. Com pesos positivos, tirar uma caixa sempre diminui a soma, então o primeiro momento em que ela deixa de servir encerra a conta para aquele `fim`.",
+    "en": "Here the window shrinks while it **works**, rather than when it breaks. With positive weights, removing a crate always lowers the sum, so the first moment it stops working settles the matter for that `hi`."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função menor_trecho(v, alvo):\n  ini ← 0; total ← 0; melhor ← 0\n  para fim de 0 até tamanho(v) - 1:\n    total ← total + v[fim]\n    se total ≥ alvo:\n      se melhor = 0 ou fim - ini + 1 < melhor: melhor ← fim - ini + 1\n      total ← total - v[ini]\n      ini ← ini + 1\n  devolva melhor",
+      "en": "function shortest_run(v, target):\n  lo ← 0; total ← 0; best ← 0\n  for hi from 0 to size(v) - 1:\n    total ← total + v[hi]\n    if total ≥ target:\n      if best = 0 or hi - lo + 1 < best: best ← hi - lo + 1\n      total ← total - v[lo]\n      lo ← lo + 1\n  return best"
+     },
+     "fb": {
+      "pt": "Uma caixa pesada no fim pode dispensar **várias** do começo. Encolha com `enquanto`, até a soma ficar abaixo do alvo.",
+      "en": "A heavy crate at the end can make **several** at the start unnecessary. Shrink with `while`, until the sum drops below the target."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função menor_trecho(v, alvo):\n  ini ← 0; total ← 0; melhor ← 0\n  para fim de 0 até tamanho(v) - 1:\n    total ← total + v[fim]\n    enquanto total > alvo:\n      se melhor = 0 ou fim - ini + 1 < melhor: melhor ← fim - ini + 1\n      total ← total - v[ini]\n      ini ← ini + 1\n  devolva melhor",
+      "en": "function shortest_run(v, target):\n  lo ← 0; total ← 0; best ← 0\n  for hi from 0 to size(v) - 1:\n    total ← total + v[hi]\n    while total > target:\n      if best = 0 or hi - lo + 1 < best: best ← hi - lo + 1\n      total ← total - v[lo]\n      lo ← lo + 1\n  return best"
+     },
+     "fb": {
+      "pt": "O enunciado aceita soma **igual** ao alvo, e seu programa só aceita maior.",
+      "en": "The task accepts a sum **equal** to the target, and your program only accepts a larger one."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função menor_trecho(v, alvo):\n  melhor ← 0\n  para i de 0 até tamanho(v) - 1:\n    total ← 0\n    para j de i até tamanho(v) - 1:\n      total ← total + v[j]\n      se total ≥ alvo e (melhor = 0 ou j - i + 1 < melhor): melhor ← j - i + 1\n  devolva melhor",
+      "en": "function shortest_run(v, target):\n  best ← 0\n  for i from 0 to size(v) - 1:\n    total ← 0\n    for j from i to size(v) - 1:\n      total ← total + v[j]\n      if total ≥ target and (best = 0 or j - i + 1 < best): best ← j - i + 1\n  return best"
+     },
+     "fb": {
+      "pt": "O resultado está certo, mas cada começo refaz as somas do anterior. Com pesos positivos, `ini` nunca precisa voltar.",
+      "en": "The result is right, but every start redoes the previous one's sums. With positive weights, `lo` never has to go back."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "v",
+     "en": "v"
+    }
+   }
+  },
+  {
+   "id": "a02.4",
+   "tipo": "contraexemplo",
+   "titulo": {
+    "pt": "Quebre a janela",
+    "en": "Break the window"
+   },
+   "pede": {
+    "pt": "O porão ganhou balões, que têm peso **negativo**. Alguém reaproveitou a sua janela da etapa 3 sem mudar nada. Escreva uma entrada `[pesos], alvo` em que ela dá a resposta errada. O alvo precisa ser pelo menos 1.",
+    "en": "The hold now has balloons, which have **negative** weight. Someone reused your window from stage 3 without changing anything. Write an input `[weights], target` for which it gives the wrong answer. The target must be at least 1."
+   },
+   "programas": [
+    {
+     "codigo": {
+      "pt": "função menor_trecho(v, alvo):\n  ini ← 0; total ← 0; melhor ← 0\n  para fim de 0 até tamanho(v) - 1:\n    total ← total + v[fim]\n    enquanto total ≥ alvo:\n      se melhor = 0 ou fim - ini + 1 < melhor: melhor ← fim - ini + 1\n      total ← total - v[ini]\n      ini ← ini + 1\n  devolva melhor",
+      "en": "function shortest_run(v, target):\n  lo ← 0; total ← 0; best ← 0\n  for hi from 0 to size(v) - 1:\n    total ← total + v[hi]\n    while total ≥ target:\n      if best = 0 or hi - lo + 1 < best: best ← hi - lo + 1\n      total ← total - v[lo]\n      lo ← lo + 1\n  return best"
+     },
+     "nome": {
+      "pt": "a janela da etapa 3, agora com pesos negativos",
+      "en": "the stage 3 window, now with negative weights"
+     },
+     "fb": {
+      "pt": "Um peso negativo no começo esconde uma soma boa: a janela só encolhe depois de alcançar o alvo, e ele não é alcançado.",
+      "en": "A negative weight at the start hides a good sum: the window only shrinks after reaching the target, and the target is never reached."
+     }
+    }
+   ],
+   "certo": {
+    "pt": "função menor_trecho(v, alvo):\n  melhor ← 0\n  para i de 0 até tamanho(v) - 1:\n    total ← 0\n    para j de i até tamanho(v) - 1:\n      total ← total + v[j]\n      se total ≥ alvo e (melhor = 0 ou j - i + 1 < melhor): melhor ← j - i + 1\n  devolva melhor",
+    "en": "function shortest_run(v, target):\n  best ← 0\n  for i from 0 to size(v) - 1:\n    total ← 0\n    for j from i to size(v) - 1:\n      total ← total + v[j]\n      if total ≥ target and (best = 0 or j - i + 1 < best): best ← j - i + 1\n  return best"
+   },
+   "chama": {
+    "pt": "menor_trecho",
+    "en": "shortest_run"
+   },
+   "solucao": {
+    "pt": "[-1, 5], 5",
+    "en": "[-1, 5], 5"
+   },
+   "valida": "com_negativo",
+   "dicas": [
+    {
+     "pt": "A janela só tira caixas da esquerda **depois** que a soma alcança o alvo. O que acontece se a primeira caixa puxa a soma para baixo?",
+     "en": "The window only removes crates from the left **after** the sum reaches the target. What happens if the first crate pulls the sum down?"
+    },
+    {
+     "pt": "Procure uma lista em que uma caixa sozinha já serve, mas a soma desde o começo não chega lá.",
+     "en": "Look for a list where a single crate is enough, but the sum from the start never gets there."
+    },
+    {
+     "pt": "Experimente duas caixas: a primeira negativa, a segunda igual ao alvo.",
+     "en": "Try two crates: the first negative, the second equal to the target."
+    }
+   ],
+   "explica": {
+    "pt": "Com negativos, esticar pode **diminuir** a soma, e o argumento da etapa 3 cai. Guardar a condição (“todos positivos”) junto do código vale tanto quanto o código. Para somas com negativos, a próxima missão tem outra ferramenta: os prefixos.",
+    "en": "With negatives, growing can **lower** the sum, and the argument from stage 3 falls apart. Keeping the condition (“all positive”) next to the code is worth as much as the code. For sums with negatives, the next mission has another tool: prefixes."
+   },
+   "base": {
+    "pt": "[4, -2, 3], 5",
+    "en": "[4, -2, 3], 5"
+   },
+   "quantas": 1,
+   "fracas": [
+    {
+     "pt": "[4, 1], 5",
+     "en": "[4, 1], 5"
+    },
+    {
+     "pt": "[5, -1], 5",
+     "en": "[5, -1], 5"
+    }
+   ],
+   "forma": {
+    "pt": "Uma lista de até 12 números, uma vírgula e o alvo.",
+    "en": "A list of up to 12 numbers, a comma and the target."
+   }
+  },
+  {
+   "id": "a02.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O maior tanque entre duas paredes",
+    "en": "The largest tank between two walls"
+   },
+   "pede": {
+    "pt": "`paredes[i]` é a altura da parede na posição `i`. Escolhendo duas paredes, a água entre elas ocupa `mínimo(altura das duas) × distância`. As paredes do meio não atrapalham. Escreva `maior_tanque(paredes)`, que devolve a maior área possível, ou 0 se houver menos de duas paredes. A lista **não** está em ordem, e mesmo assim dá para fazer em tempo linear.",
+    "en": "`walls[i]` is the height of the wall at position `i`. If you pick two walls, the water between them takes up `min(the two heights) × distance`. The walls in the middle don't get in the way. Write `largest_tank(walls)`, which returns the largest possible area, or 0 if there are fewer than two walls. The list is **not** sorted, and it can still be done in linear time."
+   },
+   "base": {
+    "pt": "função maior_tanque(paredes):\n  devolva 0",
+    "en": "function largest_tank(walls):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função maior_tanque(paredes):\n  i ← 0; j ← tamanho(paredes) - 1; melhor ← 0\n  enquanto i < j:\n    melhor ← máximo(melhor, mínimo(paredes[i], paredes[j]) × (j - i))\n    se paredes[i] < paredes[j]: i ← i + 1\n    senão: j ← j - 1\n  devolva melhor",
+    "en": "function largest_tank(walls):\n  i ← 0; j ← size(walls) - 1; best ← 0\n  while i < j:\n    best ← max(best, min(walls[i], walls[j]) × (j - i))\n    if walls[i] < walls[j]: i ← i + 1\n    else: j ← j - 1\n  return best"
+   },
+   "chama": {
+    "pt": "maior_tanque",
+    "en": "largest_tank"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "as mais altas estão perto",
+      "en": "the tallest are close together"
+     },
+     "args": {
+      "pt": "[1, 8, 6, 2, 5, 4, 8, 3, 7]",
+      "en": "[1, 8, 6, 2, 5, 4, 8, 3, 7]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "duas paredes",
+      "en": "two walls"
+     },
+     "args": {
+      "pt": "[3, 5]",
+      "en": "[3, 5]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma parede",
+      "en": "one wall"
+     },
+     "args": {
+      "pt": "[9]",
+      "en": "[9]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhuma",
+      "en": "none"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "todas iguais",
+      "en": "all equal"
+     },
+     "args": {
+      "pt": "[4, 4, 4, 4]",
+      "en": "[4, 4, 4, 4]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "alturas",
+    "n": [
+     0,
+     10
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "alturas",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     40
+    ]
+   },
+   "exemplo": {
+    "pt": "maior_tanque([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+    "en": "largest_tank([1, 8, 6, 2, 5, 4, 8, 3, 7])"
+   },
+   "dicas": [
+    {
+     "pt": "Comece com a maior largura possível: uma parede em cada ponta. Para achar algo melhor, a largura só diminui. O que precisa aumentar?",
+     "en": "Start with the greatest possible width: a wall at each end. To find anything better, the width can only shrink. What has to grow?"
+    },
+    {
+     "pt": "A área é limitada pela parede **mais baixa**. Ficando com ela e trocando a outra, a altura não sobe e a largura cai.",
+     "en": "The area is limited by the **shorter** wall. If you keep it and change the other one, the height can't rise and the width drops."
+    },
+    {
+     "pt": "Então a parede mais baixa já deu o melhor que podia: anote a área e ande com ela.",
+     "en": "So the shorter wall has already given its best: record the area and move that one."
+    }
+   ],
+   "explica": {
+    "pt": "A prova é por descarte: fixada a parede mais baixa, qualquer parceira mais próxima dá largura menor e altura no máximo igual. Nenhum par dela pode ganhar do que já foi anotado, e ela sai sem risco.",
+    "en": "The proof is by elimination: with the shorter wall fixed, any closer partner gives less width and at most the same height. None of its pairs can beat what was already recorded, so it can leave safely."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função maior_tanque(paredes):\n  i ← 0; j ← tamanho(paredes) - 1; melhor ← 0\n  enquanto i < j:\n    melhor ← máximo(melhor, mínimo(paredes[i], paredes[j]) × (j - i))\n    se paredes[i] > paredes[j]: i ← i + 1\n    senão: j ← j - 1\n  devolva melhor",
+      "en": "function largest_tank(walls):\n  i ← 0; j ← size(walls) - 1; best ← 0\n  while i < j:\n    best ← max(best, min(walls[i], walls[j]) × (j - i))\n    if walls[i] > walls[j]: i ← i + 1\n    else: j ← j - 1\n  return best"
+     },
+     "fb": {
+      "pt": "Você está andando com a parede **mais alta**. A mais baixa continua limitando a água, e a largura só cai.",
+      "en": "You are moving the **taller** wall. The shorter one still limits the water, and the width only drops."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função maior_tanque(paredes):\n  i ← 0; j ← tamanho(paredes) - 1; melhor ← 0\n  enquanto i < j:\n    melhor ← máximo(melhor, mínimo(paredes[i], paredes[j]) × (j - i + 1))\n    se paredes[i] < paredes[j]: i ← i + 1\n    senão: j ← j - 1\n  devolva melhor",
+      "en": "function largest_tank(walls):\n  i ← 0; j ← size(walls) - 1; best ← 0\n  while i < j:\n    best ← max(best, min(walls[i], walls[j]) × (j - i + 1))\n    if walls[i] < walls[j]: i ← i + 1\n    else: j ← j - 1\n  return best"
+     },
+     "fb": {
+      "pt": "A distância entre as posições `i` e `j` é `j - i`. O `+ 1` conta paredes, e aqui interessa o espaço entre elas.",
+      "en": "The distance between positions `i` and `j` is `j - i`. The `+ 1` counts walls, and here the space between them is what matters."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função maior_tanque(paredes):\n  melhor ← 0\n  para i de 0 até tamanho(paredes) - 1:\n    para j de i + 1 até tamanho(paredes) - 1:\n      melhor ← máximo(melhor, mínimo(paredes[i], paredes[j]) × (j - i))\n  devolva melhor",
+      "en": "function largest_tank(walls):\n  best ← 0\n  for i from 0 to size(walls) - 1:\n    for j from i + 1 to size(walls) - 1:\n      best ← max(best, min(walls[i], walls[j]) × (j - i))\n  return best"
+     },
+     "fb": {
+      "pt": "Certo, mas são todos os pares. Pense em qual das duas paredes das pontas já deu o melhor que podia.",
+      "en": "Right, but that is every pair. Think about which of the two end walls has already given its best."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "paredes",
+     "en": "walls"
+    },
+    "tipo": "barras"
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "Dois ponteiros pedem um motivo para descartar: ordem, ou uma medida que só cresce ou só cai. Sem isso, a técnica roda, termina e erra em silêncio. Para pares numa lista fora de ordem, um conjunto dos valores vistos resolve em O(n) gastando memória.",
+  "en": "Two pointers need a reason to discard: order, or a measure that only grows or only falls. Without it, the technique runs, finishes and is silently wrong. For pairs in an unsorted list, a set of seen values does it in O(n) at the cost of memory."
+ },
+ "trabalho": {
+  "pt": "Janelas aparecem em limite de pedidos por minuto, detecção de fraude em sequência e no controle de fluxo do TCP. Dois ponteiros são o coração da intercalação e da junção de tabelas já ordenadas nos bancos de dados.",
+  "en": "Windows show up in per-minute rate limits, fraud detection over sequences and TCP flow control. Two pointers are the heart of merging and of joining pre-sorted tables in databases."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 02: contar passos",
+    "en": "World 02 lesson: counting steps"
+   },
+   "url": "#/licao/contar-passos"
+  }
+ ],
+ "fontes": []
+}

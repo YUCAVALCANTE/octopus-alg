@@ -1,0 +1,110 @@
+{
+ "bairros": [
+  {
+   "nome": {
+    "pt": "Rua das Conchas",
+    "en": "Shell Street"
+   },
+   "assunto": {
+    "pt": "Técnicas de lista",
+    "en": "List techniques"
+   },
+   "missoes": [
+    "a01",
+    "a02",
+    "a03",
+    "a04"
+   ]
+  }
+ ],
+ "missoes": [
+  {
+   "id": "a01",
+   "mundo": "04",
+   "predio": "comporta",
+   "minutos": 45,
+   "titulo": {
+    "pt": "Primeira e última ocorrência",
+    "en": "First and last occurrence"
+   },
+   "resumo": {
+    "pt": "Buscar a fronteira numa lista com repetidos, provar que a busca está certa e usar a mesma ideia para achar a menor resposta que serve.",
+    "en": "Search for the boundary in a list with repeats, prove the search right, and use the same idea to find the smallest answer that works."
+   },
+   "etapas": [
+    "a01.1",
+    "a01.2",
+    "a01.3",
+    "a01.4"
+   ],
+   "v": "9f0432ae"
+  },
+  {
+   "id": "a02",
+   "mundo": "03",
+   "predio": "janela",
+   "minutos": 50,
+   "titulo": {
+    "pt": "Dois ponteiros e janela",
+    "en": "Two pointers and a window"
+   },
+   "resumo": {
+    "pt": "Trocar dois laços encaixados por dois índices que só andam para a frente, e saber dizer por que nenhum par bom é pulado.",
+    "en": "Swap two nested loops for two indices that only move forward, and be able to say why no good pair is skipped."
+   },
+   "etapas": [
+    "a02.1",
+    "a02.2",
+    "a02.3",
+    "a02.4",
+    "a02.5"
+   ],
+   "v": "4b9a13f6"
+  },
+  {
+   "id": "a03",
+   "mundo": "03",
+   "predio": "escadaria",
+   "minutos": 45,
+   "titulo": {
+    "pt": "Soma de prefixos",
+    "en": "Prefix sums"
+   },
+   "resumo": {
+    "pt": "Gastar uma passada de preparo para responder milhares de perguntas de soma com uma subtração cada.",
+    "en": "Spend one pass of preparation to answer thousands of sum questions with one subtraction each."
+   },
+   "etapas": [
+    "a03.1",
+    "a03.2",
+    "a03.3",
+    "a03.4",
+    "a03.5"
+   ],
+   "v": "23f43073"
+  },
+  {
+   "id": "a04",
+   "mundo": "04",
+   "predio": "guindaste",
+   "minutos": 55,
+   "titulo": {
+    "pt": "Conserte o programa",
+    "en": "Fix the program"
+   },
+   "resumo": {
+    "pt": "Receber código de outra pessoa, achar a entrada que o derruba, provar o conserto e reconhecer o defeito que se esconde na memória compartilhada.",
+    "en": "Take over someone else's code, find the input that breaks it, prove the fix, and recognise the bug that hides in shared memory."
+   },
+   "etapas": [
+    "a04.1",
+    "a04.2",
+    "a04.3",
+    "a04.4",
+    "a04.5",
+    "a04.6"
+   ],
+   "v": "278a5d15"
+  }
+ ]
+}
