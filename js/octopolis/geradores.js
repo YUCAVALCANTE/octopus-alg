@@ -102,6 +102,26 @@ export const GERADORES = {
   setas_rota_grande: (n, r) => { const as = setas(n, r, n); return { args: [n, as, 0, n - 1], t: n * as.length }; },
   cambio: (n, r) => ({ args: [cambio(n, r, r() < .55 ? de(r, 2, 4) : 0)] }),
   cambio_grande: (n, r) => ({ args: [cambio(n, r, n > 10 ? 4 : 0)] }),
+  ate: n => ({ args: [n] }),
+  potencias: (n, r) => ({ args: [de(r, 0, 40), n, de(r, 1, n > 50 ? 30000 : 50)] }),
+  base_expoente: (n, r) => ({ args: [de(r, 1, 5), n] }),
+  inteiros_grandes: (n, r) => ({ args: [lista(n, () => de(r, 0, 4 * n))] }),
+  kesimo: (n, r) => ({ args: [mistura(lista(n, () => de(r, 0, n > 20 ? n >> 2 : 9)), r), n > 20 ? n >> 1 : de(r, 0, n - 1)] }),
+  mochila: (n, r) => ({ args: [lista(n, () => [de(r, 1, 8), de(r, 1, 15)]), de(r, 0, 18)] }),
+  mochila_grande: (n, r) => { const cap = 4 * n; return { args: [lista(n, () => [de(r, 1, 6), de(r, 1, 50)]), cap], t: n * cap }; },
+  duas_palavras: (n, r) => ({ args: [lista(n, () => 'abcd'[de(r, 0, 3)]).join(''), lista(de(r, 0, 7), () => 'abcd'[de(r, 0, 3)]).join('')] }),
+  duas_listas: (n, r) => ({ args: [lista(n, () => de(r, 0, 5)), lista(n, () => de(r, 3, 9))] }),
+  duas_versoes: (n, r) => { const a = lista(n, () => PAL[de(r, 0, 5)]), b = a.filter(() => r() > .25); for (let k = de(r, 0, 2); k > 0; k--) b.splice(de(r, 0, b.length), 0, PAL[de(r, 0, 7)]); return { args: [a, b] }; },
+  mapa: (n, r) => ({ args: [cidades(n, r)] }),
+  mapa_cortes: (n, r) => { const f = sorteador(77); return { args: [cidades(n, f)] }; },
+  rota_mapa: (n, r) => ({ args: [mistura(lista(n, i => i), r), cidades(n, r)] }),
+  rota_mapa_fixa: (n, r) => ({ args: [[0, ...mistura(lista(n - 1, i => i + 1), r)], cidades(n, r)] }),
+  diarios: (n, r) => ({ args: [lista(n, () => lista(de(r, 0, 5), () => PAL[de(r, 0, 5)]))] }),
+  diarios_grandes: (n, r) => ({ args: [lista(n, i => ['mar', PAL[de(r, 0, 9)], 'p' + i])], t: 3 * n }),
+  duas_sem_repetir: (n, r) => { const q = n > 20 ? 2 * n : 12, f = () => mistura(lista(q, i => i), r).slice(0, n).sort(num); return { args: [f(), f()] }; },
+  grutas_origem: (n, r) => ({ args: [vizinhanca(n, rede(n, r, n, n > 20)), de(r, 0, n - 1)] }),
+  mergulho: (n, r) => { const g = de(r, 1, 5), ts = lista(de(r, 1, 3), () => PAL[de(r, 0, 3)]); if (r() < .1) ts.push('zzz'); return { args: [lista(n, () => lista(de(r, 1, 6), () => PAL[de(r, 0, 4)])), lista(n, () => de(r, 0, g - 1)), vizinhanca(g, rede(g, r, 2, r() < .6)), ts, de(r, 0, g - 1)] }; },
+  mergulho_grande: (n, r) => ({ args: [lista(n, () => [PAL[de(r, 0, 2)], PAL[de(r, 0, 2)], PAL[de(r, 3, 9)]]), lista(n, () => de(r, 0, n - 1)), vizinhanca(n, rede(n, r, n >> 1)), [PAL[0], PAL[1]], 0] }),
   tanques_grandes: (n, r) => { const v = lista(n, () => de(r, 5e5, 1e6)); return { args: [v, n + de(r, 1, 3 * n)], t: n }; },
 };
 
@@ -154,6 +174,28 @@ CONFERENTES.rota = ({ args: [, as, a, b], veio, certo }) => {
   const x = custo(veio), y = custo(certo); if (Array.isArray(x)) return D(`Não existe aresta de ${x[0]} para ${x[1]}.`, `There is no edge from ${x[0]} to ${x[1]}.`);
   return x === y ? null : D(`Esse caminho existe e custa ${x}. O melhor custa ${y}.`, `That path exists and costs ${x}. The best costs ${y}.`);
 };
+CONFERENTES.carga = ({ args: [itens, cap], veio, certo }) => {
+  if (!ehLista(veio) || !veio.every(i => Number.isInteger(i) && i >= 0 && i < itens.length)) return D('A resposta é uma lista de posições de objetos, começando em 0.', 'The answer is a list of object positions, starting at 0.');
+  if (veio.some((x, i) => i && x <= veio[i - 1])) return D('As posições precisam vir em ordem crescente e sem repetir.', 'The positions must come in increasing order, without repeats.');
+  const s = (v, k) => v.reduce((a, i) => a + itens[i][k], 0), p = s(veio, 0), v = s(veio, 1), m = s(certo, 1);
+  return p > cap ? D(`Essa carga pesa ${p}, e o limite é ${cap}.`, `This cargo weighs ${p}, and the limit is ${cap}.`) : v < m ? D(`Essa carga cabe e vale ${v}. Dá para chegar a ${m}.`, `This cargo fits and is worth ${v}. You can get to ${m}.`) : null;
+};
+CONFERENTES.diferencas = ({ args: [a, b], veio, certo }) => {
+  if (!ehLista(veio) || !veio.every(x => ehLista(x) && x.length === 2 && ['=', '-', '+'].includes(x[0]))) return D('Cada item da resposta é um par `[sinal, linha]`, com sinal `"="`, `"-"` ou `"+"`.', 'Each item in the answer is a pair `[sign, line]`, with sign `"="`, `"-"` or `"+"`.');
+  const le = s => veio.filter(x => x[0] === '=' || x[0] === s).map(x => x[1]);
+  if (!iguais(le('-'), a)) return D('Lendo só `=` e `-`, não sai a versão antiga.', 'Reading only `=` and `-` does not give the old version.');
+  if (!iguais(le('+'), b)) return D('Lendo só `=` e `+`, não sai a versão nova.', 'Reading only `=` and `+` does not give the new version.');
+  const q = v => v.filter(x => x[0] === '=').length; return q(veio) >= q(certo) ? null : D(`As duas versões saem certas, mas só ${q(veio)} ${q(veio) === 1 ? 'linha ficou' : 'linhas ficaram'} com \`=\`, e dá para manter ${q(certo)}.`, `Both versions come out right, but only ${q(veio)} ${q(veio) === 1 ? 'line' : 'lines'} kept \`=\`, and you can keep ${q(certo)}.`);
+};
+CONFERENTES.vinte = ({ veio, certo }) => (veio >= certo * 1.2 ? D('', '') : null);
+CONFERENTES.melhoria = ({ args: [rota, d], veio }) => {
+  if (!ehLista(veio) || !iguais(veio.slice().sort(num), rota.slice().sort(num))) return D('A rota devolvida precisa ter as mesmas grutas, uma vez cada.', 'The returned route must have the same caves, once each.');
+  if (veio[0] !== rota[0]) return D('A rota precisa começar na mesma gruta.', 'The route must start at the same cave.');
+  const n = veio.length, anda = v => v.reduce((s, x, i) => s + d[x][v[(i + 1) % n]], 0), x = anda(veio), y = anda(rota);
+  if (x > y) return D(`A rota piorou: media ${y} e agora mede ${x}.`, `The route got worse: it measured ${y} and now measures ${x}.`);
+  for (let i = 1; i < n - 1; i++) for (let j = i + 1; j < n; j++) { const a = veio[i - 1], b = veio[i], c = veio[j], e = veio[(j + 1) % n], g = d[a][b] + d[c][e] - d[a][c] - d[b][e]; if (g > 0) return D(`Ainda dá para melhorar: invertendo o pedaço das posições ${i} a ${j}, a volta encurta ${g}.`, `It can still improve: reversing the piece from position ${i} to ${j} shortens the tour by ${g}.`); }
+  return null;
+};
 const soNumeros = v => ehLista(v) && v.every(x => typeof x === 'number' && Number.isFinite(x));
 export const REGRAS = {
   lista_curta: ([v]) => (!soNumeros(v) || v.length < 1 || v.length > 8 ? D('Escreva uma lista com 1 a 8 números, como `[4, 2]`.', 'Write a list with 1 to 8 numbers, such as `[4, 2]`.') : null),
@@ -170,5 +212,14 @@ REGRAS.setas_negativas = ([n, as]) => {
   if (!as.some(e => e[0] < 0)) return D('Falta um peso negativo. Com todos positivos, o Dijkstra está certo.', 'A negative weight is missing. With all of them positive, Dijkstra is right.');
   const d = Array(n).fill(0); for (let k = 0; k < n; k++) for (const [w, a, b] of as) if (d[a] + w < d[b]) d[b] = d[a] + w;
   return as.some(([w, a, b]) => d[a] + w < d[b]) ? D('Esse mapa tem um ciclo negativo: dar voltas nele rende para sempre, e não existe menor caminho.', 'This map has a negative cycle: going round it pays forever, and there is no shortest path.') : null;
+};
+REGRAS.na_linha = ([p]) => (!ehLista(p) || p.length < 3 || p.length > 8 || !p.every(Number.isInteger) ? D('Escreva uma lista com 3 a 8 números inteiros.', 'Write a list with 3 to 8 whole numbers.') : new Set(p).size !== p.length ? D('Duas grutas estão no mesmo lugar. Use posições diferentes.', 'Two caves are in the same place. Use different positions.') : p.some(x => Math.abs(x) > 1000) ? D('Use posições de -1000 a 1000.', 'Use positions from -1000 to 1000.') : null);
+REGRAS.mergulho = ([docs, onde, viz, termos, origem]) => {
+  const textos = v => ehLista(v) && v.every(x => typeof x === 'string'), g = ehLista(viz) ? viz.length : 0, gruta = x => Number.isInteger(x) && x >= 0 && x < g;
+  if (!ehLista(docs) || !docs.length || docs.length > 6 || !docs.every(textos)) return D('`docs` é uma lista de 1 a 6 diários, cada um uma lista de palavras entre aspas.', '`docs` is a list of 1 to 6 logs, each one a list of words in quotes.');
+  if (!g || g > 5 || !viz.every(v => ehLista(v) && v.every(e => ehLista(e) && e.length === 2 && gruta(e[0]) && e[1] > 0))) return D('`viz` tem de 1 a 5 grutas, e cada canal é um par `[gruta, distância]` com distância positiva.', '`adj` has 1 to 5 caves, and each canal is a pair `[cave, distance]` with a positive distance.');
+  if (!ehLista(onde) || onde.length !== docs.length || !onde.every(gruta)) return D('`onde` precisa ter uma gruta que existe para cada diário.', '`where` must have one existing cave for each log.');
+  if (!textos(termos) || !termos.length) return D('`termos` é uma lista com pelo menos uma palavra.', '`terms` is a list with at least one word.');
+  return gruta(origem) ? null : D(`A origem é uma gruta de 0 a ${g - 1}.`, `The source is a cave from 0 to ${g - 1}.`);
 };
 export { PAL, de, lista, mistura, rede, vizinhanca, relevo, cidades, reg, avl, altura, num, Registro, Mapa, iguais, copiar };

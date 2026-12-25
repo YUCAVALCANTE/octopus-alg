@@ -1,0 +1,825 @@
+{
+ "id": "a14",
+ "mundo": "11",
+ "predio": "bussola",
+ "minutos": 65,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Quando ninguém sabe resolver rápido",
+  "en": "When nobody knows a fast way"
+ },
+ "resumo": {
+  "pt": "Reconhecer um problema difícil de verdade, resolvê-lo exato quando é pequeno e chegar perto quando é grande, sabendo o que se perde.",
+  "en": "Recognise a truly hard problem, solve it exactly when it is small and get close when it is large, knowing what you give up."
+ },
+ "caso": [
+  {
+   "pt": "O carteiro de Octópolis precisa passar uma vez em cada uma das 20 grutas e voltar para casa pelo menor caminho. São 19 × 18 × ... × 1 ÷ 2 voltas possíveis: cerca de 60 quatrilhões.",
+   "en": "Octopolis's mail carrier must visit each of the 20 caves once and return home by the shortest route. There are 19 × 18 × ... × 1 ÷ 2 possible tours: about 60 quadrillion."
+  },
+  {
+   "pt": "Este é o problema do caixeiro-viajante. Ninguém no mundo conhece um algoritmo rápido que acerte sempre, e ninguém provou que ele não existe. O carteiro sai amanhã cedo mesmo assim.",
+   "en": "This is the travelling salesman problem. Nobody in the world knows a fast algorithm that is always right, and nobody has proved that there isn't one. The mail carrier leaves tomorrow morning all the same."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Fácil de conferir, difícil de achar",
+    "en": "Easy to check, hard to find"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Se alguém entrega uma rota e diz “mede menos de 100”, você confere em `n` passos. **Achar** essa rota parece exigir tentar quase tudo. Os problemas de sim ou não cuja resposta “sim” se confere rápido formam a classe **NP**. Os que se **resolvem** rápido formam a classe **P**. Se as duas são iguais é a pergunta aberta mais famosa da computação, com prêmio de um milhão de dólares.",
+    "en": "If someone hands you a route and says “it measures less than 100”, you check it in `n` steps. **Finding** that route seems to require trying almost everything. Yes-or-no problems whose “yes” can be checked quickly form the class **NP**. Those that can be **solved** quickly form the class **P**. Whether the two are equal is the most famous open question in computing, with a million-dollar prize."
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Alguns problemas de NP são **NP-completos**: um algoritmo rápido para um deles daria um algoritmo rápido para todos os de NP. A pergunta “existe uma volta com menos de `x`?” é um deles. Reconhecer isso no trabalho poupa meses.",
+    "en": "Some NP problems are **NP-complete**: a fast algorithm for one of them would give a fast algorithm for all of NP. The question “is there a tour shorter than `x`?” is one of them. Recognising this at work saves months."
+   }
+  },
+  {
+   "b": "tabela",
+   "colunas": [
+    {
+     "pt": "Você precisa de...",
+     "en": "You need..."
+    },
+    {
+     "pt": "Saída honesta",
+     "en": "Honest way out"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "resposta exata, `n` pequeno",
+      "en": "an exact answer, small `n`"
+     },
+     {
+      "pt": "busca exaustiva com cortes",
+      "en": "exhaustive search with pruning"
+     }
+    ],
+    [
+     {
+      "pt": "algo bom, agora",
+      "en": "something good, now"
+     },
+     {
+      "pt": "heurística: um guloso e melhorias",
+      "en": "a heuristic: greedy plus improvements"
+     }
+    ],
+    [
+     {
+      "pt": "garantia de distância do ótimo",
+      "en": "a guarantee of closeness"
+     },
+     {
+      "pt": "algoritmo de aproximação",
+      "en": "an approximation algorithm"
+     }
+    ],
+    [
+     {
+      "pt": "um caso especial",
+      "en": "a special case"
+     },
+     {
+      "pt": "procurar a estrutura que o torna fácil",
+      "en": "look for the structure that makes it easy"
+     }
+    ]
+   ],
+   "legenda": {
+    "pt": "O que fazer diante de um problema NP-completo",
+    "en": "What to do when facing an NP-complete problem"
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função voltas(n):\n  total ← 1\n  para i de 2 até n - 1: total ← total × i\n  devolva total div 2",
+    "en": "function tours(n):\n  total ← 1\n  for i from 2 to n - 1: total ← total × i\n  return total div 2"
+   },
+   "chamada": {
+    "pt": "voltas(10)",
+    "en": "tours(10)"
+   },
+   "legenda": {
+    "pt": "Quantas voltas diferentes há com `n` lugares, sem contar o sentido. Rode com 10, 15 e 20.",
+    "en": "How many different tours there are with `n` places, ignoring direction. Run it with 10, 15 and 20."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a14.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Conferir é fácil",
+    "en": "Checking is easy"
+   },
+   "pede": {
+    "pt": "`d[i][j]` é a distância entre as grutas `i` e `j`. `comprimento(rota, d)` devolve o tamanho da volta completa: passa pelas grutas na ordem da lista e **volta** da última para a primeira.",
+    "en": "`d[i][j]` is the distance between caves `i` and `j`. `length(route, d)` returns the size of the complete tour: it visits the caves in the order of the list and **returns** from the last to the first."
+   },
+   "base": {
+    "pt": "função comprimento(rota, d):\n  total ← 0\n  devolva total",
+    "en": "function length(route, d):\n  total ← 0\n  return total"
+   },
+   "solucao": {
+    "pt": "função comprimento(rota, d):\n  n ← tamanho(rota); total ← 0\n  para i de 0 até n - 1:\n    total ← total + d[rota[i]][rota[(i + 1) mod n]]\n  devolva total",
+    "en": "function length(route, d):\n  n ← size(route); total ← 0\n  for i from 0 to n - 1:\n    total ← total + d[route[i]][route[(i + 1) mod n]]\n  return total"
+   },
+   "chama": {
+    "pt": "comprimento",
+    "en": "length"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "três grutas",
+      "en": "three caves"
+     },
+     "args": {
+      "pt": "[0, 2, 1], [[0, 3, 4], [3, 0, 5], [4, 5, 0]]",
+      "en": "[0, 2, 1], [[0, 3, 4], [3, 0, 5], [4, 5, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "duas grutas: ida e volta",
+      "en": "two caves: there and back"
+     },
+     "args": {
+      "pt": "[0, 1], [[0, 7], [7, 0]]",
+      "en": "[0, 1], [[0, 7], [7, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma gruta",
+      "en": "one cave"
+     },
+     "args": {
+      "pt": "[0], [[0]]",
+      "en": "[0], [[0]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "rota_mapa",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 50
+   },
+   "exemplo": {
+    "pt": "comprimento([0, 2, 1], [[0, 3, 4], [3, 0, 5], [4, 5, 0]])",
+    "en": "length([0, 2, 1], [[0, 3, 4], [3, 0, 5], [4, 5, 0]])"
+   },
+   "dicas": [
+    {
+     "pt": "Some `d[rota[i]][rota[i + 1]]` para cada par de vizinhas. O que falta?",
+     "en": "Add `d[route[i]][route[i + 1]]` for each pair of neighbours. What is missing?"
+    },
+    {
+     "pt": "Falta o último trecho, da última gruta para a primeira.",
+     "en": "The last leg is missing, from the last cave back to the first."
+    },
+    {
+     "pt": "Com `(i + 1) mod n`, a vizinha da última é a de posição 0, e um laço só resolve tudo.",
+     "en": "With `(i + 1) mod n`, the neighbour of the last one is position 0, and a single loop handles everything."
+    }
+   ],
+   "explica": {
+    "pt": "São `n` somas. É isto que “fácil de conferir” quer dizer: com a rota na mão, a verificação é linear, mesmo com quatrilhões de rotas possíveis.",
+    "en": "That is `n` additions. This is what “easy to check” means: with the route in hand, checking is linear, even with quadrillions of possible routes."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função comprimento(rota, d):\n  total ← 0\n  para i de 0 até tamanho(rota) - 2:\n    total ← total + d[rota[i]][rota[i + 1]]\n  devolva total",
+      "en": "function length(route, d):\n  total ← 0\n  for i from 0 to size(route) - 2:\n    total ← total + d[route[i]][route[i + 1]]\n  return total"
+     },
+     "fb": {
+      "pt": "Faltou o trecho de volta para casa, da última gruta para a primeira.",
+      "en": "The leg back home is missing, from the last cave to the first."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função comprimento(rota, d):\n  n ← tamanho(rota); total ← 0\n  para i de 0 até n - 1:\n    total ← total + d[i][(i + 1) mod n]\n  devolva total",
+      "en": "function length(route, d):\n  n ← size(route); total ← 0\n  for i from 0 to n - 1:\n    total ← total + d[i][(i + 1) mod n]\n  return total"
+     },
+     "fb": {
+      "pt": "Você mediu a volta 0, 1, 2, 3... Use as grutas da rota: `d[rota[i]][...]`.",
+      "en": "You measured the tour 0, 1, 2, 3... Use the caves of the route: `d[route[i]][...]`."
+     }
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "rota",
+     "en": "route"
+    }
+   }
+  },
+  {
+   "id": "a14.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Sempre a mais próxima",
+    "en": "Always the nearest"
+   },
+   "pede": {
+    "pt": "Uma heurística rápida: saia da gruta 0 e vá sempre para a mais próxima ainda não visitada. `vizinho(d)` devolve a rota, uma lista que começa em 0 e tem cada gruta uma vez. No empate, vá para a de **menor número**.",
+    "en": "A quick heuristic: leave cave 0 and always go to the nearest one not yet visited. `nearest(d)` returns the route, a list that starts at 0 and has each cave once. On a tie, go to the one with the **lowest number**."
+   },
+   "base": {
+    "pt": "função vizinho(d):\n  rota ← [0]\n  devolva rota",
+    "en": "function nearest(d):\n  route ← [0]\n  return route"
+   },
+   "solucao": {
+    "pt": "função vizinho(d):\n  n ← tamanho(d)\n  rota ← [0]; visto ← lista(n, falso); visto[0] ← verdadeiro\n  repita n - 1 vezes:\n    x ← rota[tamanho(rota) - 1]; melhor ← -1\n    para y de 0 até n - 1:\n      se não visto[y] e (melhor = -1 ou d[x][y] < d[x][melhor]): melhor ← y\n    acrescente(rota, melhor); visto[melhor] ← verdadeiro\n  devolva rota",
+    "en": "function nearest(d):\n  n ← size(d)\n  route ← [0]; visited ← list(n, false); visited[0] ← true\n  repeat n - 1 times:\n    x ← route[size(route) - 1]; best ← -1\n    for y from 0 to n - 1:\n      if not visited[y] and (best = -1 or d[x][y] < d[x][best]): best ← y\n    append(route, best); visited[best] ← true\n  return route"
+   },
+   "chama": {
+    "pt": "vizinho",
+    "en": "nearest"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "vai e volta",
+      "en": "back and forth"
+     },
+     "args": {
+      "pt": "[[0, 2, 3, 6], [2, 0, 5, 4], [3, 5, 0, 9], [6, 4, 9, 0]]",
+      "en": "[[0, 2, 3, 6], [2, 0, 5, 4], [3, 5, 0, 9], [6, 4, 9, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com empate",
+      "en": "with a tie"
+     },
+     "args": {
+      "pt": "[[0, 5, 5], [5, 0, 5], [5, 5, 0]]",
+      "en": "[[0, 5, 5], [5, 0, 5], [5, 5, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma gruta",
+      "en": "one cave"
+     },
+     "args": {
+      "pt": "[[0]]",
+      "en": "[[0]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "mapa",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "mapa",
+    "ns": [
+     8,
+     16,
+     32
+    ],
+    "lim": [
+     "n2",
+     20
+    ]
+   },
+   "exemplo": {
+    "pt": "vizinho([[0, 2, 3, 6], [2, 0, 5, 4], [3, 5, 0, 9], [6, 4, 9, 0]])",
+    "en": "nearest([[0, 2, 3, 6], [2, 0, 5, 4], [3, 5, 0, 9], [6, 4, 9, 0]])"
+   },
+   "dicas": [
+    {
+     "pt": "Você precisa saber onde está e quem já visitou. Quantas vezes escolhe a próxima?",
+     "en": "You need to know where you are and who has been visited. How many times do you choose the next one?"
+    },
+    {
+     "pt": "`repita n - 1 vezes:` procure entre as não visitadas a de menor `d[x][y]`, com `x` sendo a última da rota.",
+     "en": "`repeat n - 1 times:` look among the unvisited for the smallest `d[x][y]`, where `x` is the last one in the route."
+    },
+    {
+     "pt": "Comece com `melhor ← -1` a cada volta e troque só quando for **menor**: assim o empate fica com o menor número.",
+     "en": "Start each pass with `best ← -1` and replace only when it is **smaller**: that way a tie keeps the lowest number."
+    }
+   ],
+   "explica": {
+    "pt": "O(n²), contra quatrilhões de tentativas. Em mapas comuns, essa rota costuma ficar uns 25% acima da melhor. Mas não há garantia: existem mapas em que ela é muito pior, e você vai desenhar um agora.",
+    "en": "O(n²), against quadrillions of attempts. On ordinary maps this route tends to be about 25% above the best. But there is no guarantee: there are maps where it is much worse, and you are about to draw one."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função vizinho(d):\n  n ← tamanho(d); pares ← []\n  para y de 1 até n - 1: acrescente(pares, [d[0][y], y])\n  rota ← [0]\n  para cada c, y em ordenada(pares): acrescente(rota, y)\n  devolva rota",
+      "en": "function nearest(d):\n  n ← size(d); pairs ← []\n  for y from 1 to n - 1: append(pairs, [d[0][y], y])\n  route ← [0]\n  for each c, y in sorted(pairs): append(route, y)\n  return route"
+     },
+     "fb": {
+      "pt": "Você ordenou pela distância até a gruta 0. A mais próxima muda a cada passo: ela é medida de onde o carteiro **está**.",
+      "en": "You sorted by distance from cave 0. The nearest one changes at every step: it is measured from where the carrier **is**."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função vizinho(d):\n  n ← tamanho(d)\n  rota ← [0]; visto ← lista(n, falso); visto[0] ← verdadeiro\n  repita n - 1 vezes:\n    x ← rota[tamanho(rota) - 1]; melhor ← -1\n    para y de 0 até n - 1:\n      se não visto[y] e (melhor = -1 ou d[x][y] ≤ d[x][melhor]): melhor ← y\n    acrescente(rota, melhor); visto[melhor] ← verdadeiro\n  devolva rota",
+      "en": "function nearest(d):\n  n ← size(d)\n  route ← [0]; visited ← list(n, false); visited[0] ← true\n  repeat n - 1 times:\n    x ← route[size(route) - 1]; best ← -1\n    for y from 0 to n - 1:\n      if not visited[y] and (best = -1 or d[x][y] ≤ d[x][best]): best ← y\n    append(route, best); visited[best] ← true\n  return route"
+     },
+     "fb": {
+      "pt": "No empate, você ficou com a de maior número. Troque só quando for estritamente menor.",
+      "en": "On a tie, you kept the one with the highest number. Replace only when it is strictly smaller."
+     }
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "rota",
+     "en": "route"
+    }
+   }
+  },
+  {
+   "id": "a14.3",
+   "tipo": "contraexemplo",
+   "titulo": {
+    "pt": "Desenhe um mapa que engana",
+    "en": "Draw a map that deceives"
+   },
+   "pede": {
+    "pt": "Todas as grutas ficam numa **linha reta**: a entrada é a lista das posições, e o carteiro sai da primeira. A melhor volta numa linha é simples: ir até uma ponta, depois até a outra, e voltar. Escreva posições em que “sempre a mais próxima” faz uma volta **pelo menos 20% maior**. Use de 3 a 8 números inteiros diferentes.",
+    "en": "All the caves lie on a **straight line**: the input is the list of positions, and the carrier leaves from the first. The best tour on a line is simple: go to one end, then to the other, and come back. Write positions for which “always the nearest” makes a tour **at least 20% longer**. Use 3 to 8 different whole numbers."
+   },
+   "programas": [
+    {
+     "codigo": {
+      "pt": "função volta(p):\n  n ← tamanho(p); x ← 0; total ← 0\n  visto ← lista(n, falso); visto[0] ← verdadeiro\n  repita n - 1 vezes:\n    y ← -1\n    para i de 0 até n - 1:\n      se não visto[i] e (y = -1 ou abs(p[i] - p[x]) < abs(p[y] - p[x])): y ← i\n    total ← total + abs(p[y] - p[x])\n    x ← y; visto[x] ← verdadeiro\n  devolva total + abs(p[x] - p[0])",
+      "en": "function tour(p):\n  n ← size(p); x ← 0; total ← 0\n  visited ← list(n, false); visited[0] ← true\n  repeat n - 1 times:\n    y ← -1\n    for i from 0 to n - 1:\n      if not visited[i] and (y = -1 or abs(p[i] - p[x]) < abs(p[y] - p[x])): y ← i\n    total ← total + abs(p[y] - p[x])\n    x ← y; visited[x] ← true\n  return total + abs(p[x] - p[0])"
+     },
+     "nome": {
+      "pt": "sempre a mais próxima",
+      "en": "always the nearest"
+     },
+     "fb": {
+      "pt": "O carteiro foi para um lado, para o outro e de novo para o primeiro: passou várias vezes pelo mesmo trecho.",
+      "en": "The carrier went one way, then the other, then back again: the same stretch was crossed several times."
+     }
+    }
+   ],
+   "certo": {
+    "pt": "função volta(p):\n  devolva 2 × (máximo(p) - mínimo(p))",
+    "en": "function tour(p):\n  return 2 × (max(p) - min(p))"
+   },
+   "chama": {
+    "pt": "volta",
+    "en": "tour"
+   },
+   "solucao": {
+    "pt": "[0, 1, -2, 4, -9]",
+    "en": "[0, 1, -2, 4, -9]"
+   },
+   "valida": "na_linha",
+   "dicas": [
+    {
+     "pt": "Na linha, a volta ótima passa por cada trecho duas vezes. Para gastar mais, o carteiro precisa ficar indo e voltando.",
+     "en": "On a line, the best tour crosses each stretch twice. To spend more, the carrier has to keep going back and forth."
+    },
+    {
+     "pt": "Comece no meio. Ponha a segunda gruta um pouco à direita e a terceira à esquerda, de modo que a mais próxima mude de lado a cada passo.",
+     "en": "Start in the middle. Put the second cave a little to the right and the third to the left, so that the nearest one switches sides at each step."
+    },
+    {
+     "pt": "Cada nova gruta fica do outro lado, a cerca do dobro da distância: 0, depois 1, depois -2, depois...",
+     "en": "Each new cave goes on the other side, about twice as far: 0, then 1, then -2, then..."
+    }
+   ],
+   "explica": {
+    "pt": "Continue o padrão com mais grutas e a diferença cresce sem limite. Uma heurística sem garantia pode ser ótima no teste de hoje e péssima no cliente de amanhã. Por isso se mede em casos parecidos com os reais.",
+    "en": "Carry the pattern on with more caves and the gap grows without limit. A heuristic with no guarantee can be great in today's test and awful with tomorrow's customer. That is why you measure on cases like the real ones."
+   },
+   "base": {
+    "pt": "[0, 2, 5]",
+    "en": "[0, 2, 5]"
+   },
+   "quantas": 1,
+   "confere": "vinte",
+   "fracas": [
+    {
+     "pt": "[0, 2, 5]",
+     "en": "[0, 2, 5]"
+    },
+    {
+     "pt": "[0, 1, 2, 3]",
+     "en": "[0, 1, 2, 3]"
+    }
+   ],
+   "forma": {
+    "pt": "Uma lista de 3 a 8 números inteiros, com a partida em primeiro lugar.",
+    "en": "A list of 3 to 8 whole numbers, with the starting point first."
+   }
+  },
+  {
+   "id": "a14.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "A melhor de todas, com cortes",
+    "en": "The best of all, with pruning"
+   },
+   "pede": {
+    "pt": "Com até 8 grutas dá para achar a resposta **exata**. `melhor_volta(d)` devolve o comprimento da menor volta que sai de 0, passa em todas e retorna. Use a busca com retrocesso do Mundo 11. As provas têm um mapa de 8 grutas e exigem cortar os caminhos que já ficaram compridos demais.",
+    "en": "With up to 8 caves you can find the **exact** answer. `best_tour(d)` returns the length of the shortest tour that leaves 0, visits every cave and returns. Use the backtracking from World 11. The tests include a map with 8 caves and require you to cut paths that are already too long."
+   },
+   "base": {
+    "pt": "função tente(rota, usado, custo, d, melhor):\n  # rota: por onde passou; custo: quanto andou; melhor: a menor volta completa até agora\n  devolva melhor\n\nfunção melhor_volta(d):\n  usado ← lista(tamanho(d), falso)\n  devolva tente([0], usado, 0, d, infinito)",
+    "en": "function try_from(route, used, cost, d, best):\n  # route: where it has been; cost: how far; best: the shortest full tour so far\n  return best\n\nfunction best_tour(d):\n  used ← list(size(d), false)\n  return try_from([0], used, 0, d, infinity)"
+   },
+   "solucao": {
+    "pt": "função tente(rota, usado, custo, d, melhor):\n  n ← tamanho(d); x ← rota[tamanho(rota) - 1]\n  se custo ≥ melhor: devolva melhor\n  se tamanho(rota) = n: devolva mínimo(melhor, custo + d[x][0])\n  para y de 1 até n - 1:\n    se não usado[y]:\n      usado[y] ← verdadeiro; acrescente(rota, y)\n      melhor ← tente(rota, usado, custo + d[x][y], d, melhor)\n      retire(rota); usado[y] ← falso\n  devolva melhor\n\nfunção melhor_volta(d):\n  usado ← lista(tamanho(d), falso)\n  devolva tente([0], usado, 0, d, infinito)",
+    "en": "function try_from(route, used, cost, d, best):\n  n ← size(d); x ← route[size(route) - 1]\n  if cost ≥ best: return best\n  if size(route) = n: return min(best, cost + d[x][0])\n  for y from 1 to n - 1:\n    if not used[y]:\n      used[y] ← true; append(route, y)\n      best ← try_from(route, used, cost + d[x][y], d, best)\n      pop(route); used[y] ← false\n  return best\n\nfunction best_tour(d):\n  used ← list(size(d), false)\n  return try_from([0], used, 0, d, infinity)"
+   },
+   "chama": {
+    "pt": "melhor_volta",
+    "en": "best_tour"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "quatro grutas",
+      "en": "four caves"
+     },
+     "args": {
+      "pt": "[[0, 1, 9, 9], [1, 0, 9, 1], [9, 9, 0, 1], [9, 1, 1, 0]]",
+      "en": "[[0, 1, 9, 9], [1, 0, 9, 1], [9, 9, 0, 1], [9, 1, 1, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "três grutas",
+      "en": "three caves"
+     },
+     "args": {
+      "pt": "[[0, 3, 4], [3, 0, 5], [4, 5, 0]]",
+      "en": "[[0, 3, 4], [3, 0, 5], [4, 5, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "duas grutas",
+      "en": "two caves"
+     },
+     "args": {
+      "pt": "[[0, 7], [7, 0]]",
+      "en": "[[0, 7], [7, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma gruta",
+      "en": "one cave"
+     },
+     "args": {
+      "pt": "[[0]]",
+      "en": "[[0]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "mapa",
+    "n": [
+     1,
+     5
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "mapa_cortes",
+    "ns": [
+     6,
+     7,
+     8
+    ],
+    "lim": [
+     "1",
+     200000
+    ]
+   },
+   "exemplo": {
+    "pt": "melhor_volta([[0, 1, 9, 9], [1, 0, 9, 1], [9, 9, 0, 1], [9, 1, 1, 0]])",
+    "en": "best_tour([[0, 1, 9, 9], [1, 0, 9, 1], [9, 9, 0, 1], [9, 1, 1, 0]])"
+   },
+   "dicas": [
+    {
+     "pt": "Se a rota já tem todas as grutas, feche a volta: `custo + d[x][0]`, com `x` sendo a última.",
+     "en": "If the route already has every cave, close the tour: `cost + d[x][0]`, where `x` is the last one."
+    },
+    {
+     "pt": "Senão, para cada gruta não usada: marque, acrescente, chame `tente` com o custo novo, e **desfaça** as duas coisas depois.",
+     "en": "Otherwise, for each unused cave: mark it, append it, call `try_from` with the new cost, and **undo** both afterwards."
+    },
+    {
+     "pt": "O corte vai no começo: `se custo ≥ melhor: devolva melhor`. E guarde o que volta: `melhor ← tente(...)`.",
+     "en": "The cut goes at the start: `if cost ≥ best: return best`. And keep what comes back: `best ← try_from(...)`."
+    }
+   ],
+   "explica": {
+    "pt": "O corte não muda a resposta: se o começo já custa tanto quanto a melhor volta, completar só piora, porque distância não é negativa. Ele evita muito trabalho e o pior caso continua explodindo. Com 20 grutas, nem assim.",
+    "en": "Pruning doesn't change the answer: if the beginning already costs as much as the best tour, completing it only makes it worse, since distances are never negative. It saves a lot of work, and the worst case still explodes. With 20 caves, not even this is enough."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função tente(rota, usado, custo, d, melhor):\n  n ← tamanho(d); x ← rota[tamanho(rota) - 1]\n  se custo ≥ melhor: devolva melhor\n  se tamanho(rota) = n: devolva mínimo(melhor, custo)\n  para y de 1 até n - 1:\n    se não usado[y]:\n      usado[y] ← verdadeiro; acrescente(rota, y)\n      melhor ← tente(rota, usado, custo + d[x][y], d, melhor)\n      retire(rota); usado[y] ← falso\n  devolva melhor\n\nfunção melhor_volta(d):\n  usado ← lista(tamanho(d), falso)\n  devolva tente([0], usado, 0, d, infinito)",
+      "en": "function try_from(route, used, cost, d, best):\n  n ← size(d); x ← route[size(route) - 1]\n  if cost ≥ best: return best\n  if size(route) = n: return min(best, cost)\n  for y from 1 to n - 1:\n    if not used[y]:\n      used[y] ← true; append(route, y)\n      best ← try_from(route, used, cost + d[x][y], d, best)\n      pop(route); used[y] ← false\n  return best\n\nfunction best_tour(d):\n  used ← list(size(d), false)\n  return try_from([0], used, 0, d, infinity)"
+     },
+     "fb": {
+      "pt": "Faltou somar a volta para casa, `d[x][0]`, quando a rota se completa.",
+      "en": "The way back home, `d[x][0]`, was not added when the route is complete."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função tente(rota, usado, custo, d, melhor):\n  n ← tamanho(d); x ← rota[tamanho(rota) - 1]\n  se custo ≥ melhor: devolva melhor\n  se tamanho(rota) = n: devolva mínimo(melhor, custo + d[x][0])\n  para y de 1 até n - 1:\n    se não usado[y]:\n      usado[y] ← verdadeiro; acrescente(rota, y)\n      melhor ← tente(rota, usado, custo + d[x][y], d, melhor)\n      retire(rota)\n  devolva melhor\n\nfunção melhor_volta(d):\n  usado ← lista(tamanho(d), falso)\n  devolva tente([0], usado, 0, d, infinito)",
+      "en": "function try_from(route, used, cost, d, best):\n  n ← size(d); x ← route[size(route) - 1]\n  if cost ≥ best: return best\n  if size(route) = n: return min(best, cost + d[x][0])\n  for y from 1 to n - 1:\n    if not used[y]:\n      used[y] ← true; append(route, y)\n      best ← try_from(route, used, cost + d[x][y], d, best)\n      pop(route)\n  return best\n\nfunction best_tour(d):\n  used ← list(size(d), false)\n  return try_from([0], used, 0, d, infinity)"
+     },
+     "fb": {
+      "pt": "Você tirou a gruta da rota e esqueceu de liberar `usado[y]`. Depois da primeira tentativa, não sobra ninguém para as outras.",
+      "en": "You took the cave off the route and forgot to free `used[y]`. After the first attempt, there is nobody left for the others."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função vizinho(d):\n  n ← tamanho(d)\n  rota ← [0]; visto ← lista(n, falso); visto[0] ← verdadeiro\n  repita n - 1 vezes:\n    x ← rota[tamanho(rota) - 1]; melhor ← -1\n    para y de 0 até n - 1:\n      se não visto[y] e (melhor = -1 ou d[x][y] < d[x][melhor]): melhor ← y\n    acrescente(rota, melhor); visto[melhor] ← verdadeiro\n  devolva rota\n\nfunção comprimento(rota, d):\n  n ← tamanho(rota); total ← 0\n  para i de 0 até n - 1:\n    total ← total + d[rota[i]][rota[(i + 1) mod n]]\n  devolva total\n\nfunção melhor_volta(d):\n  devolva comprimento(vizinho(d), d)",
+      "en": "function nearest(d):\n  n ← size(d)\n  route ← [0]; visited ← list(n, false); visited[0] ← true\n  repeat n - 1 times:\n    x ← route[size(route) - 1]; best ← -1\n    for y from 0 to n - 1:\n      if not visited[y] and (best = -1 or d[x][y] < d[x][best]): best ← y\n    append(route, best); visited[best] ← true\n  return route\n\nfunction length(route, d):\n  n ← size(route); total ← 0\n  for i from 0 to n - 1:\n    total ← total + d[route[i]][route[(i + 1) mod n]]\n  return total\n\nfunction best_tour(d):\n  return length(nearest(d), d)"
+     },
+     "fb": {
+      "pt": "Essa é a heurística da etapa 2: boa e rápida, e nem sempre a melhor. Aqui se pede a resposta exata.",
+      "en": "That is the heuristic from stage 2: good and fast, and not always the best. The exact answer is needed here."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função tente(rota, usado, custo, d, melhor):\n  n ← tamanho(d); x ← rota[tamanho(rota) - 1]\n  se tamanho(rota) = n: devolva mínimo(melhor, custo + d[x][0])\n  para y de 1 até n - 1:\n    se não usado[y]:\n      usado[y] ← verdadeiro; acrescente(rota, y)\n      melhor ← tente(rota, usado, custo + d[x][y], d, melhor)\n      retire(rota); usado[y] ← falso\n  devolva melhor\n\nfunção melhor_volta(d):\n  usado ← lista(tamanho(d), falso)\n  devolva tente([0], usado, 0, d, infinito)",
+      "en": "function try_from(route, used, cost, d, best):\n  n ← size(d); x ← route[size(route) - 1]\n  if size(route) = n: return min(best, cost + d[x][0])\n  for y from 1 to n - 1:\n    if not used[y]:\n      used[y] ← true; append(route, y)\n      best ← try_from(route, used, cost + d[x][y], d, best)\n      pop(route); used[y] ← false\n  return best\n\nfunction best_tour(d):\n  used ← list(size(d), false)\n  return try_from([0], used, 0, d, infinity)"
+     },
+     "fb": {
+      "pt": "Certo, mas você completa todas as 5.040 voltas. Quando o começo já custa tanto quanto a melhor, desista dele.",
+      "en": "Right, but you complete all 5,040 tours. When the beginning already costs as much as the best one, give up on it."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "rota",
+     "en": "route"
+    }
+   }
+  },
+  {
+   "id": "a14.5",
+   "tipo": "decisao",
+   "titulo": {
+    "pt": "A resposta para a chefia",
+    "en": "The answer for the boss"
+   },
+   "pede": {
+    "pt": "A empresa pede: “um programa que ache a **menor** volta por 300 entregas, em 1 segundo, garantido”. O que você responde?",
+    "en": "The company asks: “a program that finds the **shortest** tour through 300 deliveries, in 1 second, guaranteed”. What do you answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "“Preciso de um servidor maior: com 100 vezes mais velocidade, a busca exata que já temos dá conta das 300 entregas.”",
+      "en": "“I need a bigger server: with 100 times the speed, the exact search we already have will handle the 300 deliveries.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma máquina 100 vezes mais rápida permite acrescentar uma ou duas entregas à busca exaustiva. O problema é o crescimento, e não a velocidade.",
+      "en": "A machine 100 times faster lets you add one or two deliveries to the exhaustive search. The problem is the growth, not the speed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Garantir a melhor em 1 segundo, sempre, ninguém sabe como. Entrego uma rota boa e mostro a distância dela até um limite mínimo.”",
+      "en": "“Nobody knows how to guarantee the best in 1 second, every time. I'll deliver a good route and show how far it is from a lower bound.”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Você diz o que não dá, por quê, e oferece algo útil com uma medida honesta de qualidade.",
+      "en": "You say what can't be done and why, and offer something useful with an honest measure of its quality."
+     }
+    },
+    {
+     "texto": {
+      "pt": "“Não dá: como o problema é NP-completo, está provado que nenhum programa resolve nem um caso com 300 entregas.”",
+      "en": "“It can't be done: since the problem is NP-complete, it is proven that no program can solve even one case with 300 deliveries.”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não está provado, e casos com milhares de cidades já foram resolvidos com programas especiais e muito tempo. O que falta é garantia para **todos** os casos.",
+      "en": "It is not proven, and cases with thousands of cities have been solved with special programs and a lot of time. What is missing is a guarantee for **every** case."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "NP-completo não quer dizer impossível. O que quer dizer?",
+     "en": "NP-complete doesn't mean impossible. What does it mean?"
+    },
+    {
+     "pt": "Procure a resposta que não promete o que ninguém sabe fazer e também não desiste.",
+     "en": "Look for the answer that doesn't promise what nobody can do, and doesn't give up either."
+    },
+    {
+     "pt": "Um limite mínimo mostra quanto, no pior caso, ainda dá para melhorar. A rede mais barata da Missão 10 é um: toda volta custa pelo menos aquilo.",
+     "en": "A lower bound shows how much, at worst, could still be gained. The cheapest network from Mission 10 is one: every tour costs at least that much."
+    }
+   ],
+   "explica": {
+    "pt": "Tire um cabo de qualquer volta e sobra uma árvore que liga tudo. Logo, a volta nunca custa menos que a árvore mínima. Se a sua rota é 20% maior que a árvore, ela está a no máximo 20% do ótimo, e isso se prova sem conhecer o ótimo.",
+    "en": "Remove one leg from any tour and what is left is a tree connecting everything. So a tour never costs less than the minimum tree. If your route is 20% longer than the tree, it is at most 20% above the best, and you can prove it without knowing the best."
+   }
+  },
+  {
+   "id": "a14.6",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Desfazer os cruzamentos",
+    "en": "Undoing the crossings"
+   },
+   "pede": {
+    "pt": "`melhore(rota, d)` recebe uma rota e devolve outra, com as mesmas grutas, começando na mesma, em que **nenhuma troca simples** melhora mais nada. A troca simples escolhe dois trechos da volta, `a→b` e `c→e`, e os substitui por `a→c` e `b→e`, invertendo o que está no meio. A rota devolvida nunca pode ser pior que a recebida.",
+    "en": "`improve(route, d)` takes a route and returns another one, with the same caves, starting at the same one, in which **no simple swap** improves anything any more. A simple swap picks two legs of the tour, `a→b` and `c→e`, and replaces them with `a→c` and `b→e`, reversing what is in between. The returned route must never be worse than the one received."
+   },
+   "base": {
+    "pt": "função melhore(rota, d):\n  devolva rota",
+    "en": "function improve(route, d):\n  return route"
+   },
+   "solucao": {
+    "pt": "função melhore(rota, d):\n  rota ← copie(rota); n ← tamanho(rota); mudou ← verdadeiro\n  enquanto mudou:\n    mudou ← falso\n    para i de 1 até n - 2:\n      para j de i + 1 até n - 1:\n        a ← rota[i - 1]; b ← rota[i]; c ← rota[j]; e1 ← rota[(j + 1) mod n]\n        se d[a][c] + d[b][e1] < d[a][b] + d[c][e1]:\n          x ← i; y ← j\n          enquanto x < y:\n            troque(rota, x, y); x ← x + 1; y ← y - 1\n          mudou ← verdadeiro\n  devolva rota",
+    "en": "function improve(route, d):\n  route ← copy(route); n ← size(route); changed ← true\n  while changed:\n    changed ← false\n    for i from 1 to n - 2:\n      for j from i + 1 to n - 1:\n        a ← route[i - 1]; b ← route[i]; c ← route[j]; e1 ← route[(j + 1) mod n]\n        if d[a][c] + d[b][e1] < d[a][b] + d[c][e1]:\n          x ← i; y ← j\n          while x < y:\n            swap(route, x, y); x ← x + 1; y ← y - 1\n          changed ← true\n  return route"
+   },
+   "chama": {
+    "pt": "melhore",
+    "en": "improve"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "um cruzamento",
+      "en": "one crossing"
+     },
+     "args": {
+      "pt": "[0, 2, 1, 3], [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]]",
+      "en": "[0, 2, 1, 3], [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "já está boa",
+      "en": "already good"
+     },
+     "args": {
+      "pt": "[0, 1, 2], [[0, 3, 4], [3, 0, 5], [4, 5, 0]]",
+      "en": "[0, 1, 2], [[0, 3, 4], [3, 0, 5], [4, 5, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "duas grutas",
+      "en": "two caves"
+     },
+     "args": {
+      "pt": "[0, 1], [[0, 7], [7, 0]]",
+      "en": "[0, 1], [[0, 7], [7, 0]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma gruta",
+      "en": "one cave"
+     },
+     "args": {
+      "pt": "[0], [[0]]",
+      "en": "[0], [[0]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "rota_mapa_fixa",
+    "n": [
+     1,
+     9
+    ],
+    "vezes": 80
+   },
+   "exemplo": {
+    "pt": "melhore([0, 2, 1, 3], [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]])",
+    "en": "improve([0, 2, 1, 3], [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]])"
+   },
+   "confere": "melhoria",
+   "intacta": true,
+   "dicas": [
+    {
+     "pt": "Para trocar, inverta o pedaço entre as posições `i` e `j`. Que dois trechos somem? `rota[i - 1]→rota[i]` e `rota[j]→` a seguinte.",
+     "en": "To swap, reverse the piece between positions `i` and `j`. Which two legs disappear? `route[i - 1]→route[i]` and `route[j]→` the next one."
+    },
+    {
+     "pt": "Só compare quatro distâncias: as duas que saem e as duas que entram. Inverta quando a soma **diminuir** de verdade.",
+     "en": "Compare only four distances: the two that go and the two that come. Reverse when the sum really **drops**."
+    },
+    {
+     "pt": "Uma troca pode abrir caminho para outra. Repita tudo `enquanto mudou`, com `i` a partir de 1, para a primeira gruta ficar no lugar.",
+     "en": "One swap may open the way for another. Repeat everything `while changed`, with `i` from 1, so that the first cave stays in place."
+    }
+   ],
+   "explica": {
+    "pt": "Termina porque a rota só encurta e o número de rotas é finito. O resultado é um **ótimo local**: nenhum passo pequeno melhora, e pode haver uma volta melhor longe dali. Em mapas comuns, isto costuma parar a uns 5% do ótimo.",
+    "en": "It ends because the route only gets shorter and the number of routes is finite. The result is a **local optimum**: no small step improves it, and there may be a better tour far away. On ordinary maps, this usually stops about 5% above the best."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função melhore(rota, d):\n  rota ← copie(rota); n ← tamanho(rota)\n  para i de 1 até n - 2:\n    para j de i + 1 até n - 1:\n      a ← rota[i - 1]; b ← rota[i]; c ← rota[j]; e1 ← rota[(j + 1) mod n]\n      se d[a][c] + d[b][e1] < d[a][b] + d[c][e1]:\n        x ← i; y ← j\n        enquanto x < y:\n          troque(rota, x, y); x ← x + 1; y ← y - 1\n  devolva rota",
+      "en": "function improve(route, d):\n  route ← copy(route); n ← size(route)\n  for i from 1 to n - 2:\n    for j from i + 1 to n - 1:\n      a ← route[i - 1]; b ← route[i]; c ← route[j]; e1 ← route[(j + 1) mod n]\n      if d[a][c] + d[b][e1] < d[a][b] + d[c][e1]:\n        x ← i; y ← j\n        while x < y:\n          swap(route, x, y); x ← x + 1; y ← y - 1\n  return route"
+     },
+     "fb": {
+      "pt": "Uma passada só não basta: a última troca pode criar uma chance que já ficou para trás. Repita enquanto algo mudar.",
+      "en": "A single pass isn't enough: the last swap may create a chance that you already went past. Repeat while something changes."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função melhore(rota, d):\n  rota ← copie(rota); n ← tamanho(rota); mudou ← verdadeiro\n  enquanto mudou:\n    mudou ← falso\n    para i de 1 até n - 2:\n      para j de i + 1 até n - 1:\n        a ← rota[i - 1]; b ← rota[i]; c ← rota[j]; e1 ← rota[(j + 1) mod n]\n        se d[a][c] + d[b][e1] ≤ d[a][b] + d[c][e1]:\n          x ← i; y ← j\n          enquanto x < y:\n            troque(rota, x, y); x ← x + 1; y ← y - 1\n          mudou ← verdadeiro\n  devolva rota",
+      "en": "function improve(route, d):\n  route ← copy(route); n ← size(route); changed ← true\n  while changed:\n    changed ← false\n    for i from 1 to n - 2:\n      for j from i + 1 to n - 1:\n        a ← route[i - 1]; b ← route[i]; c ← route[j]; e1 ← route[(j + 1) mod n]\n        if d[a][c] + d[b][e1] ≤ d[a][b] + d[c][e1]:\n          x ← i; y ← j\n          while x < y:\n            swap(route, x, y); x ← x + 1; y ← y - 1\n          changed ← true\n  return route"
+     },
+     "fb": {
+      "pt": "Com `≤`, uma troca que empata é feita e desfeita para sempre. Exija que a soma **diminua**: é isso que garante o fim.",
+      "en": "With `≤`, a swap that ties is done and undone forever. Demand that the sum **drops**: that is what guarantees the end."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função melhore(rota, d):\n  rota ← copie(rota); n ← tamanho(rota)\n  para i de 1 até n - 2:\n    para j de i + 1 até n - 1:\n      a ← rota[i - 1]; b ← rota[i]; c ← rota[j]\n      se d[a][c] < d[a][b]: troque(rota, i, j)\n  devolva rota",
+      "en": "function improve(route, d):\n  route ← copy(route); n ← size(route)\n  for i from 1 to n - 2:\n    for j from i + 1 to n - 1:\n      a ← route[i - 1]; b ← route[i]; c ← route[j]\n      if d[a][c] < d[a][b]: swap(route, i, j)\n  return route"
+     },
+     "fb": {
+      "pt": "Trocar duas grutas de lugar mexe em até quatro trechos, e você olhou um só. A rota pode até piorar. Compare os trechos que saem com os que entram.",
+      "en": "Swapping two caves changes up to four legs, and you looked at just one. The route may even get worse. Compare the legs that go with the ones that come."
+     }
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "rota",
+     "en": "route"
+    }
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "Antes de desistir, confira se o seu caso é mesmo o difícil. Grutas em linha, poucas paradas ou janelas de horário apertadas podem tornar o problema fácil. NP-completo fala do pior caso de um problema **geral**.",
+  "en": "Before giving up, check whether your case really is the hard one. Caves on a line, few stops or tight time windows can make the problem easy. NP-complete is about the worst case of a **general** problem."
+ },
+ "trabalho": {
+  "pt": "Rotas de entrega, horários de escola, empacotar caixas e escalas de plantão são todos assim. Ferramentas como o OR-Tools partem de uma solução gulosa e a melhoram com trocas, exatamente como você fez.",
+  "en": "Delivery routes, school timetables, packing boxes and shift rosters are all like this. Tools such as OR-Tools start from a greedy solution and improve it with swaps, just as you did."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 11: backtracking",
+    "en": "World 11 lesson: backtracking"
+   },
+   "url": "#/licao/backtracking"
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Clay Mathematics Institute: P vs NP",
+   "url": "https://www.claymath.org/millennium/p-vs-np/"
+  }
+ ]
+}

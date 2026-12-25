@@ -1,0 +1,970 @@
+{
+ "id": "a15",
+ "mundo": "12",
+ "predio": "farol",
+ "minutos": 80,
+ "quem": "lia",
+ "titulo": {
+  "pt": "O Grande Farol: índice e rotas do recife",
+  "en": "The Great Lighthouse: the reef's index and routes"
+ },
+ "resumo": {
+  "pt": "Projeto final: juntar índice, cruzamento de listas, menor caminho e ordenação num programa só, atacar o próprio programa e defender as escolhas.",
+  "en": "Final project: combine an index, list intersection, shortest path and sorting in one program, attack your own program and defend your choices."
+ },
+ "caso": [
+  {
+   "pt": "O Grande Farol guarda diários de bordo. Cada diário fica numa gruta, e as grutas são ligadas por canais. Um mergulhador pede: “todos os diários que falam de **coral** e de **tubarão**, do mais perto para o mais longe de onde estou”.",
+   "en": "The Great Lighthouse looks after ships' logs. Each log is kept in a cave, and the caves are linked by canals. A diver asks: “every log that mentions **coral** and **shark**, from the nearest to the farthest from where I am”."
+  },
+  {
+   "pt": "Ninguém vai dizer qual algoritmo usar. As três primeiras etapas são peças que você pode aproveitar; a quarta é o projeto, com o arquivo quase vazio.",
+   "en": "Nobody will tell you which algorithm to use. The first three stages are parts you can reuse; the fourth is the project, with an almost empty file."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Antes do código: quatro perguntas",
+    "en": "Before the code: four questions"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "**1. O que entra e o que sai?** Escreva um exemplo pequeno e a resposta dele à mão. **2. O que se repete?** Muitas perguntas sobre os mesmos diários pedem um índice. **3. Quais são as bordas?** Palavra que ninguém usou, gruta sem canal, dois diários na mesma gruta. **4. Quanto pode custar?** Conte antes de escrever.",
+    "en": "**1. What goes in and what comes out?** Write a small example and work out its answer by hand. **2. What is repeated?** Many questions about the same logs call for an index. **3. What are the edges?** A word nobody used, a cave with no canal, two logs in the same cave. **4. How much may it cost?** Count before you write."
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "O índice ao contrário",
+    "en": "The inverted index"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "O diário diz quais palavras tem. O índice diz, para cada palavra, **em quais diários** ela aparece. É o que permite responder sem reler tudo.",
+    "en": "The log says which words it has. The index says, for each word, **which logs** it appears in. That is what lets you answer without rereading everything."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função procure(docs, p):\n  achados ← []\n  para i de 0 até tamanho(docs) - 1:\n    se p em docs[i]: acrescente(achados, i)\n  devolva achados",
+    "en": "function search(docs, p):\n  hits ← []\n  for i from 0 to size(docs) - 1:\n    if p in docs[i]: append(hits, i)\n  return hits"
+   },
+   "chamada": {
+    "pt": "procure([[\"coral\", \"sal\"], [\"mar\"], [\"mar\", \"coral\"]], \"coral\")",
+    "en": "search([[\"coral\", \"sal\"], [\"mar\"], [\"mar\", \"coral\"]], \"coral\")"
+   },
+   "legenda": {
+    "pt": "Sem índice: cada pergunta relê todos os diários. Com mil perguntas por minuto, isso não se sustenta.",
+    "en": "Without an index: every question rereads all the logs. With a thousand questions a minute, that can't hold."
+   }
+  },
+  {
+   "b": "tabela",
+   "colunas": [
+    {
+     "pt": "Peça",
+     "en": "Part"
+    },
+    {
+     "pt": "Entra",
+     "en": "In"
+    },
+    {
+     "pt": "Sai",
+     "en": "Out"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "`indexe(docs)`",
+      "en": "`index_logs(docs)`"
+     },
+     {
+      "pt": "listas de palavras",
+      "en": "lists of words"
+     },
+     {
+      "pt": "mapa: palavra → diários, em ordem",
+      "en": "map: word → logs, in order"
+     }
+    ],
+    [
+     {
+      "pt": "`cruze(a, b)`",
+      "en": "`intersect(a, b)`"
+     },
+     {
+      "pt": "duas listas em ordem",
+      "en": "two sorted lists"
+     },
+     {
+      "pt": "os números que estão nas duas",
+      "en": "the numbers in both"
+     }
+    ],
+    [
+     {
+      "pt": "`distancias(viz, origem)`",
+      "en": "`distances(adj, source)`"
+     },
+     {
+      "pt": "canais e a gruta de partida",
+      "en": "canals and the starting cave"
+     },
+     {
+      "pt": "distância até cada gruta",
+      "en": "distance to each cave"
+     }
+    ]
+   ],
+   "legenda": {
+    "pt": "As três peças",
+    "en": "The three parts"
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a15.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Peça 1: o índice",
+    "en": "Part 1: the index"
+   },
+   "pede": {
+    "pt": "`indexe(docs)` recebe uma lista de diários, cada um com sua lista de palavras, e devolve um mapa: para cada palavra, os números dos diários em que ela aparece, em ordem crescente e **sem repetir**.",
+    "en": "`index_logs(docs)` takes a list of logs, each with its list of words, and returns a map: for each word, the numbers of the logs in which it appears, in increasing order and **without repeats**."
+   },
+   "base": {
+    "pt": "função indexe(docs):\n  indice ← mapa()\n  devolva indice",
+    "en": "function index_logs(docs):\n  index ← map()\n  return index"
+   },
+   "solucao": {
+    "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice",
+    "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index"
+   },
+   "chama": {
+    "pt": "indexe",
+    "en": "index_logs"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "palavra em dois diários",
+      "en": "a word in two logs"
+     },
+     "args": {
+      "pt": "[[\"coral\", \"sal\"], [\"mar\"], [\"mar\", \"coral\"]]",
+      "en": "[[\"coral\", \"sal\"], [\"mar\"], [\"mar\", \"coral\"]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "palavra repetida no mesmo",
+      "en": "a word repeated in one log"
+     },
+     "args": {
+      "pt": "[[\"mar\", \"mar\", \"sal\"]]",
+      "en": "[[\"mar\", \"mar\", \"sal\"]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "diário vazio",
+      "en": "an empty log"
+     },
+     "args": {
+      "pt": "[[], [\"mar\"]]",
+      "en": "[[], [\"mar\"]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhum diário",
+      "en": "no logs"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "diarios",
+    "n": [
+     0,
+     5
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "diarios_grandes",
+    "ns": [
+     64,
+     256,
+     1024
+    ],
+    "lim": [
+     "n",
+     90
+    ]
+   },
+   "exemplo": {
+    "pt": "indexe([[\"coral\", \"sal\"], [\"mar\"], [\"mar\", \"coral\"]])",
+    "en": "index_logs([[\"coral\", \"sal\"], [\"mar\"], [\"mar\", \"coral\"]])"
+   },
+   "dicas": [
+    {
+     "pt": "Percorra os diários pelo número e, dentro de cada um, as palavras.",
+     "en": "Walk through the logs by number and, inside each, the words."
+    },
+    {
+     "pt": "Se a palavra ainda não está no mapa, crie uma lista **nova** para ela. Depois acrescente o número do diário.",
+     "en": "If the word is not in the map yet, create a **new** list for it. Then append the log's number."
+    },
+    {
+     "pt": "A repetição só pode vir do mesmo diário, que seria o **último** da lista. Compare com ele antes de acrescentar.",
+     "en": "A repeat can only come from the same log, which would be the **last** in the list. Compare with it before appending."
+    }
+   ],
+   "explica": {
+    "pt": "Percorrendo os diários em ordem, as listas já nascem ordenadas, e isso vai valer ouro na próxima peça. Conferir só o último evita procurar na lista inteira.",
+    "en": "By walking the logs in order, the lists are born sorted, and that will be worth gold in the next part. Checking only the last one avoids searching the whole list."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      acrescente(indice[p], i)\n  devolva indice",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      append(index[p], i)\n  return index"
+     },
+     "fb": {
+      "pt": "Quando a palavra aparece duas vezes no mesmo diário, o número entra duas vezes.",
+      "en": "When a word appears twice in the same log, the number goes in twice."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]: indice[p] ← [i]\n  devolva indice",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]: index[p] ← [i]\n  return index"
+     },
+     "fb": {
+      "pt": "Cada diário apaga o anterior: só ficou o último. Crie a lista uma vez e depois acrescente.",
+      "en": "Each log erases the previous one: only the last remains. Create the list once and then append."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      se não (i em indice[p]): acrescente(indice[p], i)\n  devolva indice",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      if not (i in index[p]): append(index[p], i)\n  return index"
+     },
+     "fb": {
+      "pt": "Certo, mas `i em indice[p]` percorre a lista inteira. Para palavras muito comuns fica quadrático. Só o último pode ser repetido.",
+      "en": "Right, but `i in index[p]` walks the whole list. For very common words it becomes quadratic. Only the last one can be a repeat."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "de": {
+     "pt": "indice",
+     "en": "index"
+    }
+   }
+  },
+  {
+   "id": "a15.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Peça 2: os que estão nas duas listas",
+    "en": "Part 2: those in both lists"
+   },
+   "pede": {
+    "pt": "`cruze(a, b)` recebe duas listas em ordem crescente, sem repetidos, e devolve os números que estão nas **duas**, em ordem. Trabalho linear.",
+    "en": "`intersect(a, b)` takes two lists in increasing order, without repeats, and returns the numbers that are in **both**, in order. Linear work."
+   },
+   "base": {
+    "pt": "função cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  devolva saida",
+    "en": "function intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  return out"
+   },
+   "solucao": {
+    "pt": "função cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida",
+    "en": "function intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out"
+   },
+   "chama": {
+    "pt": "cruze",
+    "en": "intersect"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "alguns em comum",
+      "en": "some in common"
+     },
+     "args": {
+      "pt": "[1, 3, 5, 8], [3, 4, 8, 9]",
+      "en": "[1, 3, 5, 8], [3, 4, 8, 9]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhum",
+      "en": "none"
+     },
+     "args": {
+      "pt": "[1, 2], [3, 4]",
+      "en": "[1, 2], [3, 4]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma vazia",
+      "en": "one empty"
+     },
+     "args": {
+      "pt": "[], [1]",
+      "en": "[], [1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "iguais",
+      "en": "identical"
+     },
+     "args": {
+      "pt": "[2, 4], [2, 4]",
+      "en": "[2, 4], [2, 4]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "duas_sem_repetir",
+    "n": [
+     0,
+     8
+    ],
+    "vezes": 50
+   },
+   "grande": {
+    "g": "duas_sem_repetir",
+    "ns": [
+     128,
+     512,
+     2048
+    ],
+    "lim": [
+     "n",
+     40
+    ]
+   },
+   "exemplo": {
+    "pt": "cruze([1, 3, 5, 8], [3, 4, 8, 9])",
+    "en": "intersect([1, 3, 5, 8], [3, 4, 8, 9])"
+   },
+   "dicas": [
+    {
+     "pt": "Um ponteiro em cada lista. Se os dois números são diferentes, qual deles nunca mais vai aparecer na outra?",
+     "en": "One pointer in each list. If the two numbers differ, which of them will never show up in the other again?"
+    },
+    {
+     "pt": "O **menor** está descartado: avance o ponteiro dele.",
+     "en": "The **smaller** is ruled out: move its pointer."
+    },
+    {
+     "pt": "Iguais: acrescente e avance os dois. O laço para quando qualquer uma acaba.",
+     "en": "Equal: append and move both. The loop stops when either one runs out."
+    }
+   ],
+   "explica": {
+    "pt": "É a janela de dois ponteiros da Missão 2 em outra roupa. Cada volta descarta pelo menos um número: no máximo `tamanho(a) + tamanho(b)` voltas.",
+    "en": "It is the two pointers from Mission 2 in other clothes. Each pass rules out at least one number: at most `size(a) + size(b)` passes."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função cruze(a, b):\n  saida ← []\n  para cada x em a:\n    se x em b: acrescente(saida, x)\n  devolva saida",
+      "en": "function intersect(a, b):\n  out ← []\n  for each x in a:\n    if x in b: append(out, x)\n  return out"
+     },
+     "fb": {
+      "pt": "Certo, mas `x em b` percorre a lista `b` para cada `x`: quadrático. As duas estão em ordem: ande com dois ponteiros.",
+      "en": "Right, but `x in b` walks list `b` for every `x`: quadratic. Both are sorted: move along with two pointers."
+     },
+     "lenta": true
+    },
+    {
+     "codigo": {
+      "pt": "função cruze(a, b):\n  saida ← []\n  para i de 0 até mínimo(tamanho(a), tamanho(b)) - 1:\n    se a[i] = b[i]: acrescente(saida, a[i])\n  devolva saida",
+      "en": "function intersect(a, b):\n  out ← []\n  for i from 0 to min(size(a), size(b)) - 1:\n    if a[i] = b[i]: append(out, a[i])\n  return out"
+     },
+     "fb": {
+      "pt": "Você só compara números na mesma posição. O mesmo diário pode estar em posições diferentes nas duas listas.",
+      "en": "You only compare numbers at the same position. The same log may be at different positions in the two lists."
+     }
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função cruze(a, b):\n  tem ← conjunto(b); saida ← []\n  para cada x em a:\n    se x em tem: acrescente(saida, x)\n  devolva saida",
+     "en": "function intersect(a, b):\n  has ← set(b); out ← []\n  for each x in a:\n    if x in has: append(out, x)\n  return out"
+    }
+   ]
+  },
+  {
+   "id": "a15.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Peça 3: de onde estou até cada gruta",
+    "en": "Part 3: from here to every cave"
+   },
+   "pede": {
+    "pt": "`viz[x]` é a lista de canais da gruta `x`: pares `[y, distância]`, com distâncias positivas. `distancias(viz, origem)` devolve a menor distância até cada gruta, e `infinito` para as que não se alcançam. O heap está liberado.",
+    "en": "`adj[x]` is the list of canals from cave `x`: pairs `[y, distance]`, with positive distances. `distances(adj, source)` returns the shortest distance to each cave, and `infinity` for those out of reach. The heap is allowed."
+   },
+   "base": {
+    "pt": "função distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  devolva dist",
+    "en": "function distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  return dist"
+   },
+   "solucao": {
+    "pt": "função distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist",
+    "en": "function distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist"
+   },
+   "chama": {
+    "pt": "distancias",
+    "en": "distances"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "desvio mais curto",
+      "en": "a shorter detour"
+     },
+     "args": {
+      "pt": "[[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], 0",
+      "en": "[[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "gruta isolada",
+      "en": "an isolated cave"
+     },
+     "args": {
+      "pt": "[[[1, 4]], [[0, 4]], []], 1",
+      "en": "[[[1, 4]], [[0, 4]], []], 1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma gruta",
+      "en": "one cave"
+     },
+     "args": {
+      "pt": "[[]], 0",
+      "en": "[[]], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "grutas_origem",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "grutas_origem",
+    "ns": [
+     64,
+     256,
+     1024
+    ],
+    "lim": [
+     "nlog",
+     70
+    ]
+   },
+   "exemplo": {
+    "pt": "distancias([[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], 0)",
+    "en": "distances([[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], 0)"
+   },
+   "dicas": [
+    {
+     "pt": "Pesos positivos, uma origem só: qual algoritmo do Mundo 10 serve?",
+     "en": "Positive weights, a single source: which algorithm from World 10 fits?"
+    },
+    {
+     "pt": "Dijkstra com heap: `ponha(h, 0, origem)`; tire a menor; relaxe os canais dela.",
+     "en": "Dijkstra with a heap: `push(h, 0, source)`; pop the smallest; relax its canals."
+    },
+    {
+     "pt": "A mesma gruta pode estar no heap com distâncias velhas. Ignore quando o `d` retirado não é mais igual a `dist[x]`.",
+     "en": "The same cave may be in the heap with old distances. Skip it when the popped `d` no longer equals `dist[x]`."
+    }
+   ],
+   "explica": {
+    "pt": "Conferir `d = dist[x]` é a remoção preguiçosa da Missão 8: o registro vencido fica no heap e é jogado fora na saída. O custo é O(m log m).",
+    "en": "Checking `d = dist[x]` is the lazy deletion from Mission 8: the stale record stays in the heap and is thrown away on the way out. The cost is O(m log m)."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  f ← fila([origem])\n  enquanto tamanho(f) > 0:\n    x ← retire_frente(f)\n    para cada y, w em viz[x]:\n      se dist[y] = infinito:\n        dist[y] ← dist[x] + w; acrescente(f, y)\n  devolva dist",
+      "en": "function distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  f ← queue([source])\n  while size(f) > 0:\n    x ← pop_front(f)\n    for each y, w in adj[x]:\n      if dist[y] = infinity:\n        dist[y] ← dist[x] + w; append(f, y)\n  return dist"
+     },
+     "fb": {
+      "pt": "A busca em largura acha o caminho com menos **canais**, e não o mais curto. Um desvio com mais trechos pode ser menor.",
+      "en": "Breadth-first search finds the path with the fewest **canals**, not the shortest. A detour with more legs may be shorter."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    para cada y, w em viz[x]:\n      se w < dist[y]:\n        dist[y] ← w; ponha(h, w, y)\n  devolva dist",
+      "en": "function distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    for each y, w in adj[x]:\n      if w < dist[y]:\n        dist[y] ← w; push(h, w, y)\n  return dist"
+     },
+     "fb": {
+      "pt": "Você guardou só o último canal. A distância até `y` é a distância até `x` **mais** o canal: `d + w`.",
+      "en": "You stored only the last canal. The distance to `y` is the distance to `x` **plus** the canal: `d + w`."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "vizinhos",
+    "de": {
+     "pt": "viz",
+     "en": "adj"
+    }
+   }
+  },
+  {
+   "id": "a15.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O projeto: planeje o mergulho",
+    "en": "The project: plan the dive"
+   },
+   "pede": {
+    "pt": "`planeje(docs, onde, viz, termos, origem)` devolve os números dos diários que têm **todas** as palavras de `termos`, do mais perto ao mais longe da gruta `origem`. O diário `i` está na gruta `onde[i]`. Empate de distância: o de menor número primeiro. Diário em gruta que não se alcança fica de fora. `termos` tem pelo menos uma palavra. Organize o arquivo como quiser.",
+    "en": "`plan(docs, where, adj, terms, source)` returns the numbers of the logs that contain **all** the words in `terms`, from the nearest to the farthest from cave `source`. Log `i` is in cave `where[i]`. If distances tie, the lower number goes first. A log in a cave that can't be reached is left out. `terms` has at least one word. Organise the file as you like."
+   },
+   "base": {
+    "pt": "função planeje(docs, onde, viz, termos, origem):\n  # traga as suas peças, ou comece de outro jeito\n  devolva []",
+    "en": "function plan(docs, where, adj, terms, source):\n  # bring your parts, or start some other way\n  return []"
+   },
+   "solucao": {
+    "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+    "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+   },
+   "chama": {
+    "pt": "planeje",
+    "en": "plan"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "duas palavras",
+      "en": "two words"
+     },
+     "args": {
+      "pt": "[[\"coral\", \"sal\"], [\"mar\"], [\"sal\", \"coral\"]], [0, 1, 1], [[[1, 4]], [[0, 4]]], [\"coral\", \"sal\"], 1",
+      "en": "[[\"coral\", \"sal\"], [\"mar\"], [\"sal\", \"coral\"]], [0, 1, 1], [[[1, 4]], [[0, 4]]], [\"coral\", \"sal\"], 1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "empate na mesma gruta",
+      "en": "a tie in the same cave"
+     },
+     "args": {
+      "pt": "[[\"mar\"], [\"mar\"], [\"mar\"]], [1, 0, 1], [[[1, 2]], [[0, 2]]], [\"mar\"], 1",
+      "en": "[[\"mar\"], [\"mar\"], [\"mar\"]], [1, 0, 1], [[[1, 2]], [[0, 2]]], [\"mar\"], 1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "gruta sem canal",
+      "en": "a cave with no canal"
+     },
+     "args": {
+      "pt": "[[\"mar\"], [\"mar\"]], [0, 1], [[], []], [\"mar\"], 0",
+      "en": "[[\"mar\"], [\"mar\"]], [0, 1], [[], []], [\"mar\"], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "palavra que ninguém usou",
+      "en": "a word nobody used"
+     },
+     "args": {
+      "pt": "[[\"mar\"]], [0], [[]], [\"mar\", \"lua\"], 0",
+      "en": "[[\"mar\"]], [0], [[]], [\"mar\", \"lua\"], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "palavra pedida duas vezes",
+      "en": "a word asked for twice"
+     },
+     "args": {
+      "pt": "[[\"mar\"], [\"sal\"]], [0, 0], [[]], [\"mar\", \"mar\"], 0",
+      "en": "[[\"mar\"], [\"sal\"]], [0, 0], [[]], [\"mar\", \"mar\"], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "mergulho",
+    "n": [
+     1,
+     6
+    ],
+    "vezes": 120
+   },
+   "grande": {
+    "g": "mergulho_grande",
+    "ns": [
+     32,
+     128,
+     512
+    ],
+    "lim": [
+     "nlog",
+     130
+    ]
+   },
+   "exemplo": {
+    "pt": "planeje([[\"coral\", \"sal\"], [\"mar\"], [\"sal\", \"coral\"]], [0, 1, 1], [[[1, 4]], [[0, 4]]], [\"coral\", \"sal\"], 1)",
+    "en": "plan([[\"coral\", \"sal\"], [\"mar\"], [\"sal\", \"coral\"]], [0, 1, 1], [[[1, 4]], [[0, 4]]], [\"coral\", \"sal\"], 1)"
+   },
+   "dicas": [
+    {
+     "pt": "Faça à mão o primeiro caso das provas. Depois liste os passos em português, sem código: achar os diários, medir as distâncias, ordenar.",
+     "en": "Work out the first test case by hand. Then list the steps in plain words, without code: find the logs, measure the distances, sort."
+    },
+    {
+     "pt": "Diários: índice e cruzamento palavra por palavra. Distâncias: **uma** chamada de Dijkstra, da origem, serve para todos os diários.",
+     "en": "Logs: the index, then intersect word by word. Distances: **one** Dijkstra call, from the source, serves all the logs."
+    },
+    {
+     "pt": "Para ordenar com desempate, monte pares `[distância, número]` só com os alcançáveis e use `ordenada`. A palavra que não está no índice vale lista vazia.",
+     "en": "To sort with the tiebreak, build pairs `[distance, number]` only for the reachable ones and use `sorted`. A word not in the index counts as an empty list."
+    }
+   ],
+   "explica": {
+    "pt": "Cada peça é um algoritmo que você já escreveu, e o projeto é a costura. O custo total é a soma das partes: ler os textos uma vez, um Dijkstra e uma ordenação dos achados. Se as perguntas forem muitas, guarde o índice pronto entre uma e outra.",
+    "en": "Each part is an algorithm you have already written, and the project is the stitching. The total cost is the sum of the parts: reading the texts once, one Dijkstra and one sort of the results. If there are many questions, keep the index ready between one and the next."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "fb": {
+      "pt": "Um diário numa gruta sem caminho apareceu na resposta. Deixe de fora quem tem distância `infinito`.",
+      "en": "A log in a cave with no path showed up in the answer. Leave out those with distance `infinity`."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], 0 - i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, 0 - i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], 0 - i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, 0 - i)\n  return answer"
+     },
+     "fb": {
+      "pt": "No empate de distância, o diário de **menor** número vem primeiro.",
+      "en": "When distances tie, the log with the **lower** number comes first."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [i, i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [i, i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "fb": {
+      "pt": "Os diários são os certos, mas saíram na ordem dos números. O pedido é do mais perto para o mais longe.",
+      "en": "The logs are the right ones, but they came out in number order. The task asks for nearest to farthest."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← conjunto()\n  para cada p em termos:\n    se p em indice:\n      para cada i em indice[p]: acrescente(achados, i)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← set()\n  for each p in terms:\n    if p in index:\n      for each i in index[p]: append(hits, i)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "fb": {
+      "pt": "Entraram diários que têm **alguma** das palavras. O pedido é que tenham **todas**.",
+      "en": "Logs with **any** of the words got in. The task asks for those with **all** of them."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    senão: l ← achados\n    se l = nada: l ← []\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    else: l ← hits\n    if l = none: l ← []\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "fb": {
+      "pt": "Uma palavra que ninguém escreveu foi ignorada. Se um dos termos não existe, nenhum diário tem todos, e a resposta é vazia.",
+      "en": "A word nobody wrote was ignored. If one of the terms doesn't exist, no log has them all, and the answer is empty."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  pares ← []\n  para i de 0 até tamanho(docs) - 1:\n    serve ← verdadeiro\n    para cada p em termos:\n      se não (p em docs[i]): serve ← falso\n    d ← distancias(viz, origem)[onde[i]]\n    se serve e d < infinito: acrescente(pares, [d, i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  pairs ← []\n  for i from 0 to size(docs) - 1:\n    ok ← true\n    for each p in terms:\n      if not (p in docs[i]): ok ← false\n    d ← distances(adj, source)[where[i]]\n    if ok and d < infinity: append(pairs, [d, i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "fb": {
+      "pt": "Certo, mas você refaz o Dijkstra para cada diário. A origem não muda: calcule uma vez, fora do laço.",
+      "en": "Right, but you redo Dijkstra for every log. The source doesn't change: compute it once, outside the loop."
+     },
+     "lenta": true
+    }
+   ],
+   "outras": [
+    {
+     "pt": "função distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  dist ← distancias(viz, origem); pares ← []\n  para i de 0 até tamanho(docs) - 1:\n    tem ← conjunto(docs[i]); serve ← dist[onde[i]] < infinito\n    para cada p em termos: serve ← serve e p em tem\n    se serve: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+     "en": "function distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  dist ← distances(adj, source); pairs ← []\n  for i from 0 to size(docs) - 1:\n    has ← set(docs[i]); ok ← dist[where[i]] < infinity\n    for each p in terms: ok ← ok and p in has\n    if ok: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+    }
+   ],
+   "desenho": {
+    "tipo": "vizinhos",
+    "de": {
+     "pt": "viz",
+     "en": "adj"
+    }
+   },
+   "sozinho": true
+  },
+  {
+   "id": "a15.5",
+   "tipo": "contraexemplo",
+   "titulo": {
+    "pt": "Ataque o programa dos outros",
+    "en": "Attack other people's programs"
+   },
+   "pede": {
+    "pt": "Cinco equipes entregaram o mesmo projeto, e todas dizem “funcionou no meu teste”. Escreva **até quatro** entradas, uma por linha, que juntas derrubem as cinco. Cada linha tem `docs, onde, viz, termos, origem`. Use no máximo 6 diários e 5 grutas.",
+    "en": "Five teams handed in the same project, and all of them say “it worked on my test”. Write **up to four** inputs, one per line, that together bring all five down. Each line has `docs, where, adj, terms, source`. Use at most 6 logs and 5 caves."
+   },
+   "programas": [
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "nome": {
+      "pt": "equipe Bolha",
+      "en": "team Bubble"
+     },
+     "fb": {
+      "pt": "Ela lista diários de grutas que não se alcançam.",
+      "en": "It lists logs in caves that can't be reached."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], 0 - i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, 0 - i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], 0 - i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, 0 - i)\n  return answer"
+     },
+     "nome": {
+      "pt": "equipe Âncora",
+      "en": "team Anchor"
+     },
+     "fb": {
+      "pt": "No empate, ela põe o diário de maior número na frente.",
+      "en": "On a tie, it puts the log with the higher number first."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← l\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← l\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "nome": {
+      "pt": "equipe Remo",
+      "en": "team Oar"
+     },
+     "fb": {
+      "pt": "Ela só respeita a última palavra pedida.",
+      "en": "It only honours the last word asked for."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + 1 < dist[y]:\n          dist[y] ← d + 1; ponha(h, d + 1, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + 1 < dist[y]:\n          dist[y] ← d + 1; push(h, d + 1, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "nome": {
+      "pt": "equipe Leme",
+      "en": "team Rudder"
+     },
+     "fb": {
+      "pt": "Ela conta canais no lugar de somar as distâncias.",
+      "en": "It counts canals instead of adding distances."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito e dist[onde[i]] > 0: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+      "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity and dist[where[i]] > 0: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+     },
+     "nome": {
+      "pt": "equipe Vela",
+      "en": "team Sail"
+     },
+     "fb": {
+      "pt": "Ela esquece os diários da própria gruta de partida, que estão a distância 0.",
+      "en": "It forgets the logs in the starting cave itself, which are at distance 0."
+     }
+    }
+   ],
+   "certo": {
+    "pt": "função indexe(docs):\n  indice ← mapa()\n  para i de 0 até tamanho(docs) - 1:\n    para cada p em docs[i]:\n      se não (p em indice): indice[p] ← []\n      l ← indice[p]\n      se tamanho(l) = 0 ou l[tamanho(l) - 1] ≠ i: acrescente(l, i)\n  devolva indice\n\nfunção cruze(a, b):\n  saida ← []; i ← 0; j ← 0\n  enquanto i < tamanho(a) e j < tamanho(b):\n    se a[i] = b[j]:\n      acrescente(saida, a[i]); i ← i + 1; j ← j + 1\n    senão se a[i] < b[j]: i ← i + 1\n    senão: j ← j + 1\n  devolva saida\n\nfunção distancias(viz, origem):\n  dist ← lista(tamanho(viz), infinito); dist[origem] ← 0\n  h ← heap(); ponha(h, 0, origem)\n  enquanto tamanho(h) > 0:\n    d, x ← tire_menor(h)\n    se d = dist[x]:\n      para cada y, w em viz[x]:\n        se d + w < dist[y]:\n          dist[y] ← d + w; ponha(h, d + w, y)\n  devolva dist\n\nfunção planeje(docs, onde, viz, termos, origem):\n  indice ← indexe(docs)\n  achados ← nada\n  para cada p em termos:\n    l ← []\n    se p em indice: l ← indice[p]\n    se achados = nada: achados ← l\n    senão: achados ← cruze(achados, l)\n  dist ← distancias(viz, origem)\n  pares ← []\n  para cada i em achados:\n    se dist[onde[i]] < infinito: acrescente(pares, [dist[onde[i]], i])\n  resposta ← []\n  para cada d, i em ordenada(pares): acrescente(resposta, i)\n  devolva resposta",
+    "en": "function index_logs(docs):\n  index ← map()\n  for i from 0 to size(docs) - 1:\n    for each p in docs[i]:\n      if not (p in index): index[p] ← []\n      l ← index[p]\n      if size(l) = 0 or l[size(l) - 1] ≠ i: append(l, i)\n  return index\n\nfunction intersect(a, b):\n  out ← []; i ← 0; j ← 0\n  while i < size(a) and j < size(b):\n    if a[i] = b[j]:\n      append(out, a[i]); i ← i + 1; j ← j + 1\n    else if a[i] < b[j]: i ← i + 1\n    else: j ← j + 1\n  return out\n\nfunction distances(adj, source):\n  dist ← list(size(adj), infinity); dist[source] ← 0\n  h ← heap(); push(h, 0, source)\n  while size(h) > 0:\n    d, x ← pop_min(h)\n    if d = dist[x]:\n      for each y, w in adj[x]:\n        if d + w < dist[y]:\n          dist[y] ← d + w; push(h, d + w, y)\n  return dist\n\nfunction plan(docs, where, adj, terms, source):\n  index ← index_logs(docs)\n  hits ← none\n  for each p in terms:\n    l ← []\n    if p in index: l ← index[p]\n    if hits = none: hits ← l\n    else: hits ← intersect(hits, l)\n  dist ← distances(adj, source)\n  pairs ← []\n  for each i in hits:\n    if dist[where[i]] < infinity: append(pairs, [dist[where[i]], i])\n  answer ← []\n  for each d, i in sorted(pairs): append(answer, i)\n  return answer"
+   },
+   "chama": {
+    "pt": "planeje",
+    "en": "plan"
+   },
+   "solucao": {
+    "pt": "[[\"mar\"], [\"mar\"], [\"mar\"]], [0, 0, 1], [[], []], [\"mar\"], 0\n[[\"mar\", \"sal\"], [\"sal\"]], [0, 1], [[[1, 2]], [[0, 2]]], [\"mar\", \"sal\"], 0\n[[\"mar\"], [\"mar\"]], [1, 2], [[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], [\"mar\"], 0",
+    "en": "[[\"mar\"], [\"mar\"], [\"mar\"]], [0, 0, 1], [[], []], [\"mar\"], 0\n[[\"mar\", \"sal\"], [\"sal\"]], [0, 1], [[[1, 2]], [[0, 2]]], [\"mar\", \"sal\"], 0\n[[\"mar\"], [\"mar\"]], [1, 2], [[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], [\"mar\"], 0"
+   },
+   "valida": "mergulho",
+   "dicas": [
+    {
+     "pt": "Volte à lista de bordas do guia: gruta sem canal, dois diários na mesma gruta, mais de uma palavra, diário na própria gruta de partida.",
+     "en": "Go back to the guide's list of edges: a cave with no canal, two logs in the same cave, more than one word, a log in the starting cave itself."
+    },
+    {
+     "pt": "Uma entrada pode derrubar várias equipes. Dois diários iguais na gruta de partida e um numa gruta sem canal já pegam três.",
+     "en": "One input can bring down several teams. Two identical logs in the starting cave and one in a cave with no canal already catch three."
+    },
+    {
+     "pt": "Para a equipe Leme, use um triângulo de grutas em que o canal direto é longo e o desvio é curto: `[[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]]`.",
+     "en": "For team Rudder, use a triangle of caves where the direct canal is long and the detour is short: `[[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]]`."
+    }
+   ],
+   "explica": {
+    "pt": "Um bom conjunto de testes é pequeno e certeiro: cada entrada existe por causa de um erro que ela pega. Guarde essas entradas junto do código, e elas continuam trabalhando a cada mudança.",
+    "en": "A good test suite is small and sharp: each input exists because of a mistake it catches. Keep these inputs next to the code, and they go on working at every change."
+   },
+   "base": {
+    "pt": "[[\"mar\"], [\"sal\"]], [0, 1], [[[1, 2]], [[0, 2]]], [\"mar\"], 1",
+    "en": "[[\"mar\"], [\"sal\"]], [0, 1], [[[1, 2]], [[0, 2]]], [\"mar\"], 1"
+   },
+   "quantas": 4,
+   "fracas": [
+    {
+     "pt": "[[\"mar\"], [\"sal\"]], [0, 1], [[[1, 2]], [[0, 2]]], [\"mar\"], 1",
+     "en": "[[\"mar\"], [\"sal\"]], [0, 1], [[[1, 2]], [[0, 2]]], [\"mar\"], 1"
+    }
+   ],
+   "forma": {
+    "pt": "Até quatro linhas. Em cada uma, os cinco valores separados por vírgula.",
+    "en": "Up to four lines. In each one, the five values separated by commas."
+   }
+  },
+  {
+   "id": "a15.6",
+   "tipo": "decisao",
+   "titulo": {
+    "pt": "Defenda a escolha",
+    "en": "Defend the choice"
+   },
+   "pede": {
+    "pt": "O farol cresceu: 2 milhões de diários, que quase não mudam, e 500 perguntas por segundo, quase sempre das mesmas 12 grutas de partida. Qual proposta você leva para a reunião?",
+    "en": "The lighthouse has grown: 2 million logs, which hardly ever change, and 500 questions a second, almost always from the same 12 starting caves. Which proposal do you take to the meeting?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Montar o índice uma vez e guardar as distâncias das 12 partidas; ao mudar um diário ou um canal, refazer só o que ele afeta",
+      "en": "Build the index once and keep the distances for the 12 starting points; when a log or a canal changes, redo only what it affects"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O que se repete é calculado uma vez. A proposta também diz o que acontece quando os dados mudam, que é a pergunta seguinte de qualquer revisão.",
+      "en": "What repeats is computed once. The proposal also says what happens when the data changes, which is the next question in any review."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Manter o programa do projeto como está e rodá-lo inteiro a cada pergunta, porque ele já passou em todas as provas de custo",
+      "en": "Keep the project's program as it is and run all of it for every question, since it has already passed every cost test"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele é O(n log n) **por pergunta**, e refaz o índice de 2 milhões de diários 500 vezes por segundo. O custo certo de medir é o do sistema em uso.",
+      "en": "It is O(n log n) **per question**, and it rebuilds the index of 2 million logs 500 times a second. The cost worth measuring is that of the system in use."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Guardar pronta a resposta de cada combinação possível de palavras e partida, para que toda pergunta custe um passo só",
+      "en": "Store ready-made answers for every possible combination of words and starting point, so that every question costs a single step"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com 10 mil palavras, só os pares já são 50 milhões, vezes 12 partidas. A memória e a atualização explodem.",
+      "en": "With 10 thousand words, the pairs alone are 50 million, times 12 starting points. Memory and updates explode."
+     }
+    }
+   ],
+   "dicas": [
+    {
+     "pt": "Separe o que muda pouco do que muda muito. O que dá para calcular uma vez e usar muitas?",
+     "en": "Separate what rarely changes from what changes a lot. What can be computed once and used many times?"
+    },
+    {
+     "pt": "São só 12 partidas diferentes. Quantas vezes o Dijkstra precisa rodar por segundo?",
+     "en": "There are only 12 different starting points. How many times a second does Dijkstra need to run?"
+    },
+    {
+     "pt": "Desconfie dos extremos: refazer tudo sempre, ou guardar tudo que existe.",
+     "en": "Be wary of extremes: redoing everything every time, or storing everything there is."
+    }
+   ],
+   "explica": {
+    "pt": "Defender uma solução é dizer o que se repete, o que se guarda, quanto custa em tempo e em memória e o que acontece quando os dados mudam. Foi esse o caminho das quinze missões. Boa viagem.",
+    "en": "Defending a solution means saying what repeats, what you keep, what it costs in time and memory, and what happens when the data changes. That has been the path of all fifteen missions. Safe travels."
+   }
+  }
+ ],
+ "limites": {
+  "pt": "O projeto trata palavras como iguais ou diferentes: “coral” e “corais” não se encontram. Buscadores de verdade tratam plurais, acentos e relevância, e guardam o índice em disco, em pedaços. A estrutura por baixo continua a mesma.",
+  "en": "The project treats words as either equal or different: “coral” and “corals” don't match. Real search engines deal with plurals, spelling and relevance, and keep the index on disk, in pieces. The structure underneath is still the same."
+ },
+ "trabalho": {
+  "pt": "Isto é um buscador com mapa em miniatura: “restaurantes com varanda perto de mim” é a mesma pergunta. Guarde o projeto, refaça-o na linguagem que você usa e leve-o para uma conversa de emprego, com as entradas que derrubam as versões erradas.",
+  "en": "This is a miniature search engine with a map: “restaurants with a terrace near me” is the same question. Keep the project, redo it in the language you use and take it to a job interview, along with the inputs that break the wrong versions."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 12: defender uma solução",
+    "en": "World 12 lesson: defending a solution"
+   },
+   "url": "#/licao/defender-uma-solucao"
+  },
+  {
+   "texto": {
+    "pt": "Coral.py: escrever isto em Python",
+    "en": "Coral.py: write this in Python"
+   },
+   "url": "/coral-py/"
+  },
+  {
+   "texto": {
+    "pt": "Bison.sys: o sistema em volta",
+    "en": "Bison.sys: the system around it"
+   },
+   "url": "/bison-sys/"
+  }
+ ],
+ "fontes": []
+}
