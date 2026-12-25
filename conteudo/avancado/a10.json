@@ -1,0 +1,765 @@
+{
+ "id": "a10",
+ "mundo": "10",
+ "predio": "torres",
+ "minutos": 55,
+ "quem": "octo",
+ "titulo": {
+  "pt": "A rede mais barata",
+  "en": "The cheapest network"
+ },
+ "resumo": {
+  "pt": "Ligar tudo gastando o mínimo, por dois caminhos diferentes, e entender por que escolher sempre o mais barato dá certo aqui.",
+  "en": "Connect everything at minimum cost, in two different ways, and understand why always picking the cheapest works here."
+ },
+ "caso": [
+  {
+   "pt": "Oito torres de luz precisam de energia. Cada par vizinho tem um orçamento para o cabo, e basta que todas fiquem ligadas, direta ou indiretamente. Qual é a obra mais barata?",
+   "en": "Eight light towers need power. Each neighbouring pair has a quote for the cable, and all that matters is that every tower ends up connected, directly or not. What is the cheapest job?"
+  },
+  {
+   "pt": "Com 8 torres e 16 cabos possíveis, há milhares de redes diferentes. No Mundo 11 você viu o guloso falhar com moedas. Aqui ele acerta sempre, e dá para provar.",
+   "en": "With 8 towers and 16 possible cables there are thousands of different networks. In World 11 you saw greedy fail with coins. Here it is always right, and that can be proved."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Uma árvore, e nada mais",
+    "en": "A tree, and nothing more"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "A rede mais barata nunca tem ciclo: num ciclo dá para tirar um cabo e todos continuam ligados. Sem ciclo e com tudo ligado, ela é uma **árvore**, com exatamente `n - 1` cabos. O nome completo é árvore geradora mínima.",
+    "en": "The cheapest network never has a cycle: in a cycle you can remove a cable and everyone stays connected. With no cycle and everything connected, it is a **tree**, with exactly `n - 1` cables. The full name is minimum spanning tree."
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Por que o mais barato é seguro",
+    "en": "Why the cheapest is safe"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Separe as torres em dois lados, de qualquer jeito. Alguma ligação tem de atravessar. Seja `e` o cabo **mais barato** entre os que atravessam. Se uma rede ótima não usa `e`, coloque-o: fecha-se um ciclo, que atravessa a divisa também por outro cabo, igual ou mais caro. Tire esse outro. A rede continua ligando tudo e não ficou mais cara. Então sempre existe uma rede ótima com `e`.",
+    "en": "Split the towers into two sides, any way you like. Some link has to cross. Let `e` be the **cheapest** cable among those that cross. If an optimal network doesn't use `e`, add it: a cycle closes, and it crosses the border through some other cable too, which costs the same or more. Remove that other one. The network still connects everything and got no more expensive. So there is always an optimal network with `e`."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função travessias(arestas, dentro):\n  saida ← []\n  para cada c, a, b em arestas:\n    se (a em dentro) ≠ (b em dentro): acrescente(saida, [c, a, b])\n  devolva saida",
+    "en": "function crossings(edges, inside):\n  out ← []\n  for each c, a, b in edges:\n    if (a in inside) ≠ (b in inside): append(out, [c, a, b])\n  return out"
+   },
+   "chamada": {
+    "pt": "travessias([[4, 0, 1], [2, 1, 2], [7, 0, 2], [3, 2, 3]], [0, 1])",
+    "en": "crossings([[4, 0, 1], [2, 1, 2], [7, 0, 2], [3, 2, 3]], [0, 1])"
+   },
+   "legenda": {
+    "pt": "Cada aresta é `[custo, a, b]`. Atravessa quem tem **uma** ponta de cada lado.",
+    "en": "Each edge is `[cost, a, b]`. It crosses if it has **one** end on each side."
+   },
+   "desenho": {
+    "tipo": "grafo",
+    "de": {
+     "pt": "arestas",
+     "en": "edges"
+    }
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "Kruskal e Prim usam essa mesma prova. Kruskal olha todos os cabos do mais barato ao mais caro. Prim cresce uma rede só, a partir de uma torre.",
+    "en": "Kruskal and Prim both use this same proof. Kruskal looks at all the cables from cheapest to dearest. Prim grows a single network, starting from one tower."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a10.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "O cabo mais barato que atravessa",
+    "en": "The cheapest cable across"
+   },
+   "pede": {
+    "pt": "`mais_barata(arestas, dentro)` recebe as arestas `[custo, a, b]` e a lista das torres que já estão na rede. Devolva a aresta de menor custo com **exatamente uma** ponta dentro, ou `nada` se nenhuma atravessa. As provas não usam custos empatados.",
+    "en": "`cheapest(edges, inside)` takes the edges `[cost, a, b]` and the list of towers already in the network. Return the lowest-cost edge with **exactly one** end inside, or `none` if none crosses. The tests use no tied costs."
+   },
+   "base": {
+    "pt": "função mais_barata(arestas, dentro):\n  melhor ← nada\n  devolva melhor",
+    "en": "function cheapest(edges, inside):\n  best ← none\n  return best"
+   },
+   "solucao": {
+    "pt": "função mais_barata(arestas, dentro):\n  melhor ← nada\n  para cada c, a, b em arestas:\n    se (a em dentro) ≠ (b em dentro):\n      se melhor = nada ou c < melhor[0]: melhor ← [c, a, b]\n  devolva melhor",
+    "en": "function cheapest(edges, inside):\n  best ← none\n  for each c, a, b in edges:\n    if (a in inside) ≠ (b in inside):\n      if best = none or c < best[0]: best ← [c, a, b]\n  return best"
+   },
+   "chama": {
+    "pt": "mais_barata",
+    "en": "cheapest"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "a mais barata está dentro",
+      "en": "the cheapest is inside"
+     },
+     "args": {
+      "pt": "[[1, 0, 1], [5, 1, 2], [4, 0, 3]], [0, 1]",
+      "en": "[[1, 0, 1], [5, 1, 2], [4, 0, 3]], [0, 1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "ponta dentro em segundo",
+      "en": "inside end comes second"
+     },
+     "args": {
+      "pt": "[[3, 2, 0], [6, 0, 1]], [0]",
+      "en": "[[3, 2, 0], [6, 0, 1]], [0]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "a mais barata está longe",
+      "en": "the cheapest is far away"
+     },
+     "args": {
+      "pt": "[[1, 2, 3], [2, 0, 1], [6, 1, 2]], [0, 1]",
+      "en": "[[1, 2, 3], [2, 0, 1], [6, 1, 2]], [0, 1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "nenhuma atravessa",
+      "en": "none crosses"
+     },
+     "args": {
+      "pt": "[[2, 0, 1], [3, 2, 3]], [0, 1]",
+      "en": "[[2, 0, 1], [3, 2, 3]], [0, 1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sem arestas",
+      "en": "no edges"
+     },
+     "args": {
+      "pt": "[], [0]",
+      "en": "[], [0]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "corte",
+    "n": [
+     2,
+     7
+    ],
+    "vezes": 60
+   },
+   "exemplo": {
+    "pt": "mais_barata([[1, 0, 1], [5, 1, 2], [4, 0, 3]], [0, 1])",
+    "en": "cheapest([[1, 0, 1], [5, 1, 2], [4, 0, 3]], [0, 1])"
+   },
+   "dicas": [
+    {
+     "pt": "Duas perguntas por aresta: `a em dentro` e `b em dentro`. Que combinações interessam?",
+     "en": "Two questions per edge: `a in inside` and `b in inside`. Which combinations matter?"
+    },
+    {
+     "pt": "Atravessa quando as respostas são **diferentes**: `(a em dentro) ≠ (b em dentro)`.",
+     "en": "It crosses when the answers are **different**: `(a in inside) ≠ (b in inside)`."
+    },
+    {
+     "pt": "Guarde a melhor até agora, começando em `nada`: `se melhor = nada ou c < melhor[0]`.",
+     "en": "Keep the best so far, starting at `none`: `if best = none or c < best[0]`."
+    }
+   ],
+   "explica": {
+    "pt": "Se você repetir isso `n - 1` vezes, pondo para dentro a torre alcançada, já tem o algoritmo de Prim, na versão lenta. As próximas etapas fazem a mesma escolha sem reler todas as arestas.",
+    "en": "If you repeat this `n - 1` times, bringing in the tower you reached, you already have Prim's algorithm, in its slow version. The next stages make the same choice without rereading every edge."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função mais_barata(arestas, dentro):\n  melhor ← nada\n  para cada c, a, b em arestas:\n    se melhor = nada ou c < melhor[0]: melhor ← [c, a, b]\n  devolva melhor",
+      "en": "function cheapest(edges, inside):\n  best ← none\n  for each c, a, b in edges:\n    if best = none or c < best[0]: best ← [c, a, b]\n  return best"
+     },
+     "fb": {
+      "pt": "Você pegou a mais barata de todas, mesmo que ela não atravesse. Com as duas pontas dentro, ela só fecharia um ciclo.",
+      "en": "You took the cheapest of all, even if it doesn't cross. With both ends inside, it would only close a cycle."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função mais_barata(arestas, dentro):\n  melhor ← nada\n  para cada c, a, b em arestas:\n    se a em dentro e não (b em dentro):\n      se melhor = nada ou c < melhor[0]: melhor ← [c, a, b]\n  devolva melhor",
+      "en": "function cheapest(edges, inside):\n  best ← none\n  for each c, a, b in edges:\n    if a in inside and not (b in inside):\n      if best = none or c < best[0]: best ← [c, a, b]\n  return best"
+     },
+     "fb": {
+      "pt": "Os cabos não têm direção: a ponta de dentro pode ser a segunda.",
+      "en": "Cables have no direction: the inside end may be the second one."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função mais_barata(arestas, dentro):\n  melhor ← nada\n  para cada c, a, b em arestas:\n    se a em dentro ou b em dentro:\n      se melhor = nada ou c < melhor[0]: melhor ← [c, a, b]\n  devolva melhor",
+      "en": "function cheapest(edges, inside):\n  best ← none\n  for each c, a, b in edges:\n    if a in inside or b in inside:\n      if best = none or c < best[0]: best ← [c, a, b]\n  return best"
+     },
+     "fb": {
+      "pt": "Com `ou`, passam também as arestas com as duas pontas dentro, que não levam a nenhuma torre nova.",
+      "en": "With `or`, edges with both ends inside also get through, and those lead to no new tower."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "grafo",
+    "de": {
+     "pt": "arestas",
+     "en": "edges"
+    },
+    "marca": {
+     "pt": "dentro",
+     "en": "inside"
+    }
+   }
+  },
+  {
+   "id": "a10.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Kruskal: do mais barato ao mais caro",
+    "en": "Kruskal: from cheapest to dearest"
+   },
+   "pede": {
+    "pt": "`rede_minima(n, arestas)` devolve o custo total da rede mais barata que liga todas as torres. As provas garantem que dá para ligar todas. Sua `una`, da missão anterior, já está no arquivo.",
+    "en": "`cheapest_network(n, edges)` returns the total cost of the cheapest network that connects every tower. The tests guarantee that connecting them all is possible. Your `join`, from the previous mission, is already in the file."
+   },
+   "base": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção rede_minima(n, arestas):\n  total ← 0\n  devolva total",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction cheapest_network(n, edges):\n  total ← 0\n  return total"
+   },
+   "solucao": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção rede_minima(n, arestas):\n  pai ← []; tam ← lista(n, 1); total ← 0\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada c, a, b em ordenada(arestas):\n    se una(pai, tam, a, b): total ← total + c\n  devolva total",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction cheapest_network(n, edges):\n  parent ← []; sizes ← list(n, 1); total ← 0\n  for i from 0 to n - 1: append(parent, i)\n  for each c, a, b in sorted(edges):\n    if join(parent, sizes, a, b): total ← total + c\n  return total"
+   },
+   "chama": {
+    "pt": "rede_minima",
+    "en": "cheapest_network"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "com ciclo barato",
+      "en": "with a cheap cycle"
+     },
+     "args": {
+      "pt": "4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]]",
+      "en": "4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "dois cabos no mesmo par",
+      "en": "two cables for the same pair"
+     },
+     "args": {
+      "pt": "2, [[7, 0, 1], [4, 0, 1]]",
+      "en": "2, [[7, 0, 1], [4, 0, 1]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma torre",
+      "en": "one tower"
+     },
+     "args": {
+      "pt": "1, []",
+      "en": "1, []"
+     }
+    },
+    {
+     "nome": {
+      "pt": "custos empatados",
+      "en": "tied costs"
+     },
+     "args": {
+      "pt": "3, [[2, 0, 1], [2, 1, 2], [2, 0, 2]]",
+      "en": "3, [[2, 0, 1], [2, 1, 2], [2, 0, 2]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "rede",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "rede",
+    "ns": [
+     64,
+     256,
+     1024
+    ],
+    "lim": [
+     "nlog",
+     90
+    ]
+   },
+   "exemplo": {
+    "pt": "rede_minima(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]])",
+    "en": "cheapest_network(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]])"
+   },
+   "dicas": [
+    {
+     "pt": "Olhe os cabos do mais barato ao mais caro. `ordenada(arestas)` compara primeiro o custo, que vem na frente.",
+     "en": "Look at the cables from cheapest to dearest. `sorted(edges)` compares the cost first, since it comes first."
+    },
+    {
+     "pt": "Um cabo entra se ligar dois grupos ainda separados. Quem responde isso é o valor devolvido por `una`.",
+     "en": "A cable goes in if it links two groups still apart. The value returned by `join` tells you that."
+    },
+    {
+     "pt": "Monte `pai` e `tam`, percorra `ordenada(arestas)` e some `c` só quando `una(pai, tam, a, b)` devolver verdadeiro.",
+     "en": "Build `parent` and `sizes`, walk `sorted(edges)` and add `c` only when `join(parent, sizes, a, b)` returns true."
+    }
+   ],
+   "explica": {
+    "pt": "Quando um cabo liga dois grupos, ele é o mais barato entre os que saem de um deles: os mais baratos já foram olhados. É a prova do guia, aplicada a cada passo. O custo é o da ordenação: O(m log m).",
+    "en": "When a cable links two groups, it is the cheapest of those leaving one of them: the cheaper ones have already been looked at. It is the guide's proof, applied at every step. The cost is that of sorting: O(m log m)."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função rede_minima(n, arestas):\n  total ← 0; ligadas ← 0\n  para cada c, a, b em ordenada(arestas):\n    se ligadas < n - 1:\n      total ← total + c; ligadas ← ligadas + 1\n  devolva total",
+      "en": "function cheapest_network(n, edges):\n  total ← 0; linked ← 0\n  for each c, a, b in sorted(edges):\n    if linked < n - 1:\n      total ← total + c; linked ← linked + 1\n  return total"
+     },
+     "fb": {
+      "pt": "Você somou os `n - 1` cabos mais baratos sem olhar se fecham ciclo. Três cabos baratos entre três torres deixam a quarta no escuro.",
+      "en": "You added up the `n - 1` cheapest cables without checking whether they close a cycle. Three cheap cables among three towers leave the fourth in the dark."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção rede_minima(n, arestas):\n  pai ← []; tam ← lista(n, 1); total ← 0\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada c, a, b em arestas:\n    se una(pai, tam, a, b): total ← total + c\n  devolva total",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction cheapest_network(n, edges):\n  parent ← []; sizes ← list(n, 1); total ← 0\n  for i from 0 to n - 1: append(parent, i)\n  for each c, a, b in edges:\n    if join(parent, sizes, a, b): total ← total + c\n  return total"
+     },
+     "fb": {
+      "pt": "A rede liga tudo, mas os cabos entraram na ordem em que vieram. O guloso só acerta do mais barato ao mais caro.",
+      "en": "The network connects everything, but the cables went in in the order they came. Greedy is only right from cheapest to dearest."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função rede_minima(n, arestas):\n  dentro ← conjunto([0]); total ← 0\n  repita n - 1 vezes:\n    melhor ← nada\n    para cada c, a, b em arestas:\n      se (a em dentro) ≠ (b em dentro):\n        se melhor = nada ou c < melhor[0]: melhor ← [c, a, b]\n    total ← total + melhor[0]\n    acrescente(dentro, melhor[1]); acrescente(dentro, melhor[2])\n  devolva total",
+      "en": "function cheapest_network(n, edges):\n  inside ← set([0]); total ← 0\n  repeat n - 1 times:\n    best ← none\n    for each c, a, b in edges:\n      if (a in inside) ≠ (b in inside):\n        if best = none or c < best[0]: best ← [c, a, b]\n    total ← total + best[0]\n    append(inside, best[1]); append(inside, best[2])\n  return total"
+     },
+     "fb": {
+      "pt": "Certo: é o Prim que relê todas as arestas a cada torre, `n × m`. Ordene uma vez só e use os grupos.",
+      "en": "Right: it is the Prim that rereads every edge for each tower, `n × m`. Sort just once and use the groups."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "tipo": "grafo",
+    "de": {
+     "pt": "arestas",
+     "en": "edges"
+    }
+   }
+  },
+  {
+   "id": "a10.3",
+   "tipo": "contraexemplo",
+   "titulo": {
+    "pt": "Cada torre escolhe a sua",
+    "en": "Each tower picks its own"
+   },
+   "pede": {
+    "pt": "Alguém simplificou: “cada torre puxa o seu cabo mais barato, e pronto”. Em muitos mapas dá certo. Escreva um mapa `n, arestas` em que essa regra **não** liga todas as torres pelo menor custo. Use de 2 a 7 torres, custos de 1 a 99, e um mapa em que seja possível ligar todas.",
+    "en": "Someone simplified it: “each tower pulls its own cheapest cable, and that's it”. On many maps it works. Write a map `n, edges` for which this rule does **not** connect all the towers at the lowest cost. Use 2 to 7 towers, costs from 1 to 99, and a map where connecting them all is possible."
+   },
+   "programas": [
+    {
+     "codigo": {
+      "pt": "função rede_minima(n, arestas):\n  escolhe ← lista(n, -1)\n  para i de 0 até tamanho(arestas) - 1:\n    para cada x em [arestas[i][1], arestas[i][2]]:\n      se escolhe[x] = -1 ou arestas[i][0] < arestas[escolhe[x]][0]: escolhe[x] ← i\n  usadas ← conjunto(); total ← 0\n  para cada i em escolhe:\n    se i ≥ 0 e não (i em usadas):\n      acrescente(usadas, i); total ← total + arestas[i][0]\n  devolva total",
+      "en": "function cheapest_network(n, edges):\n  choice ← list(n, -1)\n  for i from 0 to size(edges) - 1:\n    for each x in [edges[i][1], edges[i][2]]:\n      if choice[x] = -1 or edges[i][0] < edges[choice[x]][0]: choice[x] ← i\n  used ← set(); total ← 0\n  for each i in choice:\n    if i ≥ 0 and not (i in used):\n      append(used, i); total ← total + edges[i][0]\n  return total"
+     },
+     "nome": {
+      "pt": "cada torre com o seu cabo mais barato",
+      "en": "each tower with its own cheapest cable"
+     },
+     "fb": {
+      "pt": "Dois pares de torres muito próximas escolhem uma à outra, e ninguém paga a ligação entre os pares: a cidade fica dividida.",
+      "en": "Two pairs of very close towers choose each other, and nobody pays for the link between the pairs: the city stays split."
+     }
+    }
+   ],
+   "certo": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção rede_minima(n, arestas):\n  pai ← []; tam ← lista(n, 1); total ← 0\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada c, a, b em ordenada(arestas):\n    se una(pai, tam, a, b): total ← total + c\n  devolva total",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction cheapest_network(n, edges):\n  parent ← []; sizes ← list(n, 1); total ← 0\n  for i from 0 to n - 1: append(parent, i)\n  for each c, a, b in sorted(edges):\n    if join(parent, sizes, a, b): total ← total + c\n  return total"
+   },
+   "chama": {
+    "pt": "rede_minima",
+    "en": "cheapest_network"
+   },
+   "solucao": {
+    "pt": "4, [[1, 0, 1], [1, 2, 3], [9, 1, 2]]",
+    "en": "4, [[1, 0, 1], [1, 2, 3], [9, 1, 2]]"
+   },
+   "valida": "mapa_ligado",
+   "dicas": [
+    {
+     "pt": "Quantos cabos a regra compra, no mínimo? Quando duas torres escolhem **o mesmo** cabo, ela compra menos.",
+     "en": "How many cables does the rule buy, at least? When two towers choose **the same** cable, it buys fewer."
+    },
+    {
+     "pt": "Procure um mapa em que as torres formam casais: a 0 com a 1, a 2 com a 3.",
+     "en": "Look for a map where the towers form couples: 0 with 1, 2 with 3."
+    },
+    {
+     "pt": "Dois cabos baratos, um em cada casal, e um cabo caro entre os casais. Ninguém escolhe o caro.",
+     "en": "Two cheap cables, one per couple, and an expensive cable between the couples. Nobody chooses the expensive one."
+    }
+   ],
+   "explica": {
+    "pt": "Cada escolha era segura, e faltou **repetir**. Junte os grupos formados e deixe cada **grupo** escolher seu cabo mais barato para fora, até sobrar um: esse é o algoritmo de Borůvka, de 1926, o mais antigo dos três e o preferido quando se roda em paralelo.",
+    "en": "Every choice was safe; what was missing was to **repeat**. Merge the groups formed and let each **group** choose its cheapest cable going out, until one is left: that is Borůvka's algorithm, from 1926, the oldest of the three and the favourite for running in parallel."
+   },
+   "base": {
+    "pt": "3, [[2, 0, 1], [3, 1, 2]]",
+    "en": "3, [[2, 0, 1], [3, 1, 2]]"
+   },
+   "quantas": 1,
+   "fracas": [
+    {
+     "pt": "3, [[2, 0, 1], [3, 1, 2]]",
+     "en": "3, [[2, 0, 1], [3, 1, 2]]"
+    },
+    {
+     "pt": "4, [[1, 0, 1], [2, 1, 2], [3, 2, 3]]",
+     "en": "4, [[1, 0, 1], [2, 1, 2], [3, 2, 3]]"
+    }
+   ],
+   "forma": {
+    "pt": "O número de torres, uma vírgula e a lista de cabos `[custo, a, b]`.",
+    "en": "The number of towers, a comma and the list of cables `[cost, a, b]`."
+   }
+  },
+  {
+   "id": "a10.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Prim: crescer a partir de uma torre",
+    "en": "Prim: growing from one tower"
+   },
+   "pede": {
+    "pt": "Agora o mapa chega como lista de vizinhos: `viz[x]` tem pares `[y, custo]`. Escreva `rede_prim(viz)`, que devolve o custo da rede mais barata crescendo a partir da torre 0. Use o heap pronto: `ponha(h, custo, torre)` e `tire_menor(h)`, que devolve `[custo, torre]`.",
+    "en": "Now the map arrives as an adjacency list: `adj[x]` has pairs `[y, cost]`. Write `prim_network(adj)`, which returns the cost of the cheapest network, growing from tower 0. Use the ready-made heap: `push(h, cost, tower)` and `pop_min(h)`, which returns `[cost, tower]`."
+   },
+   "base": {
+    "pt": "função rede_prim(viz):\n  dentro ← conjunto(); total ← 0\n  h ← heap(); ponha(h, 0, 0)\n  devolva total",
+    "en": "function prim_network(adj):\n  inside ← set(); total ← 0\n  h ← heap(); push(h, 0, 0)\n  return total"
+   },
+   "solucao": {
+    "pt": "função rede_prim(viz):\n  dentro ← conjunto(); total ← 0\n  h ← heap(); ponha(h, 0, 0)\n  enquanto tamanho(h) > 0:\n    c, x ← tire_menor(h)\n    se não (x em dentro):\n      acrescente(dentro, x)\n      total ← total + c\n      para cada y, w em viz[x]:\n        se não (y em dentro): ponha(h, w, y)\n  devolva total",
+    "en": "function prim_network(adj):\n  inside ← set(); total ← 0\n  h ← heap(); push(h, 0, 0)\n  while size(h) > 0:\n    c, x ← pop_min(h)\n    if not (x in inside):\n      append(inside, x)\n      total ← total + c\n      for each y, w in adj[x]:\n        if not (y in inside): push(h, w, y)\n  return total"
+   },
+   "chama": {
+    "pt": "rede_prim",
+    "en": "prim_network"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "a menor rota não serve",
+      "en": "the shortest route won't do"
+     },
+     "args": {
+      "pt": "[[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]]",
+      "en": "[[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com ciclo",
+      "en": "with a cycle"
+     },
+     "args": {
+      "pt": "[[[1, 1], [2, 3]], [[0, 1], [2, 2]], [[1, 2], [0, 3], [3, 9]], [[2, 9]]]",
+      "en": "[[[1, 1], [2, 3]], [[0, 1], [2, 2]], [[1, 2], [0, 3], [3, 9]], [[2, 9]]]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "uma torre",
+      "en": "one tower"
+     },
+     "args": {
+      "pt": "[[]]",
+      "en": "[[]]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "rede_viz",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "rede_viz",
+    "ns": [
+     64,
+     256,
+     1024
+    ],
+    "lim": [
+     "nlog",
+     60
+    ]
+   },
+   "exemplo": {
+    "pt": "rede_prim([[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]])",
+    "en": "prim_network([[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]])"
+   },
+   "dicas": [
+    {
+     "pt": "É quase o Dijkstra do Mundo 10. O que muda é o número que vai para o heap.",
+     "en": "It is almost the Dijkstra from World 10. What changes is the number that goes into the heap."
+    },
+    {
+     "pt": "Tire o cabo mais barato. Se a torre já está dentro, ignore. Se não, ela entra, e os cabos dela vão para o heap.",
+     "en": "Take the cheapest cable. If the tower is already inside, skip it. If not, it comes in, and its cables go into the heap."
+    },
+    {
+     "pt": "Ponha no heap só o preço do **cabo**, `ponha(h, w, y)`, sem somar o caminho desde a origem.",
+     "en": "Push only the price of the **cable**, `push(h, w, y)`, without adding the path from the start."
+    }
+   ],
+   "explica": {
+    "pt": "Uma letra separa os dois algoritmos: Prim guarda `w`, Dijkstra guarda `d + w`. O primeiro minimiza a obra inteira; o segundo, a viagem de cada torre até a origem. Os dois raramente dão a mesma árvore.",
+    "en": "A single term separates the two algorithms: Prim stores `w`, Dijkstra stores `d + w`. The first minimises the whole job; the second, each tower's trip to the source. They rarely give the same tree."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função rede_prim(viz):\n  dentro ← conjunto(); total ← 0; dist ← lista(tamanho(viz), infinito); dist[0] ← 0\n  h ← heap(); ponha(h, 0, [0, 0])\n  enquanto tamanho(h) > 0:\n    d, q ← tire_menor(h)\n    x ← q[0]\n    se não (x em dentro):\n      acrescente(dentro, x)\n      total ← total + q[1]\n      para cada y, w em viz[x]:\n        se não (y em dentro): ponha(h, d + w, [y, w])\n  devolva total",
+      "en": "function prim_network(adj):\n  inside ← set(); total ← 0; dist ← list(size(adj), infinity); dist[0] ← 0\n  h ← heap(); push(h, 0, [0, 0])\n  while size(h) > 0:\n    d, q ← pop_min(h)\n    x ← q[0]\n    if not (x in inside):\n      append(inside, x)\n      total ← total + q[1]\n      for each y, w in adj[x]:\n        if not (y in inside): push(h, d + w, [y, w])\n  return total"
+     },
+     "fb": {
+      "pt": "Você pôs no heap a distância desde a torre 0. Isso é Dijkstra: cada torre fica perto da origem, e a obra sai mais cara.",
+      "en": "You pushed the distance from tower 0. That is Dijkstra: each tower ends up close to the source, and the job costs more."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função rede_prim(viz):\n  dentro ← conjunto(); total ← 0\n  h ← heap(); ponha(h, 0, 0)\n  enquanto tamanho(h) > 0:\n    c, x ← tire_menor(h)\n    total ← total + c\n    se não (x em dentro):\n      acrescente(dentro, x)\n      para cada y, w em viz[x]:\n        se não (y em dentro): ponha(h, w, y)\n  devolva total",
+      "en": "function prim_network(adj):\n  inside ← set(); total ← 0\n  h ← heap(); push(h, 0, 0)\n  while size(h) > 0:\n    c, x ← pop_min(h)\n    total ← total + c\n    if not (x in inside):\n      append(inside, x)\n      for each y, w in adj[x]:\n        if not (y in inside): push(h, w, y)\n  return total"
+     },
+     "fb": {
+      "pt": "Uma torre pode estar no heap mais de uma vez. Some o custo só quando ela **entra**, depois de conferir `dentro`.",
+      "en": "A tower may be in the heap more than once. Add the cost only when it **comes in**, after checking `inside`."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "vizinhos",
+    "de": {
+     "pt": "viz",
+     "en": "adj"
+    },
+    "marca": {
+     "pt": "dentro",
+     "en": "inside"
+    }
+   }
+  },
+  {
+   "id": "a10.5",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Com k geradores",
+    "en": "With k generators"
+   },
+   "pede": {
+    "pt": "A cidade comprou `k` geradores. Uma torre com gerador ilumina todas as que estiverem ligadas a ela. Escreva `com_geradores(n, arestas, k)`: o menor gasto em cabos para que nenhuma torre fique no escuro. O mapa permite ligar todas, e `k` é pelo menos 1. Monte tudo do zero.",
+    "en": "The city bought `k` generators. A tower with a generator lights every tower connected to it. Write `with_generators(n, edges, k)`: the lowest spending on cables such that no tower is left in the dark. The map allows connecting them all, and `k` is at least 1. Build everything from scratch."
+   },
+   "base": {
+    "pt": "função com_geradores(n, arestas, k):\n  devolva 0",
+    "en": "function with_generators(n, edges, k):\n  return 0"
+   },
+   "solucao": {
+    "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção com_geradores(n, arestas, k):\n  pai ← []; tam ← lista(n, 1); total ← 0; redes ← n\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada c, a, b em ordenada(arestas):\n    se redes ≤ k: pare\n    se una(pai, tam, a, b):\n      total ← total + c; redes ← redes - 1\n  devolva total",
+    "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction with_generators(n, edges, k):\n  parent ← []; sizes ← list(n, 1); total ← 0; networks ← n\n  for i from 0 to n - 1: append(parent, i)\n  for each c, a, b in sorted(edges):\n    if networks ≤ k: break\n    if join(parent, sizes, a, b):\n      total ← total + c; networks ← networks - 1\n  return total"
+   },
+   "chama": {
+    "pt": "com_geradores",
+    "en": "with_generators"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "dois geradores",
+      "en": "two generators"
+     },
+     "args": {
+      "pt": "4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2",
+      "en": "4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um gerador só",
+      "en": "a single generator"
+     },
+     "args": {
+      "pt": "4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 1",
+      "en": "4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 1"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um para cada torre",
+      "en": "one for each tower"
+     },
+     "args": {
+      "pt": "3, [[4, 0, 1], [5, 1, 2]], 3",
+      "en": "3, [[4, 0, 1], [5, 1, 2]], 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "sobram geradores",
+      "en": "generators to spare"
+     },
+     "args": {
+      "pt": "2, [[4, 0, 1]], 5",
+      "en": "2, [[4, 0, 1]], 5"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "rede_k",
+    "n": [
+     1,
+     7
+    ],
+    "vezes": 80
+   },
+   "grande": {
+    "g": "rede_k",
+    "ns": [
+     64,
+     256,
+     1024
+    ],
+    "lim": [
+     "nlog",
+     90
+    ]
+   },
+   "exemplo": {
+    "pt": "com_geradores(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2)",
+    "en": "with_generators(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2)"
+   },
+   "dicas": [
+    {
+     "pt": "Com `k` geradores, a cidade pode ficar dividida em até `k` redes. O que o Kruskal faz com o número de redes a cada cabo aceito?",
+     "en": "With `k` generators, the city can stay split into up to `k` networks. What does Kruskal do to the number of networks at each accepted cable?"
+    },
+    {
+     "pt": "Comece com `n` redes. Cada cabo aceito tira uma. Quando dá para parar?",
+     "en": "Start with `n` networks. Each accepted cable removes one. When can you stop?"
+    },
+    {
+     "pt": "É o Kruskal da etapa 2 com uma linha a mais: `se redes ≤ k: pare`, **antes** de aceitar o próximo cabo.",
+     "en": "It is the Kruskal from stage 2 with one more line: `if networks ≤ k: break`, **before** accepting the next cable."
+    }
+   ],
+   "explica": {
+    "pt": "Parar o Kruskal cedo dá a divisão ideal em `k` grupos. É um método clássico de agrupar dados: troque “custo do cabo” por “diferença entre dois clientes” e você separa clientes parecidos em `k` famílias.",
+    "en": "Stopping Kruskal early gives the ideal split into `k` groups. It is a classic way to cluster data: swap “cable cost” for “difference between two customers” and you split similar customers into `k` families."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função com_geradores(n, arestas, k):\n  total ← 0; usadas ← 0\n  para cada c, a, b em ordenada(arestas):\n    se usadas < n - k:\n      total ← total + c; usadas ← usadas + 1\n  devolva total",
+      "en": "function with_generators(n, edges, k):\n  total ← 0; used ← 0\n  for each c, a, b in sorted(edges):\n    if used < n - k:\n      total ← total + c; used ← used + 1\n  return total"
+     },
+     "fb": {
+      "pt": "São `n - k` cabos, sim, mas não os `n - k` mais baratos quaisquer: um cabo dentro de um grupo já ligado não ilumina ninguém.",
+      "en": "It is `n - k` cables, yes, but not just any `n - k` cheapest ones: a cable inside a connected group lights nobody."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção rede_minima(n, arestas):\n  pai ← []; tam ← lista(n, 1); total ← 0\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada c, a, b em ordenada(arestas):\n    se una(pai, tam, a, b): total ← total + c\n  devolva total\n\nfunção com_geradores(n, arestas, k):\n  devolva rede_minima(n, arestas)",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction cheapest_network(n, edges):\n  parent ← []; sizes ← list(n, 1); total ← 0\n  for i from 0 to n - 1: append(parent, i)\n  for each c, a, b in sorted(edges):\n    if join(parent, sizes, a, b): total ← total + c\n  return total\n\nfunction with_generators(n, edges, k):\n  return cheapest_network(n, edges)"
+     },
+     "fb": {
+      "pt": "Você ligou tudo numa rede só. Com `k` geradores, os cabos aceitos mais caros não são necessários.",
+      "en": "You connected everything into a single network. With `k` generators, the most expensive accepted cables are not needed."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função raiz(pai, i):\n  enquanto pai[i] ≠ i: i ← pai[i]\n  devolva i\n\nfunção una(pai, tam, a, b):\n  ra ← raiz(pai, a); rb ← raiz(pai, b)\n  se ra = rb: devolva falso\n  se tam[ra] < tam[rb]: ra, rb ← rb, ra\n  pai[rb] ← ra\n  tam[ra] ← tam[ra] + tam[rb]\n  devolva verdadeiro\n\nfunção com_geradores(n, arestas, k):\n  pai ← []; tam ← lista(n, 1); total ← 0; redes ← n\n  para i de 0 até n - 1: acrescente(pai, i)\n  para cada c, a, b em ordenada(arestas):\n    se una(pai, tam, a, b):\n      total ← total + c; redes ← redes - 1\n      se redes ≤ k: pare\n  devolva total",
+      "en": "function root(parent, i):\n  while parent[i] ≠ i: i ← parent[i]\n  return i\n\nfunction join(parent, sizes, a, b):\n  ra ← root(parent, a); rb ← root(parent, b)\n  if ra = rb: return false\n  if sizes[ra] < sizes[rb]: ra, rb ← rb, ra\n  parent[rb] ← ra\n  sizes[ra] ← sizes[ra] + sizes[rb]\n  return true\n\nfunction with_generators(n, edges, k):\n  parent ← []; sizes ← list(n, 1); total ← 0; networks ← n\n  for i from 0 to n - 1: append(parent, i)\n  for each c, a, b in sorted(edges):\n    if join(parent, sizes, a, b):\n      total ← total + c; networks ← networks - 1\n      if networks ≤ k: break\n  return total"
+     },
+     "fb": {
+      "pt": "A parada vem tarde: quando já há geradores para todas as torres, você ainda compra um cabo. Confira antes de unir.",
+      "en": "The stop comes too late: when there are already generators for every tower, you still buy a cable. Check before joining."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "grafo",
+    "de": {
+     "pt": "arestas",
+     "en": "edges"
+    }
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "A rede mínima não aguenta falhas: tirar qualquer cabo divide a cidade. Redes de verdade gastam mais para ter caminhos de reserva. E ela não serve para achar a menor rota entre dois pontos.",
+  "en": "The minimum network can't take failures: removing any cable splits the city. Real networks spend more to have spare paths. And it is no good for finding the shortest route between two points."
+ },
+ "trabalho": {
+  "pt": "Projeto de redes de água, luz e fibra, agrupamento de dados e aproximações para o problema do caixeiro-viajante, que aparece na Missão 14. Em Python, `networkx.minimum_spanning_tree` faz o trabalho.",
+  "en": "Designing water, power and fibre networks, clustering data and approximations for the travelling salesman problem, which shows up in Mission 14. In Python, `networkx.minimum_spanning_tree` does the job."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 11: quando o guloso falha",
+    "en": "World 11 lesson: when greedy fails"
+   },
+   "url": "#/licao/quando-o-guloso-falha"
+  },
+  {
+   "texto": {
+    "pt": "Lição do Mundo 10: Dijkstra",
+    "en": "World 10 lesson: Dijkstra"
+   },
+   "url": "#/licao/dijkstra"
+  }
+ ],
+ "fontes": []
+}

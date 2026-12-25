@@ -25,6 +25,14 @@ const altura = no => (no ? no.c.alt : 0);
 // árvore equilibrada de altura h, com chaves em ordem a partir de um contador
 function avl(h, r, cont) { if (h <= 0) return null; const folga = h > 1 && r() < .5 ? 1 : 0, lado = r() < .5; const e = avl(h - 1 - (lado ? folga : 0), r, cont), k = cont.v += de(r, 1, 4), d = avl(h - 1 - (lado ? 0 : folga), r, cont); return reg(k, e, d, 1 + Math.max(altura(e), altura(d))); }
 
+const florestaDe = (n, r) => { const o = mistura(lista(n, i => i), r), f = lista(n, i => i); for (let i = 1; i < n; i++) if (r() < .75) f[o[i]] = o[de(r, Math.max(0, i - 2), i - 1)]; return f; };
+const setas = (n, r, extra) => relevo(n, r, extra).map(([a, b, w]) => [w, a, b]);
+// taxas coerentes com uma pequena perda em cada troca; com q > 1, uma volta por q moedas passa a render
+function cambio(n, r, q) {
+  const p = lista(n, () => de(r, 10, 90) / 10), t = p.map((a, i) => p.map((b, j) => (i === j ? 1 : a / b * .97)));
+  if (q > 1 && q <= n) { const c = mistura(lista(n, i => i), r).slice(0, q), g = (1.05 / .97 ** q) ** (1 / q); c.forEach((x, i) => { t[x][c[(i + 1) % q]] *= g; }); }
+  return t.map(l => l.map(x => Math.round(x * 1e6) / 1e6));
+}
 const semAlt = no => (no ? reg(no.c.chave, semAlt(no.c.esq), semAlt(no.c.dir)) : null);
 const solta = (no, x) => { if (!no) return reg(x, null, null); if (x < no.c.chave) no.c.esq = solta(no.c.esq, x); else no.c.dir = solta(no.c.dir, x); return no; };
 const fazHeap = v => {
@@ -76,6 +84,24 @@ export const GERADORES = {
   avisos_grande: (n, r) => ({ args: [lista(n, () => 'a' + de(r, 0, n >> 1)), 10] }),
   cache: (n, r) => ({ args: [de(r, 1, 4), lista(n, () => de(r, 0, 5))] }),
   cache_grande: (n, r) => ({ args: [n >> 2, lista(n, () => de(r, 0, n))] }),
+  floresta: (n, r) => { const f = florestaDe(n, r); return { args: [f, de(r, 0, n - 1)] }; },
+  cabos: (n, r) => ({ args: [n, lista(de(r, 0, n + 3), () => [de(r, 0, n - 1), de(r, 0, n - 1)])] }),
+  cabos_fila: n => ({ args: [n, lista(n - 1, i => [i, i + 1])] }),
+  cabos_muitos: (n, r) => ({ args: [n, lista(n, () => [de(r, 0, n - 1), de(r, 0, n - 1)])] }),
+  cabos_ordem: (n, r) => { const as = rede(n, r, n >> 1).map(e => [e[1], e[2]]); return { args: [n, as] }; },
+  atalho: (n, r) => ({ args: [florestaDe(n, r), lista(de(r, 1, 6), () => de(r, 0, n - 1))] }),
+  atalho_grande: n => ({ args: [lista(n, i => Math.max(0, i - 1)), lista(n, () => n - 1)] }),
+  corte: (n, r) => { const as = rede(n, r, 3), cs = mistura(lista(30, i => i + 1), r); return { args: [as.map((e, i) => [cs[i], e[1], e[2]]), mistura(lista(n, i => i), r).slice(0, de(r, 1, n))] }; },
+  rede: (n, r) => ({ args: [n, rede(n, r, n, true, n > 20 ? 999 : 12)] }),
+  rede_k: (n, r) => ({ args: [n, rede(n, r, n, true, n > 20 ? 999 : 12), n > 20 ? 4 : de(r, 1, n + 1)] }),
+  rede_viz: (n, r) => ({ args: [vizinhanca(n, rede(n, r, n, true, n > 20 ? 999 : 12))] }),
+  setas: (n, r) => ({ args: [n, setas(n, r, n), de(r, 0, n - 1)] }),
+  setas_grande: (n, r) => { const as = setas(n, r, n); return { args: [n, as, 0], t: n * as.length }; },
+  setas_ciclo: (n, r) => { const as = setas(n, r, 2); if (r() < .6) { const q = de(r, 1, Math.min(4, n)), c = mistura(lista(n, i => i), r).slice(0, q); let s = 0; c.forEach((x, i) => { const w = de(r, -3, 5); s += w; as.push([i === q - 1 ? w - s - (r() < .75 ? de(r, 1, 3) : 0) : w, x, c[(i + 1) % q]]); }); } return { args: [n, mistura(as, r)] }; },
+  setas_rota: (n, r) => ({ args: [n, setas(n, r, n), de(r, 0, n - 1), de(r, 0, n - 1)] }),
+  setas_rota_grande: (n, r) => { const as = setas(n, r, n); return { args: [n, as, 0, n - 1], t: n * as.length }; },
+  cambio: (n, r) => ({ args: [cambio(n, r, r() < .55 ? de(r, 2, 4) : 0)] }),
+  cambio_grande: (n, r) => ({ args: [cambio(n, r, n > 10 ? 4 : 0)] }),
   tanques_grandes: (n, r) => { const v = lista(n, () => de(r, 5e5, 1e6)); return { args: [v, n + de(r, 1, 3 * n)], t: n }; },
 };
 
@@ -113,9 +139,36 @@ CONFERENTES.ordem_altura = ({ veio, certo }) => {
   if (!iguais(veio[0], certo[0])) return D('Lidas em ordem, as chaves da árvore não são as que foram inseridas.', 'Read in order, the keys in the tree are not the ones that were inserted.');
   const n = certo[0].length, teto = Math.floor(1.4405 * Math.log2(n + 2)); return veio[1] <= teto ? null : D(`A árvore ficou com altura ${veio[1]}, e com ${n} chaves uma árvore equilibrada não passa de ${teto}.`, `The tree ended up with height ${veio[1]}, and with ${n} keys a balanced tree never exceeds ${teto}.`);
 };
+const mesmosGrupos = (a, b) => { const p = new Map(), q = new Map(); return a.length === b.length && a.every((x, i) => { if (!p.has(x) && !q.has(b[i])) { p.set(x, b[i]); q.set(b[i], x); } return p.get(x) === b[i] && q.get(b[i]) === x; }); };
+CONFERENTES.grupos_fundo = ({ args: [n], veio, certo }) => {
+  if (!mesmosGrupos(veio[1], certo[1])) return D('Depois das uniões, os grupos não são os que os cabos formam.', 'After the joins, the groups are not the ones the cables form.');
+  if (!iguais(veio[0], certo[0])) return D('Os grupos estão certos, mas o valor devolvido não: verdadeiro quando juntou, falso quando já estavam juntos.', 'The groups are right, but the returned value is not: true when it joined them, false when they were already together.');
+  const teto = Math.floor(Math.log2(n)); return veio[2] <= teto ? null : D(`Há uma ilha a ${veio[2]} passos da raiz. Com ${n} ilhas, unir pelo menor deixa no máximo ${teto}.`, `One island is ${veio[2]} steps from its root. With ${n} islands, joining the smaller one leaves at most ${teto}.`);
+};
+CONFERENTES.rota = ({ args: [, as, a, b], veio, certo }) => {
+  if (!ehLista(veio)) return D('A resposta precisa ser uma lista de pontos.', 'The answer must be a list of points.');
+  if (!certo.length) return veio.length ? D('Não há caminho até esse ponto: a resposta é `[]`.', 'There is no path to that point: the answer is `[]`.') : null;
+  if (!veio.length) return D('Existe caminho, e veio uma lista vazia.', 'There is a path, and an empty list came back.');
+  if (veio[0] !== a || veio.at(-1) !== b) return D(`O caminho precisa começar em ${a} e terminar em ${b}.`, `The path must start at ${a} and end at ${b}.`);
+  const custo = v => { let s = 0; for (let i = 1; i < v.length; i++) { const ws = as.filter(e => e[1] === v[i - 1] && e[2] === v[i]).map(e => e[0]); if (!ws.length) return [v[i - 1], v[i]]; s += Math.min(...ws); } return s; };
+  const x = custo(veio), y = custo(certo); if (Array.isArray(x)) return D(`Não existe aresta de ${x[0]} para ${x[1]}.`, `There is no edge from ${x[0]} to ${x[1]}.`);
+  return x === y ? null : D(`Esse caminho existe e custa ${x}. O melhor custa ${y}.`, `That path exists and costs ${x}. The best costs ${y}.`);
+};
 const soNumeros = v => ehLista(v) && v.every(x => typeof x === 'number' && Number.isFinite(x));
 export const REGRAS = {
   lista_curta: ([v]) => (!soNumeros(v) || v.length < 1 || v.length > 8 ? D('Escreva uma lista com 1 a 8 números, como `[4, 2]`.', 'Write a list with 1 to 8 numbers, such as `[4, 2]`.') : null),
   com_negativo: ([v, alvo]) => (!soNumeros(v) || !v.length || v.length > 12 ? D('O primeiro valor é uma lista com 1 a 12 números.', 'The first value is a list with 1 to 12 numbers.') : !(alvo >= 1) ? D('O alvo é um número maior ou igual a 1.', 'The target is a number greater than or equal to 1.') : !v.some(x => x < 0) ? D('Falta um balão: pelo menos um peso negativo. Com pesos positivos a janela está certa.', 'A balloon is missing: at least one negative weight. With positive weights the window is right.') : null),
+};
+const arestasOk = (n, as, min, max) => (!Number.isInteger(n) || n < 2 || n > max ? D(`O primeiro valor é o número de pontos, de 2 a ${max}.`, `The first value is the number of points, from 2 to ${max}.`) : !ehLista(as) || !as.length || as.length > 14 ? D('O segundo valor é uma lista com 1 a 14 arestas.', 'The second value is a list with 1 to 14 edges.') : !as.every(e => ehLista(e) && e.length === 3 && e.every(Number.isInteger) && Math.abs(e[0]) <= 99 && e[0] >= min && e[1] >= 0 && e[1] < n && e[2] >= 0 && e[2] < n) ? D(`Cada aresta é \`[${min > 0 ? 'custo' : 'peso'}, a, b]\`, com pontos de 0 a ${n - 1}${min > 0 ? ' e custo de 1 a 99' : ''}.`, `Each edge is \`[${min > 0 ? 'cost' : 'weight'}, a, b]\`, with points from 0 to ${n - 1}${min > 0 ? ' and cost from 1 to 99' : ''}.`) : null);
+REGRAS.mapa_ligado = ([n, as]) => {
+  const ruim = arestasOk(n, as, 1, 7); if (ruim) return ruim;
+  const v = new Set([0]); for (let k = 0; k < n; k++) for (const [, a, b] of as) if (v.has(a) || v.has(b)) { v.add(a); v.add(b); }
+  return v.size === n ? null : D('Nesse mapa há torres que nenhum cabo alcança. Precisa ser possível ligar todas.', 'On this map some towers are out of reach of any cable. It must be possible to connect them all.');
+};
+REGRAS.setas_negativas = ([n, as]) => {
+  const ruim = arestasOk(n, as, -99, 6); if (ruim) return ruim;
+  if (!as.some(e => e[0] < 0)) return D('Falta um peso negativo. Com todos positivos, o Dijkstra está certo.', 'A negative weight is missing. With all of them positive, Dijkstra is right.');
+  const d = Array(n).fill(0); for (let k = 0; k < n; k++) for (const [w, a, b] of as) if (d[a] + w < d[b]) d[b] = d[a] + w;
+  return as.some(([w, a, b]) => d[a] + w < d[b]) ? D('Esse mapa tem um ciclo negativo: dar voltas nele rende para sempre, e não existe menor caminho.', 'This map has a negative cycle: going round it pays forever, and there is no shortest path.') : null;
 };
 export { PAL, de, lista, mistura, rede, vizinhanca, relevo, cidades, reg, avl, altura, num, Registro, Mapa, iguais, copiar };

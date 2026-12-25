@@ -31,6 +31,21 @@
     "a07",
     "a08"
    ]
+  },
+  {
+   "nome": {
+    "pt": "Ladeira das Pontes",
+    "en": "Bridges' Slope"
+   },
+   "assunto": {
+    "pt": "Grafos e recorrências",
+    "en": "Graphs and recurrences"
+   },
+   "missoes": [
+    "a09",
+    "a10",
+    "a11"
+   ]
   }
  ],
  "missoes": [
@@ -208,6 +223,72 @@
     "a08.5"
    ],
    "v": "f8481f29"
+  },
+  {
+   "id": "a09",
+   "mundo": "10",
+   "predio": "pontes",
+   "minutos": 50,
+   "titulo": {
+    "pt": "Quem está com quem",
+    "en": "Who is with whom"
+   },
+   "resumo": {
+    "pt": "Construir a estrutura de conjuntos disjuntos e responder, quase de graça, se dois pontos já estão ligados.",
+    "en": "Build the disjoint set structure and answer, almost for free, whether two points are already connected."
+   },
+   "etapas": [
+    "a09.1",
+    "a09.2",
+    "a09.3",
+    "a09.4",
+    "a09.5"
+   ],
+   "v": "d29c82d4"
+  },
+  {
+   "id": "a10",
+   "mundo": "10",
+   "predio": "torres",
+   "minutos": 55,
+   "titulo": {
+    "pt": "A rede mais barata",
+    "en": "The cheapest network"
+   },
+   "resumo": {
+    "pt": "Ligar tudo gastando o mínimo, por dois caminhos diferentes, e entender por que escolher sempre o mais barato dá certo aqui.",
+    "en": "Connect everything at minimum cost, in two different ways, and understand why always picking the cheapest works here."
+   },
+   "etapas": [
+    "a10.1",
+    "a10.2",
+    "a10.3",
+    "a10.4",
+    "a10.5"
+   ],
+   "v": "c0d29b9f"
+  },
+  {
+   "id": "a11",
+   "mundo": "10",
+   "predio": "canal",
+   "minutos": 60,
+   "titulo": {
+    "pt": "Quando o peso é negativo",
+    "en": "When weights go negative"
+   },
+   "resumo": {
+    "pt": "Ver o Dijkstra errar, escrever o Bellman-Ford, detectar ciclos que rendem para sempre e usar isso para achar lucro no câmbio.",
+    "en": "Watch Dijkstra fail, write Bellman-Ford, detect cycles that pay forever and use that to find profit in currency exchange."
+   },
+   "etapas": [
+    "a11.1",
+    "a11.2",
+    "a11.3",
+    "a11.4",
+    "a11.5"
+   ],
+   "v": "14093e86"
   }
  ]
 }
