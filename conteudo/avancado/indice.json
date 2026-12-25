@@ -15,6 +15,22 @@
     "a03",
     "a04"
    ]
+  },
+  {
+   "nome": {
+    "pt": "Terraço dos Construtores",
+    "en": "Builders' Terrace"
+   },
+   "assunto": {
+    "pt": "Estruturas por dentro",
+    "en": "Structures from the inside"
+   },
+   "missoes": [
+    "a05",
+    "a06",
+    "a07",
+    "a08"
+   ]
   }
  ],
  "missoes": [
@@ -105,6 +121,93 @@
     "a04.6"
    ],
    "v": "278a5d15"
+  },
+  {
+   "id": "a05",
+   "mundo": "09",
+   "predio": "piramide",
+   "minutos": 55,
+   "titulo": {
+    "pt": "Heap por dentro",
+    "en": "Inside a heap"
+   },
+   "resumo": {
+    "pt": "Escrever o sobe e desce que mantém uma fila de prioridade, montar um heap em tempo linear e achar os maiores de um fluxo sem guardar tudo.",
+    "en": "Write the sift up and sift down that keep a priority queue going, build a heap in linear time and find the largest values in a stream without storing it all."
+   },
+   "etapas": [
+    "a05.1",
+    "a05.2",
+    "a05.3",
+    "a05.4"
+   ],
+   "v": "388f2bfb"
+  },
+  {
+   "id": "a06",
+   "mundo": "09",
+   "predio": "mobile",
+   "minutos": 65,
+   "titulo": {
+    "pt": "A árvore que se equilibra",
+    "en": "The tree that balances itself"
+   },
+   "resumo": {
+    "pt": "Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos.",
+    "en": "Make a search tree that stays short even when keys arrive in order, with two rotations and four cases."
+   },
+   "etapas": [
+    "a06.1",
+    "a06.2",
+    "a06.3",
+    "a06.4",
+    "a06.5"
+   ],
+   "v": "204ad058"
+  },
+  {
+   "id": "a07",
+   "mundo": "07",
+   "predio": "silos",
+   "minutos": 50,
+   "titulo": {
+    "pt": "Contagem e o limite n log n",
+    "en": "Counting and the n log n limit"
+   },
+   "resumo": {
+    "pt": "Entender por que nenhuma ordenação por comparação passa de n log n, e como ordenar mais rápido quando os valores são poucos.",
+    "en": "Understand why no comparison sort can beat n log n, and how to sort faster when there are few possible values."
+   },
+   "etapas": [
+    "a07.1",
+    "a07.2",
+    "a07.3",
+    "a07.4",
+    "a07.5"
+   ],
+   "v": "3599dc2e"
+  },
+  {
+   "id": "a08",
+   "mundo": "06",
+   "predio": "armazem",
+   "minutos": 55,
+   "titulo": {
+    "pt": "Qual estrutura aguenta?",
+    "en": "Which structure holds up?"
+   },
+   "resumo": {
+    "pt": "Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha.",
+    "en": "Look at the operations a case repeats, choose the structure by them, and measure the difference made by a single line."
+   },
+   "etapas": [
+    "a08.1",
+    "a08.2",
+    "a08.3",
+    "a08.4",
+    "a08.5"
+   ],
+   "v": "f8481f29"
   }
  ]
 }

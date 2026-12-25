@@ -1,0 +1,707 @@
+{
+ "id": "a05",
+ "mundo": "09",
+ "predio": "piramide",
+ "minutos": 55,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Heap por dentro",
+  "en": "Inside a heap"
+ },
+ "resumo": {
+  "pt": "Escrever o sobe e desce que mantém uma fila de prioridade, montar um heap em tempo linear e achar os maiores de um fluxo sem guardar tudo.",
+  "en": "Write the sift up and sift down that keep a priority queue going, build a heap in linear time and find the largest values in a stream without storing it all."
+ },
+ "caso": [
+  {
+   "pt": "O posto de reparos de Octópolis atende sempre o caso **mais urgente**: quanto menor o número, mais grave. Chegam e saem casos o dia todo. Uma lista em ordem obriga a empurrar metade dela a cada chegada; uma lista fora de ordem obriga a ler tudo a cada saída.",
+   "en": "Octopolis's repair station always handles the **most urgent** case: the smaller the number, the more serious. Cases come and go all day. A sorted list means pushing half of it along at every arrival; an unsorted one means reading it all at every departure."
+  },
+  {
+   "pt": "O heap fica no meio do caminho: arrumado o bastante para saber quem é o primeiro, solto o bastante para aceitar gente nova em poucos passos.",
+   "en": "A heap sits in between: tidy enough to know who comes first, loose enough to take newcomers in a few steps."
+  }
+ ],
+ "guia": [
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Uma árvore dentro de uma lista",
+    "en": "A tree inside a list"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "O heap de mínimo tem uma regra só: **nenhum filho é menor que o pai**. Como a árvore é preenchida nível por nível, sem buracos, ela cabe numa lista comum. O pai da posição `i` está em `(i - 1) div 2`, e os filhos em `2 × i + 1` e `2 × i + 2`.",
+    "en": "A min-heap has a single rule: **no child is smaller than its parent**. Since the tree is filled level by level, with no gaps, it fits in an ordinary list. The parent of position `i` is at `(i - 1) div 2`, and the children are at `2 × i + 1` and `2 × i + 2`."
+   }
+  },
+  {
+   "b": "exemplo",
+   "codigo": {
+    "pt": "função eh_heap(h):\n  para i de 1 até tamanho(h) - 1:\n    pai ← (i - 1) div 2\n    se h[i] < h[pai]: devolva falso\n  devolva verdadeiro",
+    "en": "function is_heap(h):\n  for i from 1 to size(h) - 1:\n    parent ← (i - 1) div 2\n    if h[i] < h[parent]: return false\n  return true"
+   },
+   "chamada": {
+    "pt": "eh_heap([2, 5, 3, 9, 6, 8])",
+    "en": "is_heap([2, 5, 3, 9, 6, 8])"
+   },
+   "legenda": {
+    "pt": "A lista não está em ordem, e é um heap válido: 5 e 3 estão abaixo do 2, 9 e 6 abaixo do 5, 8 abaixo do 3.",
+    "en": "The list is not sorted, and it is a valid heap: 5 and 3 are below 2, 9 and 6 below 5, 8 below 3."
+   },
+   "desenho": {
+    "tipo": "heap",
+    "de": {
+     "pt": "h",
+     "en": "h"
+    }
+   }
+  },
+  {
+   "b": "titulo",
+   "texto": {
+    "pt": "Consertar um caminho, e só ele",
+    "en": "Repair one path, and only that one"
+   }
+  },
+  {
+   "b": "texto",
+   "texto": {
+    "pt": "Quem chega entra na última posição e **sobe** enquanto for menor que o pai. Quando o primeiro sai, o último ocupa o lugar dele e **desce**, trocando com o **menor** dos filhos. Cada troca muda de nível, e uma árvore com um milhão de nós tem 20 níveis. Por isso as duas operações custam O(log n).",
+    "en": "A newcomer goes into the last position and **moves up** while it is smaller than its parent. When the first one leaves, the last takes its place and **moves down**, swapping with the **smaller** of its children. Each swap changes level, and a tree with a million nodes has 20 levels. That is why both operations cost O(log n)."
+   }
+  },
+  {
+   "b": "nota",
+   "texto": {
+    "pt": "Depois desta missão, as outras podem usar o heap pronto: `heap()`, `ponha(h, prioridade, item)` e `tire_menor(h)`, que devolve `[prioridade, item]`.",
+    "en": "After this mission, the others can use the ready-made heap: `heap()`, `push(h, priority, item)` and `pop_min(h)`, which returns `[priority, item]`."
+   }
+  }
+ ],
+ "etapas": [
+  {
+   "id": "a05.1",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Suba até o lugar certo",
+    "en": "Move up to the right place"
+   },
+   "pede": {
+    "pt": "O caso na posição `i` acabou de ficar mais urgente: `h[i]` diminuiu e agora pode ser menor que o pai. Todo o resto já é um heap. Escreva `suba(h, i)`, que arruma a própria lista `h` e a devolve.",
+    "en": "The case at position `i` has just become more urgent: `h[i]` went down and may now be smaller than its parent. Everything else is already a heap. Write `sift_up(h, i)`, which tidies the list `h` itself and returns it."
+   },
+   "base": {
+    "pt": "função suba(h, i):\n  pai ← (i - 1) div 2\n  se h[i] < h[pai]: troque(h, i, pai)\n  devolva h",
+    "en": "function sift_up(h, i):\n  parent ← (i - 1) div 2\n  if h[i] < h[parent]: swap(h, i, parent)\n  return h"
+   },
+   "solucao": {
+    "pt": "função suba(h, i):\n  enquanto i > 0:\n    pai ← (i - 1) div 2\n    se h[pai] ≤ h[i]: devolva h\n    troque(h, i, pai)\n    i ← pai\n  devolva h",
+    "en": "function sift_up(h, i):\n  while i > 0:\n    parent ← (i - 1) div 2\n    if h[parent] ≤ h[i]: return h\n    swap(h, i, parent)\n    i ← parent\n  return h"
+   },
+   "chama": {
+    "pt": "suba",
+    "en": "sift_up"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "sobe até o topo",
+      "en": "moves up to the top"
+     },
+     "args": {
+      "pt": "[2, 5, 3, 9, 1], 4",
+      "en": "[2, 5, 3, 9, 1], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "para no meio",
+      "en": "stops halfway"
+     },
+     "args": {
+      "pt": "[1, 5, 3, 9, 6, 8, 7, 2], 7",
+      "en": "[1, 5, 3, 9, 6, 8, 7, 2], 7"
+     }
+    },
+    {
+     "nome": {
+      "pt": "já está bom",
+      "en": "already fine"
+     },
+     "args": {
+      "pt": "[1, 2, 3], 2",
+      "en": "[1, 2, 3], 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "é o topo",
+      "en": "it is the top"
+     },
+     "args": {
+      "pt": "[4, 7], 0",
+      "en": "[4, 7], 0"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "heap_sobe",
+    "n": [
+     1,
+     12
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "heap_sobe",
+    "ns": [
+     256,
+     1024,
+     4096
+    ],
+    "lim": [
+     "log",
+     30
+    ]
+   },
+   "exemplo": {
+    "pt": "suba([2, 5, 3, 9, 6, 8, 1], 6)",
+    "en": "sift_up([2, 5, 3, 9, 6, 8, 1], 6)"
+   },
+   "confere": "heap",
+   "olha": "arg0",
+   "dicas": [
+    {
+     "pt": "Uma troca pode não bastar: no lugar novo, ele também tem um pai.",
+     "en": "One swap may not be enough: in its new place it has a parent too."
+    },
+    {
+     "pt": "Repita enquanto `i > 0`. Depois de trocar, o item está na posição do pai: `i ← pai`.",
+     "en": "Repeat while `i > 0`. After swapping, the item is at the parent's position: `i ← parent`."
+    },
+    {
+     "pt": "Dentro do laço: calcule o pai; se `h[pai] ≤ h[i]`, acabou; senão, troque e suba.",
+     "en": "Inside the loop: compute the parent; if `h[parent] ≤ h[i]`, you are done; otherwise swap and move up."
+    }
+   ],
+   "explica": {
+    "pt": "O caminho até o topo é o único lugar onde a regra pode estar quebrada. Ao trocar, o pai antigo desce para um lugar cujos filhos já eram maiores que ele, então nada mais se estraga.",
+    "en": "The path to the top is the only place where the rule can be broken. When you swap, the old parent moves down to a spot whose children were already larger than it, so nothing else gets spoiled."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função suba(h, i):\n  pai ← (i - 1) div 2\n  se i > 0 e h[i] < h[pai]: troque(h, i, pai)\n  devolva h",
+      "en": "function sift_up(h, i):\n  parent ← (i - 1) div 2\n  if i > 0 and h[i] < h[parent]: swap(h, i, parent)\n  return h"
+     },
+     "fb": {
+      "pt": "Você subiu um nível só. No lugar novo ele pode continuar menor que o próximo pai: precisa de um laço.",
+      "en": "You moved up a single level. In its new place it may still be smaller than the next parent: you need a loop."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função suba(h, i):\n  enquanto i > 0:\n    pai ← i div 2\n    se h[pai] ≤ h[i]: devolva h\n    troque(h, i, pai)\n    i ← pai\n  devolva h",
+      "en": "function sift_up(h, i):\n  while i > 0:\n    parent ← i div 2\n    if h[parent] ≤ h[i]: return h\n    swap(h, i, parent)\n    i ← parent\n  return h"
+     },
+     "fb": {
+      "pt": "O pai de `i` é `(i - 1) div 2` quando a lista começa em 0. Com `i div 2`, o filho da direita procura o pai errado.",
+      "en": "The parent of `i` is `(i - 1) div 2` when the list starts at 0. With `i div 2`, the right child looks at the wrong parent."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "heap",
+    "de": {
+     "pt": "h",
+     "en": "h"
+    }
+   }
+  },
+  {
+   "id": "a05.2",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Desça pelo filho certo",
+    "en": "Move down through the right child"
+   },
+   "pede": {
+    "pt": "O primeiro foi atendido e o último ocupou o lugar dele. Escreva `desca(h, i, n)`: o item da posição `i` desce até a regra valer. Só as `n` primeiras posições fazem parte do heap. Arrume a própria `h` e a devolva.",
+    "en": "The first case was handled and the last one took its place. Write `sift_down(h, i, n)`: the item at position `i` moves down until the rule holds. Only the first `n` positions belong to the heap. Tidy `h` itself and return it."
+   },
+   "base": {
+    "pt": "função desca(h, i, n):\n  f ← 2 × i + 1            # filho da esquerda\n  devolva h",
+    "en": "function sift_down(h, i, n):\n  f ← 2 × i + 1            # left child\n  return h"
+   },
+   "solucao": {
+    "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se f + 1 < n e h[f + 1] < h[f]: f ← f + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h",
+    "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if f + 1 < n and h[f + 1] < h[f]: f ← f + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h"
+   },
+   "chama": {
+    "pt": "desca",
+    "en": "sift_down"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "desce pela direita",
+      "en": "moves down on the right"
+     },
+     "args": {
+      "pt": "[9, 5, 3, 8, 6, 4], 0, 6",
+      "en": "[9, 5, 3, 8, 6, 4], 0, 6"
+     }
+    },
+    {
+     "nome": {
+      "pt": "desce até a folha",
+      "en": "moves down to a leaf"
+     },
+     "args": {
+      "pt": "[9, 1, 2, 3, 4], 0, 5",
+      "en": "[9, 1, 2, 3, 4], 0, 5"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um filho só",
+      "en": "a single child"
+     },
+     "args": {
+      "pt": "[7, 2], 0, 2",
+      "en": "[7, 2], 0, 2"
+     }
+    },
+    {
+     "nome": {
+      "pt": "o que passa de n não conta",
+      "en": "beyond n does not count"
+     },
+     "args": {
+      "pt": "[5, 6, 7, 1], 0, 3",
+      "en": "[5, 6, 7, 1], 0, 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "já está bom",
+      "en": "already fine"
+     },
+     "args": {
+      "pt": "[1, 2, 3], 0, 3",
+      "en": "[1, 2, 3], 0, 3"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "heap_desce",
+    "n": [
+     1,
+     12
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "heap_desce",
+    "ns": [
+     255,
+     1023,
+     4095
+    ],
+    "lim": [
+     "log",
+     40
+    ]
+   },
+   "exemplo": {
+    "pt": "desca([9, 5, 3, 8, 6, 4], 0, 6)",
+    "en": "sift_down([9, 5, 3, 8, 6, 4], 0, 6)"
+   },
+   "confere": "heap_n",
+   "olha": "arg0",
+   "dicas": [
+    {
+     "pt": "Se ele trocar com qualquer filho menor, o outro filho pode ficar abaixo de um pai maior que ele. Com qual dos dois trocar?",
+     "en": "If it swaps with just any smaller child, the other child may end up below a parent larger than itself. Which of the two should it swap with?"
+    },
+    {
+     "pt": "Ache o **menor** dos filhos que existem: comece com `f ← 2 × i + 1` e passe para `f + 1` se ele existir (`f + 1 < n`) e for menor.",
+     "en": "Find the **smaller** of the children that exist: start with `f ← 2 × i + 1` and move to `f + 1` if it exists (`f + 1 < n`) and is smaller."
+    },
+    {
+     "pt": "Laço: `enquanto 2 × i + 1 < n:` escolha `f`; se `h[i] ≤ h[f]`, acabou; senão troque e faça `i ← f`.",
+     "en": "Loop: `while 2 × i + 1 < n:` choose `f`; if `h[i] ≤ h[f]`, you are done; otherwise swap and set `i ← f`."
+    }
+   ],
+   "explica": {
+    "pt": "Trocar com o menor filho resolve os dois lados de uma vez: ele fica acima do irmão, que é maior ou igual, e acima do item que desceu.",
+    "en": "Swapping with the smaller child settles both sides at once: it ends up above its sibling, which is larger or equal, and above the item that moved down."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h",
+      "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h"
+     },
+     "fb": {
+      "pt": "Você só olha o filho da esquerda. Se o da direita for menor, a regra fica quebrada do outro lado.",
+      "en": "You only look at the left child. If the right one is smaller, the rule stays broken on the other side."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se h[f + 1] < h[f]: f ← f + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h",
+      "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if h[f + 1] < h[f]: f ← f + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h"
+     },
+     "fb": {
+      "pt": "O último pai pode ter **um filho só**. Antes de ler `h[f + 1]`, confira se `f + 1 < n`.",
+      "en": "The last parent may have **a single child**. Before reading `h[f + 1]`, check that `f + 1 < n`."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função desca(h, i, n):\n  se 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se f + 1 < n e h[f + 1] < h[f]: f ← f + 1\n    se h[i] > h[f]: troque(h, i, f)\n  devolva h",
+      "en": "function sift_down(h, i, n):\n  if 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if f + 1 < n and h[f + 1] < h[f]: f ← f + 1\n    if h[i] > h[f]: swap(h, i, f)\n  return h"
+     },
+     "fb": {
+      "pt": "Um nível só não basta: no lugar novo, o item pode continuar maior que os filhos.",
+      "en": "One level is not enough: in its new place the item may still be larger than its children."
+     }
+    }
+   ],
+   "desenho": {
+    "tipo": "heap",
+    "de": {
+     "pt": "h",
+     "en": "h"
+    }
+   }
+  },
+  {
+   "id": "a05.3",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Um heap em tempo linear",
+    "en": "A heap in linear time"
+   },
+   "pede": {
+    "pt": "Chegou uma lista inteira de casos, fora de ordem. `monte(v)` transforma a própria `v` num heap de mínimo e a devolve. Subir um por um custa O(n log n) no pior caso; usando `desca`, que já está no arquivo, dá para fazer em O(n).",
+    "en": "A whole list of cases has arrived, out of order. `build(v)` turns `v` itself into a min-heap and returns it. Moving them up one by one costs O(n log n) in the worst case; using `sift_down`, already in the file, it can be done in O(n)."
+   },
+   "base": {
+    "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se f + 1 < n e h[f + 1] < h[f]: f ← f + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h\n\nfunção monte(v):\n  devolva v",
+    "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if f + 1 < n and h[f + 1] < h[f]: f ← f + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h\n\nfunction build(v):\n  return v"
+   },
+   "solucao": {
+    "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se f + 1 < n e h[f + 1] < h[f]: f ← f + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h\n\nfunção monte(v):\n  n ← tamanho(v)\n  para i de n div 2 - 1 até 0 passo -1:\n    desca(v, i, n)\n  devolva v",
+    "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if f + 1 < n and h[f + 1] < h[f]: f ← f + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h\n\nfunction build(v):\n  n ← size(v)\n  for i from n div 2 - 1 to 0 step -1:\n    sift_down(v, i, n)\n  return v"
+   },
+   "chama": {
+    "pt": "monte",
+    "en": "build"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "em ordem inversa",
+      "en": "in reverse order"
+     },
+     "args": {
+      "pt": "[9, 8, 7, 6, 5, 4, 3, 2, 1]",
+      "en": "[9, 8, 7, 6, 5, 4, 3, 2, 1]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "com repetidos",
+      "en": "with repeats"
+     },
+     "args": {
+      "pt": "[3, 1, 3, 1, 2]",
+      "en": "[3, 1, 3, 1, 2]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "um item",
+      "en": "one item"
+     },
+     "args": {
+      "pt": "[4]",
+      "en": "[4]"
+     }
+    },
+    {
+     "nome": {
+      "pt": "vazia",
+      "en": "empty"
+     },
+     "args": {
+      "pt": "[]",
+      "en": "[]"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "inteiros",
+    "n": [
+     0,
+     12
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "decrescente",
+    "ns": [
+     512,
+     2048,
+     8192
+    ],
+    "lim": [
+     "n",
+     48
+    ]
+   },
+   "exemplo": {
+    "pt": "monte([9, 8, 7, 6, 5, 4, 3])",
+    "en": "build([9, 8, 7, 6, 5, 4, 3])"
+   },
+   "confere": "heap",
+   "olha": "arg0",
+   "proibe": [
+    "ordenada",
+    "heap"
+   ],
+   "dicas": [
+    {
+     "pt": "As folhas já são heaps de um item. Quem precisa de conserto são os pais.",
+     "en": "Leaves are already one-item heaps. The parents are the ones that need repair."
+    },
+    {
+     "pt": "`desca(v, i, n)` só funciona se os filhos de `i` **já forem** heaps. Isso decide a ordem do laço: de baixo para cima.",
+     "en": "`sift_down(v, i, n)` only works if the children of `i` **are already** heaps. That settles the order of the loop: from the bottom up."
+    },
+    {
+     "pt": "O último pai está em `n div 2 - 1`. Vá dele até 0, com `passo -1`.",
+     "en": "The last parent is at `n div 2 - 1`. Go from there to 0, with `step -1`."
+    }
+   ],
+   "explica": {
+    "pt": "Por que sai linear? Metade dos nós são folhas e não descem nada. Um quarto desce no máximo 1 nível, um oitavo no máximo 2... A soma `n/4 × 1 + n/8 × 2 + n/16 × 3 + ...` não passa de `n`. Poucos nós fazem o caminho longo.",
+    "en": "Why is it linear? Half the nodes are leaves and don't move at all. A quarter move down at most 1 level, an eighth at most 2... The sum `n/4 × 1 + n/8 × 2 + n/16 × 3 + ...` never exceeds `n`. Few nodes take the long path."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se f + 1 < n e h[f + 1] < h[f]: f ← f + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h\n\nfunção monte(v):\n  n ← tamanho(v)\n  para i de 0 até n div 2 - 1:\n    desca(v, i, n)\n  devolva v",
+      "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if f + 1 < n and h[f + 1] < h[f]: f ← f + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h\n\nfunction build(v):\n  n ← size(v)\n  for i from 0 to n div 2 - 1:\n    sift_down(v, i, n)\n  return v"
+     },
+     "fb": {
+      "pt": "De cima para baixo, `desca` roda quando os filhos ainda estão bagunçados. Um item pequeno lá no fundo nunca chega ao topo.",
+      "en": "From the top down, `sift_down` runs while the children are still a mess. A small item at the bottom never reaches the top."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função desca(h, i, n):\n  enquanto 2 × i + 1 < n:\n    f ← 2 × i + 1\n    se f + 1 < n e h[f + 1] < h[f]: f ← f + 1\n    se h[i] ≤ h[f]: devolva h\n    troque(h, i, f)\n    i ← f\n  devolva h\n\nfunção monte(v):\n  n ← tamanho(v)\n  para i de n div 2 - 1 até 1 passo -1:\n    desca(v, i, n)\n  devolva v",
+      "en": "function sift_down(h, i, n):\n  while 2 × i + 1 < n:\n    f ← 2 × i + 1\n    if f + 1 < n and h[f + 1] < h[f]: f ← f + 1\n    if h[i] ≤ h[f]: return h\n    swap(h, i, f)\n    i ← f\n  return h\n\nfunction build(v):\n  n ← size(v)\n  for i from n div 2 - 1 to 1 step -1:\n    sift_down(v, i, n)\n  return v"
+     },
+     "fb": {
+      "pt": "Faltou consertar a posição 0, o topo. O laço precisa ir **até 0**.",
+      "en": "Position 0, the top, was not repaired. The loop must go **down to 0**."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função suba(h, i):\n  enquanto i > 0:\n    pai ← (i - 1) div 2\n    se h[pai] ≤ h[i]: devolva h\n    troque(h, i, pai)\n    i ← pai\n  devolva h\n\nfunção monte(v):\n  para i de 1 até tamanho(v) - 1: suba(v, i)\n  devolva v",
+      "en": "function sift_up(h, i):\n  while i > 0:\n    parent ← (i - 1) div 2\n    if h[parent] ≤ h[i]: return h\n    swap(h, i, parent)\n    i ← parent\n  return h\n\nfunction build(v):\n  for i from 1 to size(v) - 1: sift_up(v, i)\n  return v"
+     },
+     "fb": {
+      "pt": "O heap sai certo, mas subir um por um custa O(n log n): quase todos os itens estão no fundo e fazem o caminho longo. Faça os poucos de cima descerem.",
+      "en": "The heap is right, but moving up one by one costs O(n log n): almost all items are at the bottom and take the long path. Make the few at the top move down instead."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "tipo": "heap",
+    "de": {
+     "pt": "v",
+     "en": "v"
+    }
+   }
+  },
+  {
+   "id": "a05.4",
+   "tipo": "programa",
+   "titulo": {
+    "pt": "Os maiores de um rio de dados",
+    "en": "The largest in a river of data"
+   },
+   "pede": {
+    "pt": "Um sensor manda milhões de leituras, e você só precisa das `k` maiores. Escreva `maiores(v, k)`: as `k` maiores leituras, da **maior para a menor**, com repetidos. Se houver menos de `k`, devolva todas. Regra do jogo: nunca guarde mais do que cerca de `k` leituras ao mesmo tempo, e não use `ordenada`. O heap pronto está liberado.",
+    "en": "A sensor sends millions of readings and you only need the `k` largest. Write `largest_k(v, k)`: the `k` largest readings, from **largest to smallest**, repeats included. If there are fewer than `k`, return them all. The rule of the game: never store more than about `k` readings at a time, and don't use `sorted`. The ready-made heap is allowed."
+   },
+   "base": {
+    "pt": "função maiores(v, k):\n  devolva []",
+    "en": "function largest_k(v, k):\n  return []"
+   },
+   "solucao": {
+    "pt": "função maiores(v, k):\n  h ← heap()\n  para cada x em v:\n    ponha(h, x, nada)\n    se tamanho(h) > k: tire_menor(h)\n  saida ← []\n  enquanto tamanho(h) > 0:\n    p ← tire_menor(h)\n    acrescente(saida, p[0])\n  devolva invertida(saida)",
+    "en": "function largest_k(v, k):\n  h ← heap()\n  for each x in v:\n    push(h, x, none)\n    if size(h) > k: pop_min(h)\n  out ← []\n  while size(h) > 0:\n    p ← pop_min(h)\n    append(out, p[0])\n  return reversed(out)"
+   },
+   "chama": {
+    "pt": "maiores",
+    "en": "largest_k"
+   },
+   "casos": [
+    {
+     "nome": {
+      "pt": "três maiores",
+      "en": "three largest"
+     },
+     "args": {
+      "pt": "[4, 9, 1, 7, 9, 3], 3",
+      "en": "[4, 9, 1, 7, 9, 3], 3"
+     }
+    },
+    {
+     "nome": {
+      "pt": "menos que k",
+      "en": "fewer than k"
+     },
+     "args": {
+      "pt": "[2, 5], 4",
+      "en": "[2, 5], 4"
+     }
+    },
+    {
+     "nome": {
+      "pt": "k igual a zero",
+      "en": "k equal to zero"
+     },
+     "args": {
+      "pt": "[1, 2], 0",
+      "en": "[1, 2], 0"
+     }
+    },
+    {
+     "nome": {
+      "pt": "negativos",
+      "en": "negatives"
+     },
+     "args": {
+      "pt": "[-5, -1, -3], 2",
+      "en": "[-5, -1, -3], 2"
+     }
+    }
+   ],
+   "sorteio": {
+    "g": "maiores_k",
+    "n": [
+     0,
+     9
+    ],
+    "vezes": 60
+   },
+   "grande": {
+    "g": "maiores_k",
+    "ns": [
+     512,
+     2048,
+     8192
+    ],
+    "lim": [
+     "n",
+     60
+    ],
+    "cel": [
+     "1",
+     60
+    ]
+   },
+   "exemplo": {
+    "pt": "maiores([4, 9, 1, 7, 9, 3], 3)",
+    "en": "largest_k([4, 9, 1, 7, 9, 3], 3)"
+   },
+   "proibe": [
+    "ordenada"
+   ],
+   "dicas": [
+    {
+     "pt": "Guarde os `k` melhores vistos até agora. Quando chega um novo, qual deles corre risco de sair?",
+     "en": "Keep the `k` best seen so far. When a new one arrives, which of them is at risk of leaving?"
+    },
+    {
+     "pt": "Quem sai é o **menor** dos guardados, e o heap de mínimo entrega justamente ele. Um heap de mínimo para achar os maiores!",
+     "en": "The one to leave is the **smallest** of those kept, and a min-heap hands you exactly that one. A min-heap to find the largest!"
+    },
+    {
+     "pt": "Para cada leitura: `ponha(h, x, nada)`; se passou de `k`, `tire_menor(h)`. No fim, esvazie o heap: sai do menor para o maior, então inverta.",
+     "en": "For each reading: `push(h, x, none)`; if it exceeds `k`, `pop_min(h)`. At the end, empty the heap: it comes out from smallest to largest, so reverse it."
+    }
+   ],
+   "explica": {
+    "pt": "São O(n log k) passos e memória O(k): com 10 milhões de leituras e k = 100, o heap tem 100 itens e 7 níveis. Ordenar tudo exigiria guardar os 10 milhões.",
+    "en": "That is O(n log k) steps and O(k) memory: with 10 million readings and k = 100, the heap has 100 items and 7 levels. Sorting everything would mean storing all 10 million."
+   },
+   "erradas": [
+    {
+     "codigo": {
+      "pt": "função maiores(v, k):\n  h ← heap()\n  para cada x em v:\n    ponha(h, x, nada)\n    se tamanho(h) > k: tire_menor(h)\n  saida ← []\n  enquanto tamanho(h) > 0:\n    p ← tire_menor(h)\n    acrescente(saida, p[0])\n  devolva saida",
+      "en": "function largest_k(v, k):\n  h ← heap()\n  for each x in v:\n    push(h, x, none)\n    if size(h) > k: pop_min(h)\n  out ← []\n  while size(h) > 0:\n    p ← pop_min(h)\n    append(out, p[0])\n  return out"
+     },
+     "fb": {
+      "pt": "Os números estão certos, mas o heap esvazia do menor para o maior. O pedido é da maior para a menor.",
+      "en": "The numbers are right, but the heap empties from smallest to largest. The task asks for largest to smallest."
+     }
+    },
+    {
+     "codigo": {
+      "pt": "função maiores(v, k):\n  h ← heap()\n  para cada x em v: ponha(h, 0 - x, x)\n  saida ← []\n  enquanto tamanho(h) > 0 e tamanho(saida) < k:\n    p ← tire_menor(h)\n    acrescente(saida, p[1])\n  devolva saida",
+      "en": "function largest_k(v, k):\n  h ← heap()\n  for each x in v: push(h, 0 - x, x)\n  out ← []\n  while size(h) > 0 and size(out) < k:\n    p ← pop_min(h)\n    append(out, p[1])\n  return out"
+     },
+     "fb": {
+      "pt": "A resposta está certa, mas o heap guardou o rio inteiro. Assim que passar de `k`, jogue fora o menor.",
+      "en": "The answer is right, but the heap stored the whole river. As soon as it exceeds `k`, throw the smallest away."
+     },
+     "lenta": true
+    }
+   ],
+   "desenho": {
+    "tipo": "heap",
+    "de": {
+     "pt": "h",
+     "en": "h"
+    }
+   },
+   "sozinho": true
+  }
+ ],
+ "limites": {
+  "pt": "O heap só sabe quem é o **primeiro**. Procurar um item qualquer nele custa O(n), e ele não lista em ordem sem se esvaziar. Para as duas coisas ao mesmo tempo, existe a árvore equilibrada, que é a próxima missão.",
+  "en": "A heap only knows who comes **first**. Looking for some other item in it costs O(n), and it can't list in order without emptying itself. For both at once there is the balanced tree, which is the next mission."
+ },
+ "trabalho": {
+  "pt": "Agendadores de sistemas, filas de tarefas com prioridade, `ORDER BY ... LIMIT 10` nos bancos de dados e o Dijkstra usam heaps. Em Python é o módulo `heapq`; `heapq.nlargest` é a etapa 4.",
+  "en": "System schedulers, priority task queues, `ORDER BY ... LIMIT 10` in databases and Dijkstra all use heaps. In Python it is the `heapq` module; `heapq.nlargest` is stage 4."
+ },
+ "pontes": [
+  {
+   "texto": {
+    "pt": "Lição do Mundo 09: heaps",
+    "en": "World 09 lesson: heaps"
+   },
+   "url": "#/licao/heaps-fila-de-prioridade"
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Python: módulo heapq",
+   "url": "https://docs.python.org/3/library/heapq.html"
+  }
+ ]
+}
