@@ -30,7 +30,7 @@ No ar: **os 12 mundos**, com 48 lições e 12 desafios, do recife raso (10 m) à
 
 ## Octópolis, o nível avançado
 
-Em Jervis Bay, na Austrália, polvos-sombrios vivem juntos sobre montes de conchas que eles mesmos juntaram. Um desses lugares recebeu o nome de Octopolis. No jogo, ele virou uma cidade com quatro bairros e 15 construções. Cada construção é uma missão e abre quando o mundo ligado a ela termina. A ordem é livre, e nada ali muda o percentual do curso, as conquistas ou o certificado.
+Em Jervis Bay, na Austrália, polvos da espécie *Octopus tetricus* vivem juntos sobre leitos de conchas, quase todas restos do que eles comem. Um desses lugares recebeu o nome de Octopolis. No jogo, ele virou uma cidade com quatro bairros e 15 construções. Cada construção é uma missão e abre quando o mundo ligado a ela termina. A ordem é livre, e nada ali muda o percentual do curso, as conquistas ou o certificado.
 
 | Missão | Abre com | O que se escreve |
 | --- | --- | --- |

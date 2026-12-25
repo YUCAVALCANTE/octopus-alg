@@ -71,6 +71,13 @@ def json_ld():
     for ato in ATOS:
         for no, nome, cont, _m, aulas in ato["mundos"]:
             secoes.append({"@type": "Syllabus", "name": f"Mundo {no}: {nome}", "description": cont[0]})
+    # o nível avançado é opcional e tem duração própria: a do curso continua a dos 12 mundos
+    avancado = json.load(open(os.path.join(RAIZ, "conteudo", "avancado", "indice.json"), encoding="utf-8"))
+    por = {m["id"]: m for m in avancado["missoes"]}
+    minutos = sum(m["minutos"] for m in avancado["missoes"])
+    for b in avancado["bairros"]:
+        secoes.append({"@type": "Syllabus", "name": f"Nível avançado (opcional) · {b['nome']['pt']}: {b['assunto']['pt']}",
+                       "description": ", ".join(por[i]["titulo"]["pt"] for i in b["missoes"]), "timeRequired": f"PT{sum(por[i]['minutos'] for i in b['missoes'])}M"})
     dado = {
         "@context": "https://schema.org",
         "@type": "Course",
@@ -86,7 +93,11 @@ def json_ld():
         "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT36H"},
+        "hasCourseInstance": [
+            {"@type": "CourseInstance", "name": "Curso: 12 mundos, com certificado", "courseMode": "Online", "courseWorkload": "PT36H"},
+            {"@type": "CourseInstance", "name": f"Nível avançado opcional: Octópolis, {len(por)} missões", "courseMode": "Online",
+             "courseWorkload": f"PT{round(minutos / 60)}H"},
+        ],
         "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "syllabusSections": secoes,
     }
@@ -473,9 +484,9 @@ def jogo():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/jogo.css?v=2">
-<link rel="stylesheet" href="css/mar.css?v=3">
-<link rel="stylesheet" href="css/octopolis.css?v=1">
+<link rel="stylesheet" href="css/jogo.css?v=3">
+<link rel="stylesheet" href="css/mar.css?v=4">
+<link rel="stylesheet" href="css/octopolis.css?v=2">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {json_ld()}

@@ -25,7 +25,7 @@ M = missao(
     "a12", "08", "caracol", 60,
     ("O preço da recursão", "The price of recursion"),
     ("Calcular quanto custa um algoritmo que chama a si mesmo e criar os seus próprios: potência rápida, contagem de inversões e o k-ésimo menor.", "Work out how much an algorithm that calls itself costs, and create your own: fast power, inversion counting and the k-th smallest."),
-    [("Duas equipes entregaram soluções recursivas para o mesmo problema. A primeira divide em **duas** metades; a segunda também, mas faz **três** chamadas. Com 8 itens, as duas parecem iguais. Com um milhão, uma faz 20 milhões de passos e a outra passa de 9 bilhões.", "Two teams handed in recursive solutions to the same problem. The first splits into **two** halves; the second does too, but makes **three** calls. With 8 items both look the same. With a million, one takes 20 million steps and the other goes past 9 billion."),
+    [("Duas equipes entregaram soluções recursivas para o mesmo problema. A primeira divide em **duas** metades; a segunda também, mas faz **três** chamadas. Com 8 itens, são 32 passos contra 65, e ninguém nota. Com um milhão, uma faz 19 milhões de passos e a outra passa de 5 bilhões.", "Two teams handed in recursive solutions to the same problem. The first splits into **two** halves; the second does too, but makes **three** calls. With 8 items it is 32 steps against 65, and nobody notices. With a million, one takes 19 million steps and the other goes past 5 billion."),
      ("Para saber disso **antes** de rodar, escreva a conta da recursão, que também chama a si mesma.", "To know this **before** running, write down the recursion's cost, which also calls itself.")],
     [sub("A conta que chama a si mesma", "A cost that calls itself"),
      tx("O merge sort de `n` itens resolve duas metades e gasta uns `n` passos para juntar: `T(n) = 2 × T(n div 2) + n`. Isso é uma **recorrência**. Para resolvê-la, desenhe os níveis e some o trabalho de cada um.", "Merge sort on `n` items solves two halves and spends about `n` steps merging: `T(n) = 2 × T(n div 2) + n`. That is a **recurrence**. To solve it, draw the levels and add up the work in each."),
@@ -126,7 +126,7 @@ função potencia(b, e, m):
     e ← e div 2
   devolva r
 """],
-        sorteio={"g": "potencias", "n": [0, 30], "vezes": 60}, grande={"g": "potencias", "ns": [1000, 1000000, 1000000000], "lim": ["log", 25]}, exemplo="potencia(3, 5, 100)"),
+        sorteio={"g": "potencias", "n": [0, 30], "vezes": 60}, grande={"g": "potencias", "ns": [1000, 1000000, 1000000000], "lim": ["log", 25], "nome": P("O(log e)", "O(log e)"), "eixo": P("e", "e")}, exemplo="potencia(3, 5, 100)"),
 
      invariante(
         ("O que se conserva na versão com laço", "What is preserved in the loop version"),
@@ -221,7 +221,7 @@ função inversoes(v):
       se v[i] > v[j]: conta ← conta + 1
   devolva conta
 """, "Certo, comparando todos os pares: `n × (n - 1) / 2`. Conte durante a junção do merge sort.", "Right, by comparing every pair: `n × (n - 1) / 2`. Count during merge sort's merging.", lenta=True)],
-        sorteio={"g": "inteiros", "n": [0, 10], "vezes": 60}, grande={"g": "inteiros_grandes", "ns": [128, 512, 2048], "lim": ["nlog", 35]}, exemplo="inversoes([3, 1, 4, 1, 5])"),
+        sorteio={"g": "inteiros", "n": [0, 10], "vezes": 60}, grande={"g": "inteiros_grandes", "ns": [128, 512, 2048], "lim": ["nlog", 75]}, exemplo="inversoes([3, 1, 4, 1, 5])"),
 
      programa(
         ("O k-ésimo menor, sem ordenar", "The k-th smallest, without sorting"),
@@ -248,7 +248,7 @@ função kesimo(v, k):
         [("O quicksort escolhe um pivô e separa menores e maiores. Depois disso, em qual dos lados está o item da posição `k`?", "Quicksort picks a pivot and separates smaller from larger. After that, on which side is the item at position `k`?"),
          ("Só um lado interessa: jogue o outro fora. Se for o lado dos maiores, quantos itens ficaram para trás? Desconte de `k`.", "Only one side matters: throw the other away. If it is the larger side, how many items were left behind? Subtract them from `k`."),
          ("Separe em três: menores, iguais, maiores. Se `k < tamanho(menores)`, siga nos menores; se cair entre os iguais, a resposta é o pivô; senão, siga nos maiores com `k` descontado.", "Split into three: smaller, equal, larger. If `k < size(smaller)`, go on with the smaller; if it falls among the equal ones, the answer is the pivot; otherwise, go on with the larger, with `k` reduced.")],
-        ("O quicksort segue os dois lados; aqui segue-se um só: `n + n/2 + n/4 + ...`, que não passa de `2n` quando o pivô divide bem. Com azar, a cada volta sai um item e o custo é quadrático. Por isso as bibliotecas sorteiam o pivô.", "Quicksort follows both sides; here you follow only one: `n + n/2 + n/4 + ...`, which never exceeds `2n` when the pivot splits well. With bad luck, one item goes per pass and the cost is quadratic. That is why libraries pick the pivot at random."),
+        ("O quicksort segue os dois lados; aqui segue-se um só: `n + n/2 + n/4 + ...`, que não passa de `2n` quando o pivô divide bem. Com azar, a cada volta sai um item e o custo é quadrático. Um pivô sorteado torna esse azar raro em qualquer entrada. O `nth_element` do C++ costuma usar a mediana de alguns itens e trocar de método se a divisão vai mal.", "Quicksort follows both sides; here you follow only one: `n + n/2 + n/4 + ...`, which never exceeds `2n` when the pivot splits well. With bad luck, one item goes per pass and the cost is quadratic. A random pivot makes that bad luck rare on any input. C++'s `nth_element` usually takes the median of a few items and switches method if the splits go badly."),
         erradas=[errada("""
 função kesimo(v, k):
   enquanto verdadeiro:
@@ -282,7 +282,7 @@ função kesimo(v, k):
     se menores = k: devolva p
   devolva v[0]
 """, "Com repetidos, pode não haver ninguém com exatamente `k` menores antes: em `[4, 4, 4, 4]`, todos têm zero. Conte também os iguais.", "With repeats, there may be nobody with exactly `k` smaller ones before it: in `[4, 4, 4, 4]`, they all have zero. Count the equal ones too.")],
-        proibe=("ordenada", "heap"), sorteio={"g": "kesimo", "n": [1, 10], "vezes": 80}, grande={"g": "kesimo", "ns": [256, 1024, 4096], "lim": ["n", 60]}, exemplo="kesimo([7, 2, 9, 4, 1], 2)", sozinho=True)],
+        proibe=("ordenada", "heap"), sorteio={"g": "kesimo", "n": [1, 10], "vezes": 80}, grande={"g": "kesimo", "ns": [256, 1024, 4096], "lim": ["n", 100], "onde": P("em média", "on average")}, exemplo="kesimo([7, 2, 9, 4, 1], 2)", sozinho=True)],
     ("Dividir só compensa quando juntar é barato e os pedaços são independentes. Quando os mesmos pedaços se repetem, dividir explode, e o remédio é guardar respostas: programação dinâmica, na próxima missão. Para listas pequenas, um laço simples ganha.", "Dividing only pays when merging is cheap and the pieces are independent. When the same pieces repeat, dividing explodes, and the cure is to store answers: dynamic programming, in the next mission. For small lists, a simple loop wins."),
     ("Multiplicar números enormes com três chamadas em vez de quatro (Karatsuba) está dentro do Python. A potência rápida está em toda conexão segura. O k-ésimo é a mediana e os percentis dos painéis, como o `nth_element` do C++.", "Multiplying huge numbers with three calls instead of four (Karatsuba) is inside Python. Fast power is in every secure connection. The k-th smallest is the median and the percentiles on dashboards, like C++'s `nth_element`."),
     {"conte": "count_in", "ca": "ca", "cb": "cb", "inversoes": "inversions", "chamadas": "calls", "trabalho": "work", "potencia": "power", "elevado": "raised", "b0": "b0", "e0": "e0", "kesimo": "kth", "menores": "smaller", "iguais": "equal", "maiores": "larger"},

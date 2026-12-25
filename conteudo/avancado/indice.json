@@ -84,7 +84,7 @@
     "a01.3",
     "a01.4"
    ],
-   "v": "9f0432ae"
+   "v": "e9b2d6a2"
   },
   {
    "id": "a02",
@@ -106,7 +106,7 @@
     "a02.4",
     "a02.5"
    ],
-   "v": "4b9a13f6"
+   "v": "26bba983"
   },
   {
    "id": "a03",
@@ -128,7 +128,7 @@
     "a03.4",
     "a03.5"
    ],
-   "v": "23f43073"
+   "v": "01102e74"
   },
   {
    "id": "a04",
@@ -172,7 +172,7 @@
     "a05.3",
     "a05.4"
    ],
-   "v": "388f2bfb"
+   "v": "c1a8449f"
   },
   {
    "id": "a06",
@@ -194,7 +194,7 @@
     "a06.4",
     "a06.5"
    ],
-   "v": "204ad058"
+   "v": "1bd8eb99"
   },
   {
    "id": "a07",
@@ -206,8 +206,8 @@
     "en": "Counting and the n log n limit"
    },
    "resumo": {
-    "pt": "Entender por que nenhuma ordenação por comparação passa de n log n, e como ordenar mais rápido quando os valores são poucos.",
-    "en": "Understand why no comparison sort can beat n log n, and how to sort faster when there are few possible values."
+    "pt": "Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos.",
+    "en": "Understand why no comparison sort can beat n log n in the worst case, and how to sort faster when there are few possible values."
    },
    "etapas": [
     "a07.1",
@@ -216,7 +216,7 @@
     "a07.4",
     "a07.5"
    ],
-   "v": "3599dc2e"
+   "v": "d210c67b"
   },
   {
    "id": "a08",
@@ -260,7 +260,7 @@
     "a09.4",
     "a09.5"
    ],
-   "v": "d29c82d4"
+   "v": "5ebdecaf"
   },
   {
    "id": "a10",
@@ -282,7 +282,7 @@
     "a10.4",
     "a10.5"
    ],
-   "v": "c0d29b9f"
+   "v": "a31075ed"
   },
   {
    "id": "a11",
@@ -304,7 +304,7 @@
     "a11.4",
     "a11.5"
    ],
-   "v": "14093e86"
+   "v": "32e38d9f"
   },
   {
    "id": "a12",
@@ -327,7 +327,7 @@
     "a12.5",
     "a12.6"
    ],
-   "v": "90b810ea"
+   "v": "6fb00cbb"
   },
   {
    "id": "a13",
@@ -349,7 +349,7 @@
     "a13.4",
     "a13.5"
    ],
-   "v": "6a86b9ae"
+   "v": "0133f6d1"
   },
   {
    "id": "a14",
@@ -372,7 +372,7 @@
     "a14.5",
     "a14.6"
    ],
-   "v": "ca9713fd"
+   "v": "75ce63ae"
   },
   {
    "id": "a15",
@@ -395,7 +395,7 @@
     "a15.5",
     "a15.6"
    ],
-   "v": "e532907a"
+   "v": "0f6d9468"
   }
  ]
 }

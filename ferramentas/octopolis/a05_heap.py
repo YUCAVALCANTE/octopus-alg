@@ -155,7 +155,7 @@ função monte(v):
   para i de 1 até tamanho(v) - 1: suba(v, i)
   devolva v
 """, "O heap sai certo, mas subir um por um custa O(n log n): quase todos os itens estão no fundo e fazem o caminho longo. Faça os poucos de cima descerem.", "The heap is right, but moving up one by one costs O(n log n): almost all items are at the bottom and take the long path. Make the few at the top move down instead.", lenta=True)],
-        proibe=("ordenada", "heap"), sorteio={"g": "inteiros", "n": [0, 12], "vezes": 60}, grande={"g": "decrescente", "ns": [512, 2048, 8192], "lim": ["n", 48]}, confere="heap", olha="arg0", exemplo="monte([9, 8, 7, 6, 5, 4, 3])", desenho={"tipo": "heap", "de": "v"}),
+        proibe=("ordenada", "heap"), sorteio={"g": "inteiros", "n": [0, 12], "vezes": 60}, grande={"g": "decrescente", "ns": [512, 2048, 8192], "lim": ["n", 60]}, confere="heap", olha="arg0", exemplo="monte([9, 8, 7, 6, 5, 4, 3])", desenho={"tipo": "heap", "de": "v"}),
 
      programa(
         ("Os maiores de um rio de dados", "The largest in a river of data"),
@@ -202,7 +202,7 @@ função maiores(v, k):
     acrescente(saida, p[1])
   devolva saida
 """, "A resposta está certa, mas o heap guardou o rio inteiro. Assim que passar de `k`, jogue fora o menor.", "The answer is right, but the heap stored the whole river. As soon as it exceeds `k`, throw the smallest away.", lenta=True)],
-        proibe=("ordenada",), sorteio={"g": "maiores_k", "n": [0, 9], "vezes": 60}, grande={"g": "maiores_k", "ns": [512, 2048, 8192], "lim": ["n", 60], "cel": ["1", 60]}, exemplo="maiores([4, 9, 1, 7, 9, 3], 3)", sozinho=True, desenho={"tipo": "heap", "de": "h"})],
+        proibe=("ordenada",), sorteio={"g": "maiores_k", "n": [0, 9], "vezes": 60}, grande={"g": "maiores_k", "ns": [512, 2048, 8192], "lim": ["n", 60], "cel": ["1", 60], "nome": P("O(n log k)", "O(n log k)"), "nome_cel": P("O(k)", "O(k)")}, exemplo="maiores([4, 9, 1, 7, 9, 3], 3)", sozinho=True, desenho={"tipo": "heap", "de": "h"})],
     ("O heap só sabe quem é o **primeiro**. Procurar um item qualquer nele custa O(n), e ele não lista em ordem sem se esvaziar. Para as duas coisas ao mesmo tempo, existe a árvore equilibrada, que é a próxima missão.", "A heap only knows who comes **first**. Looking for some other item in it costs O(n), and it can't list in order without emptying itself. For both at once there is the balanced tree, which is the next mission."),
     ("Agendadores de sistemas, filas de tarefas com prioridade, `ORDER BY ... LIMIT 10` nos bancos de dados e o Dijkstra usam heaps. Em Python é o módulo `heapq`; `heapq.nlargest` é a etapa 4.", "System schedulers, priority task queues, `ORDER BY ... LIMIT 10` in databases and Dijkstra all use heaps. In Python it is the `heapq` module; `heapq.nlargest` is stage 4."),
     {"eh_heap": "is_heap", "suba": "sift_up", "desca": "sift_down", "monte": "build", "maiores": "largest_k"},

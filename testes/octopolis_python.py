@@ -18,9 +18,13 @@ def abre(v):
         if "inf" in v:
             return math.inf
         if "conj" in v:
-            return {abre(x) for x in v["conj"]}
-        return {abre(k): abre(x) for k, x in v["dic"]}
+            return {chave(x) for x in v["conj"]}
+        return {chave(k): abre(x) for k, x in v["dic"]}
     return v
+
+
+def chave(v):
+    return tuple(chave(x) for x in v) if isinstance(v, list) else abre(v)
 
 
 def igual(a, b):
@@ -42,6 +46,8 @@ def main():
     falhas, contas = [], 0
     for lote in json.loads(saida.stdout):
         mundo = {}
+        if lote.get("trecho") and lote["trecho"] not in lote["py"]:
+            falhas.append(f"{lote['onde']}: a tradução não tem `{lote['trecho']}`\n{lote['py']}")
         try:
             exec(compile(lote["py"], lote["onde"], "exec"), mundo)
             for caso in lote["casos"]:

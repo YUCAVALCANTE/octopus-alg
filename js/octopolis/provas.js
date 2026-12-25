@@ -30,8 +30,14 @@ const alvoDe = (ex, lang) => (ex.prova || ex.chama)[lang];
 // Roda uma chamada e devolve { v, depois, ops, cel } ou { falha }
 function rodar(m, nome, args, teto) {
   const a = copiar(args); m.zerar(teto);
-  try { const v = m.chamar(nome, a); return { v: copiar(v), depois: a, ops: m.K.ops, cel: m.K.pico }; }
-  catch (e) { if (!(e instanceof Falha)) throw e; return { falha: e, ops: m.K.ops }; }
+  try { const v = m.chamar(nome, a); return { v: copiar(v), depois: copiar(a), ops: m.K.ops, cel: m.K.pico }; }
+  catch (e) { return { falha: comoFalha(e), ops: m.K.ops }; }
+}
+// Uma lista guardada dentro dela mesma não tem fim para copiar nem comparar, e o JavaScript estoura a pilha
+function comoFalha(e) {
+  if (e instanceof Falha) return e;
+  if (e instanceof RangeError) return new Falha('valor', 0, 'Uma lista foi guardada dentro dela mesma, e assim ela nunca acaba. Para guardar uma foto dela, use `copie`.', 'A list was stored inside itself, so it never ends. To store a snapshot of it, use `copy`.');
+  throw e;
 }
 const olhar = (ex, r) => (ex.olha === 'arg0' ? r.depois[0] : r.v);
 function comparar(ex, args, r, certo) {
@@ -39,7 +45,9 @@ function comparar(ex, args, r, certo) {
   if (ex.confere) return CONFERENTES[ex.confere]({ args, veio: olhar(ex, r), certo: olhar(ex, certo), depois: r.depois });
   return iguais(olhar(ex, r), olhar(ex, certo)) ? null : {};
 }
-const mesma = (a, b) => (a.falha ? !!b.falha && a.falha.tipo === b.falha.tipo : !b.falha && iguais(a.v, b.v) && iguais(a.depois, b.depois));
+// Duas paradas contam como iguais quando a máquina diria a mesma coisa; nas que estouram um limite, basta o tipo
+const LIMITES = ['laco', 'pilha', 'memoria'];
+const mesma = (a, b) => (a.falha ? !!b.falha && a.falha.tipo === b.falha.tipo && (LIMITES.includes(a.falha.tipo) || a.falha.pt === b.falha.pt) : !b.falha && iguais(a.v, b.v) && iguais(a.depois, b.depois));
 
 export function entradas(ex, lang, semente) {
   const dic = lang === 'en' ? ex.campos : null, fixos = ex.casos.map(c => ({ nome: c.nome, args: lerValores(c.args[lang]) }));
@@ -61,7 +69,7 @@ function forma(ex, codigo, lang) {
 
 // Explica um laço que não terminou com o que se viu na máquina
 export function explicarLaco(f) {
-  const x = f.extra; if (!x || !x.lin) return D('O programa fez operações demais e foi parado antes do fim.', 'The program did too many operations and was stopped before the end.');
+  const x = f.extra; if (x?.casas) return D(`A linha ${f.linha} cria ${x.casas} casas de uma vez, e isso não cabe nesta etapa. Que lista menor resolveria?`, `Line ${f.linha} creates ${x.casas} slots at once, and that does not fit in this stage. Which smaller list would do?`); if (!x || !x.lin) return D('O programa fez operações demais e foi parado antes do fim.', 'The program did too many operations and was stopped before the end.');
   const par = o => Object.entries(o || {}).map(([k, v]) => `\`${k} = ${v}\``).join(', ');
   if (x.antes && x.agora && Object.keys(x.agora).length && JSON.stringify(x.antes) === JSON.stringify(x.agora)) return D(`O laço da linha ${x.lin} não termina: ${par(x.agora)}, e nenhum desses valores muda mais. O que deveria mudar a cada volta?`, `The loop on line ${x.lin} never ends: ${par(x.agora)}, and none of these values changes any more. What should change on every pass?`);
   if (x.agora && Object.keys(x.agora).length) return D(`O laço da linha ${x.lin} deu ${x.voltas} voltas e foi parado, com ${par(x.agora)}. Esses valores caminham para o lado que faz a condição ficar falsa?`, `The loop on line ${x.lin} ran ${x.voltas} times and was stopped, with ${par(x.agora)}. Are these values moving towards making the condition false?`);
@@ -69,12 +77,24 @@ export function explicarLaco(f) {
 }
 
 // Qual dos erros conhecidos se comporta igual ao programa da pessoa? (feitas: [{ args, r }])
-function reconhecer(ex, feitas, lang, lenta) {
+function reconhecer(ex, feitas, lang) {
   for (const e of ex.erradas || []) {
-    if (!!e.lenta !== !!lenta) continue;
-    if (lenta) return e.fb;
+    if (e.lenta) continue;
     let m; try { m = ligar(ex, e.codigo[lang], lang, TETO); } catch { continue; }
     if (feitas.every(({ args, r }) => mesma(r, rodar(m, alvoDe(ex, lang), args, TETO)))) return e.fb;
+  }
+  return null;
+}
+
+// O programa certo e lento da pessoa trabalha como um dos lentos conhecidos? Compara o motivo, o ritmo e o tanto de trabalho
+// nos mesmos tamanhos. Se não parece com nenhum, a tela mostra só os números medidos, sem adivinhar a causa.
+function reconhecerLento(ex, med, nome, lang, semente) {
+  for (const e of ex.erradas || []) {
+    if (!e.lenta) continue;
+    let x; try { x = medir(ex, ligar(ex, e.codigo[lang], lang, TETO), nome, lang, semente); } catch { continue; }
+    if (x.fase !== med.fase || (med.ritmo && x.ritmo && Math.abs(med.ritmo.k - x.ritmo.k) > .4)) continue;
+    const i = Math.min(med.pontos.length, x.pontos.length) - 1, a = med.pontos[i], b = x.pontos[i], r = a.ops / b.ops;
+    if (a.parou === b.parou && (a.parou || (r > 1 / 3 && r < 3))) return e.fb;
   }
   return null;
 }
@@ -107,31 +127,33 @@ function provarPrograma(ex, codigo, lang, semente) {
     return {
       ok: false, fase: estado ? 'estado' : d.mexeu ? 'mexeu' : r.falha ? 'falha' : 'resposta', falha: r.falha || null, lista,
       caso: { nome: c.nome || null, chamada: `${nome}(${c.args.map(a => escrever(a, lang)).join(', ')})`, args: c.args, veio: r.falha ? null : escrever(olhar(ex, r), lang), certo: escrever(olhar(ex, certo), lang) },
-      detalhe: d.pt ? d : null, conhecido: estado || d.mexeu ? null : reconhecer(ex, feitas, lang, false), proprio: !!ex.prova,
+      detalhe: d.pt ? d : null, conhecido: estado || d.mexeu ? null : reconhecer(ex, feitas, lang), proprio: !!ex.prova,
     };
   }
   if (!ex.grande) return { ok: true, lista };
   const med = medir(ex, m, nome, lang, semente);
   if (!med.ok) lista.at(-1).ok = false; else lista.at(-1).ok = true;
-  return { ok: med.ok, fase: med.ok ? null : med.fase, falha: med.falha || null, lista, medida: med, conhecido: med.ok || med.fase === 'grande' ? null : reconhecer(ex, [], lang, true) };
+  return { ok: med.ok, fase: med.ok ? null : med.fase, falha: med.falha || null, lista, medida: med, conhecido: med.ok || med.fase === 'grande' ? null : reconhecerLento(ex, med, nome, lang, semente) };
 }
-const custoPedido = ex => { const [f] = ex.grande.lim, o = NOME_CUSTO[f]; return ex.grande.cel ? D(`Trabalho ${o.pt} e memória ${NOME_CUSTO[ex.grande.cel[0]].pt}`, `${o.en} work and ${NOME_CUSTO[ex.grande.cel[0]].en} memory`) : D(`Trabalho dentro de ${o.pt}`, `Work within ${o.en}`); };
+// O nome do custo vem da família do limite, ou do conteúdo quando o tamanho não é um n só: O(n × m), O(k)...
+const nomeTrabalho = ex => ex.grande.nome || NOME_CUSTO[ex.grande.lim[0]], nomeMemoria = ex => ex.grande.nome_cel || NOME_CUSTO[ex.grande.cel[0]];
+export const custoPedido = ex => { const o = nomeTrabalho(ex); return ex.grande.cel ? D(`Trabalho ${o.pt} e memória ${nomeMemoria(ex).pt}`, `${o.en} work and ${nomeMemoria(ex).en} memory`) : D(`Trabalho ${o.pt}`, `${o.en} work`); };
 
 function medir(ex, m, nome, lang, semente) {
   const { g, ns, lim, cel } = ex.grande, r = sorteador(semente + 9), dic = lang === 'en' ? ex.campos : null, S = ligar(ex, ex.solucao[lang], lang, 2e7), pontos = [];
   let fase = null, falha = null, estourou = null;
   for (const n of ns) {
     const e = GERADORES[g](n, r), args = campos(e.args, dic), t = e.t ?? n, L = limiteDe(lim, t), certo = rodar(S, nome, args, 2e7), x = rodar(m, nome, args, Math.min(6e6, Math.max(L * 12, 3e5)));
-    const parou = x.falha?.tipo === 'laco';
+    const casas = x.falha?.extra?.casas, parou = x.falha?.tipo === 'laco' && !casas;
     pontos.push({ n: t, ops: x.ops, lim: L, parou, cel: x.cel });
-    if (x.falha && !parou && x.falha.tipo !== 'memoria' && x.falha.tipo !== 'pilha') { fase = 'grande'; falha = x.falha; break; }
+    if (x.falha && !parou && !casas && x.falha.tipo !== 'memoria' && x.falha.tipo !== 'pilha') { fase = 'grande'; falha = x.falha; break; }
     if (x.falha?.tipo === 'pilha') { fase = 'fundo'; falha = x.falha; break; }
-    if (x.falha?.tipo === 'memoria') { fase = 'memoria'; estourou = pontos.at(-1); break; }
+    if (casas || x.falha?.tipo === 'memoria') { fase = 'memoria'; estourou = pontos.at(-1); break; }
     if (parou || x.ops > L) { fase = 'custo'; estourou = pontos.at(-1); if (parou) break; continue; }
     const d = comparar(ex, args, x, certo); if (d) { fase = 'grande'; break; }
     if (cel && x.cel > limiteDe(cel, t)) { fase = 'memoria'; estourou = { ...pontos.at(-1), limCel: limiteDe(cel, t) }; break; }
   }
-  return { ok: !fase, fase, falha, pontos, estourou, pedido: NOME_CUSTO[lim[0]], ritmo: ritmo(pontos) };
+  return { ok: !fase, fase, falha, pontos, estourou, pedido: nomeTrabalho(ex), eixo: ex.grande.eixo || null, ritmo: ritmo(pontos) };
 }
 // Quanto o trabalho cresce quando o tamanho dobra, visto nos dois últimos tamanhos que chegaram ao fim
 export function ritmo(pontos) {
@@ -143,7 +165,7 @@ export function ritmo(pontos) {
 
 // ---------- escrever um invariante ----------
 function provarInvariante(ex, texto, lang, semente) {
-  const t = texto.trim();
+  const t = texto.replace(/#.*/g, '').trim();
   if (!t) return { ok: false, fase: 'escrita', falha: new Falha('escrita', 0, 'Escreva a condição que vale em toda volta.', 'Write the condition that holds on every pass.') };
   try { const e = ler(t).soExpressao(); if (e.solta) throw new Falha('escrita', 0, 'A condição é uma só. Junte as partes com `e`.', 'There is a single condition. Join the parts with `and`.'); }
   catch (e) { if (e instanceof Falha) { e.linha = 0; return { ok: false, fase: 'escrita', falha: e }; } throw e; }
@@ -196,7 +218,7 @@ export function rastrear(codigo, chamada, lang, { motor, args } = {}) {
   try { ch = args ? { n: chamada, args } : lerChamada(chamada); if (!ch) throw new Falha('escrita', 0, 'Escreva uma chamada, como `nome([1, 2, 3], 2)`.', 'Write a call, such as `name([1, 2, 3], 2)`.'); } catch (e) { if (e instanceof Falha) { e.naChamada = true; return { falha: e, passos: [] }; } throw e; }
   let m; try { m = maquina(compilar(codigo + (motor ? '\n' + motor : '')), { teto: 4e5, lang, rastro: PASSOS }); if (!m) return null; } catch (e) { if (e instanceof Falha) return { falha: e, passos: [] }; throw e; }
   const p = compilar(codigo), saida = m.K.saida.slice(); m.zerar(); let v, falha = null;
-  try { v = m.rastrear(ch.n, copiar(ch.args)); } catch (e) { if (!(e instanceof Falha)) throw e; falha = e; }
-  return { passos: m.rastro || [], cortado: m.K.cortado, falha, veio: falha ? null : escrever(v, lang), saida: [...saida, ...m.K.saida], ops: m.K.ops, cont: m.K.cont, ponteiros: p.ponteiros };
+  let veio = null; try { v = m.rastrear(ch.n, copiar(ch.args)); veio = escrever(v, lang); } catch (e) { falha = comoFalha(e); }
+  return { passos: m.rastro || [], cortado: m.K.cortado, falha, veio, saida: [...saida, ...m.K.saida], ops: m.K.ops, cont: m.K.cont, ponteiros: p.ponteiros };
 }
 export { qualPronta };

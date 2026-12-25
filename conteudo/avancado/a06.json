@@ -631,8 +631,12 @@
     ],
     "lim": [
      "nlog",
-     80
-    ]
+     130
+    ],
+    "onde": {
+     "pt": "para inserir `n` chaves",
+     "en": "to insert `n` keys"
+    }
    },
    "exemplo": {
     "pt": "insira_chave({chave: 1, alt: 2, esq: nada, dir: {chave: 2, alt: 1, esq: nada, dir: nada}}, 3)",
@@ -780,7 +784,15 @@
     "lim": [
      "log",
      45
-    ]
+    ],
+    "nome": {
+     "pt": "O(log n + r)",
+     "en": "O(log n + r)"
+    },
+    "onde": {
+     "pt": "`r` é o número de chaves no resultado",
+     "en": "`r` is the number of keys in the result"
+    }
    },
    "exemplo": {
     "pt": "entre({chave: 5, esq: {chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: {chave: 3, esq: nada, dir: nada}}, dir: {chave: 8, esq: {chave: 7, esq: nada, dir: nada}, dir: nada}}, 2, 7)",
@@ -801,8 +813,8 @@
     }
    ],
    "explica": {
-    "pt": "O custo é O(log n + r), com `r` chaves no resultado: duas descidas até as pontas do intervalo e uma visita a cada chave que entra. Uma tabela hash teria de testar data por data.",
-    "en": "The cost is O(log n + r), with `r` keys in the result: two descents to the ends of the range and one visit to each key that goes in. A hash table would have to test date by date."
+    "pt": "Na árvore equilibrada, o custo é O(log n + r), com `r` chaves no resultado: duas descidas até as pontas do intervalo e uma visita a cada chave que entra. Uma tabela hash teria de testar data por data.",
+    "en": "On a balanced tree the cost is O(log n + r), with `r` keys in the result: two descents to the ends of the range and one visit to each key that goes in. A hash table would have to test date by date."
    },
    "erradas": [
     {
@@ -848,8 +860,8 @@
   "en": "For exact lookups, with no range or order, a hash table is faster and simpler. And on disk databases use B-trees, which hold hundreds of keys per node so as to do few reads. The idea of rebalancing is the same."
  },
  "trabalho": {
-  "pt": "Você raramente escreve uma dessas no trabalho: usa a `TreeMap` do Java, o `std::map` do C++ ou o índice do banco (as duas primeiras são árvores rubro-negras, parentes da AVL). O que se cobra é saber **quando** a ordem vale o custo.",
-  "en": "You will rarely write one of these at work: you use Java's `TreeMap`, C++'s `std::map` or the database index (the first two are red-black trees, cousins of the AVL). What is expected is knowing **when** order is worth its cost."
+  "pt": "Você raramente escreve uma dessas no trabalho: usa a `TreeMap` do Java, o `std::map` do C++ ou o índice do banco (a `TreeMap` é uma árvore rubro-negra, parente da AVL, e o `std::map` costuma ser também). O que se cobra é saber **quando** a ordem vale o custo.",
+  "en": "You will rarely write one of these at work: you use Java's `TreeMap`, C++'s `std::map` or the database index (`TreeMap` is a red-black tree, a cousin of the AVL, and `std::map` usually is too). What is expected is knowing **when** order is worth its cost."
  },
  "pontes": [
   {

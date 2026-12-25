@@ -2,10 +2,12 @@
 //   - a solução oficial e as outras soluções certas passam, com folga no limite de custo;
 //   - o código de partida e cada erro típico são reprovados, e o retorno é o daquele erro;
 //   - invariantes fracos são recusados; contraexemplos que não derrubam nada também;
+//   - o que outra pessoa escreveria (octopolis_alternativas.mjs): certo passa, lento cai no custo, resposta fixa não engana;
 //   - entrada absurda, laço infinito e erro de escrita dão mensagem com linha, nunca uma exceção do JavaScript.
 // Uso: node testes/octopolis.mjs [a01 ...] [--custos]
 import { readFileSync } from 'node:fs';
 import { provar, rastrear, limiteDe } from '../js/octopolis/provas.js';
+import { ALTERNATIVAS } from './octopolis_alternativas.mjs';
 import { compilar, maquina, ler, Falha } from '../js/octopolis/lingua.js';
 
 const ler_ = f => JSON.parse(readFileSync(new URL('../conteudo/avancado/' + f, import.meta.url), 'utf8'));
@@ -41,6 +43,21 @@ for (const item of I.missoes) {
           if (x.lenta) ok(['custo', 'memoria', 'fundo'].includes(r.fase), `${q}: o erro lento ${k + 1} caiu por outro motivo: ${resumo(r)}`);
         }
       }
+      if (lang === 'pt') {
+        const A = ALTERNATIVAS[e.id] || {}, custo = r => ['custo', 'memoria', 'fundo'].includes(r.fase) || !!r.falha?.extra?.casas;
+        for (const [k, s] of (A.passa || []).entries()) for (const sem of SEMENTES) { const r = provar(e, s, lang, sem); ok(r.ok, `${q}: a alternativa ${k + 1} não passa: ${resumo(r)}`); }
+        for (const [k, s] of (A.cai || []).entries()) { const r = provar(e, s, lang, 5); ok(!r.ok && custo(r), `${q}: a alternativa lenta ${k + 1} não caiu no custo: ${resumo(r)}`); }
+        for (const s of A.vale || []) { const r = provar(e, s, lang, 5); ok(r.ok, `${q}: o invariante equivalente \`${s}\` não passa: ${resumo(r)}`); }
+        for (const s of A.fraco || []) ok(provar(e, s, lang, 5).fase === 'inv-fraca', `${q}: o invariante fraco \`${s}\` passou`);
+      }
+      // resposta fixa e entrada absurda: reprova com mensagem, e nunca com exceção do JavaScript
+      const ruins = ['', '   ', '🦑', 'função', '(('.repeat(9000), 'não '.repeat(9000) + 'verdadeiro', '- '.repeat(9000) + '1', '"aberta', '__proto__', 'infinito', '#', '[[1], {a: 1}]'];
+      if (e.tipo === 'programa') {
+        const [cab] = e.solucao[lang].match(new RegExp(`(função|function) ${e.chama[lang]}\\([^)]*\\):`)), corpo = c => `${cab}\n${c}`;
+        for (const v of ['nada', '0', '1', '-1', '[]', '[0]', 'verdadeiro', 'falso', 'infinito', 'mapa()', '""', cab.slice(cab.indexOf(' ') + 1, -1)]) ruins.push(corpo(`  devolva ${v}`));
+        ruins.push(corpo('  x ← []; acrescente(x, x)\n  devolva x'), corpo('  s ← "a"\n  enquanto verdadeiro: s ← s + s'), corpo('  x ← []\n  enquanto verdadeiro: acrescente(x, [x])'));
+      }
+      for (const s of ruins) { let r; try { r = provar(e, s, lang, 3); } catch (x) { ok(false, `${q}: ${s.slice(0, 60)} deu exceção: ${x.message}`); continue; } ok(!r.ok && (r.msg || r.falha || r.caso || r.escapou || r.medida), `${q}: ${s.slice(0, 80)} passou ou ficou sem explicação`); }
       if (e.tipo === 'invariante') for (const f of e.fracas) { const r = provar(e, f[lang], lang, 9); ok(!r.ok && r.fase !== 'escrita', `${q}: o invariante fraco \`${f[lang]}\` passou`); }
       if (e.tipo === 'contraexemplo') { for (const f of e.fracas || []) { const r = provar(e, f[lang], lang); ok(!r.ok && r.fase !== 'escrita', `${q}: a entrada \`${f[lang]}\` não devia bastar`); } }
     }
@@ -72,6 +89,13 @@ if (!pedidas.length) {
   vale('função f(v):\n  v[0], v[1] ← v[1], v[0]\n  devolva v', [[1, 2]], [2, 1]);
   vale('função f(v):\n  devolva -7 div 2, -7 mod 2, 1 ≤ v < 3', [2], [-4, 1, true]);
   vale('função f(e):\n  se e = 1 e e ≠ 2 ou falso: devolva e\n  senão, se e = 2: devolva 5', [1], 1);
+  vale('função f(v):\n  devolva 0 ≤ v ≤ 3 < 4, 0 ≤ v < 2 < 9', [3], [true, false]);
+  vale('função f(v):\n  x ← 1 ≤ retire(v) < 9\n  devolva v', [[7, 5]], [7]); // o meio da cadeia roda uma vez só
+  vale('função f(v):\n  se [1, 2] em v: devolva 1\n  devolva 0', [[[1, 2]]], 1);
+  vale('função f(v):\n  q ← fila(v); h ← heap(); ponha(h, 3, "b"); ponha(h, 2, "a")\n  devolva q[0], h[0], tamanho(q), tamanho(h)', [[7, 5]], [7, [2, 'a'], 2, 2]);
+  vale('função f(v):\n  c ← conjunto(); acrescente(c, [[1, 2]]); acrescente(c, [[1], 2])\n  devolva tamanho(c)', [0], 2);
+  erro('função f(v):\n  q ← fila(v)\n  devolva q[1]', 'f', [[1, 2]], 'indice', 3);
+  erro('função f(v):\n  h ← heap()\n  devolva h[0]', 'f', [0], 'indice', 3);
   vale('função f(n):\n  t ← lista(2, lista(2, 0)); t[0][0] ← 1\n  devolva t', [0], [[1, 0], [1, 0]]);
 }
 if (falhas.length) { console.log(falhas.map(f => '✗ ' + f).join('\n')); console.log(`\n${falhas.length} falhas, ${oks} conferências ok`); process.exit(1); }

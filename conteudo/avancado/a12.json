@@ -14,8 +14,8 @@
  },
  "caso": [
   {
-   "pt": "Duas equipes entregaram soluções recursivas para o mesmo problema. A primeira divide em **duas** metades; a segunda também, mas faz **três** chamadas. Com 8 itens, as duas parecem iguais. Com um milhão, uma faz 20 milhões de passos e a outra passa de 9 bilhões.",
-   "en": "Two teams handed in recursive solutions to the same problem. The first splits into **two** halves; the second does too, but makes **three** calls. With 8 items both look the same. With a million, one takes 20 million steps and the other goes past 9 billion."
+   "pt": "Duas equipes entregaram soluções recursivas para o mesmo problema. A primeira divide em **duas** metades; a segunda também, mas faz **três** chamadas. Com 8 itens, são 32 passos contra 65, e ninguém nota. Com um milhão, uma faz 19 milhões de passos e a outra passa de 5 bilhões.",
+   "en": "Two teams handed in recursive solutions to the same problem. The first splits into **two** halves; the second does too, but makes **three** calls. With 8 items it is 32 steps against 65, and nobody notices. With a million, one takes 19 million steps and the other goes past 5 billion."
   },
   {
    "pt": "Para saber disso **antes** de rodar, escreva a conta da recursão, que também chama a si mesma.",
@@ -439,7 +439,15 @@
     "lim": [
      "log",
      25
-    ]
+    ],
+    "nome": {
+     "pt": "O(log e)",
+     "en": "O(log e)"
+    },
+    "eixo": {
+     "pt": "e",
+     "en": "e"
+    }
    },
    "exemplo": {
     "pt": "potencia(3, 5, 100)",
@@ -739,7 +747,7 @@
     ],
     "lim": [
      "nlog",
-     35
+     75
     ]
    },
    "exemplo": {
@@ -900,8 +908,12 @@
     ],
     "lim": [
      "n",
-     60
-    ]
+     100
+    ],
+    "onde": {
+     "pt": "em média",
+     "en": "on average"
+    }
    },
    "exemplo": {
     "pt": "kesimo([7, 2, 9, 4, 1], 2)",
@@ -926,8 +938,8 @@
     }
    ],
    "explica": {
-    "pt": "O quicksort segue os dois lados; aqui segue-se um só: `n + n/2 + n/4 + ...`, que não passa de `2n` quando o pivô divide bem. Com azar, a cada volta sai um item e o custo é quadrático. Por isso as bibliotecas sorteiam o pivô.",
-    "en": "Quicksort follows both sides; here you follow only one: `n + n/2 + n/4 + ...`, which never exceeds `2n` when the pivot splits well. With bad luck, one item goes per pass and the cost is quadratic. That is why libraries pick the pivot at random."
+    "pt": "O quicksort segue os dois lados; aqui segue-se um só: `n + n/2 + n/4 + ...`, que não passa de `2n` quando o pivô divide bem. Com azar, a cada volta sai um item e o custo é quadrático. Um pivô sorteado torna esse azar raro em qualquer entrada. O `nth_element` do C++ costuma usar a mediana de alguns itens e trocar de método se a divisão vai mal.",
+    "en": "Quicksort follows both sides; here you follow only one: `n + n/2 + n/4 + ...`, which never exceeds `2n` when the pivot splits well. With bad luck, one item goes per pass and the cost is quadratic. A random pivot makes that bad luck rare on any input. C++'s `nth_element` usually takes the median of a few items and switches method if the splits go badly."
    },
    "erradas": [
     {

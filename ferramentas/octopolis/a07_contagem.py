@@ -3,12 +3,12 @@ from .base import *
 M = missao(
     "a07", "07", "silos", 50,
     ("Contagem e o limite n log n", "Counting and the n log n limit"),
-    ("Entender por que nenhuma ordenação por comparação passa de n log n, e como ordenar mais rápido quando os valores são poucos.", "Understand why no comparison sort can beat n log n, and how to sort faster when there are few possible values."),
-    [("O celeiro de conchas separa 3 milhões de conchas por tamanho, e só existem tamanhos de 0 a 99. O merge sort faria cerca de 65 milhões de comparações.", "The shell barn sorts 3 million shells by size, and sizes only go from 0 to 99. Merge sort would do about 65 million comparisons."),
+    ("Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos.", "Understand why no comparison sort can beat n log n in the worst case, and how to sort faster when there are few possible values."),
+    [("O celeiro de conchas separa 3 milhões de conchas por tamanho, e só existem tamanhos de 0 a 99. O merge sort faria cerca de 60 milhões de comparações.", "The shell barn sorts 3 million shells by size, and sizes only go from 0 to 99. Merge sort would do about 60 million comparisons."),
      ("Quem trabalha lá não compara nada: tem 100 silos e joga cada concha no seu. Uma passada para guardar, outra para recolher.", "The people who work there compare nothing: they have 100 silos and drop each shell into its own. One pass to put them away, another to collect them.")],
     [sub("Por que comparar tem um preço mínimo", "Why comparing has a minimum price"),
      tx("Três itens podem chegar em 6 ordens diferentes (3 × 2 × 1). Uma comparação só tem duas respostas, então ela separa as ordens possíveis em dois grupos. Para sobrar uma ordem só, no pior caso, são precisas pelo menos `log₂ 6 ≈ 2,6`, ou seja, **3** comparações.", "Three items can arrive in 6 different orders (3 × 2 × 1). A comparison only has two answers, so it splits the possible orders into two groups. To be left with a single order, in the worst case, you need at least `log₂ 6 ≈ 2.6`, that is, **3** comparisons."),
-     tx("Com `n` itens são `n!` ordens, e `log₂(n!)` cresce como `n log n`. Vale para **qualquer** algoritmo que só compara, inclusive os que ninguém inventou ainda. Para ganhar disso, é preciso usar outra informação: o próprio valor como endereço.", "With `n` items there are `n!` orders, and `log₂(n!)` grows like `n log n`. This holds for **any** algorithm that only compares, including the ones nobody has invented yet. To beat it, you must use other information: the value itself as an address."),
+     tx("Com `n` itens são `n!` ordens, e `log₂(n!)` cresce como `n log n`. No pior caso, esse piso vale para **qualquer** algoritmo que só compara, inclusive os que ninguém inventou ainda. Para ganhar disso, é preciso usar outra informação: o próprio valor como endereço.", "With `n` items there are `n!` orders, and `log₂(n!)` grows like `n log n`. In the worst case, that floor holds for **any** algorithm that only compares, including the ones nobody has invented yet. To beat it, you must use other information: the value itself as an address."),
      sub("Contar no lugar de comparar", "Counting instead of comparing"),
      exemplo("""
 função mais_comum(v, k):
@@ -69,7 +69,7 @@ função ordene(v, k):
       se y = x: acrescente(saida, x)
   devolva saida
 """, "Certo, mas você releu a lista inteira para cada valor possível: `n × k`. Conte tudo em uma passada.", "Right, but you reread the whole list for every possible value: `n × k`. Count everything in a single pass.", lenta=True)],
-        proibe=("ordenada", "heap"), sorteio={"g": "faixa_k", "n": [0, 10], "vezes": 50}, grande={"g": "faixa_k", "ns": [128, 512, 2048], "lim": ["n", 30]}, exemplo="ordene([2, 0, 3, 2, 1, 2, 0], 4)", desenho={"de": "quantos"}),
+        proibe=("ordenada", "heap"), sorteio={"g": "faixa_k", "n": [0, 10], "vezes": 50}, grande={"g": "faixa_k", "ns": [128, 512, 2048], "lim": ["n", 30], "nome": P("O(n + k)", "O(n + k)")}, exemplo="ordene([2, 0, 3, 2, 1, 2, 0], 4)", desenho={"de": "quantos"}),
 
      conta(
         ("O piso das comparações", "The floor on comparisons"),
@@ -126,7 +126,7 @@ função por_prioridade(pedidos, k):
       se q[0] = p: acrescente(saida, q)
   devolva saida
 """, "Certo e estável, mas relê todos os pedidos para cada prioridade. Distribua em uma passada só.", "Right and stable, but it rereads every order for each priority. Distribute them in a single pass.", lenta=True)],
-        proibe=("ordenada", "heap"), sorteio={"g": "pedidos", "n": [0, 9], "vezes": 50}, grande={"g": "pedidos", "ns": [128, 512, 2048], "lim": ["n", 40]}, exemplo='por_prioridade([[1, "Ana"], [0, "Beto"], [1, "Caio"], [0, "Davi"]], 2)', desenho={"de": "silos"}),
+        proibe=("ordenada", "heap"), sorteio={"g": "pedidos", "n": [0, 9], "vezes": 50}, grande={"g": "pedidos", "ns": [128, 512, 2048], "lim": ["n", 55], "nome": P("O(n + k)", "O(n + k)")}, exemplo='por_prioridade([[1, "Ana"], [0, "Beto"], [1, "Caio"], [0, "Davi"]], 2)', desenho={"de": "silos"}),
 
      decisao(
         ("Quando o silo não compensa", "When the silo isn't worth it"),

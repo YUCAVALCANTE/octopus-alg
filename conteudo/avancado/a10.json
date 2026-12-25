@@ -314,7 +314,15 @@
     "lim": [
      "nlog",
      90
-    ]
+    ],
+    "nome": {
+     "pt": "O(m log m)",
+     "en": "O(m log m)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
    },
    "exemplo": {
     "pt": "rede_minima(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]])",
@@ -434,8 +442,8 @@
     }
    ],
    "explica": {
-    "pt": "Cada escolha era segura, e faltou **repetir**. Junte os grupos formados e deixe cada **grupo** escolher seu cabo mais barato para fora, até sobrar um: esse é o algoritmo de Borůvka, de 1926, o mais antigo dos três e o preferido quando se roda em paralelo.",
-    "en": "Every choice was safe; what was missing was to **repeat**. Merge the groups formed and let each **group** choose its cheapest cable going out, until one is left: that is Borůvka's algorithm, from 1926, the oldest of the three and the favourite for running in parallel."
+    "pt": "Cada escolha era segura, e faltou **repetir**. Junte os grupos formados e deixe cada **grupo** escolher seu cabo mais barato para fora, até sobrar um: esse é o algoritmo de Borůvka, de 1926, o mais antigo dos três e um favorito para rodar em paralelo. Com custos empatados, ele precisa de um desempate fixo, como o número do cabo; sem isso, as escolhas podem fechar um ciclo.",
+    "en": "Every choice was safe; what was missing was to **repeat**. Merge the groups formed and let each **group** choose its cheapest cable going out, until one is left: that is Borůvka's algorithm, from 1926, the oldest of the three and a favourite for running in parallel. When costs tie, it needs a fixed tie-break, such as the cable's number; without one, the choices may close a cycle."
    },
    "base": {
     "pt": "3, [[2, 0, 1], [3, 1, 2]]",
@@ -530,7 +538,15 @@
     "lim": [
      "nlog",
      60
-    ]
+    ],
+    "nome": {
+     "pt": "O(m log m)",
+     "en": "O(m log m)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
    },
    "exemplo": {
     "pt": "rede_prim([[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]])",
@@ -551,8 +567,8 @@
     }
    ],
    "explica": {
-    "pt": "Uma letra separa os dois algoritmos: Prim guarda `w`, Dijkstra guarda `d + w`. O primeiro minimiza a obra inteira; o segundo, a viagem de cada torre até a origem. Os dois raramente dão a mesma árvore.",
-    "en": "A single term separates the two algorithms: Prim stores `w`, Dijkstra stores `d + w`. The first minimises the whole job; the second, each tower's trip to the source. They rarely give the same tree."
+    "pt": "Uma letra separa os dois algoritmos: Prim guarda `w`, Dijkstra guarda `d + w`. O primeiro minimiza a obra inteira; o segundo, a viagem de cada torre até a origem. No mesmo mapa, os dois podem dar árvores diferentes.",
+    "en": "A single term separates the two algorithms: Prim stores `w`, Dijkstra stores `d + w`. The first minimises the whole job; the second, each tower's trip to the source. On the same map, the two can give different trees."
    },
    "erradas": [
     {
@@ -671,7 +687,15 @@
     "lim": [
      "nlog",
      90
-    ]
+    ],
+    "nome": {
+     "pt": "O(m log m)",
+     "en": "O(m log m)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
    },
    "exemplo": {
     "pt": "com_geradores(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2)",
@@ -692,8 +716,8 @@
     }
    ],
    "explica": {
-    "pt": "Parar o Kruskal cedo dá a divisão ideal em `k` grupos. É um método clássico de agrupar dados: troque “custo do cabo” por “diferença entre dois clientes” e você separa clientes parecidos em `k` famílias.",
-    "en": "Stopping Kruskal early gives the ideal split into `k` groups. It is a classic way to cluster data: swap “cable cost” for “difference between two customers” and you split similar customers into `k` families."
+    "pt": "Parar o Kruskal cedo gasta o mínimo para ficar com `k` grupos e ainda deixa os grupos o mais longe possível uns dos outros. É um método clássico de agrupar dados, o da ligação simples: troque “custo do cabo” por “diferença entre dois clientes” e você separa clientes parecidos em `k` famílias.",
+    "en": "Stopping Kruskal early spends the least to end up with `k` groups, and it also leaves the groups as far apart as possible. It is a classic way to cluster data, called single linkage: swap “cable cost” for “difference between two customers” and you split similar customers into `k` families."
    },
    "erradas": [
     {

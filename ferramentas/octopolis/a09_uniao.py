@@ -116,7 +116,7 @@ função prova_una(n, cabos):
       r ← pai[r]; p ← p + 1
     acrescente(grupo, r); fundo ← máximo(fundo, p)
   devolva [juntou, grupo, fundo]
-""", prova="prova_una", confere="grupos_fundo", sorteio={"g": "cabos", "n": [1, 9], "vezes": 50}, grande={"g": "cabos_fila", "ns": [128, 512, 2048], "lim": ["n", 90]}, exemplo="una([0, 0, 2, 2, 2], [2, 1, 3, 1, 1], 1, 4)", desenho={"tipo": "floresta", "de": "pai"}),
+""", prova="prova_una", confere="grupos_fundo", sorteio={"g": "cabos", "n": [1, 9], "vezes": 50}, grande={"g": "cabos_fila", "ns": [128, 512, 2048], "lim": ["n", 90], "onde": P("para `n` cabos ligados em fila", "for `n` cables laid in a row")}, exemplo="una([0, 0, 2, 2, 2], [2, 1, 3, 1, 1], 1, 4)", desenho={"tipo": "floresta", "de": "pai"}),
 
      programa(
         ("O atalho", "The shortcut"),
@@ -139,7 +139,7 @@ função raiz_curta(pai, i):
         [("Faça primeiro a subida normal, guardando a raiz em `r`. Falta uma segunda passada pelo mesmo caminho.", "Do the normal climb first, keeping the root in `r`. What is missing is a second pass over the same path."),
          ("Na segunda passada, cada ilha passa a apontar para `r`. Cuidado: ao mudar `pai[i]`, você perde o próximo do caminho.", "On the second pass, each island starts pointing to `r`. Careful: when you change `parent[i]`, you lose the next one on the path."),
          ("Guarde antes: `acima ← pai[i]`, depois `pai[i] ← r`, e então `i ← acima`.", "Save it first: `above ← parent[i]`, then `parent[i] ← r`, and then `i ← above`.")],
-        ("A subida cara paga pelas próximas. Com a união por tamanho e este atalho juntos, o custo médio por pergunta cresce tão devagar que não se nota: no papel não é constante, e na prática é.", "The expensive climb pays for the next ones. With union by size and this shortcut together, the average cost per question grows so slowly that you can't notice it: on paper it isn't constant, and in practice it is."),
+        ("A subida cara paga pelas próximas. Isso se chama custo **amortizado**: uma pergunta sozinha ainda pode ser cara, e a soma de todas é barata. Com a união por tamanho e este atalho **juntos**, a média por operação é O(α(n)). Essa função, a inversa de Ackermann, cresce tão devagar que não passa de 4 em nenhuma entrada que caiba num computador.", "The expensive climb pays for the next ones. This is called **amortised** cost: a single question can still be expensive, and the total is cheap. With union by size and this shortcut **together**, the average per operation is O(α(n)). That function, the inverse Ackermann, grows so slowly that it never exceeds 4 for any input that fits in a computer."),
         erradas=[errada("""
 função raiz_curta(pai, i):
   enquanto pai[i] ≠ i: i ← pai[i]
@@ -177,7 +177,7 @@ função prova_atalho(pai, perguntas):
       r ← pai[r]; p ← p + 1
     acrescente(grupo, r)
   devolva [achou, grupo]
-""", prova="prova_atalho", sorteio={"g": "atalho", "n": [1, 9], "vezes": 50}, grande={"g": "atalho_grande", "ns": [100, 300, 800], "lim": ["n", 90]}, exemplo="raiz_curta([0, 0, 1, 2, 3], 4)", desenho={"tipo": "floresta", "de": "pai", "marca": "i"}),
+""", prova="prova_atalho", sorteio={"g": "atalho", "n": [1, 9], "vezes": 50}, grande={"g": "atalho_grande", "ns": [100, 300, 800], "lim": ["n", 90], "onde": P("para `n` perguntas seguidas", "for `n` questions in a row")}, exemplo="raiz_curta([0, 0, 1, 2, 3], 4)", desenho={"tipo": "floresta", "de": "pai", "marca": "i"}),
 
      programa(
         ("Quantas redes?", "How many networks?"),
@@ -236,7 +236,7 @@ função redes(n, cabos):
             vistos[y] ← verdadeiro; acrescente(f, y)
   devolva conta
 """],
-        sorteio={"g": "cabos", "n": [1, 9], "vezes": 60}, grande={"g": "cabos_muitos", "ns": [128, 512, 2048], "lim": ["nlog", 30]}, exemplo="redes(5, [[0, 1], [1, 2], [3, 4]])", desenho={"tipo": "floresta", "de": "pai"}),
+        sorteio={"g": "cabos", "n": [1, 9], "vezes": 60}, grande={"g": "cabos_muitos", "ns": [128, 512, 2048], "lim": ["nlog", 30], "nome": P("O(n + m log n)", "O(n + m log n)"), "onde": P("`m` é o número de cabos", "`m` is the number of cables")}, exemplo="redes(5, [[0, 1], [1, 2], [3, 4]])", desenho={"tipo": "floresta", "de": "pai"}),
 
      programa(
         ("O cabo que fechou a rede", "The cable that completed the network"),
@@ -295,7 +295,7 @@ função quando_conecta(n, cabos):
     se conectado(n, cabos, q): devolva q
   devolva -1
 """, "Certo, mas você refaz a busca inteira depois de cada cabo. Guarde os grupos e atualize só o que o cabo novo muda.", "Right, but you redo the whole search after every cable. Keep the groups and update only what the new cable changes.", lenta=True)],
-        sorteio={"g": "cabos", "n": [1, 7], "vezes": 80}, grande={"g": "cabos_ordem", "ns": [64, 256, 1024], "lim": ["nlog", 60]}, exemplo="quando_conecta(4, [[0, 1], [2, 3], [1, 0], [1, 2]])", sozinho=True, desenho={"tipo": "floresta", "de": "pai"})],
+        sorteio={"g": "cabos", "n": [1, 7], "vezes": 80}, grande={"g": "cabos_ordem", "ns": [64, 256, 1024], "lim": ["nlog", 90], "nome": P("O(n + m log n)", "O(n + m log n)"), "onde": P("`m` é o número de cabos", "`m` is the number of cables")}, exemplo="quando_conecta(4, [[0, 1], [2, 3], [1, 0], [1, 2]])", sozinho=True, desenho={"tipo": "floresta", "de": "pai"})],
     ("O union-find responde se há caminho, e não **qual** é o caminho. Também não sabe desfazer uma união. Para mostrar a rota, volte à busca em largura; para cabos que são removidos, uma saída é processar a história de trás para a frente.", "Union-find answers whether a path exists, not **which** path it is. Nor can it undo a join. To show the route, go back to breadth-first search; for cables that get removed, one way out is to process the history backwards."),
     ("Aparece em redes (quem alcança quem), em juntar cadastros duplicados da mesma pessoa, em segmentar imagens por regiões e no Kruskal, que é a próxima missão. São umas 15 linhas que vale a pena saber de cor.", "It shows up in networks (who reaches whom), in merging duplicate records of the same person, in splitting images into regions and in Kruskal's algorithm, which is the next mission. It is about 15 lines worth knowing by heart."),
     {"juntos": "together", "una": "join", "tam": "sizes", "cabos": "cables", "juntou": "joined", "grupo": "group", "fundo": "depth", "prova_una": "test_join", "raiz_curta": "short_root", "acima": "above", "prova_atalho": "test_shortcut", "perguntas": "questions", "redes": "networks", "tem": "wired", "velho": "old", "quando_conecta": "when_connected", "ligados": "switched_on", "conectado": "connected"},

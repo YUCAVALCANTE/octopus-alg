@@ -73,11 +73,20 @@
   "priceCurrency": "BRL",
   "category": "Free"
  },
- "hasCourseInstance": {
-  "@type": "CourseInstance",
-  "courseMode": "Online",
-  "courseWorkload": "PT36H"
- },
+ "hasCourseInstance": [
+  {
+   "@type": "CourseInstance",
+   "name": "Curso: 12 mundos, com certificado",
+   "courseMode": "Online",
+   "courseWorkload": "PT36H"
+  },
+  {
+   "@type": "CourseInstance",
+   "name": "Nível avançado opcional: Octópolis, 15 missões",
+   "courseMode": "Online",
+   "courseWorkload": "PT14H"
+  }
+ ],
  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "syllabusSections": [
   {
@@ -139,6 +148,30 @@
    "@type": "Syllabus",
    "name": "Mundo 12: Proof",
    "description": "Correção por invariantes e terminação; casos de borda e testes por propriedade; trade-offs entre tempo, memória e simplicidade; comunicar limites."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Rua das Conchas: Técnicas de lista",
+   "description": "Primeira e última ocorrência, Dois ponteiros e janela, Soma de prefixos, Conserte o programa",
+   "timeRequired": "PT195M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Terraço dos Construtores: Estruturas por dentro",
+   "description": "Heap por dentro, A árvore que se equilibra, Contagem e o limite n log n, Qual estrutura aguenta?",
+   "timeRequired": "PT225M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Ladeira das Pontes: Grafos e recorrências",
+   "description": "Quem está com quem, A rede mais barata, Quando o peso é negativo, O preço da recursão",
+   "timeRequired": "PT225M"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Nível avançado (opcional) · Praça do Farol: Problemas difíceis e o projeto",
+   "description": "Tabelas que lembram, Quando ninguém sabe resolver rápido, O Grande Farol: índice e rotas do recife",
+   "timeRequired": "PT210M"
   }
  ]
 }
@@ -552,7 +585,7 @@
             <p data-pt="Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos." data-en="Make a search tree that stays short even when keys arrive in order, with two rotations and four cases.">Fazer uma árvore de busca que continua baixa mesmo quando as chaves chegam em ordem, com duas rotações e quatro casos.</p>
             <p class="av-abre" data-pt="Abre com o Mundo 09. 5 etapas, uns 65 min." data-en="Opens with World 09. 5 stages, about 65 min.">Abre com o Mundo 09. 5 etapas, uns 65 min.</p></li>
           <li value="7"><h4><span data-pt="Contagem e o limite n log n" data-en="Counting and the n log n limit">Contagem e o limite n log n</span></h4>
-            <p data-pt="Entender por que nenhuma ordenação por comparação passa de n log n, e como ordenar mais rápido quando os valores são poucos." data-en="Understand why no comparison sort can beat n log n, and how to sort faster when there are few possible values.">Entender por que nenhuma ordenação por comparação passa de n log n, e como ordenar mais rápido quando os valores são poucos.</p>
+            <p data-pt="Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos." data-en="Understand why no comparison sort can beat n log n in the worst case, and how to sort faster when there are few possible values.">Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos.</p>
             <p class="av-abre" data-pt="Abre com o Mundo 07. 5 etapas, uns 50 min." data-en="Opens with World 07. 5 stages, about 50 min.">Abre com o Mundo 07. 5 etapas, uns 50 min.</p></li>
           <li value="8"><h4><span data-pt="Qual estrutura aguenta?" data-en="Which structure holds up?">Qual estrutura aguenta?</span></h4>
             <p data-pt="Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha." data-en="Look at the operations a case repeats, choose the structure by them, and measure the difference made by a single line.">Olhar para as operações que o caso repete, escolher a estrutura por elas e medir a diferença trocando uma linha.</p>

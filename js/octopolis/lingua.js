@@ -122,7 +122,7 @@ export function ler(txt) {
   }
   function comando(topo) {
     const lin = ve().lin, k = chave(), seg = ve(1), palavra = ve().v;
-    const atrib = seg.t === 'op' && ['<-', '=', '[', '.', ','].includes(seg.v) && k !== 'devolva' && k !== 'mostre';
+    const atrib = seg.t === 'op' && ['<-', '=', '[', '.', ','].includes(seg.v) && k !== 'devolva' && k !== 'mostre' && !(seg.v === '[' && ['se', 'enquanto', 'garanta'].includes(k)); // se [a, b] em pares:
     if (k && !atrib) {
       p++;
       if (k === 'se') {
@@ -182,17 +182,20 @@ export function ler(txt) {
   // a, b à direita da seta ou do devolva viram uma lista
   function listaExpr() { const lin = ve().lin, a = expr(); if (!eh(',')) return a; const vs = [a]; while (eh(',')) { p++; vs.push(expr()); } return { x: 'lista', lin, vs, solta: true }; }
   const bin = (abaixo, ops) => () => { let a = abaixo(); for (;;) { const o = ops(); if (!o) return a; const lin = ve().lin; p++; a = { x: 'bin', o, lin, a, b: abaixo() }; } };
-  const expr = () => ouE();
+  // uma conta encaixada demais estouraria a pilha do navegador: aqui vira um aviso
+  let fundura = 0;
+  const dentro = f => { if (++fundura > 200) erro('Esta conta tem partes demais, uma dentro da outra. Divida-a em mais de uma linha.', 'This expression has too many parts, one inside the other. Split it over more than one line.'); const v = f(); fundura--; return v; };
+  const expr = () => dentro(ouE);
   const ouE = () => { let a = eE(); while (oper() === 'ou') { const lin = ve().lin; p++; a = { x: 'ou', lin, a, b: eE() }; } return a; };
   const eE = () => { let a = naoE(); while (oper() === 'e') { const lin = ve().lin; p++; a = { x: 'e', lin, a, b: naoE() }; } return a; };
-  const naoE = () => { if (oper() === 'nao' && !(ve(1).t === 'op' && [')', ',', '<-'].includes(ve(1).v))) { const lin = ve().lin; p++; return { x: 'nao', lin, a: naoE() }; } return comp(); };
+  const naoE = () => { if (oper() === 'nao' && !(ve(1).t === 'op' && [')', ',', '<-'].includes(ve(1).v))) { const lin = ve().lin; p++; return { x: 'nao', lin, a: dentro(naoE) }; } return comp(); };
   const COMP = ['=', '!=', '<', '<=', '>', '>='];
   function comp() {
     const a = soma(), lin = ve().lin;
     if (ve().t === 'op' && COMP.includes(ve().v)) {
-      const o = ve().v; p++; const b = soma(), prim = { x: 'cmp', o, lin, a, b };
-      if (ve().t === 'op' && COMP.includes(ve().v)) { const o2 = ve().v; p++; return { x: 'e', lin, a: prim, b: { x: 'cmp', o: o2, lin, a: b, b: soma() } }; } // a ≤ x < b
-      return prim;
+      const vs = [a], os = [];
+      while (ve().t === 'op' && COMP.includes(ve().v)) { os.push(ve().v); p++; vs.push(soma()); }
+      return os.length === 1 ? { x: 'cmp', o: os[0], lin, a, b: vs[1] } : { x: 'cadeia', lin, vs, os }; // 0 ≤ i < n
     }
     if (oper() === 'em') { p++; return { x: 'em', lin, a, b: soma() }; }
     if (oper() === 'nao' && ve(1).t === 'nome' && canon(OPER, ve(1).v) === 'em') { p += 2; return { x: 'nao', lin, a: { x: 'em', lin, a, b: soma() } }; }
@@ -201,7 +204,7 @@ export function ler(txt) {
   }
   const soma = bin(() => prod(), () => (eh('+') || eh('-') ? ve().v : null));
   const prod = bin(() => sinal(), () => (eh('*') || eh('/') ? ve().v : ['div', 'mod'].includes(oper()) ? oper() : null));
-  function sinal() { if (eh('-')) { const lin = ve().lin; p++; return { x: 'neg', lin, a: sinal() }; } if (eh('+')) { p++; return sinal(); } return pos(); }
+  function sinal() { if (eh('-')) { const lin = ve().lin; p++; return { x: 'neg', lin, a: dentro(sinal) }; } if (eh('+')) { p++; return dentro(sinal); } return pos(); }
   function pos() {
     let a = base();
     for (;;) {
@@ -242,7 +245,8 @@ export class Mapa { constructor() { this.m = new Map(); } }
 export class Conjunto { constructor() { this.m = new Map(); } }
 export class Fila { constructor(a = []) { this.a = a; this.i = 0; } get n() { return this.a.length - this.i; } }
 export class Heap { constructor() { this.a = []; } }
-const chaveDe = v => typeof v === 'number' ? v : typeof v === 'string' ? 's' + v : typeof v === 'boolean' ? 'b' + v : v === null ? 'nada' : Array.isArray(v) ? 'l' + v.map(chaveDe).join('\u0001') : undefined;
+const chaveDe = v => typeof v === 'number' ? v : typeof v === 'string' ? 's' + v : typeof v === 'boolean' ? 'b' + v : v === null ? 'nada' : Array.isArray(v) ? chaveDaLista(v) : undefined;
+function chaveDaLista(v) { const ks = v.map(chaveDe); return ks.includes(undefined) ? undefined : `[${ks.join('\u0001')}]`; }
 const TIPO = v => (v === null ? ['nada', 'none'] : typeof v === 'number' ? ['um número', 'a number'] : typeof v === 'string' ? ['um texto', 'a text'] : typeof v === 'boolean' ? ['verdadeiro ou falso', 'true or false'] : Array.isArray(v) ? ['uma lista', 'a list'] : v instanceof Mapa ? ['um mapa', 'a map'] : v instanceof Conjunto ? ['um conjunto', 'a set'] : v instanceof Fila ? ['uma fila', 'a queue'] : v instanceof Heap ? ['um heap', 'a heap'] : ['um registro', 'a record']);
 export function iguais(a, b) {
   if (a === b) return true;
@@ -346,6 +350,26 @@ export function maquina(prog, opts = {}) {
   const numeros = (a, b, o, lin) => { if (typeof a === 'number' && typeof b === 'number') return; K.lin = lin; const r = typeof a === 'number' ? b : a, [x, y] = TIPO(r); falha('valor', r === null ? `A conta com \`${o}\` recebeu \`nada\`. Alguma função terminou sem \`devolva\`?` : `A conta com \`${o}\` precisa de dois números, e veio ${x}.`, r === null ? `The \`${o}\` operation got \`none\`. Did a function end without \`return\`?` : `The \`${o}\` operation needs two numbers, and we got ${y}.`); };
   const parecido = (n, lista) => { const d = (a, b) => { const m = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return m[a.length][b.length]; }; const s = semAcento(n).toLowerCase(); let melhor = null, md = Math.max(1, Math.floor(s.length / 3)) + 1; for (const c of lista) { const q = d(s, semAcento(c).toLowerCase()); if (q < md) { md = q; melhor = c; } } return melhor; };
 
+  // uma comparação pronta para receber os dois valores
+  function compara(o, lin) {
+    if (o === '=' || o === '!=') return (x, y) => { tique(Array.isArray(x) && Array.isArray(y) ? Math.min(x.length, y.length) + 1 : 1); K.cont.cmp++; return iguais(x, y) === (o === '='); };
+    const t = o === '<' ? r => r < 0 : o === '<=' ? r => r <= 0 : o === '>' ? r => r > 0 : r => r >= 0;
+    return (x, y) => {
+      tique(1); K.cont.cmp++;
+      const r = typeof x === 'number' && typeof y === 'number' ? x - y : ordem(x, y);
+      if (r === undefined) { K.lin = lin; const [p, q] = TIPO(x), [p2, q2] = TIPO(y); falha('valor', `Não dá para dizer qual é menor entre ${p} e ${p2}.`, `There is no telling which is smaller between ${q} and ${q2}.`); }
+      return x === y ? t(0) : t(r); // ∞ − ∞ não é número
+    };
+  }
+  // da fila e do heap só se enxerga a frente: f[0], h[0]
+  function frente(o, q, lin) {
+    K.lin = lin; const fila = o instanceof Fila;
+    if (q !== 0) falha('indice', fila ? 'De uma fila só se vê a frente: `f[0]`.' : 'De um heap só se vê o menor: `h[0]`, que é um par `[prioridade, item]`.', fila ? 'Only the front of a queue can be seen: `f[0]`.' : 'Only the smallest item of a heap can be seen: `h[0]`, which is a pair `[priority, item]`.');
+    if (fila ? !o.n : !o.a.length) falha('indice', fila ? 'A fila está vazia: não há frente para ver.' : 'O heap está vazio: não há menor para ver.', fila ? 'The queue is empty: there is no front to see.' : 'The heap is empty: there is no smallest item to see.');
+    tique(1); K.cont.ler++; return fila ? o.a[o.i] : o.a[0].slice(0, 2);
+  }
+  const caro = n => { if (K.ops + n + 1 > K.teto) falha('laco', `Criar ${n} casas de uma vez passa do limite de trabalho.`, `Creating ${n} slots at once goes past the work limit.`, { casas: n }); };
+
   function E(n, S) {
     const lin = n.lin;
     switch (n.x) {
@@ -360,6 +384,10 @@ export function maquina(prog, opts = {}) {
       case 'reg': { const cs = n.cs.map(([k, v]) => [k, E(v, S)]); return f => { const o = {}; for (const [k, v] of cs) o[k] = v(f); tique(1); ocupa(cs.length); return new Registro(o); }; }
       case 'neg': { const a = E(n.a, S); return f => { const v = a(f); numeros(v, 0, '-', lin); tique(1); return -v; }; }
       case 'nao': { const a = E(n.a, S); return f => !logico(a(f), lin); }
+      case 'cadeia': { // 0 ≤ i < n: cada valor é calculado uma vez só
+        const vs = n.vs.map(v => E(v, S)), ts = n.os.map(o => compara(o, lin));
+        return f => { let antes = vs[0](f); for (let i = 0; i < ts.length; i++) { const v = vs[i + 1](f); if (!ts[i](antes, v)) return false; antes = v; } return true; };
+      }
       case 'e': { const a = E(n.a, S), b = E(n.b, S); return f => logico(a(f), lin) && logico(b(f), lin); }
       case 'ou': { const a = E(n.a, S), b = E(n.b, S); return f => logico(a(f), lin) || logico(b(f), lin); }
       case 'em': {
@@ -372,17 +400,7 @@ export function maquina(prog, opts = {}) {
           K.lin = lin; const [p, q] = TIPO(c); falha('valor', `\`em\` procura dentro de uma lista, conjunto ou mapa, e veio ${p}.`, `\`in\` looks inside a list, set or map, and we got ${q}.`);
         };
       }
-      case 'cmp': {
-        const a = E(n.a, S), b = E(n.b, S), o = n.o;
-        if (o === '=' || o === '!=') return f => { const x = a(f), y = b(f); tique(Array.isArray(x) && Array.isArray(y) ? Math.min(x.length, y.length) + 1 : 1); K.cont.cmp++; return iguais(x, y) === (o === '='); };
-        const t = o === '<' ? r => r < 0 : o === '<=' ? r => r <= 0 : o === '>' ? r => r > 0 : r => r >= 0;
-        return f => {
-          const x = a(f), y = b(f); tique(1); K.cont.cmp++;
-          const r = typeof x === 'number' && typeof y === 'number' ? x - y : ordem(x, y);
-          if (r === undefined) { K.lin = lin; const [p, q] = TIPO(x), [p2, q2] = TIPO(y); falha('valor', `Não dá para dizer qual é menor entre ${p} e ${p2}.`, `There is no telling which is smaller between ${q} and ${q2}.`); }
-          return x === y ? t(0) : t(r); // ∞ − ∞ não é número
-        };
-      }
+      case 'cmp': { const a = E(n.a, S), b = E(n.b, S), t = compara(n.o, lin); return f => t(a(f), b(f)); }
       case 'bin': {
         const a = E(n.a, S), b = E(n.b, S), o = n.o;
         const conta = g => f => { const x = a(f), y = b(f); if (typeof x !== 'number' || typeof y !== 'number') numeros(x, y, { '*': '×' }[o] || o, lin); tique(1); K.cont.conta++; return g(x, y); };
@@ -403,7 +421,7 @@ export function maquina(prog, opts = {}) {
       case 'ind': {
         const a = E(n.a, S), i = E(n.i, S);
         return f => {
-          const o = a(f), q = i(f), k = indexar(o, q, lin, false); tique(1); K.cont.ler++;
+          const o = a(f), q = i(f); if (o instanceof Fila || o instanceof Heap) return frente(o, q, lin); const k = indexar(o, q, lin, false); tique(1); K.cont.ler++;
           if (o instanceof Mapa) { const r = o.m.get(k); if (!r) { K.lin = lin; falha('indice', `O mapa não tem a chave ${escrever(q)}. Pergunte antes com \`em\`.`, `The map has no key ${escrever(q, 'en')}. Ask first with \`in\`.`); } return r[1]; }
           toca(o, k, 0); return o[k];
         };
@@ -440,8 +458,8 @@ export function maquina(prog, opts = {}) {
     insira: (v, i, x) => { if (!Array.isArray(v)) errado('insira', v); if (!Number.isInteger(i) || i < 0 || i > v.length) falha('indice', `Não dá para inserir na posição ${escrever(i)}: a lista aceita de 0 a ${v.length}.`, `Can't insert at position ${escrever(i, 'en')}: the list accepts 0 to ${v.length}.`); tique(v.length - i + 1); K.cont.gravar += v.length - i + 1; ocupa(1); v.splice(i, 0, x); if (K.tr) for (let k = i; k < v.length; k++) toca(v, k, 1); return null; },
     remova: (v, x) => { if (!(v instanceof Mapa || v instanceof Conjunto)) errado('remova', v); tique(1); K.cont.gravar++; if (v.m.delete(chaveDe(x))) ocupa(-1); return null; },
     troque: (v, i, j) => { if (!Array.isArray(v)) errado('troque', v); indexar(v, i, K.lin); indexar(v, j, K.lin); tique(4); K.cont.ler += 2; K.cont.gravar += 2; toca(v, i, 1); toca(v, j, 1); [v[i], v[j]] = [v[j], v[i]]; return null; },
-    lista: (n = 0, x = null) => { inteiro('lista', n); tique(n + 1); ocupa(n); return new Array(n).fill(x); },
-    tabela: (l, c, x) => { inteiro('tabela', l); inteiro('tabela', c); tique(l * c + 1); ocupa(l * c); return Array.from({ length: l }, () => new Array(c).fill(x)); },
+    lista: (n = 0, x = null) => { inteiro('lista', n); caro(n); tique(n + 1); ocupa(n); return new Array(n).fill(x); },
+    tabela: (l, c, x) => { inteiro('tabela', l); inteiro('tabela', c); caro(l * c); tique(l * c + 1); ocupa(l * c); return Array.from({ length: l }, () => new Array(c).fill(x)); },
     mapa: () => { tique(1); return new Mapa(); },
     conjunto: l => { const c = new Conjunto(); tique(1); if (l !== undefined) for (const x of itens(l, 'conjunto')) NATIVAS.acrescente(c, x); return c; },
     fila: l => { tique(1); if (l === undefined) return new Fila(); if (!Array.isArray(l)) errado('fila', l); tique(l.length); ocupa(l.length); return new Fila(l.slice()); },

@@ -328,8 +328,8 @@
     }
    ],
    "explica": {
-    "pt": "O(n²), contra quatrilhões de tentativas. Em mapas comuns, essa rota costuma ficar uns 25% acima da melhor. Mas não há garantia: existem mapas em que ela é muito pior, e você vai desenhar um agora.",
-    "en": "O(n²), against quadrillions of attempts. On ordinary maps this route tends to be about 25% above the best. But there is no guarantee: there are maps where it is much worse, and you are about to draw one."
+    "pt": "O(n²), contra quatrilhões de tentativas. Em mapas comuns, essa rota costuma ficar uns 25% acima da melhor. Mas não há garantia de ficar perto: a perda muda de mapa para mapa, e você vai desenhar um que a engana.",
+    "en": "O(n²), against quadrillions of attempts. On ordinary maps this route tends to be about 25% above the best. But there is no guarantee of staying close: the loss changes from map to map, and you are about to draw one that fools it."
    },
    "erradas": [
     {
@@ -415,8 +415,8 @@
     }
    ],
    "explica": {
-    "pt": "Continue o padrão com mais grutas e a diferença cresce sem limite. Uma heurística sem garantia pode ser ótima no teste de hoje e péssima no cliente de amanhã. Por isso se mede em casos parecidos com os reais.",
-    "en": "Carry the pattern on with more caves and the gap grows without limit. A heuristic with no guarantee can be great in today's test and awful with tomorrow's customer. That is why you measure on cases like the real ones."
+    "pt": "Continue dobrando as distâncias e a perda se aproxima de um terço da melhor volta. Isso na linha, que é um mapa bonzinho. No plano existem mapas em que a razão entre as duas voltas cresce sem parar, no ritmo de `log n`. E se as distâncias não respeitarem “ir direto nunca é mais longo que passar por outro lugar”, a perda não tem limite nenhum. Uma heurística sem garantia pode ser ótima no teste de hoje e péssima no cliente de amanhã. Por isso se mede em casos parecidos com os reais.",
+    "en": "Keep doubling the distances and the loss approaches one third of the best tour. That is on a line, which is a gentle map. On the plane there are maps where the ratio between the two tours keeps growing, at the pace of `log n`. And if the distances break the rule “going straight is never longer than passing through somewhere else”, there is no limit to the loss at all. A heuristic with no guarantee can be great in today's test and awful with tomorrow's customer. That is why you measure on cases like the real ones."
    },
    "base": {
     "pt": "[0, 2, 5]",
@@ -522,7 +522,11 @@
     "lim": [
      "1",
      200000
-    ]
+    ],
+    "nome": {
+     "pt": "de uma busca com cortes",
+     "en": "pruned search"
+    }
    },
    "exemplo": {
     "pt": "melhor_volta([[0, 1, 9, 9], [1, 0, 9, 1], [9, 9, 0, 1], [9, 1, 1, 0]])",
@@ -657,8 +661,8 @@
     }
    ],
    "explica": {
-    "pt": "Tire um cabo de qualquer volta e sobra uma árvore que liga tudo. Logo, a volta nunca custa menos que a árvore mínima. Se a sua rota é 20% maior que a árvore, ela está a no máximo 20% do ótimo, e isso se prova sem conhecer o ótimo.",
-    "en": "Remove one leg from any tour and what is left is a tree connecting everything. So a tour never costs less than the minimum tree. If your route is 20% longer than the tree, it is at most 20% above the best, and you can prove it without knowing the best."
+    "pt": "Tire um trecho de qualquer volta e sobra uma árvore que liga tudo. Logo, a volta nunca custa menos que a árvore mínima. Se a sua rota é 20% maior que a árvore, ela está a no máximo 20% do ótimo, e isso se prova sem conhecer o ótimo. Quando ir direto nunca é mais longo que desviar, existe garantia antes mesmo de rodar: contornar a árvore mínima dá no máximo o **dobro** do ótimo, e o algoritmo de Christofides, no máximo **1,5 vez**. Para distâncias quaisquer, nenhum algoritmo rápido garante um fator fixo, a menos que P = NP.",
+    "en": "Remove one leg from any tour and what is left is a tree connecting everything. So a tour never costs less than the minimum tree. If your route is 20% longer than the tree, it is at most 20% above the best, and you can prove it without knowing the best. When going straight is never longer than a detour, there is a guarantee before you even run it: walking around the minimum tree gives at most **twice** the best, and Christofides's algorithm at most **1.5 times**. For arbitrary distances, no fast algorithm guarantees a fixed factor, unless P = NP."
    }
   },
   {
@@ -817,6 +821,10 @@
   }
  ],
  "fontes": [
+  {
+   "texto": "Hougardy e Wilde: a regra do vizinho mais próximo",
+   "url": "https://arxiv.org/abs/1401.2071"
+  },
   {
    "texto": "Clay Mathematics Institute: P vs NP",
    "url": "https://www.claymath.org/millennium/p-vs-np/"

@@ -624,8 +624,16 @@
     ],
     "lim": [
      "n",
-     200
-    ]
+     400
+    ],
+    "nome": {
+     "pt": "O(n log t)",
+     "en": "O(n log t)"
+    },
+    "onde": {
+     "pt": "`t` é o maior tanque",
+     "en": "`t` is the largest tank"
+    }
    },
    "exemplo": {
     "pt": "vazao_minima([3, 6, 7, 11], 8)",

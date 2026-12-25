@@ -309,7 +309,11 @@
     "lim": [
      "n",
      90
-    ]
+    ],
+    "onde": {
+     "pt": "para `n` cabos ligados em fila",
+     "en": "for `n` cables laid in a row"
+    }
    },
    "exemplo": {
     "pt": "una([0, 0, 2, 2, 2], [2, 1, 3, 1, 1], 1, 4)",
@@ -465,7 +469,11 @@
     "lim": [
      "n",
      90
-    ]
+    ],
+    "onde": {
+     "pt": "para `n` perguntas seguidas",
+     "en": "for `n` questions in a row"
+    }
    },
    "exemplo": {
     "pt": "raiz_curta([0, 0, 1, 2, 3], 4)",
@@ -486,8 +494,8 @@
     }
    ],
    "explica": {
-    "pt": "A subida cara paga pelas próximas. Com a união por tamanho e este atalho juntos, o custo médio por pergunta cresce tão devagar que não se nota: no papel não é constante, e na prática é.",
-    "en": "The expensive climb pays for the next ones. With union by size and this shortcut together, the average cost per question grows so slowly that you can't notice it: on paper it isn't constant, and in practice it is."
+    "pt": "A subida cara paga pelas próximas. Isso se chama custo **amortizado**: uma pergunta sozinha ainda pode ser cara, e a soma de todas é barata. Com a união por tamanho e este atalho **juntos**, a média por operação é O(α(n)). Essa função, a inversa de Ackermann, cresce tão devagar que não passa de 4 em nenhuma entrada que caiba num computador.",
+    "en": "The expensive climb pays for the next ones. This is called **amortised** cost: a single question can still be expensive, and the total is cheap. With union by size and this shortcut **together**, the average per operation is O(α(n)). That function, the inverse Ackermann, grows so slowly that it never exceeds 4 for any input that fits in a computer."
    },
    "erradas": [
     {
@@ -623,7 +631,15 @@
     "lim": [
      "nlog",
      30
-    ]
+    ],
+    "nome": {
+     "pt": "O(n + m log n)",
+     "en": "O(n + m log n)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
    },
    "exemplo": {
     "pt": "redes(5, [[0, 1], [1, 2], [3, 4]])",
@@ -776,8 +792,16 @@
     ],
     "lim": [
      "nlog",
-     60
-    ]
+     90
+    ],
+    "nome": {
+     "pt": "O(n + m log n)",
+     "en": "O(n + m log n)"
+    },
+    "onde": {
+     "pt": "`m` é o número de cabos",
+     "en": "`m` is the number of cables"
+    }
    },
    "exemplo": {
     "pt": "quando_conecta(4, [[0, 1], [2, 3], [1, 0], [1, 2]])",

@@ -256,7 +256,7 @@
     ],
     "lim": [
      "n",
-     20
+     30
     ]
    },
    "exemplo": {
@@ -395,7 +395,15 @@
     "lim": [
      "n",
      50
-    ]
+    ],
+    "nome": {
+     "pt": "O(n + q)",
+     "en": "O(n + q)"
+    },
+    "onde": {
+     "pt": "`q` é o número de consultas",
+     "en": "`q` is the number of queries"
+    }
    },
    "exemplo": {
     "pt": "somas([3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]])",
@@ -532,7 +540,15 @@
     "lim": [
      "n",
      50
-    ]
+    ],
+    "nome": {
+     "pt": "O(n + q)",
+     "en": "O(n + q)"
+    },
+    "onde": {
+     "pt": "`q` é o número de reservas",
+     "en": "`q` is the number of bookings"
+    }
    },
    "exemplo": {
     "pt": "visitas(6, [[0, 2, 10], [1, 4, 3]])",

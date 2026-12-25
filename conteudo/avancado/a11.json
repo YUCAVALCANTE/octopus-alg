@@ -243,7 +243,19 @@
     "lim": [
      "n",
      25
-    ]
+    ],
+    "nome": {
+     "pt": "O(n × m)",
+     "en": "O(n × m)"
+    },
+    "eixo": {
+     "pt": "n × m",
+     "en": "n × m"
+    },
+    "onde": {
+     "pt": "`m` é o número de arestas",
+     "en": "`m` is the number of edges"
+    }
    },
    "exemplo": {
     "pt": "distancias(4, [[1, 2, 3], [1, 1, 2], [1, 0, 1]], 0)",
@@ -541,7 +553,19 @@
     "lim": [
      "n",
      30
-    ]
+    ],
+    "nome": {
+     "pt": "O(n × m)",
+     "en": "O(n × m)"
+    },
+    "eixo": {
+     "pt": "n × m",
+     "en": "n × m"
+    },
+    "onde": {
+     "pt": "`m` é o número de arestas",
+     "en": "`m` is the number of edges"
+    }
    },
    "exemplo": {
     "pt": "rota(3, [[2, 0, 1], [5, 0, 2], [-4, 2, 1]], 0, 1)",
@@ -678,7 +702,7 @@
     ],
     "lim": [
      "n3",
-     25
+     45
     ]
    },
    "exemplo": {

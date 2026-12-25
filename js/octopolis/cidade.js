@@ -1,5 +1,6 @@
 // Octópolis, a cidade que os polvos constroem: o lugar do nível avançado. Existe de verdade, em Jervis Bay (Austrália):
-// polvos-sombrios vivem juntos sobre um monte de conchas que eles mesmos carregaram. Aqui a encosta tem quatro bairros e
+// polvos da espécie Octopus tetricus vivem juntos sobre um leito de conchas, restos das refeições deles (Scheel,
+// Godfrey-Smith e Lawrence, Scientia Marina 78, 2014). Aqui a encosta tem quatro bairros e
 // uma construção por missão: silhueta (ainda fechada), de luz apagada (aberta), com andaime (em obra) e acesa (pronta).
 import { L, tx } from '../jogo/i18n.js';
 import { h, s, limpar, octoNadando } from '../jogo/ui.js';
@@ -102,7 +103,7 @@ export function telaCidade(I, raiz, X) {
           h('p', { class: 'cidade-acao' }, aqui ? h('a', { class: 'btn primario', href: alvo }, emObra ? L('Continuar a obra: ', 'Continue building: ') : L('Começar por: ', 'Start with: '), tx(aqui.titulo)) : null,
             h('span', { class: 'cidade-conta' }, h('b', {}, `${r.prontas}/${r.total}`), ' ', L('construções acesas', 'buildings lit')))),
         h('div', { class: 'cidade-nota' },
-          h('p', {}, h('b', {}, L('Octópolis existe.', 'Octopolis is real.')), ' ', L('Em Jervis Bay, na Austrália, polvos-sombrios vivem lado a lado sobre um monte de conchas que eles mesmos levaram para lá.', 'In Jervis Bay, Australia, gloomy octopuses live side by side on a mound of shells they carried there themselves.')),
+          h('p', {}, h('b', {}, L('Octópolis existe.', 'Octopolis is real.')), ' ', L('Em Jervis Bay, na costa leste da Austrália, mergulhadores acharam em 2009 polvos da espécie Octopus tetricus morando lado a lado num leito de conchas, a uns 17 metros de fundura. Quase todas vieram das refeições deles: levam vieiras para casa, comem e largam a casca ali.', 'In Jervis Bay, on the east coast of Australia, divers found gloomy octopuses (Octopus tetricus) in 2009, living side by side on a bed of shells about 17 metres down. Almost all of it comes from their meals: they bring scallops home, eat them and drop the shells right there.')),
           h('p', {}, r.abertas === r.total ? L('Todas as construções estão abertas, em qualquer ordem.', 'Every building is open, in any order.') : L(`Cada construção abre quando você conclui o mundo ligado a ela. ${r.abertas ? `Abertas agora: ${r.abertas}.` : 'A primeira que abre é a do Mundo 03.'} O curso e o certificado não dependem daqui.`, `Each building opens when you complete the world linked to it. ${r.abertas ? `Open now: ${r.abertas}.` : 'The first to open is the one for World 03.'} The course and the certificate don't depend on this.`))))),
     ...bairros));
   const medir = () => raiz.querySelectorAll('.bairro').forEach((b, k) => desenharMorro(b, k));

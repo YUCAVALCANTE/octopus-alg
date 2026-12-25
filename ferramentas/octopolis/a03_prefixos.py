@@ -55,7 +55,7 @@ função prefixos(v):
     acrescente(p, soma(pedaço(v, 0, i - 1)))
   devolva p
 """, "Os valores estão certos, mas cada degrau soma tudo desde o começo. O degrau anterior já tem essa conta.", "The values are right, but each step adds everything from the start. The previous step already has that sum.", lenta=True)],
-        sorteio={"g": "inteiros", "n": [0, 10], "vezes": 40}, grande={"g": "inteiros", "ns": [128, 512, 2048], "lim": ["n", 20]}, exemplo="prefixos([3, 1, 4, 1, 5])", desenho={"de": "p"}, intacta=True),
+        sorteio={"g": "inteiros", "n": [0, 10], "vezes": 40}, grande={"g": "inteiros", "ns": [128, 512, 2048], "lim": ["n", 30]}, exemplo="prefixos([3, 1, 4, 1, 5])", desenho={"de": "p"}, intacta=True),
 
      programa(
         ("Cinco mil consultas", "Five thousand queries"),
@@ -96,7 +96,7 @@ função somas(v, consultas):
     acrescente(saida, soma(pedaço(v, a, b)))
   devolva saida
 """, "Cada consulta ainda relê o trecho inteiro. Prepare os prefixos uma vez, antes do laço.", "Each query still rereads the whole stretch. Build the prefixes once, before the loop.", lenta=True)],
-        sorteio={"g": "consultas", "n": [1, 9], "vezes": 40}, grande={"g": "consultas", "ns": [128, 512, 2048], "lim": ["n", 50]}, exemplo="somas([3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]])", desenho={"de": "p"}),
+        sorteio={"g": "consultas", "n": [1, 9], "vezes": 40}, grande={"g": "consultas", "ns": [128, 512, 2048], "lim": ["n", 50], "nome": P("O(n + q)", "O(n + q)"), "onde": P("`q` é o número de consultas", "`q` is the number of queries")}, exemplo="somas([3, 1, 4, 1, 5], [[1, 3], [0, 4], [2, 2]])", desenho={"de": "p"}),
 
      programa(
         ("O caminho de volta: reservas", "The way back: bookings"),
@@ -143,7 +143,7 @@ função visitas(n, reservas):
     para i de a até b: dias[i] ← dias[i] + x
   devolva dias
 """, "Certo, mas uma reserva de um ano custa um ano de somas. Anote só onde o número muda.", "Right, but a year-long booking costs a year of additions. Write down only where the number changes.", lenta=True)],
-        sorteio={"g": "reservas", "n": [1, 9], "vezes": 50}, grande={"g": "reservas", "ns": [128, 512, 2048], "lim": ["n", 50]}, exemplo="visitas(6, [[0, 2, 10], [1, 4, 3]])", desenho={"de": "muda"}),
+        sorteio={"g": "reservas", "n": [1, 9], "vezes": 50}, grande={"g": "reservas", "ns": [128, 512, 2048], "lim": ["n", 50], "nome": P("O(n + q)", "O(n + q)"), "onde": P("`q` é o número de reservas", "`q` is the number of bookings")}, exemplo="visitas(6, [[0, 2, 10], [1, 4, 3]])", desenho={"de": "muda"}),
 
      decisao(
         ("O sensor que se corrige", "The sensor that corrects itself"),

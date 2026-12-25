@@ -101,8 +101,8 @@ for (const [nome, est, abertas] of [['zerado', antigo(0), 0], ['no meio', antigo
   ok((await ed.inputValue()).endsWith('\n  '), 'Enter depois de dois-pontos recua'); await ed.press('Tab'); ok((await ed.inputValue()).endsWith('\n    '), 'Tab recua');
   await ed.press('Escape'); await ed.press('Tab'); ok(await p.evaluate(() => !document.activeElement.classList.contains('ed-txt')), 'Esc e Tab saem do editor');
   await ed.fill(e.solucao.pt); await p.waitForTimeout(500); await p.ir('#/octopolis/a01'); await p.locator('.pedra').nth(1).click(); ok(await ed.inputValue() === e.solucao.pt, 'o rascunho volta depois de recarregar');
-  for (let i = 0; i < 3; i++) await p.locator('.escada .btn').click(); ok(await p.locator('.dicas li').count() === 3 && await p.locator('.solucao h3').count() === 0, 'três dicas antes da solução');
-  await p.locator('.escada .btn').click(); ok(await p.locator('.solucao h3').count() === 1, 'depois das dicas, a solução');
+  for (let i = 0; i < 3; i++) await p.locator('.b-dica').click(); ok(await p.locator('.dicas li').count() === 3 && await p.locator('.solucao h3').count() === 0, 'três dicas antes da solução');
+  await p.locator('.b-dica').click(); ok(await p.locator('.solucao h3').count() === 1, 'depois das dicas, a solução');
   await ed.press('Control+Enter'); ok(await veredito(p, 'ok'), 'Ctrl + Enter confere'); ok(await p.locator('.py pre').count() === 1, 'o mesmo programa em Python');
   await p.locator('.et-botoes .btn').nth(1).click(); const c = () => p.locator('.r-cont').textContent(), a = await c(); await p.locator('.r-bot').nth(3).click(); ok(await c() !== a, 'o rastro anda um passo'); await p.locator('.r-cursor').press('End'); ok(/^(\d+)\/\1$/.test(await c()), 'o cursor vai ao fim pelo teclado');
   await p.fill('.ed-txt', 'função primeira(v, alvo):\n  enquanto verdadeiro:\n    x ← 1'); await p.locator('.et-botoes .btn').first().click(); ok(await veredito(p, 'nao') && /Não termina/.test(await p.locator('.v-titulo').textContent()), 'laço sem fim é parado e explicado');
@@ -125,7 +125,7 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   await p.ir('#/octopolis/a01'); await auditar('planta e construção pronta'); await p.locator('.planta .btn-txt').click(); await auditar('a língua do arquivo'); await p.keyboard.press('Escape');
   for (const [mis, k, certo] of [['a02', 1, true], ['a02', 1, false], ['a01', 2, false], ['a01', 2, true], ['a04', 1, true], ['a03', 4, false], ['a03', 4, true], ['a13', 1, false], ['a06', 4, true], ['a10', 1, true], ['a11', 2, true], ['a09', 1, true], ['a05', 1, true], ['a13', 2, true]]) {
     await p.ir(`#/octopolis/${mis}`); await p.locator('.pedra').nth(k).click(); const e = MIS[mis].etapas[k - 1]; await responder(p, e, certo, 'pt'); await veredito(p, certo ? 'ok' : 'nao');
-    if (['programa', 'invariante', 'contraexemplo'].includes(e.tipo)) { await p.locator('.et-botoes .btn').nth(1).click(); if (await p.locator('.r-bot').count()) for (let i = 0; i < 4; i++) await p.locator('.r-bot').nth(3).click(); await p.locator('.escada .btn').click(); }
+    if (['programa', 'invariante', 'contraexemplo'].includes(e.tipo)) { await p.locator('.et-botoes .btn').nth(1).click(); if (await p.locator('.r-bot').count()) for (let i = 0; i < 4; i++) await p.locator('.r-bot').nth(3).click(); await p.locator('.b-dica').click(); }
     await auditar(`${mis}.${k} ${certo ? 'certa' : 'errada'}`);
   }
   await p.fechar(modo); console.log(`  acessibilidade: ${modo}`);
@@ -133,6 +133,19 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
 {
   const p = await pagina(antigo(0), { viewport: { width: 320, height: 640 }, bypassCSP: true }); await p.ir('#/octopolis/a05'); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '320 px: missão fechada sem rolagem lateral'); await p.addScriptTag({ content: AXE });
   const v = await p.evaluate(async () => (await axe.run(document)).violations.map(x => x.id)); ok(!v.length, `missão fechada: ${v.join()}`); await p.fechar('fechada');
+}
+// a dica e a ajuda da língua ficam junto do editor; no celular, o nome do jogo e todas as etapas cabem, e o corte avisa
+{
+  const caixa = (p, q) => p.locator(q).first().boundingBox();
+  const pc = await pagina(antigo(IDS.length), { viewport: { width: 1440, height: 900 } }); await pc.ir('#/octopolis/a10'); await pc.locator('.pedra').nth(2).click();
+  const ed = await caixa(pc, '.ed'); for (const q of ['.b-dica', '.ed-nota .btn-txt']) { const c = await caixa(pc, q); ok(c.y - (ed.y + ed.height) < 110 && c.x < ed.x + ed.width, `${q} fica junto do editor`); }
+  await pc.fechar('computador');
+  const cel = await pagina(antigo(IDS.length), { viewport: { width: 390, height: 844 } }); await cel.ir('#/'); const nome = await caixa(cel, '.marca-txt'), idioma = await caixa(cel, '.idioma'); ok(nome?.width > 60 && idioma.x + idioma.width <= 390, 'o nome do jogo cabe no topo do celular');
+  await cel.locator('.idioma button:visible').click(); ok(await cel.evaluate(() => document.documentElement.lang) === 'en', 'no celular, o botão único troca a língua');
+  await cel.ir('#/octopolis/a15'); await cel.locator('.pedra').nth(4).click(); const fim = await cel.locator('.pedra').last().boundingBox(); ok(fim.x + fim.width <= 390, 'todas as etapas cabem na barra do celular');
+  await cel.fill('.ed-txt', MIS.a15.etapas[3].solucao.pt); await cel.waitForTimeout(200); const rola = () => cel.locator('.ed-area').getAttribute('data-rola');
+  ok(await rola() === 'd', 'linha comprida esmaece à direita'); await cel.locator('.ed-area').evaluate(e => { e.scrollLeft = 9999; }); await cel.waitForTimeout(200); ok(await rola() === 'e', 'no fim da linha, o aviso muda de lado');
+  await cel.fechar('celular');
 }
 await b.close();
 console.log(`octópolis na tela: ${oks} verificações certas, ${falhas} falhas`);

@@ -9,13 +9,13 @@
   "en": "Counting and the n log n limit"
  },
  "resumo": {
-  "pt": "Entender por que nenhuma ordenação por comparação passa de n log n, e como ordenar mais rápido quando os valores são poucos.",
-  "en": "Understand why no comparison sort can beat n log n, and how to sort faster when there are few possible values."
+  "pt": "Entender por que nenhuma ordenação que só compara escapa de n log n no pior caso, e como ordenar mais rápido quando os valores são poucos.",
+  "en": "Understand why no comparison sort can beat n log n in the worst case, and how to sort faster when there are few possible values."
  },
  "caso": [
   {
-   "pt": "O celeiro de conchas separa 3 milhões de conchas por tamanho, e só existem tamanhos de 0 a 99. O merge sort faria cerca de 65 milhões de comparações.",
-   "en": "The shell barn sorts 3 million shells by size, and sizes only go from 0 to 99. Merge sort would do about 65 million comparisons."
+   "pt": "O celeiro de conchas separa 3 milhões de conchas por tamanho, e só existem tamanhos de 0 a 99. O merge sort faria cerca de 60 milhões de comparações.",
+   "en": "The shell barn sorts 3 million shells by size, and sizes only go from 0 to 99. Merge sort would do about 60 million comparisons."
   },
   {
    "pt": "Quem trabalha lá não compara nada: tem 100 silos e joga cada concha no seu. Uma passada para guardar, outra para recolher.",
@@ -40,8 +40,8 @@
   {
    "b": "texto",
    "texto": {
-    "pt": "Com `n` itens são `n!` ordens, e `log₂(n!)` cresce como `n log n`. Vale para **qualquer** algoritmo que só compara, inclusive os que ninguém inventou ainda. Para ganhar disso, é preciso usar outra informação: o próprio valor como endereço.",
-    "en": "With `n` items there are `n!` orders, and `log₂(n!)` grows like `n log n`. This holds for **any** algorithm that only compares, including the ones nobody has invented yet. To beat it, you must use other information: the value itself as an address."
+    "pt": "Com `n` itens são `n!` ordens, e `log₂(n!)` cresce como `n log n`. No pior caso, esse piso vale para **qualquer** algoritmo que só compara, inclusive os que ninguém inventou ainda. Para ganhar disso, é preciso usar outra informação: o próprio valor como endereço.",
+    "en": "With `n` items there are `n!` orders, and `log₂(n!)` grows like `n log n`. In the worst case, that floor holds for **any** algorithm that only compares, including the ones nobody has invented yet. To beat it, you must use other information: the value itself as an address."
    }
   },
   {
@@ -158,7 +158,11 @@
     "lim": [
      "n",
      30
-    ]
+    ],
+    "nome": {
+     "pt": "O(n + k)",
+     "en": "O(n + k)"
+    }
    },
    "exemplo": {
     "pt": "ordene([2, 0, 3, 2, 1, 2, 0], 4)",
@@ -370,8 +374,12 @@
     ],
     "lim": [
      "n",
-     40
-    ]
+     55
+    ],
+    "nome": {
+     "pt": "O(n + k)",
+     "en": "O(n + k)"
+    }
    },
    "exemplo": {
     "pt": "por_prioridade([[1, \"Ana\"], [0, \"Beto\"], [1, \"Caio\"], [0, \"Davi\"]], 2)",

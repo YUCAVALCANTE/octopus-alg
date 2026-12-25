@@ -100,7 +100,7 @@ função distancias(n, arestas, origem):
         dist[b] ← dist[a] + w; mudou ← verdadeiro
   devolva dist
 """],
-        sorteio={"g": "setas", "n": [1, 7], "vezes": 60}, grande={"g": "setas_grande", "ns": [16, 32, 64], "lim": ["n", 25]}, exemplo="distancias(4, [[1, 2, 3], [1, 1, 2], [1, 0, 1]], 0)", desenho={"tipo": "setas", "de": "arestas"}),
+        sorteio={"g": "setas", "n": [1, 7], "vezes": 60}, grande={"g": "setas_grande", "ns": [16, 32, 64], "lim": ["n", 25], "nome": P("O(n × m)", "O(n × m)"), "eixo": P("n × m", "n × m"), "onde": P("`m` é o número de arestas", "`m` is the number of edges")}, exemplo="distancias(4, [[1, 2, 3], [1, 1, 2], [1, 0, 1]], 0)", desenho={"tipo": "setas", "de": "arestas"}),
 
      programa(
         ("O ciclo que rende para sempre", "The cycle that pays forever"),
@@ -209,7 +209,7 @@ função rota(n, arestas, a, b):
     b ← veio[b]; acrescente(caminho, b); passos ← passos + 1
   devolva invertida(caminho)
 """, "Você anota a origem de toda aresta, mesmo quando ela não melhora nada. Anote só junto com a melhora.", "You record the origin of every edge, even when it improves nothing. Record it only along with an improvement.")],
-        confere="rota", sorteio={"g": "setas_rota", "n": [1, 7], "vezes": 80}, grande={"g": "setas_rota_grande", "ns": [16, 32, 64], "lim": ["n", 30]}, exemplo="rota(3, [[2, 0, 1], [5, 0, 2], [-4, 2, 1]], 0, 1)", desenho={"tipo": "setas", "de": "arestas"}),
+        confere="rota", sorteio={"g": "setas_rota", "n": [1, 7], "vezes": 80}, grande={"g": "setas_rota_grande", "ns": [16, 32, 64], "lim": ["n", 30], "nome": P("O(n × m)", "O(n × m)"), "eixo": P("n × m", "n × m"), "onde": P("`m` é o número de arestas", "`m` is the number of edges")}, exemplo="rota(3, [[2, 0, 1], [5, 0, 2], [-4, 2, 1]], 0, 1)", desenho={"tipo": "setas", "de": "arestas"}),
 
      programa(
         ("Lucro sem sair do lugar", "Profit without going anywhere"),
@@ -259,7 +259,7 @@ função ha_lucro(taxas):
       se x > 1: devolva verdadeiro
   devolva falso
 """, "Uma taxa maior que 1 só diz que a outra moeda vale menos. Lucro é voltar à moeda de partida com mais.", "A rate above 1 only says the other currency is worth less. Profit means coming back to the starting currency with more.")],
-        sorteio={"g": "cambio", "n": [1, 5], "vezes": 80}, grande={"g": "cambio_grande", "ns": [6, 12, 24], "lim": ["n3", 25]}, exemplo="ha_lucro([[1, 2, 0.5], [0.4, 1, 0.6], [1.5, 0.3, 1]])", sozinho=True, desenho={"de": "taxas"})],
+        sorteio={"g": "cambio", "n": [1, 5], "vezes": 80}, grande={"g": "cambio_grande", "ns": [6, 12, 24], "lim": ["n3", 45]}, exemplo="ha_lucro([[1, 2, 0.5], [0.4, 1, 0.6], [1.5, 0.3, 1]])", sozinho=True, desenho={"de": "taxas"})],
     ("Se todos os pesos são positivos, use Dijkstra: é muito mais rápido. E, com um ciclo negativo no caminho, nenhum algoritmo dá “o menor caminho”, porque ele não existe. O máximo que se pode fazer é avisar.", "If every weight is positive, use Dijkstra: it is much faster. And with a negative cycle on the way, no algorithm gives “the shortest path”, because there isn't one. The most you can do is warn."),
     ("Protocolos de rede como o RIP usam esta ideia de rodadas entre vizinhos. A detecção de ciclo aparece em sistemas de câmbio e em prazos que se contradizem. Na bolsa de verdade, taxas e milésimos de segundo comem quase todo lucro desse tipo.", "Network protocols such as RIP use this idea of rounds between neighbours. Cycle detection shows up in currency systems and in deadlines that contradict one another. On a real exchange, fees and milliseconds eat up almost all profit of this kind."),
     {"uma_rodada": "one_round", "menores": "lowest", "fechado": "closed", "distancias": "distances", "mudou": "changed", "tem_ciclo": "has_cycle", "rota": "route", "veio": "came_from", "caminho": "path", "passos": "steps", "ha_lucro": "has_profit", "taxas": "rates", "tenho": "have", "rodada": "round", "linha": "row"},

@@ -249,7 +249,7 @@ função insira_chave(no, x):
   senão se x > no.chave: insira_chave(no.dir, x)
   devolva equilibre(no)
 """, "A chamada recursiva devolve a nova raiz daquele lado, e você jogou o valor fora. Sem ligar o que voltou, a chave nova se perde.", "The recursive call returns that side's new root, and you threw the value away. Unless you link what came back, the new key is lost.")],
-        motor=MOTOR, prova="prova_insira", confere="ordem_altura", sorteio={"g": "chaves", "n": [0, 12], "vezes": 40}, grande={"g": "em_fila", "ns": [127, 511, 2047], "lim": ["nlog", 80]},
+        motor=MOTOR, prova="prova_insira", confere="ordem_altura", sorteio={"g": "chaves", "n": [0, 12], "vezes": 40}, grande={"g": "em_fila", "ns": [127, 511, 2047], "lim": ["nlog", 130], "onde": P("para inserir `n` chaves", "to insert `n` keys")},
         exemplo="insira_chave({chave: 1, alt: 2, esq: nada, dir: {chave: 2, alt: 1, esq: nada, dir: nada}}, 3)", desenho={"tipo": "arvore", "de": "no"}),
 
      programa(
@@ -274,7 +274,7 @@ função entre(no, a, b):
         [("A leitura em ordem é: lado esquerdo, a própria chave, lado direito. Comece por ela.", "Reading in order goes: left side, the key itself, right side. Start from that."),
          ("Se `no.chave` já é menor ou igual a `a`, vale a pena descer à esquerda? O que há lá é menor ainda.", "If `node.key` is already less than or equal to `a`, is it worth going left? Everything there is even smaller."),
          ("Use uma função auxiliar que recebe a lista `saida` e acrescenta nela. Desça à esquerda só se `a < no.chave`, e à direita só se `no.chave < b`.", "Use a helper function that takes the list `out` and appends to it. Go left only if `a < node.key`, and right only if `node.key < b`.")],
-        ("O custo é O(log n + r), com `r` chaves no resultado: duas descidas até as pontas do intervalo e uma visita a cada chave que entra. Uma tabela hash teria de testar data por data.", "The cost is O(log n + r), with `r` keys in the result: two descents to the ends of the range and one visit to each key that goes in. A hash table would have to test date by date."),
+        ("Na árvore equilibrada, o custo é O(log n + r), com `r` chaves no resultado: duas descidas até as pontas do intervalo e uma visita a cada chave que entra. Uma tabela hash teria de testar data por data.", "On a balanced tree the cost is O(log n + r), with `r` keys in the result: two descents to the ends of the range and one visit to each key that goes in. A hash table would have to test date by date."),
         erradas=[errada("""
 função colha(no, a, b, saida):
   se no = nada: devolva nada
@@ -300,10 +300,10 @@ função entre(no, a, b):
   colha(no, a, b, saida)
   devolva saida
 """, "Quando a raiz está fora do intervalo você para, mas um dos lados ainda pode ter chaves boas. Decida lado a lado.", "When the root is outside the range you stop, but one of the sides may still hold good keys. Decide side by side.")],
-        campos=["chave", "esq", "dir", "alt"], sorteio={"g": "arvore_entre", "n": [0, 10], "vezes": 60}, grande={"g": "arvore_entre_grande", "ns": [255, 1023, 4095], "lim": ["log", 45]},
+        campos=["chave", "esq", "dir", "alt"], sorteio={"g": "arvore_entre", "n": [0, 10], "vezes": 60}, grande={"g": "arvore_entre_grande", "ns": [255, 1023, 4095], "lim": ["log", 45], "nome": P("O(log n + r)", "O(log n + r)"), "onde": P("`r` é o número de chaves no resultado", "`r` is the number of keys in the result")},
         exemplo="entre({chave: 5, esq: {chave: 2, esq: {chave: 1, esq: nada, dir: nada}, dir: {chave: 3, esq: nada, dir: nada}}, dir: {chave: 8, esq: {chave: 7, esq: nada, dir: nada}, dir: nada}}, 2, 7)", sozinho=True, desenho={"tipo": "arvore", "de": "no"})],
     ("Para buscas exatas, sem intervalo nem ordem, a tabela hash é mais rápida e mais simples. E em disco os bancos usam árvores B, que guardam centenas de chaves por nó para fazer poucas leituras. A ideia de se reequilibrar é a mesma.", "For exact lookups, with no range or order, a hash table is faster and simpler. And on disk databases use B-trees, which hold hundreds of keys per node so as to do few reads. The idea of rebalancing is the same."),
-    ("Você raramente escreve uma dessas no trabalho: usa a `TreeMap` do Java, o `std::map` do C++ ou o índice do banco (as duas primeiras são árvores rubro-negras, parentes da AVL). O que se cobra é saber **quando** a ordem vale o custo.", "You will rarely write one of these at work: you use Java's `TreeMap`, C++'s `std::map` or the database index (the first two are red-black trees, cousins of the AVL). What is expected is knowing **when** order is worth its cost."),
+    ("Você raramente escreve uma dessas no trabalho: usa a `TreeMap` do Java, o `std::map` do C++ ou o índice do banco (a `TreeMap` é uma árvore rubro-negra, parente da AVL, e o `std::map` costuma ser também). O que se cobra é saber **quando** a ordem vale o custo.", "You will rarely write one of these at work: you use Java's `TreeMap`, C++'s `std::map` or the database index (`TreeMap` is a red-black tree, a cousin of the AVL, and `std::map` usually is too). What is expected is knowing **when** order is worth its cost."),
     {"no": "node", "chave": "key", "esq": "left", "dir": "right", "alt": "height", "procure": "find", "passos": "steps", "altura": "height_of", "equilibrada": "balanced", "medida": "measure", "atualize": "update", "gire_direita": "rotate_right", "gire_esquerda": "rotate_left", "equilibre": "rebalance", "insira_chave": "insert_key", "em_ordem": "in_order", "prova_insira": "test_insert", "entre": "between", "colha": "collect"},
     quem="lia", pontes=[("Lição do Mundo 09: árvore binária de busca", "World 09 lesson: binary search tree", "#/licao/arvore-binaria-de-busca"), ("Mole.sql: índices", "Mole.sql: indexes", "/mole-sql/")],
 )

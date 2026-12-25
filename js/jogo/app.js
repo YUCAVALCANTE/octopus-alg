@@ -83,7 +83,7 @@ const ICONE_SOM = on => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', 
 function montarTopo() {
   const topo = document.getElementById('topo');
   const st = E.estado();
-  const btnSom = h('button', { class: 'botao-icone', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
+  const btnSom = h('button', { class: 'botao-icone so-largo', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
     const v = !somLigado(); ligarSom(v); E.ajustar('sons', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ok');
   } }, ICONE_SOM(somLigado()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
@@ -227,7 +227,7 @@ function secaoMundos() {
         ids.includes(prox) || (!prox && k === C.mundos.length - 1) ? h('div', { class: 'octo-aqui', 'aria-hidden': 'true' }, octoNadando()) : null,
         h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
     })),
-    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada lição concluída acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.'),
+    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada mundo concluído acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.'),
       C.avancado ? [' ', h('a', { href: '#/octopolis' }, L('Quer ir além? Visite Octópolis, o nível avançado.', 'Want to go further? Visit Octopolis, the advanced level.'))] : null));
 }
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));

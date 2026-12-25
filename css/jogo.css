@@ -520,7 +520,6 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
   .idioma button { min-width: 34px; }
   .pilula { padding: .3rem .5rem; }
   .envelope.topo-linha { width: calc(100% - 1rem); }
-  .marca-txt { display: none; }
   .seq-pil { display: none; }
   .topo-linha { gap: .4rem; }
   .controles { gap: .3rem; }

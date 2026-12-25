@@ -243,8 +243,16 @@
     ],
     "lim": [
      "n",
-     35
-    ]
+     60
+    ],
+    "nome": {
+     "pt": "O(n × cap)",
+     "en": "O(n × cap)"
+    },
+    "eixo": {
+     "pt": "n × cap",
+     "en": "n × cap"
+    }
    },
    "exemplo": {
     "pt": "mochila([[3, 4], [4, 5], [2, 3]], 6)",
@@ -543,8 +551,16 @@
     ],
     "lim": [
      "n2",
-     40
-    ]
+     65
+    ],
+    "nome": {
+     "pt": "O(n × m)",
+     "en": "O(n × m)"
+    },
+    "onde": {
+     "pt": "`n` e `m` são os tamanhos das duas",
+     "en": "`n` and `m` are the two sizes"
+    }
    },
    "exemplo": {
     "pt": "comum(\"polvo\", \"povo\")",
@@ -591,8 +607,8 @@
     },
     {
      "codigo": {
-      "pt": "função comum(a, b):\n  conta ← 0\n  resto ← []\n  para cada y em b: acrescente(resto, y)\n  para cada x em a:\n    se x em resto:\n      remova(resto, x); conta ← conta + 1\n  devolva conta",
-      "en": "function common(a, b):\n  count ← 0\n  rest ← []\n  for each y in b: append(rest, y)\n  for each x in a:\n    if x in rest:\n      remove(rest, x); count ← count + 1\n  return count"
+      "pt": "função comum(a, b):\n  conta ← 0; resto ← mapa()\n  para cada y em b:\n    se y em resto: resto[y] ← resto[y] + 1\n    senão: resto[y] ← 1\n  para cada x em a:\n    se x em resto e resto[x] > 0:\n      resto[x] ← resto[x] - 1; conta ← conta + 1\n  devolva conta",
+      "en": "function common(a, b):\n  count ← 0; rest ← map()\n  for each y in b:\n    if y in rest: rest[y] ← rest[y] + 1\n    else: rest[y] ← 1\n  for each x in a:\n    if x in rest and rest[x] > 0:\n      rest[x] ← rest[x] - 1; count ← count + 1\n  return count"
      },
      "fb": {
       "pt": "Você contou os itens em comum sem olhar a **ordem**. `\"abc\"` e `\"cba\"` têm as mesmas letras, e a subsequência comum tem tamanho 1.",
@@ -711,8 +727,16 @@
     ],
     "lim": [
      "n2",
-     45
-    ]
+     70
+    ],
+    "nome": {
+     "pt": "O(n × m)",
+     "en": "O(n × m)"
+    },
+    "onde": {
+     "pt": "`n` e `m` são os tamanhos das duas",
+     "en": "`n` and `m` are the two sizes"
+    }
    },
    "exemplo": {
     "pt": "diferencas([\"ola\", \"mar\", \"fim\"], [\"ola\", \"sal\", \"fim\"])",
@@ -734,8 +758,8 @@
     }
    ],
    "explica": {
-    "pt": "Você escreveu o coração do `git diff`. As ferramentas reais usam o algoritmo de Myers, que é rápido quando as versões são parecidas, e a resposta é a mesma ideia: o maior trecho comum fica, o resto entra ou sai.",
-    "en": "You wrote the heart of `git diff`. Real tools use Myers's algorithm, which is fast when the versions are similar, and the answer is the same idea: the longest common part stays, the rest comes or goes."
+    "pt": "Você escreveu o coração do `git diff`. As ferramentas reais usam o algoritmo de Myers, que é rápido quando as versões são parecidas, e a resposta é a mesma ideia: a maior subsequência comum fica, o resto entra ou sai.",
+    "en": "You wrote the heart of `git diff`. Real tools use Myers's algorithm, which is fast when the versions are similar, and the answer is the same idea: the longest common subsequence stays, the rest comes or goes."
    },
    "erradas": [
     {

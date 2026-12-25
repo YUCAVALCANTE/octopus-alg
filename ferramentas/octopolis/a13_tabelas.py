@@ -112,7 +112,7 @@ função mochila(itens, cap):
       t[c] ← máximo(t[c], t[c - peso] + valor)
   devolva t[cap]
 """],
-        sorteio={"g": "mochila", "n": [0, 6], "vezes": 80}, grande={"g": "mochila_grande", "ns": [10, 20, 40], "lim": ["n", 35]}, exemplo="mochila([[3, 4], [4, 5], [2, 3]], 6)", desenho={"tipo": "tabela", "de": "t"}),
+        sorteio={"g": "mochila", "n": [0, 6], "vezes": 80}, grande={"g": "mochila_grande", "ns": [10, 20, 40], "lim": ["n", 60], "nome": P("O(n × cap)", "O(n × cap)"), "eixo": P("n × cap", "n × cap")}, exemplo="mochila([[3, 4], [4, 5], [2, 3]], 6)", desenho={"tipo": "tabela", "de": "t"}),
 
      programa(
         ("Quais objetos?", "Which objects?"),
@@ -193,12 +193,13 @@ função comum(a, b):
 """, "Você casa cada item com o primeiro que encontra. Um casamento apressado lá na frente bloqueia vários bons. Compare as duas opções.", "You match each item with the first one you find. A hasty match far ahead blocks several good ones. Compare both options."),
                  errada("""
 função comum(a, b):
-  conta ← 0
-  resto ← []
-  para cada y em b: acrescente(resto, y)
+  conta ← 0; resto ← mapa()
+  para cada y em b:
+    se y em resto: resto[y] ← resto[y] + 1
+    senão: resto[y] ← 1
   para cada x em a:
-    se x em resto:
-      remova(resto, x); conta ← conta + 1
+    se x em resto e resto[x] > 0:
+      resto[x] ← resto[x] - 1; conta ← conta + 1
   devolva conta
 """, "Você contou os itens em comum sem olhar a **ordem**. `\"abc\"` e `\"cba\"` têm as mesmas letras, e a subsequência comum tem tamanho 1.", "You counted the items in common without looking at the **order**. `\"abc\"` and `\"cba\"` have the same letters, and the common subsequence has length 1."),
                  errada("""
@@ -210,7 +211,7 @@ função c2(a, b, i, j):
 função comum(a, b):
   devolva c2(a, b, tamanho(a), tamanho(b))
 """, "A regra está perfeita, mas a recursão refaz os mesmos pares `(i, j)` muitas vezes. Guarde-os na tabela.", "The rule is perfect, but the recursion redoes the same pairs `(i, j)` many times over. Store them in the table.", lenta=True)],
-        sorteio={"g": "duas_palavras", "n": [0, 7], "vezes": 80}, grande={"g": "duas_listas", "ns": [16, 32, 64], "lim": ["n2", 40]}, exemplo='comum("polvo", "povo")', desenho={"tipo": "tabela", "de": "t"}),
+        sorteio={"g": "duas_palavras", "n": [0, 7], "vezes": 80}, grande={"g": "duas_listas", "ns": [16, 32, 64], "lim": ["n2", 65], "nome": P("O(n × m)", "O(n × m)"), "onde": P("`n` e `m` são os tamanhos das duas", "`n` and `m` are the two sizes")}, exemplo='comum("polvo", "povo")', desenho={"tipo": "tabela", "de": "t"}),
 
      programa(
         ("O que mudou no arquivo?", "What changed in the file?"),
@@ -236,7 +237,7 @@ função diferencas(a, b):
         [("As linhas que ficam são a maior subsequência comum: traga a tabela da etapa anterior. Falta **voltar** por ela, como na mochila.", "The lines that stay are the longest common subsequence: bring the table from the previous stage. What is left is to **walk back** through it, as in the knapsack."),
          ("De `(i, j)`: se os últimos são iguais, é `=` e os dois andam. Senão, vá para a vizinha de **maior** valor: a de cima apaga uma linha de `a`; a da esquerda acrescenta uma de `b`.", "From `(i, j)`: if the last ones are equal, it is `=` and both move. Otherwise, go to the neighbour with the **larger** value: the one above deletes a line of `a`; the one to the left adds a line of `b`."),
          ("O laço é `enquanto i > 0 ou j > 0`. Quando um dos dois acaba, o que sobra do outro é só `-` ou só `+`. No fim, inverta a saída.", "The loop is `while i > 0 or j > 0`. When one of them runs out, what is left of the other is all `-` or all `+`. At the end, reverse the output.")],
-        ("Você escreveu o coração do `git diff`. As ferramentas reais usam o algoritmo de Myers, que é rápido quando as versões são parecidas, e a resposta é a mesma ideia: o maior trecho comum fica, o resto entra ou sai.", "You wrote the heart of `git diff`. Real tools use Myers's algorithm, which is fast when the versions are similar, and the answer is the same idea: the longest common part stays, the rest comes or goes."),
+        ("Você escreveu o coração do `git diff`. As ferramentas reais usam o algoritmo de Myers, que é rápido quando as versões são parecidas, e a resposta é a mesma ideia: a maior subsequência comum fica, o resto entra ou sai.", "You wrote the heart of `git diff`. Real tools use Myers's algorithm, which is fast when the versions are similar, and the answer is the same idea: the longest common subsequence stays, the rest comes or goes."),
         erradas=[errada("""
 função diferencas(a, b):
   saida ← []
@@ -269,7 +270,7 @@ função diferencas(a, b):
       j ← j - 1; acrescente(saida, ["+", b[j]])
   devolva invertida(saida)
 """, "O laço parou quando um dos arquivos acabou, e as primeiras linhas do outro sumiram. Continue enquanto `i > 0 ou j > 0`.", "The loop stopped when one of the files ran out, and the first lines of the other vanished. Go on while `i > 0 or j > 0`.")],
-        confere="diferencas", sorteio={"g": "duas_versoes", "n": [0, 7], "vezes": 80}, grande={"g": "duas_listas", "ns": [16, 32, 64], "lim": ["n2", 45]}, exemplo='diferencas(["ola", "mar", "fim"], ["ola", "sal", "fim"])', sozinho=True, desenho={"tipo": "tabela", "de": "t"})],
+        confere="diferencas", sorteio={"g": "duas_versoes", "n": [0, 7], "vezes": 80}, grande={"g": "duas_listas", "ns": [16, 32, 64], "lim": ["n2", 70], "nome": P("O(n × m)", "O(n × m)"), "onde": P("`n` e `m` são os tamanhos das duas", "`n` and `m` are the two sizes")}, exemplo='diferencas(["ola", "mar", "fim"], ["ola", "sal", "fim"])', sozinho=True, desenho={"tipo": "tabela", "de": "t"})],
     ("A tabela pede memória: comparar dois textos de um milhão de letras exigiria um trilhão de casas. E ela só vale quando o melhor do todo é feito dos melhores dos pedaços. Quando nem os pedaços ajudam, você chega à próxima missão.", "The table needs memory: comparing two texts of a million letters would take a trillion cells. And it only works when the best of the whole is made of the bests of the pieces. When not even the pieces help, you reach the next mission."),
     ("Diferença entre versões de arquivos, comparação de sequências de DNA, corretores ortográficos, carga de caminhões e divisão de orçamento. Em entrevistas, escrever a frase “`t[i][j]` é...” antes do código vale metade da resposta.", "Differences between file versions, DNA sequence comparison, spell checkers, truck loading and budget splitting. In interviews, writing the sentence “`t[i][j]` is...” before the code is half the answer."),
     {"monte": "build", "itens": "items", "cap": "cap", "valor": "value", "caminhos": "paths", "linhas": "rows", "colunas": "cols", "mochila": "knapsack", "razao": "ratio", "melhor_de": "best_from", "sem": "without", "escolhidos": "chosen", "comum": "common", "c2": "c2", "diferencas": "diff"},

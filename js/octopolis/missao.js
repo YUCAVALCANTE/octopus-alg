@@ -7,9 +7,9 @@ import { ordemNaTela } from '../jogo/ordem.js';
 import { conferirNumero } from '../jogo/logica.js';
 import { som } from '../jogo/audio.js';
 import { predio, situacao, AGUAS } from './cidade.js';
-import { editor, codigoLido, colorir } from './editor.js';
+import { editor, codigoLido, colorir, rola } from './editor.js';
 import { tocador } from './rastro.js';
-import { provar, rastrear, explicarLaco } from './provas.js';
+import { provar, rastrear, explicarLaco, custoPedido } from './provas.js';
 import { paraPython } from './python.js';
 
 const lerJSON = async (nome, v) => { const r = await fetch(new URL(`../../conteudo/avancado/${nome}.json${v ? `?v=${v}` : ''}`, import.meta.url)); if (!r.ok) throw new Error(nome); return r.json(); };
@@ -44,7 +44,7 @@ export async function abrirMissao(m, I, raiz, X) {
   const M = await pega(m); let fimParte = null;
   const nova = !E.avancado(m.id).vista; E.visitarAvancado(m.id);
   const ids = M.etapas.map(e => e.id), feita = id => !!E.avancado(m.id).etapas[id]?.ok;
-  const n = I.missoes.indexOf(m) + 1, pedra = h('ol', { class: 'pedras' }), palco = h('div', { class: 'of-palco' });
+  const n = I.missoes.indexOf(m) + 1, pedra = rola(h('ol', { class: 'pedras' })), palco = h('div', { class: 'of-palco' });
   let atual = nova ? 0 : Math.max(0, situacao(m, X).prox + 1); if (!nova && ids.every(feita)) atual = 0;
   function pedras() {
     pedra.replaceChildren(...[null, ...M.etapas].map((e, i) => h('li', {}, h('button', { type: 'button', class: `pedra ${e && feita(e.id) ? 'feita' : ''}`, 'aria-current': i === atual ? 'step' : null, onclick: () => ir(i) },
@@ -93,11 +93,11 @@ export async function abrirMissao(m, I, raiz, X) {
     rodar(true);
     return { el: h('section', { class: 'exemplo', 'aria-label': L('Exemplo que roda', 'Runnable example') }, rico(b.legenda, 'p', { class: 'ex-leg' }), h('div', { class: 'ex-duas' }, h('div', {}, ed.el, h('div', { class: 'linha-ch' }, chamada, h('button', { type: 'button', class: 'btn alt mini', onclick: () => rodar() }, L('Rodar', 'Run')))), saida)), fim: () => tk?.parar() };
   }
-  const resultado = r => r.falha ? h('p', { class: 'r-fim erro' }, r.falha.linha ? h('b', {}, L(`Linha ${r.falha.linha}. `, `Line ${r.falha.linha}. `)) : null, rico(r.falha.tipo === 'laco' ? explicarLaco(r.falha) : r.falha, 'span')) : h('p', { class: 'r-fim' }, L('Devolveu ', 'Returned '), h('code', {}, colorir(r.veio)), L(` em ${num(r.ops)} operações.`, ` in ${num(r.ops)} operations.`), r.saida.length ? h('span', { class: 'r-saida' }, L('Mostrou: ', 'Showed: '), r.saida.join(' · ')) : null);
+  const resultado = r => r.falha ? h('p', { class: 'r-fim erro' }, r.falha.linha ? h('b', {}, L(`Linha ${r.falha.linha}. `, `Line ${r.falha.linha}. `)) : null, rico(r.falha.tipo === 'laco' ? explicarLaco(r.falha) : r.falha, 'span')) : h('p', { class: 'r-fim' }, L('Devolveu ', 'Returned '), h('code', {}, colorir(r.veio)), r.ops === 1 ? L(' em 1 operação.', ' in 1 operation.') : L(` em ${num(r.ops)} operações.`, ` in ${num(r.ops)} operations.`), r.saida.length ? h('span', { class: 'r-saida' }, L('Mostrou: ', 'Showed: '), r.saida.join(' · ')) : null);
 
   // ---------- uma etapa ----------
   function etapa(e, i) {
-    const cab = [h('p', { class: 'kicker' }, L(`Etapa ${i} de ${ids.length}`, `Stage ${i} of ${ids.length}`), ' · ', { programa: L('escreva o programa', 'write the program'), invariante: L('prove que está certo', 'prove it right'), contraexemplo: L('ache a entrada que quebra', 'find the input that breaks it'), decisao: L('decida', 'decide'), conta: L('faça a conta', 'work it out') }[e.tipo]), h('h2', { tabindex: '-1' }, tx(e.titulo)), rico(e.pede, 'div', { class: 'pede' })];
+    const cab = [h('p', { class: 'kicker' }, L(`Etapa ${i} de ${ids.length}`, `Stage ${i} of ${ids.length}`), ' · ', { programa: L('escreva o programa', 'write the program'), invariante: L('prove que está certo', 'prove it right'), contraexemplo: L('ache a entrada que quebra', 'find the input that breaks it'), decisao: L('decida', 'decide'), conta: L('faça a conta', 'work it out') }[e.tipo]), h('h2', { tabindex: '-1' }, tx(e.titulo)), rico(e.pede, 'div', { class: 'pede' }), e.grande ? h('p', { class: 'medem' }, h('b', {}, L('O custo também conta:', 'The cost counts too:')), ' ', rico({ pt: custoPedido(e).pt.replace('T', 't'), en: custoPedido(e).en }, 'span'), e.grande.onde ? [' (', rico(e.grande.onde, 'span'), ')'] : null, '.') : null];
     return e.tipo === 'decisao' || e.tipo === 'conta' ? pergunta(e, i, cab) : codigo(e, i, cab);
   }
   function seguir(i, r) {
@@ -122,11 +122,11 @@ export async function abrirMissao(m, I, raiz, X) {
       rot();
     } });
     const rot = () => { bot.textContent = estado.dicas < e.dicas.length ? (estado.dicas ? L(`Mais uma dica (${estado.dicas + 1} de ${e.dicas.length})`, `One more hint (${estado.dicas + 1} of ${e.dicas.length})`) : L('Quero uma dica', 'Give me a hint')) : L('Ver uma solução', 'See a solution'); if (estado.dicas >= e.dicas.length && !aoSolucao) bot.hidden = true; };
-    rot(); return h('div', { class: 'escada' }, lista, bot);
+    bot.classList.add('b-dica'); rot(); return { lista, bot };
   }
 
   function pergunta(e, i, cab) {
-    const est = { dicas: 0 }, area = h('div', { class: 'provas', 'aria-live': 'polite' }), octo = octoVivo('of-octo');
+    const est = { dicas: 0 }, dica = escada(e, est), area = h('div', { class: 'provas', 'aria-live': 'polite' }), octo = octoVivo('of-octo');
     const passou = (fb) => { const r = venceu(e.id, est.dicas); reagir(octo, 'feliz'); area.replaceChildren(dizer(M.quem, 'ok', L('Isso!', 'That\'s it!'), fb ? rico(fb) : null, rico(e.explica)), seguir(i, r)); };
     const errou = fb => { som('nao'); reagir(octo, 'pensa'); area.replaceChildren(dizer(M.quem, 'nao', L('Ainda não', 'Not yet'), rico(fb))); };
     let campo;
@@ -138,7 +138,7 @@ export async function abrirMissao(m, I, raiz, X) {
     }
     if (feita(e.id)) area.append(dizer(M.quem, 'ok', L('Você já resolveu esta', 'You already solved this one'), rico(e.explica)), seguir(i) || '');
     else area.append(h('p', { class: 'espera' }, retrato(M.quem), h('span', {}, e.tipo === 'conta' ? L('Faça a conta no papel antes de digitar. Um palpite quase certo também ensina: cada engano comum tem a sua explicação.', 'Work it out on paper before typing. A near miss teaches too: each common slip has its own explanation.') : L('Pense no que acontece com muitos dados antes de escolher. Pode tentar de novo quantas vezes quiser.', 'Think about what happens with a lot of data before choosing. You can try again as often as you like.'))));
-    return { el: h('article', { class: 'etapa etapa-cod etapa-solo' }, h('div', { class: 'et-esq' }, h('div', { class: 'et-pede' }, cab), e.codigo ? codigoLido(tx(e.codigo)).el : null, campo), h('div', { class: 'et-dir' }, area), h('div', { class: 'et-apoio' }, escada(e, est)), h('div', { class: 'of-canto', 'aria-hidden': 'true' }, octo)) };
+    return { el: h('article', { class: 'etapa etapa-cod etapa-solo' }, h('div', { class: 'et-esq' }, h('div', { class: 'et-pede' }, cab), e.codigo ? codigoLido(tx(e.codigo)).el : null, campo, h('div', { class: 'et-botoes' }, dica.bot), dica.lista), h('div', { class: 'et-dir' }, area), h('div', { class: 'of-canto', 'aria-hidden': 'true' }, octo)) };
   }
 
   // ---------- etapas de escrever ----------
@@ -159,10 +159,11 @@ export async function abrirMissao(m, I, raiz, X) {
       rastro.replaceChildren(h('h3', {}, L('Passo a passo', 'Step by step')), titulo ? h('p', { class: 'r-tit' }, h('code', {}, colorir(titulo))) : '', resultado(r), tk ? tk.el : '');
       if (noFim) tk?.fim(); if (r.falha && !tk && r.falha.linha) marcar?.(r.falha.linha, 'erro');
     }
+    const comCondicao = () => { const t = ed.valor().replace(/#.*/g, '').trim().replace(/\n/g, ' '); return tx(e.codigo).replaceAll('___', t ? `(${t})` : L('verdadeiro', 'true')); };
     function rodar() {
       guardar(); provas.querySelector('.espera')?.remove();
       if (prog) { const r = rastrear(ed.valor(), chamada.value, lang); mostrar(r, ed.valor(), null, (l, t) => ed.marcar(l, t)); anunciar(r.falha ? tx(r.falha) : L(`Devolveu ${r.veio}`, `Returned ${r.veio}`)); }
-      else if (inv) { const c = tx(e.codigo).replaceAll('___', ed.valor().trim() ? `(${ed.valor().trim().replace(/\n/g, ' ')})` : L('verdadeiro', 'true')), r = rastrear(c, chamada.value, lang); mostrar(r, c, null, l => molde.marcar(l)); }
+      else if (inv) { const c = comCondicao(), r = rastrear(c, chamada.value, lang); mostrar(r, c, null, l => molde.marcar(l)); }
       else { const l = ed.valor().split('\n').map(x => x.trim()).filter(Boolean)[0] || '', c = tx(alvos[escolhido].codigo), nome = tx(e.chama), r = rastrear(c, l.startsWith(nome + '(') ? l : `${nome}(${l})`, lang); mostrar(r, c, `${nome}(${l})`, x => lidos[escolhido].marcar(x)); }
       if (matchMedia('(max-width: 999px)').matches) rastro.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth' });
     }
@@ -179,7 +180,7 @@ export async function abrirMissao(m, I, raiz, X) {
         if (!r.ok && r.falha?.linha && r.fase !== 'grande') ed.marcar(prog ? r.falha.linha : 0, 'erro');
         if (!r.ok && cs) {
           if (prog && cs.args) { const x = rastrear(ed.valor(), tx(e.prova || e.chama), lang, { motor: e.motor && tx(e.motor), args: cs.args }); mostrar(x, ed.valor(), cs.chamada, (l, t) => ed.marcar(l, t), !!x.falha); if (r.falha?.linha) ed.marcar(r.falha.linha, 'erro'); }
-          else if (inv) { const c = tx(e.codigo).replaceAll('___', `(${ed.valor().trim().replace(/\n/g, ' ')})`); mostrar(rastrear(c, tx(e.chama), lang, { args: cs.args }), c, cs.chamada, l => molde.marcar(l), true); }
+          else if (inv) { const c = comCondicao(); mostrar(rastrear(c, tx(e.chama), lang, { args: cs.args }), c, cs.chamada, l => molde.marcar(l), true); }
         }
         if (alvos && cs) { const q = r.ok ? 0 : Math.max(0, alvos.findIndex(p => p.nome.pt === r.solto?.pt)); escolher(q); mostrar(rastrear(tx(alvos[q].codigo), tx(e.chama), lang, { args: cs.args }), tx(alvos[q].codigo), cs.chamada, x => lidos[q].marcar(x)); }
         if (provas.getBoundingClientRect().top > innerHeight - 160 || provas.getBoundingClientRect().top < 60) provas.scrollIntoView({ block: 'start', behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth' });
@@ -193,13 +194,14 @@ export async function abrirMissao(m, I, raiz, X) {
     const sol = h('div', { class: 'solucao' });
     const abrirSol = () => { const t = tx(e.solucao), lido = codigoLido(t, L('Uma solução', 'A solution'), prog); sol.replaceChildren(h('h3', { tabindex: '-1' }, L('Uma solução', 'A solution')), h('p', {}, L('Leia, feche e escreva a sua. Se preferir, traga para o editor e rode passo a passo.', 'Read it, put it away and write your own. If you prefer, bring it into the editor and run it step by step.')), lido.el, h('button', { type: 'button', class: 'btn alt mini', onclick: () => ed.por(t) }, L('Trazer para o editor', 'Bring into the editor'))); sol.querySelector('h3').focus(); };
     if (feita(e.id)) provas.append(dizer(M.quem, 'ok', L('Você já venceu esta etapa', 'You have already passed this stage'), rico(e.explica)), seguir(i) || ''); else provas.append(h('p', { class: 'espera' }, retrato(M.quem), h('span', {}, prog ? L('Rode com a sua entrada para ver cada passo. Quando achar que está certo, confira: o programa enfrenta casos de borda, entradas sorteadas e, em algumas etapas, listas grandes.', 'Run it with your own input to see every step. When you think it is right, check it: the program faces edge cases, random inputs and, in some stages, large lists.') : inv ? L('A condição entra no lugar de ___ e é testada em toda volta do laço.', 'The condition goes in place of ___ and is tested on every pass of the loop.') : L('Sua entrada roda no programa com defeito e no programa certo. Se as respostas forem diferentes, você achou o defeito.', 'Your input runs on the faulty program and on the correct one. If the answers differ, you found the flaw.'))));
+    const dica = escada(e, est, abrirSol);
     const esq = h('div', { class: 'et-esq' }, h('div', { class: 'et-pede' }, cab),
       molde ? molde.el : null, abas, caixa, e.forma ? rico(e.forma, 'p', { class: 'small' }) : null,
-      ed.el, h('p', { class: 'small ed-nota' }, aviso),
-      h('div', { class: 'et-botoes' }, bConf, h('button', { type: 'button', class: 'btn alt', onclick: rodar }, prog ? L('Rodar passo a passo', 'Run step by step') : L('Ver passo a passo', 'See step by step')), voltar),
+      ed.el, h('div', { class: 'ed-nota' }, h('p', { class: 'small' }, aviso), ajudaLingua()),
+      h('div', { class: 'et-botoes' }, bConf, h('button', { type: 'button', class: 'btn alt', onclick: rodar }, prog ? L('Rodar passo a passo', 'Run step by step') : L('Ver passo a passo', 'See step by step')), dica.bot, voltar), dica.lista, sol,
       chamada ? h('div', { class: 'linha-ch com-rot' }, h('label', { for: 'of-ch' }, L('Rodar com', 'Run with')), chamada) : null);
-    const dir = h('div', { class: 'et-dir' }, provas, rastro), apoio = h('div', { class: 'et-apoio' }, escada(e, est, abrirSol), sol, ajudaLingua());
-    return { el: h('article', { class: 'etapa etapa-cod' }, esq, dir, apoio, h('div', { class: 'of-canto', 'aria-hidden': 'true' }, octo)), fim: () => { tk?.parar(); guardar(); } };
+    const dir = h('div', { class: 'et-dir' }, provas, rastro);
+    return { el: h('article', { class: 'etapa etapa-cod' }, esq, dir, h('div', { class: 'of-canto', 'aria-hidden': 'true' }, octo)), fim: () => { tk?.parar(); guardar(); } };
   }
 
   const itens = l => l?.length ? h('ul', { class: 'casos' }, l.map(x => h('li', { class: x.ok ? 'ok' : x.ok === false ? 'nao' : 'nd' }, h('i', { 'aria-hidden': 'true' }, x.ok ? '✓' : x.ok === false ? '✕' : '·'), h('span', {}, rico(x.nome, 'span'), h('span', { class: 'visualmente-oculto' }, x.ok ? L(': passou', ': passed') : x.ok === false ? L(': não passou', ': did not pass') : L(': não chegou a rodar', ': did not get to run')), x.nota ? rico(x.nota, 'span', { class: 'caso-nota' }) : null)))) : null;
@@ -207,7 +209,7 @@ export async function abrirMissao(m, I, raiz, X) {
   function custo(med) {
     if (!med) return null;
     return h('div', { class: 'custo' }, h('p', {}, h('b', {}, L('Trabalho medido', 'Work measured')), ' ', med.ritmo ? L(`Quando a entrada dobra, o trabalho fica ${num(med.ritmo.dobra)} vezes maior: ${med.ritmo.pt}.`, `When the input doubles, the work becomes ${num(med.ritmo.dobra)} times larger: ${med.ritmo.en}.`) : ''),
-      h('ul', {}, med.pontos.map(p => { const f = p.ops / p.lim; return h('li', { class: p.parou || f > 1 ? 'passou' : '' }, h('span', { class: 'custo-n' }, `n = ${num(p.n)}`), h('span', { class: 'custo-b', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.max(1.5, f * 100 / (f > 1 ? f : 1)))}%` }), f > 1 ? h('em', { style: `left:${100 / f}%` }) : null), h('span', { class: 'custo-t' }, p.parou ? L(`parado em ${num(p.ops)}`, `stopped at ${num(p.ops)}`) : num(p.ops), L(` de ${num(p.lim)}`, ` of ${num(p.lim)}`))); })));
+      h('ul', {}, med.pontos.map(p => { const f = p.ops / p.lim; return h('li', { class: p.parou || f > 1 ? 'passou' : '' }, h('span', { class: 'custo-n' }, `${med.eixo ? tx(med.eixo) : 'n'} = ${num(p.n)}`), h('span', { class: 'custo-b', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.min(100, Math.max(1.5, f * 100 / (f > 1 ? f : 1)))}%` }), f > 1 ? h('em', { style: `left:${100 / f}%` }) : null), h('span', { class: 'custo-t' }, p.parou ? L(`parado em ${num(p.ops)}`, `stopped at ${num(p.ops)}`) : num(p.ops), L(` de ${num(p.lim)}`, ` of ${num(p.lim)}`))); })));
   }
   function veredito(e, r, i, fim) {
     if (r.ok) {
@@ -220,11 +222,11 @@ export async function abrirMissao(m, I, raiz, X) {
     switch (r.fase) {
       case 'escrita': tit = L('Não consegui ler o programa', 'I couldn\'t read the program'); if (e.tipo !== 'programa') tit = L('Não consegui ler a resposta', 'I couldn\'t read the answer'); p({ pt: linha + f.pt, en: linha + f.en }); break;
       case 'forma': case 'regra': p(r.msg); break;
-      case 'falha': tit = f.tipo === 'laco' ? L('Não termina', 'It never ends') : L('Parou no meio', 'It stopped halfway'); if (r.conhecido) p(r.conhecido); p(f.tipo === 'laco' ? explicarLaco(f) : { pt: linha + f.pt, en: linha + f.en }); break;
+      case 'falha': tit = f.extra?.casas ? L('Pediu espaço demais', 'It asked for too much room') : f.tipo === 'laco' ? L('Não termina', 'It never ends') : L('Parou no meio', 'It stopped halfway'); if (r.conhecido) p(r.conhecido); p(f.tipo === 'laco' ? explicarLaco(f) : { pt: linha + f.pt, en: linha + f.en }); break;
       case 'resposta': if (r.conhecido) p(r.conhecido); if (r.detalhe) p(r.detalhe); if (!r.conhecido && !r.detalhe) p({ pt: 'Uma das entradas deu resposta errada. Siga o passo a passo dela e procure a primeira linha em que um valor não é o que você esperava.', en: 'One of the inputs gave a wrong answer. Follow it step by step and look for the first line where a value is not what you expected.' }); break;
       case 'mexeu': p({ pt: 'A resposta está certa, mas o programa mudou a lista que recebeu. Quem chamou ainda precisa dela: trabalhe numa cópia, com `copie`.', en: 'The answer is right, but the program changed the list it was given. The caller still needs it: work on a copy, with `copy`.' }); break;
       case 'estado': tit = L('Certo na primeira vez, errado depois', 'Right the first time, wrong later'); p({ pt: 'Este mesmo caso passa quando a função roda sozinha e falha depois de outras chamadas. Alguma coisa criada **fora** da função guarda valores de uma chamada para a outra. Crie-a dentro da função.', en: 'This same case passes when the function runs alone and fails after other calls. Something created **outside** the function keeps values from one call to the next. Create it inside the function.' }); break;
-      case 'custo': tit = L('Certo, mas faz trabalho demais', 'Right, but it does too much work'); if (r.conhecido) p(r.conhecido); p({ pt: `Com n = ${num(r.medida.estourou.n)}, o limite era ${num(r.medida.estourou.lim)} operações, o bastante para ${r.medida.pedido.pt} com folga.`, en: `With n = ${num(r.medida.estourou.n)}, the limit was ${num(r.medida.estourou.lim)} operations, enough for ${r.medida.pedido.en} with room to spare.` }); break;
+      case 'custo': tit = L('Certo, mas faz trabalho demais', 'Right, but it does too much work'); if (r.conhecido) p(r.conhecido); p({ pt: `Com ${eixo(r).pt} = ${num(r.medida.estourou.n)}, o limite era ${num(r.medida.estourou.lim)} operações, o bastante para ${r.medida.pedido.pt} com folga.`, en: `With ${eixo(r).en} = ${num(r.medida.estourou.n)}, the limit was ${num(r.medida.estourou.lim)} operations, enough for ${r.medida.pedido.en} with room to spare.` }); break;
       case 'memoria': tit = L('Certo, mas guarda demais', 'Right, but it stores too much'); if (r.conhecido) p(r.conhecido); p(r.medida.estourou.limCel ? { pt: `Com n = ${num(r.medida.estourou.n)}, o programa chegou a ocupar ${num(r.medida.estourou.cel)} casas de memória. O limite era ${num(r.medida.estourou.limCel)}.`, en: `With n = ${num(r.medida.estourou.n)}, the program took up to ${num(r.medida.estourou.cel)} memory slots. The limit was ${num(r.medida.estourou.limCel)}.` } : { pt: 'Numa entrada grande, o programa pediu memória demais e foi parado.', en: 'On a large input, the program asked for too much memory and was stopped.' }); break;
       case 'fundo': tit = L('Recursão funda demais', 'Recursion too deep'); if (r.conhecido) p(r.conhecido); p({ pt: 'Numa entrada grande, as chamadas se empilham mais de 900 vezes. Troque a recursão por um laço, ou faça cada chamada resolver metade do problema.', en: 'On a large input, the calls pile up more than 900 deep. Swap the recursion for a loop, or make each call solve half of the problem.' }); break;
       case 'grande': p(f ? { pt: `Nos casos pequenos deu certo. Numa entrada grande, parou na linha ${f.linha}: ${f.pt}`, en: `It worked on the small cases. On a large input, it stopped on line ${f.linha}: ${f.en}` } : { pt: 'Nos casos pequenos deu certo, e numa entrada grande a resposta veio errada. Confira o que muda quando há milhares de itens ou muitos valores iguais.', en: 'It worked on the small cases, and on a large input the answer was wrong. Check what changes with thousands of items or many equal values.' }); break;
@@ -238,6 +240,7 @@ export async function abrirMissao(m, I, raiz, X) {
     if (r.fase === 'falha' && f.extra?.locais) corpo.push(h('p', { class: 'small' }, Object.entries(f.extra.locais).map(([k, v]) => `${k} = ${v}`).join(' · ')));
     return [dizer(M.quem, 'nao', tit, ...corpo), quadro, itens(r.lista), custo(r.medida)];
   }
+  const eixo = r => r.medida.eixo || { pt: 'n', en: 'n' };
   const alvoUnico = e => e.programas.length === 1;
 
   const topo = h('header', { class: 'of-topo' }, h('div', { class: 'of-envelope of-linha' },
@@ -266,6 +269,7 @@ const LINGUA = [
   [['troque(v, i, j)   copie(v)   pedaço(v, i, j)', 'swap(v, i, j)   copy(v)   slice(v, i, j)'], ['`pedaço` inclui as duas pontas', '`slice` includes both ends']],
   [['lista(n, 0)   tabela(l, c, 0)', 'list(n, 0)   table(r, c, 0)'], ['n casas com 0; l linhas de c colunas', 'n slots holding 0; r rows of c columns']],
   [['mapa()   conjunto()   fila()   heap()', 'map()   set()   queue()   heap()'], ['`m[chave] ← valor`, `x em m`, `remova(m, chave)`, `ponha(h, prioridade, item)`, `tire_menor(h)`', '`m[key] ← value`, `x in m`, `remove(m, key)`, `push(h, priority, item)`, `pop_min(h)`']],
+  [['f[0]   h[0]', 'f[0]   h[0]'], ['olham a frente da fila e o par `[prioridade, item]` do menor do heap, sem tirar', 'look at the front of the queue and at the heap\'s smallest `[priority, item]` pair, without taking them out']],
   [['mínimo máximo soma abs piso teto', 'min max sum abs floor ceil'], ['e também `ordenada(v)` e `invertida(v)`, que devolvem uma lista nova', 'and also `sorted(v)` and `reversed(v)`, which return a new list']],
 ];
 function ajudaLingua() {

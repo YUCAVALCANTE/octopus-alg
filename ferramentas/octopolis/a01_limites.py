@@ -249,7 +249,7 @@ função vazao_minima(tanques, horas):
     senão: ini ← meio + 1
   devolva ini
 """, "Um resto de água também ocupa uma hora inteira. Com `div` você perdeu esse pedaço: a conta das horas arredonda para **cima**.", "Leftover water also takes a whole hour. With `div` you lost that part: the hours round **up**.")],
-        sorteio={"g": "tanques", "n": [1, 6], "vezes": 50}, grande={"g": "tanques_grandes", "ns": [16, 64, 256], "lim": ["n", 200]},
+        sorteio={"g": "tanques", "n": [1, 6], "vezes": 50}, grande={"g": "tanques_grandes", "ns": [16, 64, 256], "lim": ["n", 400], "nome": P("O(n log t)", "O(n log t)"), "onde": P("`t` é o maior tanque", "`t` is the largest tank")},
         exemplo="vazao_minima([3, 6, 7, 11], 8)", sozinho=True)],
     ("A busca binária exige ordem, ou uma pergunta que vire de não para sim uma vez só. Se os dados mudam o tempo todo, manter a lista ordenada custa O(n) por inserção, e aí uma árvore equilibrada (missão “A árvore que se equilibra”) serve melhor.", "Binary search needs order, or a question that flips from no to yes only once. If the data changes all the time, keeping the list sorted costs O(n) per insertion, and a balanced tree (the “The tree that balances itself” mission) is a better fit."),
     ("Em Python, `bisect_left` e `bisect_right` são exatamente estas fronteiras. O `git bisect` usa a mesma ideia para achar a primeira versão com defeito. “Buscar na resposta” aparece no dimensionamento de servidores, filas e prazos.", "In Python, `bisect_left` and `bisect_right` are exactly these boundaries. `git bisect` uses the same idea to find the first faulty version. “Searching the answer” shows up when sizing servers, queues and deadlines."),

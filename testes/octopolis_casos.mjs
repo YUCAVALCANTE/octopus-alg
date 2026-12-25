@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { entradas } from '../js/octopolis/provas.js';
 import { compilar, maquina, copiar, lerChamada, Registro, Mapa, Conjunto } from '../js/octopolis/lingua.js';
+import { EXTRAS } from './octopolis_python_extra.mjs';
 import { paraPython } from '../js/octopolis/python.js';
 
 const le = f => JSON.parse(readFileSync(new URL('../conteudo/avancado/' + f, import.meta.url), 'utf8'));
@@ -21,4 +22,5 @@ for (const { id } of le('indice.json').missoes) for (const lang of ['pt', 'en'])
     [e.solucao, ...(e.outras || [])].forEach((s, k) => lote(`${e.id} ${lang} ${k}`, s[lang] + motor, (e.prova || e.chama)[lang], [...fixos, ...soltos].map(c => c.args)));
   }
 }
+for (const [nome, cod, f, args, trecho] of EXTRAS) { lote(nome, cod, f, args); lotes.at(-1).trecho = trecho; }
 console.log(JSON.stringify(lotes));

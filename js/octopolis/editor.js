@@ -22,7 +22,16 @@ export function colorir(txt) {
 export function codigoLido(txt, rotulo, numeros = true) {
   const linhas = txt.replace(/\n$/, '').split('\n').map((l, i) => h('span', { class: 'cl', 'data-l': i + 1 }, numeros ? h('span', { class: 'cl-n', 'aria-hidden': 'true' }, String(i + 1)) : null, h('span', { class: 'cl-t' }, colorir(l), '\n')));
   const el = h('pre', { class: `codigo ${numeros ? '' : 'sem-n'}`, tabindex: '0', role: 'region', 'aria-label': rotulo || L('Programa', 'Program') }, h('code', {}, linhas));
-  return { el, marcar: n => linhas.forEach((l, i) => l.classList.toggle('agora', i + 1 === n)) };
+  rola(el); return { el, marcar: n => linhas.forEach((l, i) => l.classList.toggle('agora', i + 1 === n)) };
+}
+
+// Uma área que rola de lado esmaece na borda em que ainda há conteúdo: a linha comprida não parece cortada
+const olho = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => (e.target.dataset.rola !== undefined ? e.target : e.target.parentElement)?.dispatchEvent(new Event('medir')))) : null;
+export function rola(el) {
+  const medir = () => { const sobra = el.scrollWidth - el.clientWidth; el.dataset.rola = sobra < 3 ? '' : (el.scrollLeft > 2 ? 'e' : '') + (el.scrollLeft < sobra - 2 ? 'd' : ''); };
+  el.dataset.rola = ''; el.addEventListener('scroll', medir, { passive: true }); el.addEventListener('medir', medir);
+  olho?.observe(el); if (el.firstElementChild) olho?.observe(el.firstElementChild);
+  return el;
 }
 
 const SIMBOLOS = [['←', 'recebe', 'gets'], ['≤', 'menor ou igual', 'less than or equal'], ['≥', 'maior ou igual', 'greater than or equal'], ['≠', 'diferente', 'not equal'], ['×', 'vezes', 'times'], ['[ ]', 'colchetes', 'brackets'], [':', 'dois-pontos', 'colon']];
@@ -30,7 +39,7 @@ const SIMBOLOS = [['←', 'recebe', 'gets'], ['≤', 'menor ou igual', 'less tha
 export function editor({ valor, rotulo, aoMudar, aoConferir, linhas = 8, simples = false, descrito }) {
   const cor = h('pre', { class: 'ed-cor', 'aria-hidden': 'true' }), nums = h('div', { class: 'ed-num', 'aria-hidden': 'true' }), faixa = h('div', { class: 'ed-faixa', hidden: true });
   const area = h('textarea', { class: 'ed-txt', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'aria-label': rotulo, 'aria-describedby': descrito || null });
-  const rolagem = h('div', { class: 'ed-area' }, h('div', { class: 'ed-folha' }, faixa, cor, area));
+  const rolagem = rola(h('div', { class: 'ed-area' }, h('div', { class: 'ed-folha' }, faixa, cor, area)));
   let solto = false, marcada = 0;
   const pintar = () => {
     cor.replaceChildren(colorir(area.value), '\n');
@@ -70,7 +79,7 @@ export function editor({ valor, rotulo, aoMudar, aoConferir, linhas = 8, simples
   const barra = h('div', { class: 'ed-barra', role: 'group', 'aria-label': L('Símbolos', 'Symbols') },
     SIMBOLOS.slice(0, simples ? 5 : 7).map(([c, pt, en]) => h('button', { type: 'button', class: 'ed-tecla', 'aria-label': L(pt, en), title: L(pt, en), onpointerdown: e => e.preventDefault(), onclick: () => { if (c === '[ ]') { escrever('[]'); area.setSelectionRange(area.selectionStart - 1, area.selectionStart - 1); } else escrever(c === ':' ? ':' : /\s$/.test(area.value.slice(0, area.selectionStart)) || !area.value ? c + ' ' : ` ${c} `); } }, c)),
     simples ? null : [['⇥', L('Recuar a linha', 'Indent the line'), false], ['⇤', L('Tirar o recuo', 'Unindent the line'), true]].map(([c, r, volta]) => h('button', { type: 'button', class: 'ed-tecla', 'aria-label': r, title: r, onpointerdown: e => e.preventDefault(), onclick: () => recuar(volta) }, c)));
-  const el = h('div', { class: `ed ${simples ? 'simples' : ''}` }, barra, h('div', { class: 'ed-corpo' }, simples ? null : nums, rolagem));
+  rola(barra); const el = h('div', { class: `ed ${simples ? 'simples' : ''}` }, barra, h('div', { class: 'ed-corpo' }, simples ? null : nums, rolagem));
   area.value = valor; pintar();
   return { el, area, marcar, valor: () => area.value, por(v) { area.focus(); area.select(); escrever(v); area.setSelectionRange(0, 0); if (area.value !== v) { area.value = v; area.dispatchEvent(new Event('input')); } } };
 }

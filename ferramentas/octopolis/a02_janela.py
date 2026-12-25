@@ -180,7 +180,7 @@ função maior_sem_repetir(s):
     melhor ← máximo(melhor, fim - ini + 1)
   devolva melhor
 """],
-        sorteio={"g": "palavra", "n": [0, 12], "vezes": 60}, grande={"g": "texto_variado", "ns": [128, 512, 2048], "lim": ["n", 45]},
+        sorteio={"g": "palavra", "n": [0, 12], "vezes": 60}, grande={"g": "texto_variado", "ns": [128, 512, 2048], "lim": ["n", 60]},
         exemplo='maior_sem_repetir("abcbdaef")'),
 
      programa(

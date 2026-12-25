@@ -2,7 +2,7 @@
 // o heap como árvore, a floresta de grupos, o grafo, a tabela e o "desenho do nado": que posição foi tocada em cada passo.
 import { L, getLang } from '../jogo/i18n.js';
 import { h, s } from '../jogo/ui.js';
-import { colorir } from './editor.js';
+import { colorir, rola } from './editor.js';
 
 const T = () => getLang() === 'en' ? { v: 'true', f: 'false', n: 'none' } : { v: 'verdadeiro', f: 'falso', n: 'nada' };
 const numero = x => Number.isInteger(x) ? String(x) : String(Math.round(x * 1e4) / 1e4);
@@ -32,17 +32,17 @@ function casas(nome, v, foto, pont, barras) {
     barras && !fora ? h('span', { class: 'barra-v' }, h('i', { style: `height:${Math.round(Math.max(0, x) / max * 72) + 2}px` })) : null,
     h('span', { class: 'valor' }, fora ? '' : txt(x, 18).replace(typeof v === 'string' ? /"/g : /$^/, '')), h('span', { class: 'indice' }, fora && i < 0 ? '-1' : String(i)));
   return h('div', { class: 'var-lista' }, h('p', { class: 'var-nome' }, nome, h('span', {}, n === 1 ? L('1 item', '1 item') : L(`${n} itens`, `${n} items`))),
-    n || acima[0] ? h('ol', { class: `casas-l ${Object.keys(acima).length ? 'com-ponta' : ''}`, tabindex: '0', 'aria-label': `${nome}: ${txt(v, 200)}` }, acima[-1] ? casa(null, -1, true) : null, itens.map((x, i) => casa(x, i)), n > itens.length ? h('li', { class: 'casa-l mais' }, '…') : acima[n] ? casa(null, n, true) : null) : h('p', { class: 'var-vazia' }, L('vazia', 'empty')));
+    n || acima[0] ? rola(h('ol', { class: `casas-l ${Object.keys(acima).length ? 'com-ponta' : ''}`, tabindex: '0', 'aria-label': `${nome}: ${txt(v, 200)}` }, acima[-1] ? casa(null, -1, true) : null, itens.map((x, i) => casa(x, i)), n > itens.length ? h('li', { class: 'casa-l mais' }, '…') : acima[n] ? casa(null, n, true) : null)) : h('p', { class: 'var-vazia' }, L('vazia', 'empty')));
 }
 function tabela(nome, v, foto) {
   const lin = new Map(v.v.map((l, i) => [l.id, i])), leu = new Set(), gravou = new Set(); foto.toq.forEach(([o, j, m]) => { if (lin.has(o)) (m ? gravou : leu).add(lin.get(o) + ',' + j); });
   return h('div', { class: 'var-lista' }, h('p', { class: 'var-nome' }, nome, h('span', {}, L(`${v.n} linhas × ${v.v[0].n} colunas`, `${v.n} rows × ${v.v[0].n} columns`))),
-    h('div', { class: 'tab-r', tabindex: '0', role: 'group', 'aria-label': `${nome}: ${txt(v, 300)}` }, h('table', { class: 'tab-t' }, h('thead', {}, h('tr', {}, h('td'), v.v[0].v.map((_, j) => h('th', { scope: 'col' }, String(j))))),
-      h('tbody', {}, v.v.map((l, i) => h('tr', {}, h('th', { scope: 'row' }, String(i)), l.v.map((x, j) => h('td', { class: gravou.has(i + ',' + j) ? 'gravou' : leu.has(i + ',' + j) ? 'leu' : null }, txt(x)))))))));
+    rola(h('div', { class: 'tab-r', tabindex: '0', role: 'group', 'aria-label': `${nome}: ${txt(v, 300)}` }, h('table', { class: 'tab-t' }, h('thead', {}, h('tr', {}, h('td'), v.v[0].v.map((_, j) => h('th', { scope: 'col' }, String(j))))),
+      h('tbody', {}, v.v.map((l, i) => h('tr', {}, h('th', { scope: 'row' }, String(i)), l.v.map((x, j) => h('td', { class: gravou.has(i + ',' + j) ? 'gravou' : leu.has(i + ',' + j) ? 'leu' : null }, txt(x))))))))));
 }
 const no = (x, y, t, c = '', r = 17) => s('g', { class: `g-no ${c}` }, s('circle', { cx: x, cy: y, r }), s('text', { x, y: y + 5 }, t));
 const rotuloG = (x, y, t, c = 'g-rot') => s('text', { x, y, class: c }, t);
-const desenho = (nome, w, a, filhos, desc) => h('div', { class: 'var-lista' }, h('p', { class: 'var-nome' }, nome), s('svg', { viewBox: `0 0 ${w} ${a}`, class: 'desenho', width: Math.round(w), role: 'img', 'aria-label': `${nome}: ${desc}` }, filhos));
+const desenho = (nome, w, a, filhos, desc) => h('div', { class: 'var-lista' }, h('p', { class: 'var-nome' }, nome), rola(h('div', { class: 'des-r', tabindex: w > 270 ? '0' : null, role: w > 270 ? 'group' : null, 'aria-label': w > 270 ? nome : null }, s('svg', { viewBox: `0 0 ${w} ${a}`, class: 'desenho', width: Math.round(w), role: 'img', 'aria-label': `${nome}: ${desc}` }, filhos))));
 
 function heap(nome, v, foto) { // a lista desenhada como árvore: filhos de i em 2i + 1 e 2i + 2
   const it = v.t === 'heap' ? v.v.map(x => x[0]) : v.v, n = Math.min(it.length, 31); if (!n) return null;

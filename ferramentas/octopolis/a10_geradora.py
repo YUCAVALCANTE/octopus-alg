@@ -112,7 +112,7 @@ função rede_minima(n, arestas):
     acrescente(dentro, melhor[1]); acrescente(dentro, melhor[2])
   devolva total
 """, "Certo: é o Prim que relê todas as arestas a cada torre, `n × m`. Ordene uma vez só e use os grupos.", "Right: it is the Prim that rereads every edge for each tower, `n × m`. Sort just once and use the groups.", lenta=True)],
-        sorteio={"g": "rede", "n": [1, 7], "vezes": 60}, grande={"g": "rede", "ns": [64, 256, 1024], "lim": ["nlog", 90]}, exemplo="rede_minima(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]])", desenho={"tipo": "grafo", "de": "arestas"}),
+        sorteio={"g": "rede", "n": [1, 7], "vezes": 60}, grande={"g": "rede", "ns": [64, 256, 1024], "lim": ["nlog", 90], "nome": P("O(m log m)", "O(m log m)"), "onde": P("`m` é o número de cabos", "`m` is the number of cables")}, exemplo="rede_minima(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]])", desenho={"tipo": "grafo", "de": "arestas"}),
 
      contraexemplo(
         ("Cada torre escolhe a sua", "Each tower picks its own"),
@@ -131,7 +131,7 @@ função rede_minima(n, arestas):
 """, "cada torre com o seu cabo mais barato", "each tower with its own cheapest cable", "Dois pares de torres muito próximas escolhem uma à outra, e ninguém paga a ligação entre os pares: a cidade fica dividida.", "Two pairs of very close towers choose each other, and nobody pays for the link between the pairs: the city stays split.")],
         KRUSKAL, "rede_minima", "4, [[1, 0, 1], [1, 2, 3], [9, 1, 2]]", "mapa_ligado",
         [("Quantos cabos a regra compra, no mínimo? Quando duas torres escolhem **o mesmo** cabo, ela compra menos.", "How many cables does the rule buy, at least? When two towers choose **the same** cable, it buys fewer."), ("Procure um mapa em que as torres formam casais: a 0 com a 1, a 2 com a 3.", "Look for a map where the towers form couples: 0 with 1, 2 with 3."), ("Dois cabos baratos, um em cada casal, e um cabo caro entre os casais. Ninguém escolhe o caro.", "Two cheap cables, one per couple, and an expensive cable between the couples. Nobody chooses the expensive one.")],
-        ("Cada escolha era segura, e faltou **repetir**. Junte os grupos formados e deixe cada **grupo** escolher seu cabo mais barato para fora, até sobrar um: esse é o algoritmo de Borůvka, de 1926, o mais antigo dos três e o preferido quando se roda em paralelo.", "Every choice was safe; what was missing was to **repeat**. Merge the groups formed and let each **group** choose its cheapest cable going out, until one is left: that is Borůvka's algorithm, from 1926, the oldest of the three and the favourite for running in parallel."),
+        ("Cada escolha era segura, e faltou **repetir**. Junte os grupos formados e deixe cada **grupo** escolher seu cabo mais barato para fora, até sobrar um: esse é o algoritmo de Borůvka, de 1926, o mais antigo dos três e um favorito para rodar em paralelo. Com custos empatados, ele precisa de um desempate fixo, como o número do cabo; sem isso, as escolhas podem fechar um ciclo.", "Every choice was safe; what was missing was to **repeat**. Merge the groups formed and let each **group** choose its cheapest cable going out, until one is left: that is Borůvka's algorithm, from 1926, the oldest of the three and a favourite for running in parallel. When costs tie, it needs a fixed tie-break, such as the cable's number; without one, the choices may close a cycle."),
         base="3, [[2, 0, 1], [3, 1, 2]]", fracas=["3, [[2, 0, 1], [3, 1, 2]]", "4, [[1, 0, 1], [2, 1, 2], [3, 2, 3]]"], forma=("O número de torres, uma vírgula e a lista de cabos `[custo, a, b]`.", "The number of towers, a comma and the list of cables `[cost, a, b]`.")),
 
      programa(
@@ -159,7 +159,7 @@ função rede_prim(viz):
         [("É quase o Dijkstra do Mundo 10. O que muda é o número que vai para o heap.", "It is almost the Dijkstra from World 10. What changes is the number that goes into the heap."),
          ("Tire o cabo mais barato. Se a torre já está dentro, ignore. Se não, ela entra, e os cabos dela vão para o heap.", "Take the cheapest cable. If the tower is already inside, skip it. If not, it comes in, and its cables go into the heap."),
          ("Ponha no heap só o preço do **cabo**, `ponha(h, w, y)`, sem somar o caminho desde a origem.", "Push only the price of the **cable**, `push(h, w, y)`, without adding the path from the start.")],
-        ("Uma letra separa os dois algoritmos: Prim guarda `w`, Dijkstra guarda `d + w`. O primeiro minimiza a obra inteira; o segundo, a viagem de cada torre até a origem. Os dois raramente dão a mesma árvore.", "A single term separates the two algorithms: Prim stores `w`, Dijkstra stores `d + w`. The first minimises the whole job; the second, each tower's trip to the source. They rarely give the same tree."),
+        ("Uma letra separa os dois algoritmos: Prim guarda `w`, Dijkstra guarda `d + w`. O primeiro minimiza a obra inteira; o segundo, a viagem de cada torre até a origem. No mesmo mapa, os dois podem dar árvores diferentes.", "A single term separates the two algorithms: Prim stores `w`, Dijkstra stores `d + w`. The first minimises the whole job; the second, each tower's trip to the source. On the same map, the two can give different trees."),
         erradas=[errada("""
 função rede_prim(viz):
   dentro ← conjunto(); total ← 0; dist ← lista(tamanho(viz), infinito); dist[0] ← 0
@@ -187,7 +187,7 @@ função rede_prim(viz):
         se não (y em dentro): ponha(h, w, y)
   devolva total
 """, "Uma torre pode estar no heap mais de uma vez. Some o custo só quando ela **entra**, depois de conferir `dentro`.", "A tower may be in the heap more than once. Add the cost only when it **comes in**, after checking `inside`.")],
-        sorteio={"g": "rede_viz", "n": [1, 7], "vezes": 60}, grande={"g": "rede_viz", "ns": [64, 256, 1024], "lim": ["nlog", 60]}, exemplo="rede_prim([[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]])", desenho={"tipo": "vizinhos", "de": "viz", "marca": "dentro"}),
+        sorteio={"g": "rede_viz", "n": [1, 7], "vezes": 60}, grande={"g": "rede_viz", "ns": [64, 256, 1024], "lim": ["nlog", 60], "nome": P("O(m log m)", "O(m log m)"), "onde": P("`m` é o número de cabos", "`m` is the number of cables")}, exemplo="rede_prim([[[1, 2], [2, 3]], [[0, 2], [2, 2]], [[0, 3], [1, 2]]])", desenho={"tipo": "vizinhos", "de": "viz", "marca": "dentro"}),
 
      programa(
         ("Com k geradores", "With k generators"),
@@ -209,7 +209,7 @@ função com_geradores(n, arestas, k):
         [("Com `k` geradores, a cidade pode ficar dividida em até `k` redes. O que o Kruskal faz com o número de redes a cada cabo aceito?", "With `k` generators, the city can stay split into up to `k` networks. What does Kruskal do to the number of networks at each accepted cable?"),
          ("Comece com `n` redes. Cada cabo aceito tira uma. Quando dá para parar?", "Start with `n` networks. Each accepted cable removes one. When can you stop?"),
          ("É o Kruskal da etapa 2 com uma linha a mais: `se redes ≤ k: pare`, **antes** de aceitar o próximo cabo.", "It is the Kruskal from stage 2 with one more line: `if networks ≤ k: break`, **before** accepting the next cable.")],
-        ("Parar o Kruskal cedo dá a divisão ideal em `k` grupos. É um método clássico de agrupar dados: troque “custo do cabo” por “diferença entre dois clientes” e você separa clientes parecidos em `k` famílias.", "Stopping Kruskal early gives the ideal split into `k` groups. It is a classic way to cluster data: swap “cable cost” for “difference between two customers” and you split similar customers into `k` families."),
+        ("Parar o Kruskal cedo gasta o mínimo para ficar com `k` grupos e ainda deixa os grupos o mais longe possível uns dos outros. É um método clássico de agrupar dados, o da ligação simples: troque “custo do cabo” por “diferença entre dois clientes” e você separa clientes parecidos em `k` famílias.", "Stopping Kruskal early spends the least to end up with `k` groups, and it also leaves the groups as far apart as possible. It is a classic way to cluster data, called single linkage: swap “cable cost” for “difference between two customers” and you split similar customers into `k` families."),
         erradas=[errada("""
 função com_geradores(n, arestas, k):
   total ← 0; usadas ← 0
@@ -232,7 +232,7 @@ função com_geradores(n, arestas, k):
       se redes ≤ k: pare
   devolva total
 """, "A parada vem tarde: quando já há geradores para todas as torres, você ainda compra um cabo. Confira antes de unir.", "The stop comes too late: when there are already generators for every tower, you still buy a cable. Check before joining.")],
-        sorteio={"g": "rede_k", "n": [1, 7], "vezes": 80}, grande={"g": "rede_k", "ns": [64, 256, 1024], "lim": ["nlog", 90]}, exemplo="com_geradores(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2)", sozinho=True, desenho={"tipo": "grafo", "de": "arestas"})],
+        sorteio={"g": "rede_k", "n": [1, 7], "vezes": 80}, grande={"g": "rede_k", "ns": [64, 256, 1024], "lim": ["nlog", 90], "nome": P("O(m log m)", "O(m log m)"), "onde": P("`m` é o número de cabos", "`m` is the number of cables")}, exemplo="com_geradores(4, [[1, 0, 1], [2, 1, 2], [3, 0, 2], [9, 2, 3]], 2)", sozinho=True, desenho={"tipo": "grafo", "de": "arestas"})],
     ("A rede mínima não aguenta falhas: tirar qualquer cabo divide a cidade. Redes de verdade gastam mais para ter caminhos de reserva. E ela não serve para achar a menor rota entre dois pontos.", "The minimum network can't take failures: removing any cable splits the city. Real networks spend more to have spare paths. And it is no good for finding the shortest route between two points."),
     ("Projeto de redes de água, luz e fibra, agrupamento de dados e aproximações para o problema do caixeiro-viajante, que aparece na Missão 14. Em Python, `networkx.minimum_spanning_tree` faz o trabalho.", "Designing water, power and fibre networks, clustering data and approximations for the travelling salesman problem, which shows up in Mission 14. In Python, `networkx.minimum_spanning_tree` does the job."),
     {"travessias": "crossings", "dentro": "inside", "mais_barata": "cheapest", "una": "join", "tam": "sizes", "rede_minima": "cheapest_network", "ligadas": "linked", "escolhe": "choice", "usadas": "used", "rede_prim": "prim_network", "com_geradores": "with_generators", "redes": "networks"},

@@ -111,7 +111,7 @@ função indexe(docs):
       se não (i em indice[p]): acrescente(indice[p], i)
   devolva indice
 """, "Certo, mas `i em indice[p]` percorre a lista inteira. Para palavras muito comuns fica quadrático. Só o último pode ser repetido.", "Right, but `i in index[p]` walks the whole list. For very common words it becomes quadratic. Only the last one can be a repeat.", lenta=True)],
-        sorteio={"g": "diarios", "n": [0, 5], "vezes": 50}, grande={"g": "diarios_grandes", "ns": [64, 256, 1024], "lim": ["n", 90]}, exemplo='indexe([["coral", "sal"], ["mar"], ["mar", "coral"]])', desenho={"de": "indice"}),
+        sorteio={"g": "diarios", "n": [0, 5], "vezes": 50}, grande={"g": "diarios_grandes", "ns": [64, 256, 1024], "lim": ["n", 90], "nome": P("O(p)", "O(p)"), "eixo": P("p", "p"), "onde": P("`p` é o total de palavras", "`p` is the total number of words")}, exemplo='indexe([["coral", "sal"], ["mar"], ["mar", "coral"]])', desenho={"de": "indice"}),
 
      programa(
         ("Peça 2: os que estão nas duas listas", "Part 2: those in both lists"),
@@ -180,7 +180,7 @@ função distancias(viz, origem):
         dist[y] ← w; ponha(h, w, y)
   devolva dist
 """, "Você guardou só o último canal. A distância até `y` é a distância até `x` **mais** o canal: `d + w`.", "You stored only the last canal. The distance to `y` is the distance to `x` **plus** the canal: `d + w`.")],
-        sorteio={"g": "grutas_origem", "n": [1, 7], "vezes": 60}, grande={"g": "grutas_origem", "ns": [64, 256, 1024], "lim": ["nlog", 70]}, exemplo="distancias([[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], 0)", desenho={"tipo": "vizinhos", "de": "viz"}),
+        sorteio={"g": "grutas_origem", "n": [1, 7], "vezes": 60}, grande={"g": "grutas_origem", "ns": [64, 256, 1024], "lim": ["nlog", 70], "nome": P("O(m log m)", "O(m log m)"), "onde": P("`m` é o número de canais", "`m` is the number of canals")}, exemplo="distancias([[[1, 9], [2, 2]], [[0, 9], [2, 3]], [[0, 2], [1, 3]]], 0)", desenho={"tipo": "vizinhos", "de": "viz"}),
 
      programa(
         ("O projeto: planeje o mergulho", "The project: plan the dive"),
@@ -242,7 +242,7 @@ função planeje(docs, onde, viz, termos, origem):
   para cada d, i em ordenada(pares): acrescente(resposta, i)
   devolva resposta
 """],
-        sorteio={"g": "mergulho", "n": [1, 6], "vezes": 120}, grande={"g": "mergulho_grande", "ns": [32, 128, 512], "lim": ["nlog", 130]}, exemplo='planeje([["coral", "sal"], ["mar"], ["sal", "coral"]], [0, 1, 1], [[[1, 4]], [[0, 4]]], ["coral", "sal"], 1)', sozinho=True, desenho={"tipo": "vizinhos", "de": "viz"}),
+        sorteio={"g": "mergulho", "n": [1, 6], "vezes": 120}, grande={"g": "mergulho_grande", "ns": [32, 128, 512], "lim": ["nlog", 130], "nome": P("O(t log t)", "O(t log t)"), "onde": P("`t` é o tamanho de toda a entrada", "`t` is the size of the whole input")}, exemplo='planeje([["coral", "sal"], ["mar"], ["sal", "coral"]], [0, 1, 1], [[[1, 4]], [[0, 4]]], ["coral", "sal"], 1)', sozinho=True, desenho={"tipo": "vizinhos", "de": "viz"}),
 
      contraexemplo(
         ("Ataque o programa dos outros", "Attack other people's programs"),

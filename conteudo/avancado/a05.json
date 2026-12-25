@@ -462,7 +462,7 @@
     ],
     "lim": [
      "n",
-     48
+     60
     ]
    },
    "exemplo": {
@@ -621,7 +621,15 @@
     "cel": [
      "1",
      60
-    ]
+    ],
+    "nome": {
+     "pt": "O(n log k)",
+     "en": "O(n log k)"
+    },
+    "nome_cel": {
+     "pt": "O(k)",
+     "en": "O(k)"
+    }
    },
    "exemplo": {
     "pt": "maiores([4, 9, 1, 7, 9, 3], 3)",
