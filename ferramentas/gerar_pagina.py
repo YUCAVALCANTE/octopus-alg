@@ -450,6 +450,7 @@ def jogo():
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/jogo.css?v=2">
 <link rel="stylesheet" href="css/mar.css?v=2">
+<link rel="stylesheet" href="css/octopolis.css?v=1">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {json_ld()}
