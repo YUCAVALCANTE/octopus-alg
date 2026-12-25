@@ -47,7 +47,7 @@ export function paraPython(txt) {
       case 'lista': return !v.length ? '[]' : `[${v[1] ?? 'None'}] * ${X(e.vs[0], 7)}`;
       case 'tabela': return `[[${v[2]}] * ${X(e.vs[1], 7)} for _ in range(${v[0]})]`;
       case 'mapa': return '{}'; case 'conjunto': return `set(${v[0] ?? ''})`; case 'fila': usa.add('deque'); return `deque(${v[0] ?? ''})`; case 'heap': return '[]';
-      case 'ponha': usa.add('heapq'); return `heapq.heappush(${v[0]}, (${v[1]}, ${v[2]}))`; case 'tire_menor': usa.add('heapq'); return `heapq.heappop(${v[0]})`;
+      case 'ponha': usa.add('heapq'); return `heapq.heappush(${v[0]}, (${v[1]}, ${v[2] === 'None' ? 0 : v[2]}))`; case 'tire_menor': usa.add('heapq'); return `heapq.heappop(${v[0]})`;
       case 'pedaco': return `${alvo}[${v[1]}:${maisUm(e.vs[2], 1)}]`; case 'copie': return `${alvo}.copy()`; case 'ordenada': return `sorted(${v[0]})`; case 'invertida': return `${alvo}[::-1]`;
       case 'minimo': return `min(${v.join(', ')})`; case 'maximo': return `max(${v.join(', ')})`; case 'soma': return `sum(${v[0]})`; case 'abs': return `abs(${v[0]})`;
       case 'piso': case 'teto': case 'log2': usa.add('math'); return `math.${{ piso: 'floor', teto: 'ceil', log2: 'log2' }[q]}(${v[0]})`;

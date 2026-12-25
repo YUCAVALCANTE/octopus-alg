@@ -41,7 +41,7 @@ function comparar(ex, args, r, certo) {
 }
 const mesma = (a, b) => (a.falha ? !!b.falha && a.falha.tipo === b.falha.tipo : !b.falha && iguais(a.v, b.v) && iguais(a.depois, b.depois));
 
-function entradas(ex, lang, semente) {
+export function entradas(ex, lang, semente) {
   const dic = lang === 'en' ? ex.campos : null, fixos = ex.casos.map(c => ({ nome: c.nome, args: lerValores(c.args[lang]) }));
   const soltos = [];
   if (ex.sorteio) { const { g, n, vezes = 40 } = ex.sorteio, r = sorteador(semente); for (let k = 0; k < vezes; k++) { const t = n[0] + Math.floor(r() * (n[1] - n[0] + 1)); soltos.push({ args: campos(GERADORES[g](t, r).args, dic) }); } }
