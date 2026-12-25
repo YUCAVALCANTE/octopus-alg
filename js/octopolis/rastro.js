@@ -32,7 +32,7 @@ function casas(nome, v, foto, pont, barras) {
     barras && !fora ? h('span', { class: 'barra-v' }, h('i', { style: `height:${Math.round(Math.max(0, x) / max * 72) + 2}px` })) : null,
     h('span', { class: 'valor' }, fora ? '' : txt(x, 18).replace(typeof v === 'string' ? /"/g : /$^/, '')), h('span', { class: 'indice' }, fora && i < 0 ? '-1' : String(i)));
   return h('div', { class: 'var-lista' }, h('p', { class: 'var-nome' }, nome, h('span', {}, n === 1 ? L('1 item', '1 item') : L(`${n} itens`, `${n} items`))),
-    n || acima[0] ? h('ol', { class: `casas-l ${Object.keys(acima).length ? 'com-ponta' : ''}`, tabindex: '0', role: 'group', 'aria-label': `${nome}: ${txt(v, 200)}` }, acima[-1] ? casa(null, -1, true) : null, itens.map((x, i) => casa(x, i)), n > itens.length ? h('li', { class: 'casa-l mais' }, '…') : acima[n] ? casa(null, n, true) : null) : h('p', { class: 'var-vazia' }, L('vazia', 'empty')));
+    n || acima[0] ? h('ol', { class: `casas-l ${Object.keys(acima).length ? 'com-ponta' : ''}`, tabindex: '0', 'aria-label': `${nome}: ${txt(v, 200)}` }, acima[-1] ? casa(null, -1, true) : null, itens.map((x, i) => casa(x, i)), n > itens.length ? h('li', { class: 'casa-l mais' }, '…') : acima[n] ? casa(null, n, true) : null) : h('p', { class: 'var-vazia' }, L('vazia', 'empty')));
 }
 function tabela(nome, v, foto) {
   const lin = new Map(v.v.map((l, i) => [l.id, i])), leu = new Set(), gravou = new Set(); foto.toq.forEach(([o, j, m]) => { if (lin.has(o)) (m ? gravou : leu).add(lin.get(o) + ',' + j); });

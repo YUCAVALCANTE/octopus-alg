@@ -46,3 +46,29 @@ jobs:
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
+
+  # Octópolis, o nível avançado: conteúdo, interpretador, provas e tela, num job próprio para não alongar o primeiro.
+  octopolis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Missões geradas a partir das fontes
+        run: python3 ferramentas/gerar_avancado.py --conferir
+      - name: Sintaxe do JavaScript
+        run: for f in js/octopolis/*.js; do node --check "$f"; done
+      - name: Soluções passam e erros conhecidos falham
+        run: node testes/octopolis.mjs
+      - name: A tradução para Python dá as mesmas respostas
+        run: python3 testes/octopolis_python.py
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Navegador (as 15 missões, progresso antigo, conta e acessibilidade)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/octopolis_tela.mjs http://localhost:8765/

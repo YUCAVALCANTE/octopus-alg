@@ -149,6 +149,15 @@ function desenharMorro(b, k) {
 const clamp = (x, W) => Math.max(0, Math.min(W, x)), clampX = clamp;
 const altura = (pts, x) => { for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [a, b] = [pts[i - 1], pts[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return pts.at(-1)[1]; };
 
+// ---------- na Coleção: contagem própria, fora das conquistas do curso ----------
+export function colecaoCidade(I, X) {
+  const r = resumoCidade(I, X), toda = r.prontas === r.total;
+  return h('section', { class: 'colecao-cidade', 'aria-labelledby': 'cc-t' },
+    h('h2', { id: 'cc-t' }, L('Nível avançado', 'Advanced level')),
+    h('p', {}, toda ? L('As 15 construções de Octópolis estão acesas. ', 'All 15 buildings of Octopolis are lit. ') : L(`${r.prontas} de ${r.total} construções acesas em Octópolis. `, `${r.prontas} of ${r.total} buildings lit in Octopolis. `), L('Esta contagem é separada das conquistas do curso.', 'This count is separate from the course achievements.')),
+    h('ol', { class: `cc-rua ${toda ? 'toda' : ''}` }, I.missoes.map((m, i) => { const q = situacao(m, X); return h('li', {}, h('a', { href: `#/octopolis/${m.id}` }, predio(m.predio, q.estado, '#2A2350', '', .3), h('span', {}, tx(m.titulo)), h('span', { class: 'visualmente-oculto' }, { pronta: L(', pronta', ', finished'), obra: L(', em obra', ', under construction'), aberta: L(', aberta', ', open'), fechada: L(', fechada', ', closed') }[q.estado]))); })));
+}
+
 // ---------- a entrada no início do jogo ----------
 export function faixaCidade(I, X) {
   const r = resumoCidade(I, X), vis = ['escadaria', 'comporta', 'guindaste', 'silos', 'farol', 'torres', 'armazem', 'caracol'];

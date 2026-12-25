@@ -73,9 +73,20 @@ Seis bancadas novas, todas operáveis só com teclado e com texto equivalente pa
 
 O axe (WCAG 2.2 AA) passou com 0 problemas também nessas bancadas, em computador e celular (testes/acessibilidade.mjs agora abre uma lição de cada tipo). O teste de ponta a ponta (testes/jogo.mjs) joga as 60 lições e desafios até o fim.
 
+## Octópolis, o nível avançado (25/12/2026)
+
+Telas novas: a cidade, a missão (planta, etapas, resultado), a missão fechada, "A língua do arquivo" e a rua das construções na Coleção. O teste `testes/octopolis_tela.mjs` abre todas elas em computador, celular emulado e 320 px de largura, com respostas certas e erradas, e passa o axe em cada uma. Resultado: 0 problemas, nenhuma rolagem lateral da página e nenhum botão menor que 24 px.
+
+- **Editor:** é um campo de texto nativo com as cores desenhadas por baixo. Tab recua a linha. Para sair pelo teclado, Esc e depois Tab, como diz o aviso ligado ao campo. Ctrl + Enter confere.
+- **Passo a passo:** os botões têm nome, e o cursor é um controle nativo que diz "passo 4 de 23". A linha, as variáveis e a pilha de chamadas ficam em texto. Listas e tabelas são listas e tabelas de verdade, e os desenhos de árvore e grafo têm descrição.
+- **Resultado:** aparece numa região viva. Cada prova traz sinal e texto (passou, não passou, não chegou a rodar), além da cor.
+- **Medida do trabalho:** as barras repetem números que estão escritos ao lado.
+- **Reduzir movimento:** a construção acende sem animação. O botão Tocar continua disponível, porque só anda quando a pessoa pede.
+- **Tela estreita:** abaixo de 410 px, a etiqueta de XP sai da barra do topo, que passava da tela. O número continua no cartão da jornada.
+
 ## O que ainda falta
 
-1. **Leitor de tela de verdade:** testar com NVDA, VoiceOver e TalkBack, principalmente as bancadas de rastreio e de lista encadeada.
+1. **Leitor de tela de verdade:** testar com NVDA, VoiceOver e TalkBack, principalmente as bancadas de rastreio e de lista encadeada e o editor de Octópolis.
 2. **Teste com pessoas**, incluindo quem usa só teclado, ampliação de tela ou leitor de tela.
 3. **Celular real**, com teclado virtual e zoom do navegador (o teste foi emulado).
 4. **Modo escuro:** o jogo usa só o tema claro.

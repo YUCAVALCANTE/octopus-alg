@@ -108,6 +108,29 @@ def aulas_html():
             '        <ul>\n' + "\n".join(itens) + '\n        </ul>\n      </div>')
 
 
+def avancado_html():
+    """Octópolis na ementa: os quatro bairros e as quinze missões, a partir do índice gerado."""
+    dado = json.load(open(os.path.join(RAIZ, "conteudo", "avancado", "indice.json"), encoding="utf-8"))
+    por = {m["id"]: m for m in dado["missoes"]}
+    blocos, n = [], 0
+    for b in dado["bairros"]:
+        itens = []
+        for mid in b["missoes"]:
+            m = por[mid]
+            n += 1
+            itens.append(f'''          <li value="{n}"><h4>{T(m["titulo"]["pt"], m["titulo"]["en"])}</h4>
+            {T(m["resumo"]["pt"], m["resumo"]["en"], "p")}
+            {T(f"Abre com o Mundo {m['mundo']}. {len(m['etapas'])} etapas, uns {m['minutos']} min.", f"Opens with World {m['mundo']}. {len(m['etapas'])} stages, about {m['minutos']} min.", "p", "av-abre")}</li>''')
+        blocos.append(f'''        <h3>{T(b["nome"]["pt"], b["nome"]["en"])} <small>{T(b["assunto"]["pt"], b["assunto"]["en"])}</small></h3>
+        <ol>
+''' + "\n".join(itens) + "\n        </ol>")
+    return '''      <section class="avancado revela" id="avancado" aria-labelledby="avancado-tit">
+        <div class="secao-cab">
+''' + "          " + T("Nível avançado", "Advanced level", "p", "rotulo") + "\n          " + T("Octópolis: quinze missões de escrever algoritmos", "Octopolis: fifteen missions of writing algorithms", "h2", "h2-menor", ' id="avancado-tit"') + "\n          " + T(
+        "Depois do curso, quem quiser ir além escreve o programa inteiro no pseudocódigo do jogo. Ele roda de verdade, passo a passo, e enfrenta casos de borda, entradas sorteadas e listas grandes, com o trabalho contado em operações. Cada missão abre quando o mundo ligado a ela termina. O certificado do curso não depende desta parte.",
+        "After the course, anyone who wants to go further writes the whole program in the game's pseudocode. It really runs, step by step, and faces edge cases, random inputs and large lists, with the work counted in operations. Each mission opens when the world linked to it is complete. The course certificate does not depend on this part.", "p") + "\n        </div>\n" + "\n".join(blocos) + "\n      </section>"
+
+
 def mundo_html(no, nome, cont, missao, aulas, jogavel):
     selo = T("Jogável", "Playable", "span", "jogavel") if jogavel else T("Em breve", "Coming soon", "span", "embreve")
     lista = "".join(f'<li>{P(a)}</li>' for a in aulas)
@@ -155,6 +178,7 @@ def cabeca_comum(prefixo=""):
 def pagina():
     atos = "\n".join(ato_html(k, a) for k, a in enumerate(ATOS))
     aulas = aulas_html()
+    avancado = avancado_html()
     ciclo = "\n".join(f'''        <li class="etapa revela"><span class="etapa-no">{k + 1}</span>{P(n, "h3")}{P(a, "p", "acao")}<p class="retorno">{P(r, "span", "ret-txt")}</p></li>'''
                       for k, (n, a, r) in enumerate(CICLO))
     missoes = "\n".join(f'''        <article class="missao revela">
@@ -202,7 +226,7 @@ def pagina():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/octopus.css?v=1">
+<link rel="stylesheet" href="css/octopus.css?v=2">
 <script type="application/ld+json">
 {json_ld()}
 </script>
@@ -306,6 +330,7 @@ def pagina():
       </div>
 {atos}
 {aulas}
+{avancado}
     </div>
   </section>
 
@@ -449,7 +474,7 @@ def jogo():
 <link rel="preload" href="fontes/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/jogo.css?v=2">
-<link rel="stylesheet" href="css/mar.css?v=2">
+<link rel="stylesheet" href="css/mar.css?v=3">
 <link rel="stylesheet" href="css/octopolis.css?v=1">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">

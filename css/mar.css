@@ -308,3 +308,6 @@ html.alto-contraste .foco-lugar, html.alto-contraste .zona > .lugar { opacity: .
   .pc-no { width: 38px; height: 38px; font-size: .9rem; }
   .br-barra { width: 40px; }
 }
+
+/* telas bem estreitas: a barra do topo cabe inteira; o XP continua no cartão da jornada */
+@media (max-width: 409px) { .xp-pil { display: none; } }

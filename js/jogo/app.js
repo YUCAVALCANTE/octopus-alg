@@ -16,7 +16,7 @@ import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
 import { ZONAS, metros, oceano, cenaArquivo } from './mar.js';
 import { cenaLugar, desenharCabo, boia, ondas } from './cenas.js';
-import { telaCidade, faixaCidade } from '../octopolis/cidade.js';
+import { telaCidade, faixaCidade, colecaoCidade } from '../octopolis/cidade.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -227,7 +227,8 @@ function secaoMundos() {
         ids.includes(prox) || (!prox && k === C.mundos.length - 1) ? h('div', { class: 'octo-aqui', 'aria-hidden': 'true' }, octoNadando()) : null,
         h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
     })),
-    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada lição concluída acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.')));
+    h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada lição concluída acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.'),
+      C.avancado ? [' ', h('a', { href: '#/octopolis' }, L('Quer ir além? Visite Octópolis, o nível avançado.', 'Want to go further? Visit Octopolis, the advanced level.'))] : null));
 }
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));
 
@@ -288,7 +289,8 @@ function telaColecao() {
   limpar(raiz).append(h('article', { class: 'pagina envelope' },
     h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
     h('h1', { tabindex: '-1' }, L('Coleção', 'Collection')),
-    secaoConquistas(C, E.estado())));
+    secaoConquistas(C, E.estado()),
+    C.avancado ? colecaoCidade(C.avancado, CURSO) : null));
 }
 
 // ---------- diagnóstico "Já sei um pouco" ----------

@@ -164,7 +164,7 @@ export async function abrirMissao(m, I, raiz, X) {
       if (prog) { const r = rastrear(ed.valor(), chamada.value, lang); mostrar(r, ed.valor(), null, (l, t) => ed.marcar(l, t)); anunciar(r.falha ? tx(r.falha) : L(`Devolveu ${r.veio}`, `Returned ${r.veio}`)); }
       else if (inv) { const c = tx(e.codigo).replaceAll('___', ed.valor().trim() ? `(${ed.valor().trim().replace(/\n/g, ' ')})` : L('verdadeiro', 'true')), r = rastrear(c, chamada.value, lang); mostrar(r, c, null, l => molde.marcar(l)); }
       else { const l = ed.valor().split('\n').map(x => x.trim()).filter(Boolean)[0] || '', c = tx(alvos[escolhido].codigo), nome = tx(e.chama), r = rastrear(c, l.startsWith(nome + '(') ? l : `${nome}(${l})`, lang); mostrar(r, c, `${nome}(${l})`, x => lidos[escolhido].marcar(x)); }
-      if (matchMedia('(max-width: 999px)').matches) rastro.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (matchMedia('(max-width: 999px)').matches) rastro.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth' });
     }
     const octo = octoVivo('of-octo');
     let vez = 0;
