@@ -45,6 +45,7 @@ jobs:
           node testes/e2e.js http://localhost:8765/
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
+          node testes/nuvem.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
 
   # Octópolis, o nível avançado: conteúdo, interpretador, provas e tela, num job próprio para não alongar o primeiro.
