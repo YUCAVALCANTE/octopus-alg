@@ -547,3 +547,9 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
   .topo, .pagina-cert > :not(.certificado), .foco-rodape { display: none !important; }
   .certificado { border-color: #000; }
 }
+
+/* clicar no bicho faz ele falar */
+.octo-vivo, .octo-nadando { cursor: pointer; }
+/* o Octo nada de um mundo para o outro */
+.zona.aqui { z-index: 3; } .zona:has(> .andando) { overflow: visible; }
+.octo-aqui .octo-nadando { pointer-events: auto; }
