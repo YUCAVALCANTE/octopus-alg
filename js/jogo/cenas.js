@@ -134,8 +134,8 @@ export function desenharCabo(lista) {
   const zonas = [...lista.querySelectorAll('.zona')];
   zonas.forEach((z, k) => {
     z.querySelector(':scope > .descida-cabo')?.remove();
-    const base = z.getBoundingClientRect(), itens = [...z.querySelectorAll('.trilha-item')];
-    if (!itens.length || !base.width) return;
+    const base = z.getBoundingClientRect(), fechada = z.classList.contains('recolhida'), itens = fechada ? [] : [...z.querySelectorAll('.trilha-item')];
+    if ((!itens.length && !fechada) || !base.width) return;
     const estreito = base.width < 820, cx = estreito ? 22 : base.width / 2, fim = k === zonas.length - 1;
     const alvos = itens.map(li => { const r = li.querySelector('.trilha-ic').getBoundingClientRect(); return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, r: r.width / 2, vivo: li.classList.contains('feita') || li.classList.contains('atual') }; });
     const chao = z.querySelector('.lugar').getBoundingClientRect(), escala = Math.max(chao.width / W, chao.height / H);

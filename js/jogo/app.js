@@ -222,10 +222,16 @@ function secaoMundos() {
             h('p', {}, tx(m.competencia)), h('ul', { class: 'aulas-futuras' }, (m.aulas || []).map(a => h('li', {}, tx(a))))));
       }
       const ids = idsMundo(m);
-      return h('li', { class: `mundo zona ${completo(m) ? 'completo' : ''} ${ids.includes(prox) ? 'aqui' : ''}`, style: `--agua:${z.agua};--agua2:${(ZONAS[k + 1] || z).agua};--cor-mundo:${m.cor}` }, cenaLugar(k), cab,
+      // só a zona em que a pessoa está começa aberta; as outras mostram o lugar, o nome e quanto já foi feito
+      const aberta = ids.includes(prox) || (!prox && k === C.mundos.length - 1), alvo = `licoes-${m.numero}`;
+      const rotulo = v => v ? L('Recolher as lições', 'Hide the lessons') : L(`Ver as ${ids.length} lições`, `See the ${ids.length} lessons`);
+      const zona = h('li', { class: `mundo zona ${aberta ? '' : 'recolhida'} ${completo(m) ? 'completo' : ''} ${ids.includes(prox) ? 'aqui' : ''}`, style: `--agua:${z.agua};--agua2:${(ZONAS[k + 1] || z).agua};--cor-mundo:${m.cor}` }, cenaLugar(k), cab,
+        h('button', { type: 'button', class: 'btn alt mini zona-abre', 'aria-expanded': String(aberta), 'aria-controls': alvo,
+          onclick: e => { const v = !zona.classList.toggle('recolhida'); e.currentTarget.setAttribute('aria-expanded', String(v)); e.currentTarget.firstChild.textContent = rotulo(v); caboDescida(); } }, rotulo(aberta), h('span', { class: 'visualmente-oculto' }, `: ${tx(m.titulo)}`)),
         h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
-        ids.includes(prox) || (!prox && k === C.mundos.length - 1) ? h('div', { class: 'octo-aqui', 'aria-hidden': 'true' }, octoNadando()) : null,
-        h('ol', { class: 'trilha perolas' }, ids.map((id, i) => itemLicao(id, id === prox, i))));
+        aberta ? h('div', { class: 'octo-aqui', 'aria-hidden': 'true' }, octoNadando()) : null,
+        h('ol', { class: 'trilha perolas', id: alvo }, ids.map((id, i) => itemLicao(id, id === prox, i))));
+      return zona;
     })),
     h('p', { class: 'envelope fundo-mar small' }, L('Lá embaixo, a 10.900 m, fica a fossa: o último mundo. Cada mundo concluído acende uma câmara do arquivo.', 'Far below, at 10,900 m, lies the trench: the last world. Every completed world lights a chamber of the archive.'),
       C.avancado ? [' ', h('a', { href: '#/octopolis' }, L('Quer ir além? Visite Octópolis, o nível avançado.', 'Want to go further? Visit Octopolis, the advanced level.'))] : null));

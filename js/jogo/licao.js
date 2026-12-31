@@ -4,7 +4,8 @@
 // Errou de primeira? A explicação aparece e a pergunta volta no fim da lição, uma vez. Antes de cada bancada,
 // a pessoa prevê o resultado e diz quanta certeza tem (prever antes de ver é o que mais ensina, Hundhausen 2002).
 import { t, tx, L } from './i18n.js';
-import { h, limpar, anunciar, rico, retrato, nomeQuem, octoVivo, reagir } from './ui.js';
+import { h, limpar, anunciar, rico, retrato, nomeQuem, octoVivo, octoNadando, reagir } from './ui.js';
+import { gestoDeEspera } from './espera.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
@@ -80,7 +81,10 @@ export function abrirLicao(def, raiz, opts = {}) {
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
   // a lição acontece no lugar do mundo dela; revisão e diagnóstico, no arquivo submerso
   const zona = opts.zona ?? 3;
-  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, palco, h('div', { class: 'foco-lugar', 'aria-hidden': 'true' }, cenaLugar(zona)), rodape);
+  // o Octo nada ao lado da lição, no lugar do mundo dela, e dá um oi para quem fica parado
+  const nadador = octoNadando(), octo = h('div', { class: 'octo-lado' }, nadador);
+  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, palco, h('div', { class: 'foco-lugar', 'aria-hidden': 'true' }, cenaLugar(zona), octo), rodape);
+  gestoDeEspera(octo, () => !fim);
   tela.style.setProperty('--agua', ZONAS[zona].agua);
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
