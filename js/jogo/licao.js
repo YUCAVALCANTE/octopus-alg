@@ -8,6 +8,7 @@ import { h, limpar, anunciar, rico, retrato, nomeQuem, octoVivo, octoNadando, re
 import { gestoDeEspera } from './espera.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
+import { vozDoBicho } from './voz.js';
 import * as E from './estado.js';
 import { ZONAS } from './mar.js';
 import { cenaLugar } from './cenas.js';
@@ -325,6 +326,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
       avisoNovas(novas)));
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); reagir(octo, 'festa'); }, 120);
+    setTimeout(() => { if (octo.isConnected) vozDoBicho(); }, 1900); // depois da música, o bicho comemora
     anunciar(L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
     aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
