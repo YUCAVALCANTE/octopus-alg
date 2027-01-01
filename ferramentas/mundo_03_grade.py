@@ -50,6 +50,24 @@ def rota_espiral(L, C):
     return out
 
 
+def limites_espiral(L, C):
+    """Os quatro limites (topo, base, esq, dir) no momento em que cada gaveta da espiral é aberta."""
+    out = []
+    topo, base, esq, dir_ = 0, L - 1, 0, C - 1
+    while topo <= base and esq <= dir_:
+        out += [[topo, base, esq, dir_]] * (dir_ - esq + 1)
+        topo += 1
+        out += [[topo, base, esq, dir_]] * max(0, base - topo + 1)
+        dir_ -= 1
+        if topo <= base:
+            out += [[topo, base, esq, dir_]] * max(0, dir_ - esq + 1)
+            base -= 1
+        if esq <= dir_:
+            out += [[topo, base, esq, dir_]] * max(0, base - topo + 1)
+            esq += 1
+    return out
+
+
 ROTAS = {"linhas": rota_linhas, "cobra": rota_cobra, "diagonal": rota_diagonal, "espiral": rota_espiral}
 
 PSEUDO = {
@@ -89,11 +107,15 @@ REGRA = {
 }
 
 
+REGRA_DENTRO = P("Termine este anel antes de entrar no próximo: → pelo topo, ↓ pela direita, ← pela base e ↑ pela esquerda, sempre dentro dos limites atuais.",
+                 "Finish this ring before moving into the next one: → along the top, ↓ down the right, ← along the bottom and ↑ up the left, always inside the current limits.")
+
+
 def grade(rota, L, C):
     passos = ROTAS[rota](L, C)
     return {"tipo": "grade", "rota": rota, "nome": NOMES[rota], "linhas": L, "colunas": C,
             "ordem": [[i, j] for i, j, _ in passos], "pseudo": PSEUDO[rota], "linhaPasso": [k for _, _, k in passos],
-            "regra": REGRA[rota]}
+            "regra": REGRA[rota], **({"limites": limites_espiral(L, C), "regraDentro": REGRA_DENTRO} if rota == "espiral" else {})}
 
 
 def numeros(rota, L, C):
@@ -116,6 +138,8 @@ def conferir_grade(b):
     assert len(ordem) == L * C and len({tuple(x) for x in ordem}) == L * C, b["rota"]
     assert all(0 <= i < L and 0 <= j < C for i, j in ordem), b["rota"]
     assert ordem == [[i, j] for i, j, _ in ROTAS[b["rota"]](L, C)], b["rota"]
+    if "limites" in b:
+        assert b["limites"] == limites_espiral(L, C) and len(b["limites"]) == len(ordem), b["rota"]
     assert len(b["linhaPasso"]) == len(ordem) and all(0 <= k < len(b["pseudo"]) for k in b["linhaPasso"]), b["rota"]
 
 
@@ -184,14 +208,15 @@ l_grade = {
                              "m[0][4] would fall off the grid (columns go from 0 to 3). Row by row, you go back to the start of the next row."))),
         banc(P("Agora **em cobra**: uma linha para a direita, a seguinte para a esquerda.", "Now as a **snake**: one row to the right, the next to the left."),
              grade("cobra", 3, 4),
-             [P("A linha 0 é igual à de antes.", "Row 0 is the same as before."),
-              P("A linha 1 começa embaixo de onde a linha 0 acabou.", "Row 1 starts below where row 0 ended."),
+             [P("A linha 1 começa embaixo de onde a linha 0 acabou, e anda para a esquerda.", "Row 1 starts below where row 0 ended, and moves left."),
+              P("Na linha 1, j diminui: 3, 2, 1, 0. Na linha 2, volta a crescer.", "In row 1, j goes down: 3, 2, 1, 0. In row 2, it goes up again."),
               P("Exemplo resolvido: (0,0)…(0,3), depois (1,3) (1,2) (1,1) (1,0), depois (2,0)…(2,3).", "Worked example: (0,0)…(0,3), then (1,3) (1,2) (1,1) (1,0), then (2,0)…(2,3).")],
              P("Em cobra, i par anda para a direita e i ímpar para a esquerda. Cada passo vai para uma gaveta vizinha: nada de pular de volta.",
                "In the snake, even i moves right and odd i moves left. Every step goes to a neighbouring drawer: no jumping back."),
-             previsao=prev(P("A linha 0 acabou em m[0][3]. Em cobra, onde começa a linha 1?", "Row 0 ended at m[0][3]. In the snake, where does row 1 start?"),
-                           [P("m[1][0]", "m[1][0]"), P("m[1][3], logo abaixo", "m[1][3], right below"), P("m[2][3]", "m[2][3]")], 1,
-                           P("A cobra não volta ao começo: desce para a vizinha de baixo e anda para a esquerda.", "The snake doesn't go back to the start: it steps down to the neighbour below and moves left."))),
+             previsao=prev(P("Em cobra, qual será a **5ª** gaveta aberta?", "In the snake, which will be the **5th** drawer opened?"),
+                           [P("m[1][0]", "m[1][0]"), P("m[1][3]", "m[1][3]"), P("m[2][3]", "m[2][3]")], 1,
+                           P("As 4 primeiras são a linha 0 inteira, até m[0][3]. A cobra não volta ao começo: desce para a vizinha de baixo, m[1][3], e anda para a esquerda.",
+                             "The first 4 are all of row 0, up to m[0][3]. The snake doesn't go back to the start: it steps down to the neighbour below, m[1][3], and moves left."))),
         banc(P("**Na diagonal**: abra as gavetas de cada faixa com o mesmo i + j, de cima para baixo.", "**Diagonal**: open the drawers of each band with the same i + j, top to bottom."),
              grade("diagonal", 3, 4),
              [P("Faixa d = 0 só tem m[0][0]. Faixa d = 1: quais gavetas têm i + j = 1?", "Band d = 0 only has m[0][0]. Band d = 1: which drawers have i + j = 1?"),
@@ -228,8 +253,8 @@ l_grade = {
                "Worked example: top = 1, bottom = 0. The test “if top ≤ bottom” skips the bottom row, and the spiral ends with the 4 drawers, each once.")],
             P("A armadilha clássica da espiral: quando sobra uma linha só (ou uma coluna só), os dois últimos lados precisam de teste, senão repetem gavetas. Teste sempre com 1 linha e com 1 coluna.",
               "The classic spiral trap: when only one row (or one column) is left, the last two sides need a test, or they repeat drawers. Always test with 1 row and with 1 column."), quem="lia"),
-        banc(P("Agora com menos apoio: a espiral numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa.",
-               "Now with less support: the spiral on a grid with **4 rows and 5 columns**. It isn't square, and that matters."),
+        banc(P("A espiral de novo, agora numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa. De olho nos quatro limites ao lado.",
+               "The spiral again, now on a grid with **4 rows and 5 columns**. It isn't square, and that matters. Keep an eye on the four limits alongside."),
              grade("espiral", 4, 5),
              [P("A borda tem 5 + 3 + 4 + 2 = 14 gavetas.", "The edge has 5 + 3 + 4 + 2 = 14 drawers."),
               P("Por dentro sobra uma grade de 2 linhas e 3 colunas: repita a regra nela.", "Inside, a grid of 2 rows and 3 columns is left: apply the rule to it."),
@@ -243,13 +268,13 @@ l_grade = {
                              "m[i][j] is row i, column j: m[4][0] swapped the two and would fall off the grid, which only has rows 0 to 3. And m[0][5] goes past the last column. You go down column 4: m[1][4]."))),
         esc(P("Um robô de pintura passa o rolo em todas as gavetas e **não pode voltar ao começo da linha** sem pintar por cima. Qual rota ele deve usar?",
               "A painting robot rolls over every drawer and **can't go back to the start of the row** without painting over it. Which route should it use?"), [
-            op("Linha a linha, que é a mais simples de escrever", "Row by row, which is the simplest to write", False,
+            op("Linha a linha", "Row by row", False,
                "Ao fim de cada linha, ele teria de atravessar a linha pintada para voltar à esquerda.",
                "At the end of each row, it would have to cross the painted row to get back to the left."),
-            op("Na diagonal, porque faixas inclinadas cobrem a parede mais rápido", "Diagonal, because slanted bands cover the wall faster", False,
+            op("Na diagonal", "Diagonal", False,
                "As quatro rotas fazem as mesmas L × C aberturas; e na diagonal o robô salta entre gavetas que não são vizinhas.",
                "All four routes make the same R × C openings; and on the diagonal the robot jumps between drawers that aren't neighbours."),
-            op("Em cobra: cada passo vai para uma gaveta vizinha", "Snake: every step goes to a neighbouring drawer", True,
+            op("Em cobra", "Snake", True,
                "A cobra nunca salta: no fim da linha, desce para a vizinha de baixo e volta. Para ler um texto, linha a linha continua sendo a certa.",
                "The snake never jumps: at the end of the row, it steps down and comes back. For reading a text, row by row is still the right one.")],
             [P("Em qual rota cada gaveta é vizinha da anterior?", "In which route is every drawer next to the previous one?"),

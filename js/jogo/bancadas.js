@@ -810,6 +810,8 @@ function grade(def, ctx) {
   const pedacos = txt => txt.split(/(m\[[^\]]+\]\[[^\]]+\]|[\p{L}]+ ← [^;:]+|[\p{L}\d]+(?: [−+≤<] [\p{L}\d]+)+)/u).map((p, n) => (n % 2 ? h('span', { class: 'gr-nw' }, p) : p)).filter(p => p !== '');
   const codigo = h('ol', { class: 'gr-codigo', 'aria-label': L('Pseudocódigo do percurso', 'Pseudocode of the route') }, def.pseudo.map(l => h('li', {}, h('code', {}, pedacos(tx(l))))));
   const vars = h('p', { class: 'gr-vars', 'aria-live': 'off' });
+  // no celular o pseudocódigo fica embaixo da grade: esta faixa repete, acima dela, a linha acesa e as variáveis
+  const faixa = h('p', { class: 'gr-linha-atual', 'aria-hidden': 'true' });
   const seq = h('p', { class: 'gr-seq' });
   const ret = h('p', { class: 'small', 'aria-live': 'polite' });
   const rever = h('button', { type: 'button', class: 'btn alt gr-rever', hidden: true, onclick: () => reverRota() }, L('Rever a rota', 'Replay the route'));
@@ -845,8 +847,18 @@ function grade(def, ctx) {
     trilha.setAttribute('d', dT); saltos.setAttribute('d', dS);
     const lin = ate ? def.linhaPasso[ate - 1] : -1;
     [...codigo.children].forEach((li, n) => { li.classList.toggle('atual', n === lin); if (n === lin) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-    if (ate) { const [i, j] = def.ordem[ate - 1]; limpar(vars).append(h('code', {}, h('span', { class: 'gr-nw' }, `i = ${i}`), ' · ', h('span', { class: 'gr-nw' }, `j = ${j}`), def.rota === 'diagonal' ? [' · ', h('span', { class: 'gr-nw' }, `d = i + j = ${i + j}`)] : null)); }
-    else limpar(vars).append(h('code', {}, L('nenhuma gaveta aberta ainda', 'no drawer opened yet')));
+    const d = ate ? def.ordem[ate - 1][0] + def.ordem[ate - 1][1] : -1;
+    if (def.rota === 'diagonal') celulas.forEach((b, n) => b.classList.toggle('gr-faixa', Math.floor(n / C_) + n % C_ === d));
+    const trechos = () => {
+      if (!ate) return [L('nenhuma gaveta aberta ainda', 'no drawer opened yet')];
+      const [i, j] = def.ordem[ate - 1], nw = x => h('span', { class: 'gr-nw' }, x);
+      const out = [nw(`i = ${i}`), ' · ', nw(`j = ${j}`)];
+      if (def.rota === 'diagonal') out.push(' · ', nw(`d = i + j = ${i + j}`));
+      if (def.limites) { const [tp, bs, es, dr] = def.limites[ate - 1]; out.push(h('br'), nw(L(`topo = ${tp}`, `top = ${tp}`)), ' · ', nw(L(`base = ${bs}`, `bottom = ${bs}`)), ' · ', nw(L(`esq = ${es}`, `left = ${es}`)), ' · ', nw(L(`dir = ${dr}`, `right = ${dr}`))); }
+      return out;
+    };
+    limpar(vars).append(h('code', {}, trechos()));
+    limpar(faixa).append(lin >= 0 ? h('code', { class: 'gr-la-linha' }, pedacos(tx(def.pseudo[lin]).trim())) : null, h('code', { class: 'gr-la-vars' }, trechos()));
     limpar(seq).append(L(`Abertas ${ate} de ${N}: `, `Opened ${ate} of ${N}: `), h('strong', {}, ate ? def.ordem.slice(0, ate).map(([i, j]) => `(${i},${j})`).join(' → ') : '—'));
   }
 
@@ -859,7 +871,8 @@ function grade(def, ctx) {
       // o mesmo toque errado repetido (ou um duplo clique) conta uma vez só
       if (ultimoErro !== `${k}:${i},${j}`) { som('erro'); ctx.aoErro?.(`grade:${def.rota}:${i},${j}`); errosAqui++; ultimoErro = `${k}:${i},${j}`; }
       const [ci, cj] = def.ordem[k];
-      let msg = `${L(`Ainda não é a vez da (${i},${j}).`, `It's not (${i},${j})'s turn yet.`)} ${tx(def.regra)}`;
+      const regra = def.limites && def.limites[k][2] > 0 ? def.regraDentro : def.regra;  // na espiral, do segundo anel em diante
+      let msg = `${L(`Ainda não é a vez da (${i},${j}).`, `It's not (${i},${j})'s turn yet.`)} ${tx(regra)}`;
       if (errosAqui >= 2) { celulas[ci * C_ + cj].classList.add('gr-dica'); msg += ' ' + L(`Octo acendeu de leve a próxima gaveta: a (${ci},${cj}).`, `Octo has dimly lit the next drawer: (${ci},${cj}).`); }
       ret.textContent = msg;
       return;
@@ -882,6 +895,7 @@ function grade(def, ctx) {
   async function reverRota() {
     if (revendo) return;
     revendo = true; rever.setAttribute('aria-disabled', 'true');  // sem disabled: o foco fica no botão
+    ret.textContent = L('Revendo a rota…', 'Replaying the route…');
     const parado = document.documentElement.classList.contains('sem-movimento');
     if (!parado) for (let n = 0; n <= N; n++) { if (!raizEl.isConnected && n) break; desenhar(n); if (n) som('passo'); await espera(260); }
     desenhar(N);
@@ -892,7 +906,7 @@ function grade(def, ctx) {
   desenhar();
   raizEl.append(
     h('div', { class: 'gr-mesa' },
-      h('div', { class: 'gr-lado-parede', style: `--cols:${C_}` }, h('p', { class: 'gr-rota' }, h('span', { class: 'gr-tag' }, tx(def.nome)), ' ', `${L_} × ${C_}`), parede, ret),
+      h('div', { class: 'gr-lado-parede', style: `--cols:${C_}` }, h('p', { class: 'gr-rota' }, h('span', { class: 'gr-tag' }, tx(def.nome)), ' ', `${L_} × ${C_}`), faixa, parede, ret),
       h('div', { class: 'gr-lado-codigo' }, codigo, vars)),
     seq, h('div', { class: 'acoes esq' }, rever));
   return { el: raizEl, pronta: () => feita };

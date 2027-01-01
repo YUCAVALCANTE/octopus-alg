@@ -180,7 +180,7 @@ function telaInicio() {
     h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('O arquivo submerso está todo aceso!', 'The sunken archive is fully lit!')),
     def ? h('a', { class: 'btn primario grande', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
       : h('a', { class: 'btn primario grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
-    !def && extraPendente() ? h('p', { class: 'extra-nova' }, h('span', { class: 'trilha-tag' }, L('Missão nova', 'New mission')), ' ',
+    !def && extraPendente() ? h('p', { class: 'extra-nova' }, h('span', { class: 'trilha-tag' }, L('Missão extra', 'Extra mission')), ' ',
       h('a', { href: `#/licao/${extraPendente()}` }, tx(C.licoes[extraPendente()].titulo)), L(` · ${rotuloMundo(mundoDe(extraPendente()))}`, ` · ${rotuloMundo(mundoDe(extraPendente()))}`)) : null,
     h('div', { class: 'nivel-linha' },
       h('p', {}, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ' · ', nomeNivel(nv.nivel)),

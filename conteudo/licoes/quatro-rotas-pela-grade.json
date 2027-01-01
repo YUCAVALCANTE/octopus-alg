@@ -477,12 +477,12 @@
    },
    "pistas": [
     {
-     "pt": "A linha 0 é igual à de antes.",
-     "en": "Row 0 is the same as before."
+     "pt": "A linha 1 começa embaixo de onde a linha 0 acabou, e anda para a esquerda.",
+     "en": "Row 1 starts below where row 0 ended, and moves left."
     },
     {
-     "pt": "A linha 1 começa embaixo de onde a linha 0 acabou.",
-     "en": "Row 1 starts below where row 0 ended."
+     "pt": "Na linha 1, j diminui: 3, 2, 1, 0. Na linha 2, volta a crescer.",
+     "en": "In row 1, j goes down: 3, 2, 1, 0. In row 2, it goes up again."
     },
     {
      "pt": "Exemplo resolvido: (0,0)…(0,3), depois (1,3) (1,2) (1,1) (1,0), depois (2,0)…(2,3).",
@@ -495,8 +495,8 @@
    },
    "previsao": {
     "pergunta": {
-     "pt": "A linha 0 acabou em m[0][3]. Em cobra, onde começa a linha 1?",
-     "en": "Row 0 ended at m[0][3]. In the snake, where does row 1 start?"
+     "pt": "Em cobra, qual será a **5ª** gaveta aberta?",
+     "en": "In the snake, which will be the **5th** drawer opened?"
     },
     "opcoes": [
      {
@@ -504,8 +504,8 @@
       "en": "m[1][0]"
      },
      {
-      "pt": "m[1][3], logo abaixo",
-      "en": "m[1][3], right below"
+      "pt": "m[1][3]",
+      "en": "m[1][3]"
      },
      {
       "pt": "m[2][3]",
@@ -514,8 +514,8 @@
     ],
     "certa": 1,
     "explica": {
-     "pt": "A cobra não volta ao começo: desce para a vizinha de baixo e anda para a esquerda.",
-     "en": "The snake doesn't go back to the start: it steps down to the neighbour below and moves left."
+     "pt": "As 4 primeiras são a linha 0 inteira, até m[0][3]. A cobra não volta ao começo: desce para a vizinha de baixo, m[1][3], e anda para a esquerda.",
+     "en": "The first 4 are all of row 0, up to m[0][3]. The snake doesn't go back to the start: it steps down to the neighbour below, m[1][3], and moves left."
     }
    },
    "id": "quatro-rotas-pela-grade.2"
@@ -775,6 +775,84 @@
     "regra": {
      "pt": "Em espiral: siga pela borda no sentido horário (→ ↓ ← ↑) e só entre para dentro depois de fechar a volta.",
      "en": "Spiral: follow the edge clockwise (→ ↓ ← ↑) and only move inwards after closing the loop."
+    },
+    "limites": [
+     [
+      0,
+      2,
+      0,
+      3
+     ],
+     [
+      0,
+      2,
+      0,
+      3
+     ],
+     [
+      0,
+      2,
+      0,
+      3
+     ],
+     [
+      0,
+      2,
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      1,
+      2,
+      0,
+      2
+     ],
+     [
+      1,
+      1,
+      0,
+      2
+     ],
+     [
+      1,
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1,
+      2
+     ]
+    ],
+    "regraDentro": {
+     "pt": "Termine este anel antes de entrar no próximo: → pelo topo, ↓ pela direita, ← pela base e ↑ pela esquerda, sempre dentro dos limites atuais.",
+     "en": "Finish this ring before moving into the next one: → along the top, ↓ down the right, ← along the bottom and ↑ up the left, always inside the current limits."
     }
    },
    "pistas": [
@@ -862,8 +940,8 @@
   {
    "tipo": "bancada",
    "pergunta": {
-    "pt": "Agora com menos apoio: a espiral numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa.",
-    "en": "Now with less support: the spiral on a grid with **4 rows and 5 columns**. It isn't square, and that matters."
+    "pt": "A espiral de novo, agora numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa. De olho nos quatro limites ao lado.",
+    "en": "The spiral again, now on a grid with **4 rows and 5 columns**. It isn't square, and that matters. Keep an eye on the four limits alongside."
    },
    "bancada": {
     "tipo": "grade",
@@ -1007,6 +1085,132 @@
     "regra": {
      "pt": "Em espiral: siga pela borda no sentido horário (→ ↓ ← ↑) e só entre para dentro depois de fechar a volta.",
      "en": "Spiral: follow the edge clockwise (→ ↓ ← ↑) and only move inwards after closing the loop."
+    },
+    "limites": [
+     [
+      0,
+      3,
+      0,
+      4
+     ],
+     [
+      0,
+      3,
+      0,
+      4
+     ],
+     [
+      0,
+      3,
+      0,
+      4
+     ],
+     [
+      0,
+      3,
+      0,
+      4
+     ],
+     [
+      0,
+      3,
+      0,
+      4
+     ],
+     [
+      1,
+      3,
+      0,
+      4
+     ],
+     [
+      1,
+      3,
+      0,
+      4
+     ],
+     [
+      1,
+      3,
+      0,
+      4
+     ],
+     [
+      1,
+      3,
+      0,
+      3
+     ],
+     [
+      1,
+      3,
+      0,
+      3
+     ],
+     [
+      1,
+      3,
+      0,
+      3
+     ],
+     [
+      1,
+      3,
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      0,
+      3
+     ],
+     [
+      1,
+      2,
+      1,
+      3
+     ],
+     [
+      1,
+      2,
+      1,
+      3
+     ],
+     [
+      1,
+      2,
+      1,
+      3
+     ],
+     [
+      2,
+      2,
+      1,
+      3
+     ],
+     [
+      2,
+      2,
+      1,
+      2
+     ],
+     [
+      2,
+      2,
+      1,
+      2
+     ]
+    ],
+    "regraDentro": {
+     "pt": "Termine este anel antes de entrar no próximo: → pelo topo, ↓ pela direita, ← pela base e ↑ pela esquerda, sempre dentro dos limites atuais.",
+     "en": "Finish this ring before moving into the next one: → along the top, ↓ down the right, ← along the bottom and ↑ up the left, always inside the current limits."
     }
    },
    "pistas": [
@@ -1063,8 +1267,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Linha a linha, que é a mais simples de escrever",
-      "en": "Row by row, which is the simplest to write"
+      "pt": "Linha a linha",
+      "en": "Row by row"
      },
      "ok": false,
      "fb": {
@@ -1074,8 +1278,8 @@
     },
     {
      "texto": {
-      "pt": "Na diagonal, porque faixas inclinadas cobrem a parede mais rápido",
-      "en": "Diagonal, because slanted bands cover the wall faster"
+      "pt": "Na diagonal",
+      "en": "Diagonal"
      },
      "ok": false,
      "fb": {
@@ -1085,8 +1289,8 @@
     },
     {
      "texto": {
-      "pt": "Em cobra: cada passo vai para uma gaveta vizinha",
-      "en": "Snake: every step goes to a neighbouring drawer"
+      "pt": "Em cobra",
+      "en": "Snake"
      },
      "ok": true,
      "fb": {
