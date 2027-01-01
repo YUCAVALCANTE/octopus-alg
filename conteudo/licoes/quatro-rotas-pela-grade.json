@@ -1,0 +1,949 @@
+{
+ "id": "quatro-rotas-pela-grade",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 8,
+ "quem": "octo",
+ "titulo": {
+  "pt": "Quatro rotas pela mesma grade",
+  "en": "Four routes through the same grid"
+ },
+ "seo": {
+  "slug": "percorrer-matriz",
+  "titulo": {
+   "pt": "Como percorrer uma matriz: linha a linha, em cobra, na diagonal e em espiral (aula grátis)",
+   "en": "How to traverse a matrix: row by row, snake, diagonal and spiral (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda os quatro percursos clássicos de uma matriz (linha a linha, zigue-zague, diagonal e espiral), com a ordem das casas acendendo, o pseudocódigo de cada um e as armadilhas que caem em entrevistas.",
+   "en": "Learn the four classic matrix traversals (row by row, zigzag, diagonal and spiral), with the cells lighting up in order, the pseudocode for each and the traps that come up in interviews."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Uma parede do arquivo tem gavetas em **linhas e colunas**: é uma **matriz**, um vetor de vetores. A gaveta **m[i][j]** fica na linha **i** e na coluna **j**, as duas contadas a partir de 0. Uma matriz com L linhas e C colunas tem **L × C** gavetas.",
+    "en": "One wall of the archive has drawers in **rows and columns**: it's a **matrix**, an array of arrays. Drawer **m[i][j]** sits in row **i** and column **j**, both counted from 0. A matrix with R rows and C columns has **R × C** drawers."
+   },
+   "titulo": {
+    "pt": "A parede de gavetas",
+    "en": "The wall of drawers"
+   },
+   "quem": "octo",
+   "termo": {
+    "termo": {
+     "pt": "Matriz",
+     "en": "Matrix"
+    },
+    "def": {
+     "pt": "Tabela de linhas e colunas; m[i][j] é o elemento da linha i, coluna j.",
+     "en": "A table of rows and columns; m[i][j] is the element in row i, column j."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Octo precisa abrir **todas**, cada uma **uma vez só**. O jeito mais comum é **linha a linha**. A **cobra** faz o mesmo, mas volta pela linha seguinte em vez de pular de novo para a esquerda.",
+    "en": "Octo has to open **all** of them, each **exactly once**. The most common way is **row by row**. The **snake** does the same, but comes back along the next row instead of jumping back to the left."
+   },
+   "titulo": {
+    "pt": "Duas rotas retas",
+    "en": "Two straight routes"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Na **diagonal**, as gavetas em que **i + j** dá o mesmo número formam uma faixa inclinada: primeiro i + j = 0, depois 1, 2… Na **espiral**, Octo contorna a borda no sentido horário e, a cada lado percorrido, encolhe um dos quatro limites (topo, direita, base, esquerda).",
+    "en": "On the **diagonal**, drawers where **i + j** gives the same number form a slanted band: first i + j = 0, then 1, 2… On the **spiral**, Octo goes round the edge clockwise and, after each side, shrinks one of the four limits (top, right, bottom, left)."
+   },
+   "titulo": {
+    "pt": "Duas rotas tortas",
+    "en": "Two bent routes"
+   },
+   "quem": "mora",
+   "termo": {
+    "termo": {
+     "pt": "Percurso (traversal)",
+     "en": "Traversal"
+    },
+    "def": {
+     "pt": "Ordem em que se visita cada elemento de uma estrutura, um de cada vez.",
+     "en": "The order in which each element of a structure is visited, one at a time."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "As quatro rotas fazem exatamente **L × C** aberturas: o custo é **O(L × C)** em todas. O que muda é a **ordem**, e é a ordem que o problema pede.",
+    "en": "All four routes make exactly **R × C** openings: the cost is **O(R × C)** for every one. What changes is the **order**, and it's the order the problem asks for."
+   },
+   "titulo": {
+    "pt": "Mesmo custo, outra ordem",
+    "en": "Same cost, different order"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Abra as gavetas **linha a linha**. Toque na próxima gaveta; a linha do pseudocódigo acende ao lado.",
+    "en": "Open the drawers **row by row**. Tap the next drawer; the pseudocode line lights up alongside."
+   },
+   "bancada": {
+    "tipo": "grade",
+    "rota": "linhas",
+    "nome": {
+     "pt": "Linha a linha",
+     "en": "Row by row"
+    },
+    "linhas": 3,
+    "colunas": 4,
+    "ordem": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "pseudo": [
+     {
+      "pt": "para i de 0 até L − 1:",
+      "en": "for i from 0 to L − 1:"
+     },
+     {
+      "pt": "  para j de 0 até C − 1:",
+      "en": "  for j from 0 to C − 1:"
+     },
+     {
+      "pt": "    abrir m[i][j]",
+      "en": "    open m[i][j]"
+     }
+    ],
+    "linhaPasso": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "regra": {
+     "pt": "Linha a linha: termine a linha inteira, da esquerda para a direita, antes de descer.",
+     "en": "Row by row: finish the whole row, left to right, before going down."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece no canto de cima, à esquerda: m[0][0].",
+     "en": "Start at the top-left corner: m[0][0]."
+    },
+    {
+     "pt": "Quando j chega a C − 1, o laço de dentro acaba e i aumenta.",
+     "en": "When j reaches C − 1, the inner loop ends and i goes up."
+    },
+    {
+     "pt": "Exemplo resolvido: (0,0) (0,1) (0,2) (0,3), depois (1,0) (1,1)…, até (2,3).",
+     "en": "Worked example: (0,0) (0,1) (0,2) (0,3), then (1,0) (1,1)…, up to (2,3)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Linha a linha: o laço de fora escolhe a linha, o de dentro anda pelas colunas. É a ordem em que se lê um texto.",
+    "en": "Row by row: the outer loop picks the row, the inner one walks the columns. It's the order you read a text in."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "A linha 0 acabou em m[0][3]. Qual é a próxima gaveta?",
+     "en": "Row 0 ended at m[0][3]. Which drawer is next?"
+    },
+    "opcoes": [
+     {
+      "pt": "m[1][0], o começo da linha 1",
+      "en": "m[1][0], the start of row 1"
+     },
+     {
+      "pt": "m[0][4]",
+      "en": "m[0][4]"
+     },
+     {
+      "pt": "m[1][3], logo abaixo",
+      "en": "m[1][3], right below"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "m[0][4] sairia da grade (as colunas vão de 0 a 3). Linha a linha, volta-se ao começo da linha seguinte.",
+     "en": "m[0][4] would fall off the grid (columns go from 0 to 3). Row by row, you go back to the start of the next row."
+    }
+   },
+   "id": "quatro-rotas-pela-grade.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora **em cobra**: uma linha para a direita, a seguinte para a esquerda.",
+    "en": "Now as a **snake**: one row to the right, the next to the left."
+   },
+   "bancada": {
+    "tipo": "grade",
+    "rota": "cobra",
+    "nome": {
+     "pt": "Em cobra",
+     "en": "Snake"
+    },
+    "linhas": 3,
+    "colunas": 4,
+    "ordem": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "pseudo": [
+     {
+      "pt": "para i de 0 até L − 1:",
+      "en": "for i from 0 to L − 1:"
+     },
+     {
+      "pt": "  se i é par: j de 0 até C − 1 → abrir m[i][j]",
+      "en": "  if i is even: j from 0 to C − 1 → open m[i][j]"
+     },
+     {
+      "pt": "  senão: j de C − 1 até 0 → abrir m[i][j]",
+      "en": "  else: j from C − 1 down to 0 → open m[i][j]"
+     }
+    ],
+    "linhaPasso": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "regra": {
+     "pt": "Em cobra: a linha par vai para a direita, a ímpar volta para a esquerda, começando de onde a anterior acabou.",
+     "en": "Snake: even rows go right, odd rows come back left, starting where the previous one ended."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A linha 0 é igual à de antes.",
+     "en": "Row 0 is the same as before."
+    },
+    {
+     "pt": "A linha 1 começa embaixo de onde a linha 0 acabou.",
+     "en": "Row 1 starts below where row 0 ended."
+    },
+    {
+     "pt": "Exemplo resolvido: (0,0)…(0,3), depois (1,3) (1,2) (1,1) (1,0), depois (2,0)…(2,3).",
+     "en": "Worked example: (0,0)…(0,3), then (1,3) (1,2) (1,1) (1,0), then (2,0)…(2,3)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Em cobra, i par anda para a direita e i ímpar para a esquerda. Cada passo vai para uma gaveta vizinha: nada de pular de volta.",
+    "en": "In the snake, even i moves right and odd i moves left. Every step goes to a neighbouring drawer: no jumping back."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "A linha 0 acabou em m[0][3]. Em cobra, onde começa a linha 1?",
+     "en": "Row 0 ended at m[0][3]. In the snake, where does row 1 start?"
+    },
+    "opcoes": [
+     {
+      "pt": "m[1][0]",
+      "en": "m[1][0]"
+     },
+     {
+      "pt": "m[1][3], logo abaixo",
+      "en": "m[1][3], right below"
+     },
+     {
+      "pt": "m[2][3]",
+      "en": "m[2][3]"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A cobra não volta ao começo: desce para a vizinha de baixo e anda para a esquerda.",
+     "en": "The snake doesn't go back to the start: it steps down to the neighbour below and moves left."
+    }
+   },
+   "id": "quatro-rotas-pela-grade.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "**Na diagonal**: abra as gavetas de cada faixa com o mesmo i + j, de cima para baixo.",
+    "en": "**Diagonal**: open the drawers of each band with the same i + j, top to bottom."
+   },
+   "bancada": {
+    "tipo": "grade",
+    "rota": "diagonal",
+    "nome": {
+     "pt": "Na diagonal",
+     "en": "Diagonal"
+    },
+    "linhas": 3,
+    "colunas": 4,
+    "ordem": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "pseudo": [
+     {
+      "pt": "para d de 0 até L + C − 2:",
+      "en": "for d from 0 to L + C − 2:"
+     },
+     {
+      "pt": "  para i de 0 até L − 1:",
+      "en": "  for i from 0 to L − 1:"
+     },
+     {
+      "pt": "    j ← d − i",
+      "en": "    j ← d − i"
+     },
+     {
+      "pt": "    se 0 ≤ j < C: abrir m[i][j]",
+      "en": "    if 0 ≤ j < C: open m[i][j]"
+     }
+    ],
+    "linhaPasso": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "regra": {
+     "pt": "Na diagonal: abra todas as gavetas com o mesmo i + j, de cima para baixo, antes de passar para o próximo d.",
+     "en": "Diagonal: open every drawer with the same i + j, top to bottom, before moving on to the next d."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Faixa d = 0 só tem m[0][0]. Faixa d = 1: quais gavetas têm i + j = 1?",
+     "en": "Band d = 0 only has m[0][0]. Band d = 1: which drawers have i + j = 1?"
+    },
+    {
+     "pt": "Dentro da faixa, comece pela linha de cima: i = 0, depois i = 1…",
+     "en": "Within the band, start with the top row: i = 0, then i = 1…"
+    },
+    {
+     "pt": "Exemplo resolvido: d=0 (0,0); d=1 (0,1) (1,0); d=2 (0,2) (1,1) (2,0); d=3 (0,3) (1,2) (2,1); d=4 (1,3) (2,2); d=5 (2,3).",
+     "en": "Worked example: d=0 (0,0); d=1 (0,1) (1,0); d=2 (0,2) (1,1) (2,0); d=3 (0,3) (1,2) (2,1); d=4 (1,3) (2,2); d=5 (2,3)."
+    }
+   ],
+   "explicacao": {
+    "pt": "São L + C − 1 faixas. O teste 0 ≤ j < C descarta o j que sairia da grade: sem ele, a diagonal pediria m[0][4] ou m[2][−1].",
+    "en": "There are R + C − 1 bands. The test 0 ≤ j < C discards any j that would fall off the grid: without it, the diagonal would ask for m[0][4] or m[2][−1]."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Depois de m[0][3] (faixa d = 3), qual é a próxima gaveta?",
+     "en": "After m[0][3] (band d = 3), which drawer is next?"
+    },
+    "opcoes": [
+     {
+      "pt": "m[1][3]",
+      "en": "m[1][3]"
+     },
+     {
+      "pt": "m[0][4]",
+      "en": "m[0][4]"
+     },
+     {
+      "pt": "m[1][2]",
+      "en": "m[1][2]"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Ainda é a faixa d = 3: i = 1 dá j = 3 − 1 = 2. A m[1][3] é da faixa seguinte (1 + 3 = 4).",
+     "en": "It's still band d = 3: i = 1 gives j = 3 − 1 = 2. m[1][3] belongs to the next band (1 + 3 = 4)."
+    }
+   },
+   "id": "quatro-rotas-pela-grade.3"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "**Em espiral**: contorne a borda no sentido horário e vá fechando para dentro.",
+    "en": "**Spiral**: go round the edge clockwise and keep closing inwards."
+   },
+   "bancada": {
+    "tipo": "grade",
+    "rota": "espiral",
+    "nome": {
+     "pt": "Em espiral",
+     "en": "Spiral"
+    },
+    "linhas": 3,
+    "colunas": 4,
+    "ordem": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pseudo": [
+     {
+      "pt": "topo ← 0; base ← L − 1; esq ← 0; dir ← C − 1",
+      "en": "top ← 0; bottom ← L − 1; left ← 0; right ← C − 1"
+     },
+     {
+      "pt": "enquanto topo ≤ base e esq ≤ dir:",
+      "en": "while top ≤ bottom and left ≤ right:"
+     },
+     {
+      "pt": "  → linha topo, de esq até dir; topo ← topo + 1",
+      "en": "  → row top, from left to right; top ← top + 1"
+     },
+     {
+      "pt": "  ↓ coluna dir, de topo até base; dir ← dir − 1",
+      "en": "  ↓ column right, from top to bottom; right ← right − 1"
+     },
+     {
+      "pt": "  se topo ≤ base: ← linha base, de dir até esq; base ← base − 1",
+      "en": "  if top ≤ bottom: ← row bottom, from right to left; bottom ← bottom − 1"
+     },
+     {
+      "pt": "  se esq ≤ dir: ↑ coluna esq, de base até topo; esq ← esq + 1",
+      "en": "  if left ≤ right: ↑ column left, from bottom to top; left ← left + 1"
+     }
+    ],
+    "linhaPasso": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     5,
+     2,
+     2
+    ],
+    "regra": {
+     "pt": "Em espiral: siga pela borda no sentido horário (→ ↓ ← ↑) e só entre para dentro depois de fechar a volta.",
+     "en": "Spiral: follow the edge clockwise (→ ↓ ← ↑) and only move inwards after closing the loop."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro a linha de cima inteira; depois desça pela coluna da direita.",
+     "en": "First the whole top row; then go down the right-hand column."
+    },
+    {
+     "pt": "Depois da base (da direita para a esquerda), suba pela coluna da esquerda, sem repetir a gaveta (0,0).",
+     "en": "After the bottom (right to left), go up the left column, without repeating drawer (0,0)."
+    },
+    {
+     "pt": "Exemplo resolvido: (0,0)…(0,3), (1,3) (2,3), (2,2) (2,1) (2,0), (1,0), e por dentro (1,1) (1,2).",
+     "en": "Worked example: (0,0)…(0,3), (1,3) (2,3), (2,2) (2,1) (2,0), (1,0), and inside (1,1) (1,2)."
+    }
+   ],
+   "explicacao": {
+    "pt": "A espiral guarda quatro limites. Cada lado percorrido encolhe um deles: topo desce, direita recua, base sobe, esquerda avança. Acaba quando os limites se cruzam.",
+    "en": "The spiral keeps four limits. Each side walked shrinks one of them: top moves down, right moves in, bottom moves up, left moves in. It ends when the limits cross."
+   },
+   "id": "quatro-rotas-pela-grade.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Lia rodou a espiral numa grade de **1 linha com 4 gavetas**: (0,0) (0,1) (0,2) (0,3)… e o programa dela continuou voltando por (0,2) (0,1). O que faltou?",
+    "en": "Lia ran the spiral on a grid with **1 row of 4 drawers**: (0,0) (0,1) (0,2) (0,3)… and her program kept going back through (0,2) (0,1). What was missing?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Conferir se topo ≤ base antes de percorrer a base",
+      "en": "Checking that top ≤ bottom before walking the bottom row"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Depois da linha de cima, topo passou a 1 e base é 0: não existe mais linha de base. Sem esse teste, a mesma linha é lida de volta.",
+      "en": "After the top row, top became 1 and bottom is 0: there is no bottom row left. Without that test, the same row is read back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Começar a espiral pela coluna da esquerda, e não pela linha de cima",
+      "en": "Starting the spiral at the left column instead of the top row"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O ponto de partida não muda nada: numa grade de uma linha, qualquer começo ainda passa pelas mesmas gavetas duas vezes.",
+      "en": "The starting point changes nothing: on a one-row grid, any start still goes over the same drawers twice."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar a espiral pela rota em cobra, que não tem esse problema",
+      "en": "Replacing the spiral with the snake route, which doesn't have this problem"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A cobra daria outra ordem. O pedido é a espiral; o conserto é um teste de limite.",
+      "en": "The snake would give a different order. The request is the spiral; the fix is a bounds test."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Depois de percorrer a linha de cima, quanto valem topo e base?",
+     "en": "After walking the top row, what are top and bottom?"
+    },
+    {
+     "pt": "Se topo > base, ainda existe uma linha de base para percorrer?",
+     "en": "If top > bottom, is there still a bottom row to walk?"
+    },
+    {
+     "pt": "Exemplo resolvido: topo = 1, base = 0. O teste “se topo ≤ base” pula a volta pela base, e a espiral acaba com as 4 gavetas, cada uma uma vez.",
+     "en": "Worked example: top = 1, bottom = 0. The test “if top ≤ bottom” skips the bottom row, and the spiral ends with the 4 drawers, each once."
+    }
+   ],
+   "explicacao": {
+    "pt": "A armadilha clássica da espiral: quando sobra uma linha só (ou uma coluna só), os dois últimos lados precisam de teste, senão repetem gavetas. Teste sempre com 1 linha e com 1 coluna.",
+    "en": "The classic spiral trap: when only one row (or one column) is left, the last two sides need a test, or they repeat drawers. Always test with 1 row and with 1 column."
+   },
+   "quem": "lia",
+   "id": "quatro-rotas-pela-grade.5"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Sem apoio agora: a espiral numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa.",
+    "en": "No support now: the spiral on a grid with **4 rows and 5 columns**. It isn't square, and that matters."
+   },
+   "bancada": {
+    "tipo": "grade",
+    "rota": "espiral",
+    "nome": {
+     "pt": "Em espiral",
+     "en": "Spiral"
+    },
+    "linhas": 4,
+    "colunas": 5,
+    "ordem": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "pseudo": [
+     {
+      "pt": "topo ← 0; base ← L − 1; esq ← 0; dir ← C − 1",
+      "en": "top ← 0; bottom ← L − 1; left ← 0; right ← C − 1"
+     },
+     {
+      "pt": "enquanto topo ≤ base e esq ≤ dir:",
+      "en": "while top ≤ bottom and left ≤ right:"
+     },
+     {
+      "pt": "  → linha topo, de esq até dir; topo ← topo + 1",
+      "en": "  → row top, from left to right; top ← top + 1"
+     },
+     {
+      "pt": "  ↓ coluna dir, de topo até base; dir ← dir − 1",
+      "en": "  ↓ column right, from top to bottom; right ← right − 1"
+     },
+     {
+      "pt": "  se topo ≤ base: ← linha base, de dir até esq; base ← base − 1",
+      "en": "  if top ≤ bottom: ← row bottom, from right to left; bottom ← bottom − 1"
+     },
+     {
+      "pt": "  se esq ≤ dir: ↑ coluna esq, de base até topo; esq ← esq + 1",
+      "en": "  if left ≤ right: ↑ column left, from bottom to top; left ← left + 1"
+     }
+    ],
+    "linhaPasso": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     2,
+     2,
+     2,
+     3,
+     4,
+     4
+    ],
+    "regra": {
+     "pt": "Em espiral: siga pela borda no sentido horário (→ ↓ ← ↑) e só entre para dentro depois de fechar a volta.",
+     "en": "Spiral: follow the edge clockwise (→ ↓ ← ↑) and only move inwards after closing the loop."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A borda tem 5 + 3 + 4 + 2 = 14 gavetas.",
+     "en": "The edge has 5 + 3 + 4 + 2 = 14 drawers."
+    },
+    {
+     "pt": "Por dentro sobra uma grade de 2 linhas e 3 colunas: repita a regra nela.",
+     "en": "Inside, a grid of 2 rows and 3 columns is left: apply the rule to it."
+    },
+    {
+     "pt": "Exemplo resolvido: linha 0 inteira; coluna 4 de (1,4) a (3,4); linha 3 de (3,3) a (3,0); coluna 0 de (2,0) a (1,0); por dentro (1,1) (1,2) (1,3), (2,3) (2,2) (2,1).",
+     "en": "Worked example: whole row 0; column 4 from (1,4) to (3,4); row 3 from (3,3) to (3,0); column 0 from (2,0) to (1,0); inside (1,1) (1,2) (1,3), (2,3) (2,2) (2,1)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Numa grade que não é quadrada, linhas e colunas acabam em momentos diferentes: por isso a espiral usa quatro limites, e não um só contador de voltas. São 20 aberturas, L × C, como nas outras rotas.",
+    "en": "On a grid that isn't square, rows and columns run out at different moments: that's why the spiral uses four limits, not a single lap counter. It's 20 openings, R × C, like the other routes."
+   },
+   "id": "quatro-rotas-pela-grade.6"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Um robô de pintura passa o rolo em todas as gavetas e **não pode voltar ao começo da linha** sem pintar por cima. Qual rota ele deve usar?",
+    "en": "A painting robot rolls over every drawer and **can't go back to the start of the row** without painting over it. Which route should it use?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Linha a linha, que é a mais simples de escrever",
+      "en": "Row by row, which is the simplest to write"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ao fim de cada linha, ele teria de atravessar a linha pintada para voltar à esquerda.",
+      "en": "At the end of each row, it would have to cross the painted row to get back to the left."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na diagonal, porque faixas inclinadas cobrem a parede mais rápido",
+      "en": "Diagonal, because slanted bands cover the wall faster"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As quatro rotas fazem as mesmas L × C aberturas; e na diagonal o robô salta entre gavetas que não são vizinhas.",
+      "en": "All four routes make the same R × C openings; and on the diagonal the robot jumps between drawers that aren't neighbours."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Em cobra: cada passo vai para uma gaveta vizinha",
+      "en": "Snake: every step goes to a neighbouring drawer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A cobra nunca salta: no fim da linha, desce para a vizinha de baixo e volta. Para ler um texto, linha a linha continua sendo a certa.",
+      "en": "The snake never jumps: at the end of the row, it steps down and comes back. For reading a text, row by row is still the right one."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Em qual rota cada gaveta é vizinha da anterior?",
+     "en": "In which route is every drawer next to the previous one?"
+    },
+    {
+     "pt": "Linha a linha, onde fica a gaveta seguinte a m[0][3]?",
+     "en": "Row by row, where is the drawer after m[0][3]?"
+    },
+    {
+     "pt": "Exemplo resolvido: linha a linha salta de m[0][3] para m[1][0]; a cobra vai de m[0][3] para m[1][3], logo abaixo.",
+     "en": "Worked example: row by row jumps from m[0][3] to m[1][0]; the snake goes from m[0][3] to m[1][3], right below."
+    }
+   ],
+   "explicacao": {
+    "pt": "A rota certa depende do problema: texto → linha a linha; quem não pode saltar → cobra; faixas com i + j constante → diagonal; contornos e camadas → espiral. Percorrer matrizes é pergunta comum em entrevistas técnicas, e as armadilhas são estas: trocar linha por coluna, supor grade quadrada e repetir gavetas na espiral.",
+    "en": "The right route depends on the problem: text → row by row; something that can't jump → snake; bands with constant i + j → diagonal; outlines and layers → spiral. Matrix traversal is a common technical interview question, and these are the traps: swapping row and column, assuming a square grid and repeating drawers in the spiral."
+   },
+   "quem": "mora",
+   "id": "quatro-rotas-pela-grade.7"
+  }
+ ],
+ "diario": {
+  "pt": "Matriz: m[i][j], linha i e coluna j a partir de 0. Linha a linha, cobra (ímpar volta), diagonal (mesmo i + j) e espiral (quatro limites que encolhem): todas O(L × C), cada gaveta uma vez. Na espiral, teste com 1 linha e com 1 coluna.",
+  "en": "Matrix: m[i][j], row i and column j from 0. Row by row, snake (odd rows come back), diagonal (same i + j) and spiral (four shrinking limits): all O(R × C), each drawer once. For the spiral, test with 1 row and with 1 column."
+ }
+}

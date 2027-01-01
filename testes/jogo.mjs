@@ -1,4 +1,4 @@
-// Octopus.alg · ponta a ponta: um navegador joga as 48 lições e os 12 desafios até o fim, com as respostas tiradas
+// Octopus.alg · ponta a ponta: um navegador joga as 49 lições e os 12 desafios até o fim, com as respostas tiradas
 // do próprio conteúdo, e confere: errar faz a pergunta voltar, XP e nível sobem, o mapa libera em ordem,
 // caderno, coleção, revisão, diagnóstico e certificado abrem, métricas não saem em localhost e o console fica limpo.
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
@@ -139,6 +139,8 @@ async function resolverBancada(ex) {
     }
   } else if (d.tipo === 'percurso') {
     for (const id of d.ordem) { await area.getByRole('button', { name: `Nó ${id}`, exact: true }).click(); await esperar(30); }
+  } else if (d.tipo === 'grade') {
+    for (const [i, j] of d.ordem) { await area.locator(`.gr-gaveta[data-i="${i}"][data-j="${j}"]`).click(); await esperar(20); }
   } else if (d.tipo === 'mochila') {
     let melhor = { v: -1, m: 0 };
     for (let m = 0; m < 1 << d.itens.length; m++) {

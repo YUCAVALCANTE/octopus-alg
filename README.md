@@ -9,7 +9,7 @@ Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com
 
 Um arquivo submerso perdeu as rotas de acesso. Com o polvo Octo, a lula Lia e a moreia Mora, você organiza os registros e encontra caminhos eficientes: prevê o que um algoritmo faz, conta quanto ele custa e escolhe a estrutura certa.
 
-No ar: **os 12 mundos**, com 48 lições e 12 desafios, do recife raso (10 m) à fossa (10.900 m), e **Octópolis**, o nível avançado, com 15 missões de escrever algoritmos.
+No ar: **os 12 mundos**, com 49 lições e 12 desafios, do recife raso (10 m) à fossa (10.900 m), e **Octópolis**, o nível avançado, com 15 missões de escrever algoritmos.
 
 | Mundo | Tema | O que se aprende |
 | --- | --- | --- |

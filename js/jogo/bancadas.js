@@ -781,7 +781,109 @@ function mochila(def, ctx) {
   return { el: h('div', { class: 'bancada-mochila' }, h('p', { class: 'small' }, L(`Capacidade do bote: ${def.capacidade} kg.`, `Boat capacity: ${def.capacidade} kg.`)), lista, tot, h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
 }
 
-const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca, pilha, hash, barras, intercalar, percurso, mochila };
+// =====================================================================
+// 16. Grade: percorrer uma matriz (linha a linha, em cobra, na diagonal, em espiral) tocando a próxima gaveta.
+//     def.linhas, def.colunas; def.ordem: [[i, j]] na ordem certa; def.pseudo: linhas do pseudocódigo;
+//     def.linhaPasso: a linha do pseudocódigo que abre cada gaveta; def.regra: o lembrete da regra num toque errado.
+//     As ordens vêm do Python (ferramentas/mundo_03_grade.py), que roda os percursos de verdade.
+// =====================================================================
+function grade(def, ctx) {
+  const L_ = def.linhas, C_ = def.colunas, N = L_ * C_;
+  let k = 0, feita = false, errosAqui = 0, foco = 0;
+  const vez = {};  // "i,j" -> posição na ordem (0…N−1)
+  def.ordem.forEach(([i, j], n) => { vez[`${i},${j}`] = n; });
+  const rotulo = (i, j) => L(`Gaveta linha ${i}, coluna ${j}`, `Drawer row ${i}, column ${j}`);
+  const trilha = s('polyline', { class: 'gr-trilha', points: '', 'vector-effect': 'non-scaling-stroke' });
+  const svg = s('svg', { class: 'gr-svg', viewBox: `0 0 ${C_} ${L_}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }, trilha);
+  const celulas = [];
+  for (let i = 0; i < L_; i++) for (let j = 0; j < C_; j++) {
+    const b = h('button', { type: 'button', class: 'gr-gaveta', tabindex: i + j === 0 ? '0' : '-1', 'data-i': i, 'data-j': j,
+      'data-coord': `${i},${j}`, onclick: () => tocar(i, j), onkeydown: e => mover(e, i, j) },
+    h('span', { class: 'gr-num' }), h('span', { class: 'gr-puxador', 'aria-hidden': 'true' }));
+    celulas.push(b);
+  }
+  const parede = h('div', { class: 'gr-parede', role: 'group', 'aria-label': L(`Parede de gavetas, ${L_} linhas por ${C_} colunas. Use as setas para andar e Enter para abrir.`, `Wall of drawers, ${L_} rows by ${C_} columns. Use the arrow keys to move and Enter to open.`),
+    style: `grid-template-columns:repeat(${C_},1fr);aspect-ratio:${C_}/${L_}` }, svg, celulas);
+  const codigo = h('ol', { class: 'gr-codigo', 'aria-label': L('Pseudocódigo do percurso', 'Pseudocode of the route') }, def.pseudo.map(l => h('li', {}, h('code', {}, tx(l)))));
+  const vars = h('p', { class: 'gr-vars', 'aria-live': 'off' });
+  const seq = h('p', { class: 'gr-seq' });
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const rever = h('button', { type: 'button', class: 'btn alt gr-rever', hidden: true, onclick: () => reverRota() }, L('Rever a rota', 'Replay the route'));
+
+  function mover(e, i, j) {
+    const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+    if (!d && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    let ni = i, nj = j;
+    if (d) { ni = Math.min(L_ - 1, Math.max(0, i + d[0])); nj = Math.min(C_ - 1, Math.max(0, j + d[1])); }
+    else nj = e.key === 'Home' ? 0 : C_ - 1;
+    focar(ni * C_ + nj);
+  }
+  function focar(n) { celulas[foco].tabIndex = -1; foco = n; celulas[n].tabIndex = 0; celulas[n].focus(); }
+
+  function desenhar(ate = k) {
+    celulas.forEach((b, n) => {
+      const i = Math.floor(n / C_), j = n % C_, pos = vez[`${i},${j}`], aberta = pos < ate;
+      b.classList.toggle('aberta', aberta);
+      b.classList.toggle('ultima', aberta && pos === ate - 1);
+      b.querySelector('.gr-num').textContent = aberta ? String(pos + 1) : '';
+      b.setAttribute('aria-label', rotulo(i, j) + (aberta ? L(`, aberta em ${pos + 1}º`, `, opened as number ${pos + 1}`) : ''));
+    });
+    trilha.setAttribute('points', def.ordem.slice(0, ate).map(([i, j]) => `${j + 0.5},${i + 0.5}`).join(' '));
+    const lin = ate ? def.linhaPasso[ate - 1] : -1;
+    [...codigo.children].forEach((li, n) => { li.classList.toggle('atual', n === lin); if (n === lin) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    if (ate) { const [i, j] = def.ordem[ate - 1]; limpar(vars).append(h('code', {}, `i = ${i} · j = ${j}${def.rota === 'diagonal' ? ` · d = i + j = ${i + j}` : ''}`)); }
+    else limpar(vars).append(h('code', {}, L('nenhuma gaveta aberta ainda', 'no drawer opened yet')));
+    limpar(seq).append(L(`Abertas ${ate} de ${N}: `, `Opened ${ate} of ${N}: `), h('strong', {}, ate ? def.ordem.slice(0, ate).map(([i, j]) => `(${i},${j})`).join(' → ') : '—'));
+  }
+
+  function tocar(i, j) {
+    if (feita) return;
+    const pos = vez[`${i},${j}`];
+    celulas.forEach(c => c.classList.remove('gr-dica'));
+    if (pos < k) { ret.textContent = L(`A gaveta (${i},${j}) já foi aberta: cada uma, uma vez só.`, `Drawer (${i},${j}) is already open: each one only once.`); return; }
+    if (pos !== k) {
+      som('erro'); ctx.aoErro?.(`grade:${def.rota}:${i},${j}`);
+      errosAqui++;
+      const [ci, cj] = def.ordem[k];
+      let msg = `${L(`Ainda não é a vez da (${i},${j}).`, `It's not (${i},${j})'s turn yet.`)} ${tx(def.regra)}`;
+      if (errosAqui >= 2) { celulas[ci * C_ + cj].classList.add('gr-dica'); msg += ' ' + L('Octo acendeu de leve a próxima gaveta.', 'Octo has dimly lit the next drawer.'); }
+      ret.textContent = msg;
+      return;
+    }
+    k++; errosAqui = 0; som('passo');
+    if (k === N) {
+      feita = true; som('ok'); desenhar();
+      celulas.forEach(c => { c.setAttribute('aria-disabled', 'true'); });
+      ret.textContent = L(`Rota completa: ${N} aberturas, cada gaveta uma vez só. ${tx(def.nome)} custa O(L × C), como as outras rotas.`, `Route complete: ${N} openings, each drawer exactly once. ${tx(def.nome)} costs O(R × C), like the other routes.`);
+      rever.hidden = false;
+      ctx.aoMeta();
+      return;
+    }
+    ret.textContent = L(`(${i},${j}) é a ${k}ª.`, `(${i},${j}) is number ${k}.`);
+    desenhar();
+  }
+
+  let revendo = false;
+  async function reverRota() {
+    if (revendo) return;
+    revendo = true; rever.disabled = true;
+    const parado = document.documentElement.classList.contains('sem-movimento');
+    if (!parado) for (let n = 0; n <= N; n++) { desenhar(n); if (n) som('passo'); await espera(260); }
+    desenhar(N);
+    ret.textContent = L(`A rota inteira: ${def.ordem.map(([i, j]) => `(${i},${j})`).join(' → ')}.`, `The whole route: ${def.ordem.map(([i, j]) => `(${i},${j})`).join(' → ')}.`);
+    revendo = false; rever.disabled = false;
+  }
+
+  desenhar();
+  return { el: h('div', { class: 'bancada-grade' },
+    h('div', { class: 'gr-mesa' },
+      h('div', { class: 'gr-lado-parede', style: `--cols:${C_}` }, h('p', { class: 'gr-rota' }, h('span', { class: 'gr-tag' }, tx(def.nome)), ' ', L(`${L_} × ${C_}`, `${L_} × ${C_}`)), parede),
+      h('div', { class: 'gr-lado-codigo' }, codigo, vars)),
+    seq, h('div', { class: 'acoes esq' }, rever), ret), pronta: () => feita };
+}
+
+const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca, pilha, hash, barras, intercalar, percurso, mochila, grade };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {
