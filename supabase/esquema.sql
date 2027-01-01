@@ -50,7 +50,7 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Octopus.alg guarda as lições como objeto { id: { concluida: true, ... } }
---    em dados.licoes; o curso fecha com as 48 lições e os 12 desafios dos 12 mundos. Ao acrescentar lições, suba o mínimo.
+--    em dados.licoes; o curso tem 49 lições e 12 desafios; o mínimo fica em 60 mesmo com lições novas (decisão 0053 do hub).
 ------------------------------------------------------------------------------------------
 -- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_alg
 -- (e progresso_sys, do Bison.sys, para que rodar um esquema não desfaça o do outro).

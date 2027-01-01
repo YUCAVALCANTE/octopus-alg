@@ -7,7 +7,7 @@ const doMundo = (no, cor, icone, nome, desc) => ({
   id: `mundo-${no}`, cor, icone, nome, desc,
   medir: (C, st) => {
     const m = C.mundos.find(x => x.numero === no);
-    const ids = m ? [...(m.licoes || []), m.desafio].filter(Boolean) : [];
+    const ids = m ? [...(m.licoes || []), m.desafio].filter(id => id && !C.licoes?.[id]?.extra) : [];
     return { feitos: ids.filter(id => st.licoes[id]?.concluida).length, total: ids.length };
   },
 });

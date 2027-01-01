@@ -20,10 +20,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DEST = RAIZ / "conteudo"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conteudo import ATOS  # noqa: E402  (os 12 mundos e as 48 aulas da ementa)
+from conteudo import ATOS  # noqa: E402  (os 12 mundos e as aulas da ementa)
 
 
 from licao_base import *  # noqa: E402,F401,F403  (P, op, cartao, esc, num, banc, prev, erro, linhas, passo, rastros)
+import mundo_03_grade  # noqa: E402
 import mundos_05_08  # noqa: E402
 import mundos_09_12  # noqa: E402
 
@@ -1009,7 +1010,7 @@ TEMAS = {
 }
 LICOES = {
     "01": [l_algoritmo, l_estruturas, l_rastrear, l_invariante], "02": [l_contar, l_crescimento, l_casos, l_bigo],
-    "03": [l_indices, l_inserir, l_dinamico, l_lista], "04": [l_linear, l_precondicao, l_binaria, l_milhao],
+    "03": [l_indices, l_inserir, l_dinamico, l_lista, mundo_03_grade.l_grade], "04": [l_linear, l_precondicao, l_binaria, l_milhao],
 }
 DESAFIOS = {"01": d_steps, "02": d_cost, "03": d_arrays, "04": d_search}
 for _mod in (mundos_05_08, mundos_09_12):
@@ -1035,6 +1036,11 @@ def mundos():
 
 
 TODAS = [x for no in LICOES for x in LICOES[no] + [DESAFIOS[no]]]
+# Mínimo do certificado: fica em 60 mesmo com lições novas (decisão 0053 do hub). Quem já tinha os 60 continua
+# com direito ao certificado; as lições que entram depois contam, mas não são obrigatórias.
+MINIMO_CERTIFICADO = 60
+# as lições marcadas "extra" (acréscimos) não entram na conta: o certificado exige todas as outras
+assert sum(not u.get("extra") for u in TODAS) == MINIMO_CERTIFICADO
 
 
 def conferir_conteudo():
@@ -1059,6 +1065,8 @@ def conferir_conteudo():
                 ids_nos = [n["id"] for n in b["nos"]]
                 assert len(set(ids_nos)) == len(ids_nos) and set(b["ordem"]) <= set(ids_nos) and len(set(b["ordem"])) == len(b["ordem"]), ex["id"]
                 assert all(a in ids_nos and c in ids_nos for a, c, *_ in b["arestas"]), ex["id"]
+            if b.get("tipo") == "grade":
+                mundo_03_grade.conferir_grade(b)
             if b.get("tipo") == "pilha":
                 assert sorted(b["meta"]) == sorted(b["chegada"]), ex["id"]
             if b.get("tipo") == "mochila":
@@ -1098,8 +1106,11 @@ def main():
                 if not conferir:
                     p.unlink()
     esquema = (RAIZ / "supabase" / "esquema.sql").read_text(encoding="utf-8")
-    if f"'licoes', 'concluida', {len(TODAS)})" not in esquema:
-        ruins.append(f"supabase/esquema.sql (o mínimo do certificado deve ser {len(TODAS)}, o número de lições + desafios)")
+    if f"'licoes', 'concluida', {MINIMO_CERTIFICADO})" not in esquema:
+        ruins.append(f"supabase/esquema.sql (o mínimo do certificado deve ser {MINIMO_CERTIFICADO})")
+    cert = (RAIZ / "js" / "jogo" / "certificado.js").read_text(encoding="utf-8")
+    if f"MINIMO = {MINIMO_CERTIFICADO};" not in cert:
+        ruins.append(f"js/jogo/certificado.js (MINIMO deve ser {MINIMO_CERTIFICADO}, igual ao do esquema.sql)")
     if conferir:
         if ruins:
             print("Conteúdo desatualizado (rode python3 ferramentas/gerar_conteudo.py):", *ruins, sep="\n  ")

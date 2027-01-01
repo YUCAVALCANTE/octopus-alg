@@ -71,8 +71,19 @@ function trocarIdioma(l) {
 const feita = id => E.concluida(id);
 const totalFeitas = () => C.ordem.filter(feita).length;
 // Uma lição abre quando a anterior foi concluída (a primeira está sempre aberta)
-const liberada = id => { const i = C.ordem.indexOf(id); return i <= 0 || feita(C.ordem[i - 1]); };
-const proxima = () => C.ordem.find(id => !feita(id)) || null;
+// Lições "extra" (acréscimos depois do lançamento): contam no progresso, mas não trancam o que vem depois, não
+// desfazem um mundo concluído e não são exigidas para o certificado. Quem já passou delas segue de onde estava.
+const extra = id => !!C.licoes[id]?.extra;
+const liberada = id => { const i = C.ordem.indexOf(id); for (let k = i - 1; k >= 0; k--) if (!extra(C.ordem[k])) return feita(C.ordem[k]); return true; };
+const proxima = () => {
+  // quem já começou uma unidade exigida volta para ela
+  const comecada = C.ordem.find(id => !extra(id) && !feita(id) && (E.estado().licoes[id]?.passo || 0) > 0 && liberada(id));
+  if (comecada) return comecada;
+  let frente = -1;
+  C.ordem.forEach((id, k) => { if (!extra(id) && feita(id)) frente = k; });
+  return C.ordem.find((id, k) => !feita(id) && (!extra(id) || k > frente)) || null;
+};
+const extraPendente = () => C.ordem.find(id => extra(id) && !feita(id) && liberada(id)) || null;
 const mundoDe = id => C.mundos.find(m => m.jogavel && (m.licoes.includes(id) || m.desafio === id));
 const rotuloMundo = m => `${t('mundo', { n: m.numero })} · ${tx(m.titulo)}`;
 
@@ -135,7 +146,7 @@ function abrirAjustes() {
 // ---------- cena do início: o Arquivo submerso ----------
 // Cada mundo é uma câmara do arquivo: acende quando o mundo é concluído; a do mundo atual pulsa.
 const idsMundo = m => (m.jogavel ? [...m.licoes, m.desafio] : []);
-const completo = m => m.jogavel && idsMundo(m).every(feita);
+const completo = m => m.jogavel && idsMundo(m).filter(id => !extra(id)).every(feita);
 function cenaInicio() {
   const atual = proxima();
   const mAtual = atual ? mundoDe(atual) : null;
@@ -169,6 +180,8 @@ function telaInicio() {
     h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('O arquivo submerso está todo aceso!', 'The sunken archive is fully lit!')),
     def ? h('a', { class: 'btn primario grande', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
       : h('a', { class: 'btn primario grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
+    !def && extraPendente() ? h('p', { class: 'extra-nova' }, h('span', { class: 'trilha-tag' }, L('Missão extra', 'Extra mission')), ' ',
+      h('a', { href: `#/licao/${extraPendente()}` }, tx(C.licoes[extraPendente()].titulo)), L(` · ${rotuloMundo(mundoDe(extraPendente()))}`, ` · ${rotuloMundo(mundoDe(extraPendente()))}`)) : null,
     h('div', { class: 'nivel-linha' },
       h('p', {}, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ' · ', nomeNivel(nv.nivel)),
       h('div', { class: 'barra-xp', role: 'progressbar', 'aria-label': L('XP até o próximo nível', 'XP to next level'), 'aria-valuemin': '0', 'aria-valuemax': String(nv.faixa), 'aria-valuenow': String(nv.dentro) }, h('i', { style: `width:${Math.round((nv.dentro / nv.faixa) * 100)}%` })),
@@ -222,7 +235,7 @@ function secaoMundos() {
         h('div', { class: 'zona-nome' },
           h('h3', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero }), ' · ', z.nome[L(0, 1)], h('span', { class: 'visualmente-oculto' }, `, ${metros(z.prof)}`)),
             h('b', { lang: m.jogavel ? null : 'en' }, m.jogavel ? tx(m.titulo) : m.nome)),
-          m.jogavel ? h('span', { class: 'mundo-prog' }, `${idsMundo(m).filter(feita).length}/${idsMundo(m).length}`) : h('span', { class: 'selo-breve' }, t('emBreve'))));
+          m.jogavel ? h('span', { class: 'mundo-prog' }, `${idsMundo(m).filter(id => !extra(id) && feita(id)).length}/${idsMundo(m).filter(id => !extra(id)).length}`) : h('span', { class: 'selo-breve' }, t('emBreve'))));
       if (!m.jogavel) {
         return h('li', { class: 'mundo zona travado', style: `--agua:${z.agua};--agua2:${(ZONAS[k + 1] || z).agua}` }, cenaLugar(k), cab,
           h('details', { class: 'zona-futura' }, h('summary', {}, L('O que este mundo vai ensinar', 'What this world will teach')),
@@ -252,7 +265,7 @@ function itemLicao(id, atual, i = 0) {
   const estado = ok ? L('Concluída', 'Completed') : atual ? L('Próxima', 'Up next') : livre ? L('Liberada', 'Unlocked') : L('Conclua a anterior para abrir', 'Complete the previous one to unlock');
   const cadeado = s('svg', { viewBox: '0 0 24 24', class: 'ic-cadeado' }, s('path', { d: 'M7 11V8a5 5 0 0 1 10 0v3', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round' }), s('rect', { x: 5, y: 11, width: 14, height: 10, rx: 2.5, fill: 'currentColor' }));
   const icone = h('span', { class: 'trilha-ic', 'aria-hidden': 'true' }, ok ? '✓' : livre ? (desafio ? '★' : '▶') : cadeado);
-  const corpo = [icone, h('span', { class: 'trilha-txt' }, desafio ? h('span', { class: 'trilha-tag' }, L('Desafio', 'Challenge')) : null, h('b', {}, tx(def.titulo)),
+  const corpo = [icone, h('span', { class: 'trilha-txt' }, desafio ? h('span', { class: 'trilha-tag' }, L('Desafio', 'Challenge')) : null, def.extra ? h('span', { class: 'trilha-tag' }, L('Missão extra', 'Extra mission')) : null, h('b', {}, tx(def.titulo)),
     h('span', { class: 'trilha-estado' }, estado, ok && E.estado().licoes[id]?.diagnostico ? L(' · pelo diagnóstico', ' · via placement test') : '', !ok && livre ? ` · ${L(`${def.minutos} min`, `${def.minutos} min`)}` : ''))];
   return h('li', { class: `trilha-item onda-${i % 4} ${ok ? 'feita' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancada'} ${desafio ? 'desafio' : ''}` },
     livre ? h('a', { href: `#/licao/${id}` }, ...corpo) : h('span', { class: 'trilha-trancada', 'aria-disabled': 'true' }, ...corpo));
@@ -334,7 +347,7 @@ function telaDiagnostico(alvo) {
       aoFim: ({ palco, botao }) => {
         const passou = certas >= Math.ceil(exs.length * 0.75);
         if (passou) {
-          const ids = jog.slice(0, k).flatMap(m => [...m.licoes, m.desafio]);
+          const ids = jog.slice(0, k).flatMap(m => [...m.licoes, m.desafio]).filter(id => !extra(id));  // o diagnóstico não mede as missões extra
           E.liberarPorDiagnostico(ids, alvo);
           E.ganharXP(10);
         }
@@ -373,7 +386,9 @@ function rota() {
     if (!liberada(id)) { location.replace('#/'); return; }
     if (entrouFoco) mergulho();
     const def = C.licoes[id], m = mundoDe(id);
-    const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
+    // depois de uma missão extra feita fora de hora, segue para onde o aluno realmente está, e não para o que ele já fez
+    const i = C.ordem.indexOf(id), seguinte = C.ordem[i + 1];
+    const prox = def.extra && (!seguinte || feita(seguinte)) ? proxima() : seguinte;
     document.title = `${tx(def.titulo)} · Octopus.alg`;
     encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), zona: Math.max(0, C.mundos.indexOf(m)), aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
   } else if (tela === 'revisao') {

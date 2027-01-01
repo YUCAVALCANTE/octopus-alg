@@ -781,7 +781,140 @@ function mochila(def, ctx) {
   return { el: h('div', { class: 'bancada-mochila' }, h('p', { class: 'small' }, L(`Capacidade do bote: ${def.capacidade} kg.`, `Boat capacity: ${def.capacidade} kg.`)), lista, tot, h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
 }
 
-const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca, pilha, hash, barras, intercalar, percurso, mochila };
+// =====================================================================
+// 16. Grade: percorrer uma matriz (linha a linha, em cobra, na diagonal, em espiral) tocando a próxima gaveta.
+//     def.linhas, def.colunas; def.ordem: [[i, j]] na ordem certa; def.pseudo: linhas do pseudocódigo;
+//     def.linhaPasso: a linha do pseudocódigo que abre cada gaveta; def.regra: o lembrete da regra num toque errado.
+//     As ordens vêm do Python (ferramentas/mundo_03_grade.py), que roda os percursos de verdade.
+// =====================================================================
+function grade(def, ctx) {
+  const L_ = def.linhas, C_ = def.colunas, N = L_ * C_;
+  let k = 0, feita = false, errosAqui = 0, foco = 0, ultimoErro = null;
+  const vez = {};  // "i,j" -> posição na ordem (0…N−1)
+  def.ordem.forEach(([i, j], n) => { vez[`${i},${j}`] = n; });
+  const rotulo = (i, j) => L(`Gaveta linha ${i}, coluna ${j}`, `Drawer row ${i}, column ${j}`);
+  // o rastro liga as gavetas vizinhas; os saltos (linha a linha, diagonal) ficam tracejados e apagados
+  const trilha = s('path', { class: 'gr-trilha', d: '', 'vector-effect': 'non-scaling-stroke' });
+  const saltos = s('path', { class: 'gr-salto', d: '', 'vector-effect': 'non-scaling-stroke' });
+  const svg = s('svg', { class: 'gr-svg', viewBox: `0 0 ${C_} ${L_}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }, saltos, trilha);
+  const celulas = [];
+  for (let i = 0; i < L_; i++) for (let j = 0; j < C_; j++) {
+    const b = h('button', { type: 'button', class: 'gr-gaveta', tabindex: i + j === 0 ? '0' : '-1', 'data-i': i, 'data-j': j,
+      'data-coord': `${i},${j}`, onclick: () => tocar(i, j), onkeydown: e => mover(e, i, j) },
+    h('span', { class: 'gr-num' }), h('span', { class: 'gr-puxador', 'aria-hidden': 'true' }));
+    celulas.push(b);
+  }
+  const parede = h('div', { class: 'gr-parede', role: 'group', 'aria-label': L(`Parede de gavetas, ${L_} linhas por ${C_} colunas. Use as setas para andar e Enter para abrir.`, `Wall of drawers, ${L_} rows by ${C_} columns. Use the arrow keys to move and Enter to open.`),
+    style: `grid-template-columns:repeat(${C_},1fr);aspect-ratio:${C_}/${L_}` }, svg, celulas);
+  // m[i][j], cada atribuição "x ← …" e cada expressão (L − 1, esq ≤ dir, 0 ≤ j < C) não quebram no meio
+  const pedacos = txt => txt.split(/(m\[[^\]]+\]\[[^\]]+\]|[\p{L}]+ ← [^;:]+|[\p{L}\d]+(?: [−+≤<] [\p{L}\d]+)+)/u).map((p, n) => (n % 2 ? h('span', { class: 'gr-nw' }, p) : p)).filter(p => p !== '');
+  const codigo = h('ol', { class: 'gr-codigo', 'aria-label': L('Pseudocódigo do percurso', 'Pseudocode of the route') }, def.pseudo.map(l => h('li', {}, h('code', {}, pedacos(tx(l))))));
+  const vars = h('p', { class: 'gr-vars', 'aria-live': 'off' });
+  // no celular o pseudocódigo fica embaixo da grade: esta faixa repete, acima dela, a linha acesa e as variáveis
+  const faixa = h('p', { class: 'gr-linha-atual', 'aria-hidden': 'true' });
+  const seq = h('p', { class: 'gr-seq' });
+  const ret = h('p', { class: 'small', 'aria-live': 'polite' });
+  const rever = h('button', { type: 'button', class: 'btn alt gr-rever', hidden: true, onclick: () => reverRota() }, L('Rever a rota', 'Replay the route'));
+  const raizEl = h('div', { class: 'bancada-grade' });
+
+  function mover(e, i, j) {
+    const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+    if (!d && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    let ni = i, nj = j;
+    if (d) { ni = Math.min(L_ - 1, Math.max(0, i + d[0])); nj = Math.min(C_ - 1, Math.max(0, j + d[1])); }
+    else nj = e.key === 'Home' ? 0 : C_ - 1;
+    focar(ni * C_ + nj);
+  }
+  function focar(n) { celulas[foco].tabIndex = -1; foco = n; celulas[n].tabIndex = 0; celulas[n].focus(); }
+
+  function desenhar(ate = k) {
+    celulas.forEach((b, n) => {
+      const i = Math.floor(n / C_), j = n % C_, pos = vez[`${i},${j}`], aberta = pos < ate;
+      b.classList.toggle('aberta', aberta);
+      b.classList.toggle('ultima', aberta && pos === ate - 1);
+      b.querySelector('.gr-num').textContent = aberta ? String(pos + 1) : '';
+      b.setAttribute('aria-label', rotulo(i, j) + (aberta ? L(`, a ${pos + 1}ª aberta`, `, opened ${pos + 1}${pos === 0 ? 'st' : pos === 1 ? 'nd' : pos === 2 ? 'rd' : 'th'}`) : ''));
+    });
+    let dT = '', dS = '';
+    def.ordem.slice(0, ate).forEach(([i, j], n) => {
+      const pt = `${j + 0.5} ${i + 0.5}`;
+      if (!n) { dT += `M${pt}`; return; }
+      const [pi, pj] = def.ordem[n - 1];
+      if (Math.abs(pi - i) + Math.abs(pj - j) === 1) dT += `L${pt}`;
+      else { dS += `M${pj + 0.5} ${pi + 0.5}L${pt}`; dT += `M${pt}`; }
+    });
+    trilha.setAttribute('d', dT); saltos.setAttribute('d', dS);
+    const lin = ate ? def.linhaPasso[ate - 1] : -1;
+    [...codigo.children].forEach((li, n) => { li.classList.toggle('atual', n === lin); if (n === lin) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    const d = ate < N ? def.ordem[ate][0] + def.ordem[ate][1] : -1;  // a faixa da gaveta que vem agora
+    // a faixa d em andamento só aparece depois do primeiro erro no passo (a dica do Octo vem no segundo)
+    if (def.rota === 'diagonal') celulas.forEach((b, n) => b.classList.toggle('gr-faixa', errosAqui >= 1 && Math.floor(n / C_) + n % C_ === d));
+    const trechos = () => {
+      if (!ate) return [L('nenhuma gaveta aberta ainda', 'no drawer opened yet')];
+      const [i, j] = def.ordem[ate - 1], nw = x => h('span', { class: 'gr-nw' }, x);
+      const out = [nw(`i = ${i}`), ' · ', nw(`j = ${j}`)];
+      if (def.rota === 'diagonal') out.push(' · ', nw(`d = i + j = ${i + j}`));
+      if (def.limites) { const [tp, bs, es, dr] = def.limites[ate - 1]; out.push(h('br'), nw(L(`topo = ${tp}`, `top = ${tp}`)), ' · ', nw(L(`base = ${bs}`, `bottom = ${bs}`)), ' · ', nw(L(`esq = ${es}`, `left = ${es}`)), ' · ', nw(L(`dir = ${dr}`, `right = ${dr}`))); }
+      return out;
+    };
+    limpar(vars).append(h('code', {}, trechos()));
+    limpar(faixa).append(lin >= 0 ? h('code', { class: 'gr-la-linha' }, pedacos(tx(def.pseudo[lin]).trim())) : null, h('code', { class: 'gr-la-vars' }, trechos()));
+    limpar(seq).append(L(`Abertas ${ate} de ${N}: `, `Opened ${ate} of ${N}: `), h('strong', {}, ate ? def.ordem.slice(0, ate).map(([i, j]) => `(${i},${j})`).join(' → ') : '—'));
+  }
+
+  function tocar(i, j) {
+    if (feita) return;
+    const pos = vez[`${i},${j}`];
+    celulas.forEach(c => c.classList.remove('gr-dica'));
+    if (pos < k) { ret.textContent = L(`A gaveta (${i},${j}) já foi aberta: cada uma, uma vez só.`, `Drawer (${i},${j}) is already open: each one only once.`); return; }
+    if (pos !== k) {
+      // o mesmo toque errado repetido (ou um duplo clique) conta uma vez só
+      if (ultimoErro !== `${k}:${i},${j}`) { som('erro'); ctx.aoErro?.(`grade:${def.rota}:${i},${j}`); errosAqui++; ultimoErro = `${k}:${i},${j}`; }
+      const [ci, cj] = def.ordem[k];
+      const regra = def.limites && def.limites[k][2] > 0 ? def.regraDentro : def.regra;  // na espiral, do segundo anel em diante
+      let msg = `${L(`Ainda não é a vez da (${i},${j}).`, `It's not (${i},${j})'s turn yet.`)} ${tx(regra)}`;
+      if (def.rota === 'diagonal') desenhar();
+      if (errosAqui >= 2) { celulas[ci * C_ + cj].classList.add('gr-dica'); msg += ' ' + L(`Octo acendeu de leve a próxima gaveta: a (${ci},${cj}).`, `Octo has dimly lit the next drawer: (${ci},${cj}).`); }
+      ret.textContent = msg;
+      return;
+    }
+    k++; errosAqui = 0; ultimoErro = null; som('passo');
+    if (k === N) {
+      feita = true; som('ok'); desenhar();
+      celulas.forEach(c => { c.setAttribute('aria-disabled', 'true'); });
+      limpar(ret).append(L(`Rota completa: ${N} aberturas, cada gaveta uma vez só. Esta rota custa `, `Route complete: ${N} openings, each drawer exactly once. This route costs `),
+        h('span', { class: 'gr-nw' }, L('O(L × C)', 'O(R × C)')), L(', como as outras.', ', like the others.'));
+      rever.hidden = false;
+      ctx.aoMeta();
+      return;
+    }
+    ret.textContent = L(`(${i},${j}) é a ${k}ª.`, `(${i},${j}) is number ${k}.`);
+    desenhar();
+  }
+
+  let revendo = false;
+  async function reverRota() {
+    if (revendo) return;
+    revendo = true; rever.setAttribute('aria-disabled', 'true');  // sem disabled: o foco fica no botão
+    ret.textContent = L('Revendo a rota…', 'Replaying the route…');
+    const parado = document.documentElement.classList.contains('sem-movimento');
+    if (!parado) for (let n = 0; n <= N; n++) { if (!raizEl.isConnected && n) break; desenhar(n); if (n) som('passo'); await espera(260); }
+    desenhar(N);
+    ret.textContent = L(`Rota revista. A ordem completa está em “Abertas ${N} de ${N}”.`, `Route replayed. The full order is under “Opened ${N} of ${N}”.`);
+    revendo = false; rever.removeAttribute('aria-disabled');
+  }
+
+  desenhar();
+  raizEl.append(
+    h('div', { class: 'gr-mesa' },
+      h('div', { class: 'gr-lado-parede', style: `--cols:${C_}` }, h('p', { class: 'gr-rota' }, h('span', { class: 'gr-tag' }, tx(def.nome)), ' ', `${L_} × ${C_}`), faixa, parede, ret),
+      h('div', { class: 'gr-lado-codigo' }, codigo, vars)),
+    seq, h('div', { class: 'acoes esq' }, rever));
+  return { el: raizEl, pronta: () => feita };
+}
+
+const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca, pilha, hash, barras, intercalar, percurso, mochila, grade };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {

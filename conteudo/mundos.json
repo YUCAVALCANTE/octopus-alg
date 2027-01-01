@@ -63,8 +63,8 @@
    "numero": "03",
    "nome": "Arrays",
    "competencia": {
-    "pt": "Vetores e índices a partir de zero; acesso direto; inserir e remover com deslocamentos; vetor dinâmico e capacidade; listas encadeadas e ponteiros.",
-    "en": "Arrays and zero-based indices; direct access; inserting and removing with shifts; dynamic arrays and capacity; linked lists and pointers."
+    "pt": "Vetores e índices a partir de zero; acesso direto; inserir e remover com deslocamentos; vetor dinâmico e capacidade; listas encadeadas e ponteiros; matrizes e os quatro percursos de uma grade.",
+    "en": "Arrays and zero-based indices; direct access; inserting and removing with shifts; dynamic arrays and capacity; linked lists and pointers; matrices and the four ways to traverse a grid."
    },
    "missao": {
     "pt": "Inserir, acessar e remover registros numa prateleira de gavetas, contando os deslocamentos, e decidir quando uma corrente de ponteiros sai mais barata.",
@@ -84,7 +84,8 @@
     "indices-comecam-em-zero",
     "inserir-e-remover",
     "vetor-dinamico",
-    "listas-encadeadas"
+    "listas-encadeadas",
+    "quatro-rotas-pela-grade"
    ],
    "desafio": "desafio-prateleira-e-corrente"
   },

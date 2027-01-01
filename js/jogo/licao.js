@@ -329,7 +329,8 @@ export function abrirLicao(def, raiz, opts = {}) {
     setTimeout(() => { if (octo.isConnected) vozDoBicho(); }, 1900); // depois da música, o bicho comemora
     anunciar(L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
-    aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
+    // sem próxima lição, o botão principal já volta ao mapa: não repetir o mesmo botão ao lado
+    if (opts.proxima) aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
     if (opts.proxima) botao(L('Próxima lição', 'Next lesson'), () => opts.proxima());
     else botao(L('Voltar ao mapa', 'Back to the map'), () => opts.aoSair?.());
   }

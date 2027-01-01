@@ -1,4 +1,4 @@
-// Octopus.alg · ponta a ponta: um navegador joga as 48 lições e os 12 desafios até o fim, com as respostas tiradas
+// Octopus.alg · ponta a ponta: um navegador joga as 49 lições e os 12 desafios até o fim, com as respostas tiradas
 // do próprio conteúdo, e confere: errar faz a pergunta voltar, XP e nível sobem, o mapa libera em ordem,
 // caderno, coleção, revisão, diagnóstico e certificado abrem, métricas não saem em localhost e o console fica limpo.
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
@@ -139,6 +139,8 @@ async function resolverBancada(ex) {
     }
   } else if (d.tipo === 'percurso') {
     for (const id of d.ordem) { await area.getByRole('button', { name: `Nó ${id}`, exact: true }).click(); await esperar(30); }
+  } else if (d.tipo === 'grade') {
+    for (const [i, j] of d.ordem) { await area.locator(`.gr-gaveta[data-i="${i}"][data-j="${j}"]`).click(); await esperar(20); }
   } else if (d.tipo === 'mochila') {
     let melhor = { v: -1, m: 0 };
     for (let m = 0; m < 1 << d.itens.length; m++) {
@@ -245,6 +247,26 @@ for (let g = 0; g < 10; g++) {
 }
 const st2 = await p2.evaluate(() => JSON.parse(localStorage.getItem('octopus-alg:v1')));
 ok(MUNDOS[0].licoes.every(id => st2.licoes[id]?.concluida), 'o diagnóstico não liberou o Mundo 01');
+// aluno antigo: tinha tudo antes da missão extra entrar; o curso não volta atrás e o certificado continua liberado
+const EXTRAS = IDS.filter(id => DEF[id].extra);
+ok(EXTRAS.length > 0, 'nenhuma lição marcada como extra');
+const p3 = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 900 } })).newPage();
+p3.on('pageerror', e => erros.push('PAGEERROR(antigo) ' + e.message));
+await p3.goto(`${BASE}?lang=pt`);
+await p3.evaluate(([ids, extras]) => {
+  const licoes = {}; ids.filter(id => !extras.includes(id)).forEach(id => { licoes[id] = { concluida: true, concluidaEm: Date.now() - 864e5, passo: 0 }; });
+  localStorage.setItem('octopus-alg:v1', JSON.stringify({ v: 1, ajustes: { idioma: 'pt', sons: false, metricas: false }, licoes, xp: 2000, dias: [], meta: { porSemana: 3 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: true }));
+}, [IDS, EXTRAS]);
+await p3.goto('about:blank'); await p3.goto(`${BASE}?lang=pt#/`); await p3.waitForSelector('.cartao-jornada');
+ok(await p3.locator('.faixa-cert').count() === 1, 'aluno antigo: sumiu o aviso do certificado');
+ok(await p3.locator('.cartao-jornada a[href="#/certificado"]').count() === 1, 'aluno antigo: a jornada voltou atrás em vez de mostrar o certificado');
+ok(await p3.locator(`.extra-nova a[href="#/licao/${EXTRAS[0]}"]`).count() === 1, 'aluno antigo: a missão nova não foi anunciada');
+ok(await p3.locator('.lista-mundos .mundo.aqui').count() === 0, 'aluno antigo: o mapa puxou o mergulho de volta para um mundo antigo');
+const desafio03 = MUNDOS.find(m => m.licoes.includes(EXTRAS[0])).desafio;
+ok(await p3.locator(`a[href="#/licao/${desafio03}"]`).count() === 1, 'aluno antigo: o desafio já feito ficou trancado');
+await p3.goto(`${BASE}?lang=pt#/certificado`); await p3.waitForTimeout(400);
+ok(await p3.locator('.certificado').count() === 1, 'aluno antigo: a tela do certificado recusou');
+
 // inglês
 await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.cartao-jornada');
 ok(/World 01/.test(await p.locator('.lista-mundos').textContent()), 'a versão em inglês não traduziu o mapa');

@@ -296,7 +296,7 @@ def pagina():
   <section class="faixa-numeros" aria-label="O jogo em números" data-pt-aria-label="O jogo em números" data-en-aria-label="The game in numbers">
     <ul>
       <li class="revela"><strong>12</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
-      <li class="revela"><strong>48</strong><span data-pt="aulas" data-en="lessons">aulas</span></li>
+      <li class="revela"><strong>49</strong><span data-pt="aulas" data-en="lessons">aulas</span></li>
       <li class="revela"><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
       <li class="revela"><strong>0</strong><span data-pt="linhas de código exigidas" data-en="lines of code required">linhas de código exigidas</span></li>
       <li class="revela"><strong>R$ 0</strong><span data-pt="para sempre" data-en="forever">para sempre</span></li>
