@@ -845,7 +845,7 @@ function grade(def, ctx) {
     trilha.setAttribute('d', dT); saltos.setAttribute('d', dS);
     const lin = ate ? def.linhaPasso[ate - 1] : -1;
     [...codigo.children].forEach((li, n) => { li.classList.toggle('atual', n === lin); if (n === lin) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-    if (ate) { const [i, j] = def.ordem[ate - 1]; limpar(vars).append(h('code', {}, `i = ${i} · j = ${j}${def.rota === 'diagonal' ? ` · d = i + j = ${i + j}` : ''}`)); }
+    if (ate) { const [i, j] = def.ordem[ate - 1]; limpar(vars).append(h('code', {}, h('span', { class: 'gr-nw' }, `i = ${i}`), ' · ', h('span', { class: 'gr-nw' }, `j = ${j}`), def.rota === 'diagonal' ? [' · ', h('span', { class: 'gr-nw' }, `d = i + j = ${i + j}`)] : null)); }
     else limpar(vars).append(h('code', {}, L('nenhuma gaveta aberta ainda', 'no drawer opened yet')));
     limpar(seq).append(L(`Abertas ${ate} de ${N}: `, `Opened ${ate} of ${N}: `), h('strong', {}, ate ? def.ordem.slice(0, ate).map(([i, j]) => `(${i},${j})`).join(' → ') : '—'));
   }
