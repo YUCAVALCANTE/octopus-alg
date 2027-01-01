@@ -381,7 +381,7 @@ html.alto-contraste .foco-lugar, html.alto-contraste .zona > .lugar { opacity: .
 .extra-nova { margin: .7rem 0 0; } .extra-nova a { color: var(--turq-tx); font-weight: 700; }
 
 /* faixa da diagonal acesa, linha atual do pseudocódigo repetida acima da grade no celular */
-.gr-gaveta.gr-faixa:not(.aberta) { background: linear-gradient(180deg, #1F4550 0%, #183844 62%, #122B35 100%); border-color: #3FB8AF; }
+.gr-gaveta.gr-faixa:not(.aberta) { background: #3A2A5C; border: 1.5px dashed #B9A6CC; }
 .gr-linha-atual { display: none; }
 @media (max-width: 640px) {
   .gr-linha-atual { display: grid; gap: .2rem; margin: 0 0 .5rem; padding: .45rem .65rem; border-radius: 12px; background: rgba(244,184,96,.14); border-left: 3px solid #F4B860; font-size: .82rem; }

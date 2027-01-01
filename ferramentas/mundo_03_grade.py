@@ -107,8 +107,8 @@ REGRA = {
 }
 
 
-REGRA_DENTRO = P("Termine este anel antes de entrar no próximo: → pelo topo, ↓ pela direita, ← pela base e ↑ pela esquerda, sempre dentro dos limites atuais.",
-                 "Finish this ring before moving into the next one: → along the top, ↓ down the right, ← along the bottom and ↑ up the left, always inside the current limits.")
+REGRA_DENTRO = P("Siga este anel na ordem: → pelo topo, ↓ pela direita, ← pela base e ↑ pela esquerda, dentro dos limites atuais. Só entre no próximo anel depois de fechar este.",
+                 "Follow this ring in order: → along the top, ↓ down the right, ← along the bottom and ↑ up the left, inside the current limits. Only move into the next ring once this one is closed.")
 
 
 def grade(rota, L, C):
@@ -253,8 +253,8 @@ l_grade = {
                "Worked example: top = 1, bottom = 0. The test “if top ≤ bottom” skips the bottom row, and the spiral ends with the 4 drawers, each once.")],
             P("A armadilha clássica da espiral: quando sobra uma linha só (ou uma coluna só), os dois últimos lados precisam de teste, senão repetem gavetas. Teste sempre com 1 linha e com 1 coluna.",
               "The classic spiral trap: when only one row (or one column) is left, the last two sides need a test, or they repeat drawers. Always test with 1 row and with 1 column."), quem="lia"),
-        banc(P("A espiral de novo, agora numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa. De olho nos quatro limites ao lado.",
-               "The spiral again, now on a grid with **4 rows and 5 columns**. It isn't square, and that matters. Keep an eye on the four limits alongside."),
+        banc(P("A espiral de novo, agora numa grade de **4 linhas e 5 colunas**. Não é quadrada, e isso importa. De olho nos quatro limites: topo, base, esq e dir.",
+               "The spiral again, now on a grid with **4 rows and 5 columns**. It isn't square, and that matters. Keep an eye on the four limits: top, bottom, left and right."),
              grade("espiral", 4, 5),
              [P("A borda tem 5 + 3 + 4 + 2 = 14 gavetas.", "The edge has 5 + 3 + 4 + 2 = 14 drawers."),
               P("Por dentro sobra uma grade de 2 linhas e 3 colunas: repita a regra nela.", "Inside, a grid of 2 rows and 3 columns is left: apply the rule to it."),

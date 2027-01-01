@@ -847,8 +847,9 @@ function grade(def, ctx) {
     trilha.setAttribute('d', dT); saltos.setAttribute('d', dS);
     const lin = ate ? def.linhaPasso[ate - 1] : -1;
     [...codigo.children].forEach((li, n) => { li.classList.toggle('atual', n === lin); if (n === lin) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-    const d = ate ? def.ordem[ate - 1][0] + def.ordem[ate - 1][1] : -1;
-    if (def.rota === 'diagonal') celulas.forEach((b, n) => b.classList.toggle('gr-faixa', Math.floor(n / C_) + n % C_ === d));
+    const d = ate < N ? def.ordem[ate][0] + def.ordem[ate][1] : -1;  // a faixa da gaveta que vem agora
+    // a faixa d em andamento só aparece depois do primeiro erro no passo (a dica do Octo vem no segundo)
+    if (def.rota === 'diagonal') celulas.forEach((b, n) => b.classList.toggle('gr-faixa', errosAqui >= 1 && Math.floor(n / C_) + n % C_ === d));
     const trechos = () => {
       if (!ate) return [L('nenhuma gaveta aberta ainda', 'no drawer opened yet')];
       const [i, j] = def.ordem[ate - 1], nw = x => h('span', { class: 'gr-nw' }, x);
@@ -873,6 +874,7 @@ function grade(def, ctx) {
       const [ci, cj] = def.ordem[k];
       const regra = def.limites && def.limites[k][2] > 0 ? def.regraDentro : def.regra;  // na espiral, do segundo anel em diante
       let msg = `${L(`Ainda não é a vez da (${i},${j}).`, `It's not (${i},${j})'s turn yet.`)} ${tx(regra)}`;
+      if (def.rota === 'diagonal') desenhar();
       if (errosAqui >= 2) { celulas[ci * C_ + cj].classList.add('gr-dica'); msg += ' ' + L(`Octo acendeu de leve a próxima gaveta: a (${ci},${cj}).`, `Octo has dimly lit the next drawer: (${ci},${cj}).`); }
       ret.textContent = msg;
       return;
@@ -899,7 +901,7 @@ function grade(def, ctx) {
     const parado = document.documentElement.classList.contains('sem-movimento');
     if (!parado) for (let n = 0; n <= N; n++) { if (!raizEl.isConnected && n) break; desenhar(n); if (n) som('passo'); await espera(260); }
     desenhar(N);
-    ret.textContent = L(`A rota inteira: ${def.ordem.map(([i, j]) => `(${i},${j})`).join(' → ')}.`, `The whole route: ${def.ordem.map(([i, j]) => `(${i},${j})`).join(' → ')}.`);
+    ret.textContent = L('Rota revista. A ordem completa está escrita logo abaixo.', 'Route replayed. The full order is written just below.');
     revendo = false; rever.removeAttribute('aria-disabled');
   }
 
