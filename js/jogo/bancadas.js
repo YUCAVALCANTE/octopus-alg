@@ -901,7 +901,7 @@ function grade(def, ctx) {
     const parado = document.documentElement.classList.contains('sem-movimento');
     if (!parado) for (let n = 0; n <= N; n++) { if (!raizEl.isConnected && n) break; desenhar(n); if (n) som('passo'); await espera(260); }
     desenhar(N);
-    ret.textContent = L('Rota revista. A ordem completa está escrita logo abaixo.', 'Route replayed. The full order is written just below.');
+    ret.textContent = L(`Rota revista. A ordem completa está em “Abertas ${N} de ${N}”.`, `Route replayed. The full order is under “Opened ${N} of ${N}”.`);
     revendo = false; rever.removeAttribute('aria-disabled');
   }
 
