@@ -806,8 +806,8 @@ function grade(def, ctx) {
   }
   const parede = h('div', { class: 'gr-parede', role: 'group', 'aria-label': L(`Parede de gavetas, ${L_} linhas por ${C_} colunas. Use as setas para andar e Enter para abrir.`, `Wall of drawers, ${L_} rows by ${C_} columns. Use the arrow keys to move and Enter to open.`),
     style: `grid-template-columns:repeat(${C_},1fr);aspect-ratio:${C_}/${L_}` }, svg, celulas);
-  // m[i][j] e cada atribuição "x ← …" não quebram no meio da linha
-  const pedacos = txt => txt.split(/(m\[[^\]]+\]\[[^\]]+\]|[\p{L}]+ ← [^;:]+)/u).map((p, n) => (n % 2 ? h('span', { class: 'gr-nw' }, p) : p)).filter(p => p !== '');
+  // m[i][j], cada atribuição "x ← …" e cada expressão (L − 1, esq ≤ dir, 0 ≤ j < C) não quebram no meio
+  const pedacos = txt => txt.split(/(m\[[^\]]+\]\[[^\]]+\]|[\p{L}]+ ← [^;:]+|[\p{L}\d]+(?: [−+≤<] [\p{L}\d]+)+)/u).map((p, n) => (n % 2 ? h('span', { class: 'gr-nw' }, p) : p)).filter(p => p !== '');
   const codigo = h('ol', { class: 'gr-codigo', 'aria-label': L('Pseudocódigo do percurso', 'Pseudocode of the route') }, def.pseudo.map(l => h('li', {}, h('code', {}, pedacos(tx(l))))));
   const vars = h('p', { class: 'gr-vars', 'aria-live': 'off' });
   const seq = h('p', { class: 'gr-seq' });
@@ -868,7 +868,8 @@ function grade(def, ctx) {
     if (k === N) {
       feita = true; som('ok'); desenhar();
       celulas.forEach(c => { c.setAttribute('aria-disabled', 'true'); });
-      ret.textContent = L(`Rota completa: ${N} aberturas, cada gaveta uma vez só. Esta rota custa O(L × C), como as outras.`, `Route complete: ${N} openings, each drawer exactly once. This route costs O(R × C), like the others.`);
+      limpar(ret).append(L(`Rota completa: ${N} aberturas, cada gaveta uma vez só. Esta rota custa `, `Route complete: ${N} openings, each drawer exactly once. This route costs `),
+        h('span', { class: 'gr-nw' }, L('O(L × C)', 'O(R × C)')), L(', como as outras.', ', like the others.'));
       rever.hidden = false;
       ctx.aoMeta();
       return;

@@ -76,6 +76,9 @@ const totalFeitas = () => C.ordem.filter(feita).length;
 const extra = id => !!C.licoes[id]?.extra;
 const liberada = id => { const i = C.ordem.indexOf(id); for (let k = i - 1; k >= 0; k--) if (!extra(C.ordem[k])) return feita(C.ordem[k]); return true; };
 const proxima = () => {
+  // quem já começou uma unidade exigida volta para ela
+  const comecada = C.ordem.find(id => !extra(id) && !feita(id) && (E.estado().licoes[id]?.passo || 0) > 0 && liberada(id));
+  if (comecada) return comecada;
   let frente = -1;
   C.ordem.forEach((id, k) => { if (!extra(id) && feita(id)) frente = k; });
   return C.ordem.find((id, k) => !feita(id) && (!extra(id) || k > frente)) || null;
@@ -344,7 +347,7 @@ function telaDiagnostico(alvo) {
       aoFim: ({ palco, botao }) => {
         const passou = certas >= Math.ceil(exs.length * 0.75);
         if (passou) {
-          const ids = jog.slice(0, k).flatMap(m => [...m.licoes, m.desafio]);
+          const ids = jog.slice(0, k).flatMap(m => [...m.licoes, m.desafio]).filter(id => !extra(id));  // o diagnóstico não mede as missões extra
           E.liberarPorDiagnostico(ids, alvo);
           E.ganharXP(10);
         }
@@ -383,7 +386,9 @@ function rota() {
     if (!liberada(id)) { location.replace('#/'); return; }
     if (entrouFoco) mergulho();
     const def = C.licoes[id], m = mundoDe(id);
-    const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
+    // depois de uma missão extra feita fora de hora, segue para onde o aluno realmente está, e não para o que ele já fez
+    const i = C.ordem.indexOf(id), seguinte = C.ordem[i + 1];
+    const prox = def.extra && (!seguinte || feita(seguinte)) ? proxima() : seguinte;
     document.title = `${tx(def.titulo)} · Octopus.alg`;
     encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), zona: Math.max(0, C.mundos.indexOf(m)), aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
   } else if (tela === 'revisao') {

@@ -661,8 +661,8 @@
     ],
     "certa": 2,
     "explica": {
-     "pt": "Ainda é a faixa d = 3: i = 1 dá j = 3 − 1 = 2. A m[1][3] é da faixa seguinte (1 + 3 = 4).",
-     "en": "It's still band d = 3: i = 1 gives j = 3 − 1 = 2. m[1][3] belongs to the next band (1 + 3 = 4)."
+     "pt": "Ainda é a faixa d = 3: i = 1 dá j = 3 − 1 = 2. A m[1][3] é da faixa seguinte (1 + 3 = 4). E m[0][4] não existe: a grade só tem as colunas 0 a 3.",
+     "en": "It's still band d = 3: i = 1 gives j = 3 − 1 = 2. m[1][3] belongs to the next band (1 + 3 = 4). And m[0][4] doesn't exist: the grid only has columns 0 to 3."
     }
    },
    "id": "quatro-rotas-pela-grade.3"
