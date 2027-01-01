@@ -247,6 +247,26 @@ for (let g = 0; g < 10; g++) {
 }
 const st2 = await p2.evaluate(() => JSON.parse(localStorage.getItem('octopus-alg:v1')));
 ok(MUNDOS[0].licoes.every(id => st2.licoes[id]?.concluida), 'o diagnóstico não liberou o Mundo 01');
+// aluno antigo: tinha tudo antes da missão extra entrar; o curso não volta atrás e o certificado continua liberado
+const EXTRAS = IDS.filter(id => DEF[id].extra);
+ok(EXTRAS.length > 0, 'nenhuma lição marcada como extra');
+const p3 = await (await b.newContext({ locale: 'pt-BR', viewport: { width: 1280, height: 900 } })).newPage();
+p3.on('pageerror', e => erros.push('PAGEERROR(antigo) ' + e.message));
+await p3.goto(`${BASE}?lang=pt`);
+await p3.evaluate(([ids, extras]) => {
+  const licoes = {}; ids.filter(id => !extras.includes(id)).forEach(id => { licoes[id] = { concluida: true, concluidaEm: Date.now() - 864e5, passo: 0 }; });
+  localStorage.setItem('octopus-alg:v1', JSON.stringify({ v: 1, ajustes: { idioma: 'pt', sons: false, metricas: false }, licoes, xp: 2000, dias: [], meta: { porSemana: 3 }, revisao: {}, revisoes: [], previsoes: [], diagnostico: null, antesVisto: true }));
+}, [IDS, EXTRAS]);
+await p3.goto('about:blank'); await p3.goto(`${BASE}?lang=pt#/`); await p3.waitForSelector('.cartao-jornada');
+ok(await p3.locator('.faixa-cert').count() === 1, 'aluno antigo: sumiu o aviso do certificado');
+ok(await p3.locator('.cartao-jornada a[href="#/certificado"]').count() === 1, 'aluno antigo: a jornada voltou atrás em vez de mostrar o certificado');
+ok(await p3.locator(`.extra-nova a[href="#/licao/${EXTRAS[0]}"]`).count() === 1, 'aluno antigo: a missão nova não foi anunciada');
+ok(await p3.locator('.lista-mundos .mundo.aqui').count() === 0, 'aluno antigo: o mapa puxou o mergulho de volta para um mundo antigo');
+const desafio03 = MUNDOS.find(m => m.licoes.includes(EXTRAS[0])).desafio;
+ok(await p3.locator(`a[href="#/licao/${desafio03}"]`).count() === 1, 'aluno antigo: o desafio já feito ficou trancado');
+await p3.goto(`${BASE}?lang=pt#/certificado`); await p3.waitForTimeout(400);
+ok(await p3.locator('.certificado').count() === 1, 'aluno antigo: a tela do certificado recusou');
+
 // inglês
 await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.cartao-jornada');
 ok(/World 01/.test(await p.locator('.lista-mundos').textContent()), 'a versão em inglês não traduziu o mapa');

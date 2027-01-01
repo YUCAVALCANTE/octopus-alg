@@ -101,9 +101,24 @@ def pagina(d, missoes):
     termos = [f'        <div class="termo"><dt>{e(c["termo"]["termo"]["pt"])}</dt><dd><p>{rico(c["termo"]["def"]["pt"])}</p></dd></div>'
               for c in d["cartoes"] if c.get("termo")]
     exemplos = [x for x in d["exercicios"] if len(x.get("pistas", [])) >= 3]
-    ex0 = exemplos[0] if exemplos else None
+    ex0 = d["exercicios"][s["exemplo"]] if "exemplo" in s else (exemplos[0] if exemplos else None)
     exemplo = (f'      <p>{rico(ex0["pergunta"]["pt"])}</p>\n      <p>{rico(ex0["pistas"][-1]["pt"])}</p>\n'
                f'      <p class="conclusao">{rico(ex0["explicacao"]["pt"])}</p>') if ex0 else ""
+    # seções a mais que a lição pede na aula aberta (seo.extra): texto, tabela e pseudocódigo
+    extras = []
+    for k, x in enumerate(s.get("extra", [])):
+        partes = [f'      <h2 id="t-extra{k}">{e(x["titulo"]["pt"])}</h2>']
+        if x.get("texto"):
+            partes.append(f'      <p>{rico(x["texto"]["pt"])}</p>')
+        if x.get("tabela"):
+            t = x["tabela"]
+            partes.append('      <div class="tabela-rola" tabindex="0" role="region" aria-labelledby="t-extra%d"><table class="tabela">\n        <thead><tr>%s</tr></thead>\n        <tbody>%s</tbody>\n      </table></div>' % (
+                k, "".join(f'<th scope="col">{e(c)}</th>' for c in t["cab"]),
+                "".join("<tr>" + "".join((f'<th scope="row">{e(c)}</th>' if i == 0 else f"<td>{e(c)}</td>") for i, c in enumerate(l)) + "</tr>" for l in t["linhas"])))
+        if x.get("codigo"):
+            partes.append('      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>' + "\n".join(e(c["pt"]) for c in x["codigo"]) + "</code></pre>")
+        extras.append(f'    <section aria-labelledby="t-extra{k}">\n' + "\n".join(partes) + "\n    </section>\n")
+    extras = "\n".join(extras)
     mundo = d["_mundo"]
     jogar = f'../../#/licao/{d["id"]}'
     return f'''<!doctype html>
@@ -126,7 +141,7 @@ def pagina(d, missoes):
 <meta property="og:image" content="{URL}img/og.png">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../css/aula.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
 <script type="application/ld+json">
 {json_ld(d)}
 </script>
@@ -161,6 +176,7 @@ def pagina(d, missoes):
       </dl>
     </section>
 
+{extras}
     <section aria-labelledby="t-ex">
       <h2 id="t-ex">Exemplo resolvido</h2>
 {exemplo}

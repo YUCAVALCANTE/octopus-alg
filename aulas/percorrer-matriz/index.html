@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Como percorrer uma matriz: linha a linha, em cobra, na diagonal e em espiral (aula grátis) · Octopus.alg</title>
-<meta name="description" content="Aprenda os quatro percursos clássicos de uma matriz (linha a linha, zigue-zague, diagonal e espiral), com a ordem das casas acendendo, o pseudocódigo de cada um e as armadilhas que caem em entrevistas.">
+<meta name="description" content="Aprenda os quatro percursos clássicos de uma matriz (linha a linha, em cobra, na diagonal e em espiral), com a ordem de cada um numa grade 3 × 4, o pseudocódigo, o custo O(L × C) e a armadilha da espiral que cai em entrevistas.">
 <link rel="canonical" href="https://yucavalcante.com/octopus-alg/aulas/percorrer-matriz/">
 <meta name="theme-color" content="#3A1F4A">
 <link rel="icon" href="../../img/favicon-48.png" type="image/png">
@@ -13,19 +13,19 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Como percorrer uma matriz: linha a linha, em cobra, na diagonal e em espiral (aula grátis)">
-<meta property="og:description" content="Aprenda os quatro percursos clássicos de uma matriz (linha a linha, zigue-zague, diagonal e espiral), com a ordem das casas acendendo, o pseudocódigo de cada um e as armadilhas que caem em entrevistas.">
+<meta property="og:description" content="Aprenda os quatro percursos clássicos de uma matriz (linha a linha, em cobra, na diagonal e em espiral), com a ordem de cada um numa grade 3 × 4, o pseudocódigo, o custo O(L × C) e a armadilha da espiral que cai em entrevistas.">
 <meta property="og:url" content="https://yucavalcante.com/octopus-alg/aulas/percorrer-matriz/">
 <meta property="og:image" content="https://yucavalcante.com/octopus-alg/img/og.png">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../css/aula.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=2">
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "Como percorrer uma matriz: linha a linha, em cobra, na diagonal e em espiral (aula grátis)",
-  "description": "Aprenda os quatro percursos clássicos de uma matriz (linha a linha, zigue-zague, diagonal e espiral), com a ordem das casas acendendo, o pseudocódigo de cada um e as armadilhas que caem em entrevistas.",
+  "description": "Aprenda os quatro percursos clássicos de uma matriz (linha a linha, em cobra, na diagonal e em espiral), com a ordem de cada um numa grade 3 × 4, o pseudocódigo, o custo O(L × C) e a armadilha da espiral que cai em entrevistas.",
   "url": "https://yucavalcante.com/octopus-alg/aulas/percorrer-matriz/",
   "inLanguage": "pt-BR",
   "isAccessibleForFree": true,
@@ -93,7 +93,7 @@
     <nav class="trilha" aria-label="Você está em"><a href="../../">Octopus.alg</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Arrays</span></a></nav>
     <p class="rotulo">Aula grátis · Mundo 03 · Vetores</p>
     <h1>Como percorrer uma matriz: linha a linha, em cobra, na diagonal e em espiral (aula grátis)</h1>
-    <p class="lead">Aprenda os quatro percursos clássicos de uma matriz (linha a linha, zigue-zague, diagonal e espiral), com a ordem das casas acendendo, o pseudocódigo de cada um e as armadilhas que caem em entrevistas.</p>
+    <p class="lead">Aprenda os quatro percursos clássicos de uma matriz (linha a linha, em cobra, na diagonal e em espiral), com a ordem de cada um numa grade 3 × 4, o pseudocódigo, o custo O(L × C) e a armadilha da espiral que cai em entrevistas.</p>
     <p><a class="cta" href="../../#/licao/quatro-rotas-pela-grade">Praticar esta aula jogando: “Quatro rotas pela mesma grade”</a></p>
 
     <section aria-labelledby="t-ideia">
@@ -116,11 +116,54 @@
       </dl>
     </section>
 
+    <section aria-labelledby="t-extra0">
+      <h2 id="t-extra0">As quatro ordens numa grade 3 × 4</h2>
+      <p>Gavetas numeradas de 1 a 12, da esquerda para a direita e de cima para baixo. Todas as rotas abrem as 12, cada uma uma vez: só a ordem muda.</p>
+      <div class="tabela-rola" tabindex="0" role="region" aria-labelledby="t-extra0"><table class="tabela">
+        <thead><tr><th scope="col">Percurso</th><th scope="col">Ordem das gavetas</th></tr></thead>
+        <tbody><tr><th scope="row">Linha a linha</th><td>1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12</td></tr><tr><th scope="row">Em cobra</th><td>1, 2, 3, 4, 8, 7, 6, 5, 9, 10, 11, 12</td></tr><tr><th scope="row">Na diagonal</th><td>1, 2, 5, 3, 6, 9, 4, 7, 10, 8, 11, 12</td></tr><tr><th scope="row">Em espiral</th><td>1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section aria-labelledby="t-extra1">
+      <h2 id="t-extra1">Pseudocódigo: linha a linha</h2>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>para i de 0 até L − 1:
+  para j de 0 até C − 1:
+    abrir m[i][j]</code></pre>
+    </section>
+
+    <section aria-labelledby="t-extra2">
+      <h2 id="t-extra2">Pseudocódigo: em cobra</h2>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>para i de 0 até L − 1:
+  se i é par:
+    para j de 0 até C − 1: abrir m[i][j]
+  senão:
+    para j de C − 1 até 0: abrir m[i][j]</code></pre>
+    </section>
+
+    <section aria-labelledby="t-extra3">
+      <h2 id="t-extra3">Pseudocódigo: na diagonal</h2>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>para d de 0 até L + C − 2:
+  para i de 0 até L − 1:
+    j ← d − i
+    se 0 ≤ j &lt; C: abrir m[i][j]</code></pre>
+    </section>
+
+    <section aria-labelledby="t-extra4">
+      <h2 id="t-extra4">Pseudocódigo: em espiral</h2>
+      <pre class="pseudo" tabindex="0" aria-label="Pseudocódigo"><code>topo ← 0; base ← L − 1; esq ← 0; dir ← C − 1
+enquanto topo ≤ base e esq ≤ dir:
+  → linha topo, de esq até dir; topo ← topo + 1
+  ↓ coluna dir, de topo até base; dir ← dir − 1
+  se topo ≤ base: ← linha base, de dir até esq; base ← base − 1
+  se esq ≤ dir: ↑ coluna esq, de base até topo; esq ← esq + 1</code></pre>
+    </section>
+
     <section aria-labelledby="t-ex">
       <h2 id="t-ex">Exemplo resolvido</h2>
-      <p>Abra as gavetas <strong>linha a linha</strong>. Toque na próxima gaveta; a linha do pseudocódigo acende ao lado.</p>
-      <p>Exemplo resolvido: (0,0) (0,1) (0,2) (0,3), depois (1,0) (1,1)…, até (2,3).</p>
-      <p class="conclusao">Linha a linha: o laço de fora escolhe a linha, o de dentro anda pelas colunas. É a ordem em que se lê um texto.</p>
+      <p>Lia rodou a espiral numa grade de <strong>1 linha com 4 gavetas</strong>: (0,0) (0,1) (0,2) (0,3)… e o programa dela continuou voltando por (0,2) (0,1) (0,0). O que faltou?</p>
+      <p>Exemplo resolvido: topo = 1, base = 0. O teste “se topo ≤ base” pula a volta pela base, e a espiral acaba com as 4 gavetas, cada uma uma vez.</p>
+      <p class="conclusao">A armadilha clássica da espiral: quando sobra uma linha só (ou uma coluna só), os dois últimos lados precisam de teste, senão repetem gavetas. Teste sempre com 1 linha e com 1 coluna.</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
@@ -137,7 +180,7 @@
     <details class="em-ingles" lang="en">
       <summary>In English: How to traverse a matrix: row by row, snake, diagonal and spiral (free lesson)</summary>
       <div>
-        <p>Learn the four classic matrix traversals (row by row, zigzag, diagonal and spiral), with the cells lighting up in order, the pseudocode for each and the traps that come up in interviews.</p>
+        <p>Learn the four classic matrix traversals (row by row, snake, diagonal and spiral), with the order of each on a 3 × 4 grid, the pseudocode, the O(R × C) cost and the spiral trap that comes up in interviews.</p>
         <p>One wall of the archive has drawers in <strong>rows and columns</strong>: it&#x27;s a <strong>matrix</strong>, an array of arrays. Drawer <strong>m[i][j]</strong> sits in row <strong>i</strong> and column <strong>j</strong>, both counted from 0. A matrix with R rows and C columns has <strong>R × C</strong> drawers.</p>
         <p>Octo has to open <strong>all</strong> of them, each <strong>exactly once</strong>. The most common way is <strong>row by row</strong>. The <strong>snake</strong> does the same, but comes back along the next row instead of jumping back to the left.</p>
         <p>On the <strong>diagonal</strong>, drawers where <strong>i + j</strong> gives the same number form a slanted band: first i + j = 0, then 1, 2… On the <strong>spiral</strong>, Octo goes round the edge clockwise and, after each side, shrinks one of the four limits (top, right, bottom, left).</p>

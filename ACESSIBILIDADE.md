@@ -71,7 +71,7 @@ Seis bancadas novas, todas operáveis só com teclado e com texto equivalente pa
 - **Percurso (árvores e grafos)**: os nós são botões HTML sobre o desenho (o SVG das ligações é decorativo); “Ligações em texto” lista os vizinhos de cada nó, com pesos; a ordem já tocada fica escrita.
 - **Mochila**: caixas de seleção nativas; peso e valor somados em texto, com aviso quando passa da capacidade.
 
-O axe (WCAG 2.2 AA) passou com 0 problemas também nessas bancadas, em computador e celular (testes/acessibilidade.mjs agora abre uma lição de cada tipo). O teste de ponta a ponta (testes/jogo.mjs) joga as 60 lições e desafios até o fim.
+O axe (WCAG 2.2 AA) passou com 0 problemas também nessas bancadas, em computador e celular (testes/acessibilidade.mjs agora abre uma lição de cada tipo). O teste de ponta a ponta (testes/jogo.mjs) joga todas as lições e desafios até o fim (61 desde a missão das quatro rotas).
 
 ## Octópolis, o nível avançado (25/12/2026)
 
@@ -98,3 +98,10 @@ python3 -m http.server 8765
 npm i --no-save playwright axe-core
 node testes/acessibilidade.mjs http://localhost:8765/
 ```
+
+## Missão das quatro rotas (bancada da grade, 01/01/2027)
+
+- Cada gaveta é um botão com nome completo (“Gaveta linha 1, coluna 2, a 6ª aberta”); as setas andam pela parede (Home e End vão ao começo e ao fim da linha) e Enter ou Espaço abre.
+- A ordem aparece em número na gaveta e em texto embaixo, não só na luz; a linha do pseudocódigo em destaque tem `aria-current`.
+- Depois de dois toques errados, a dica diz em texto qual é a próxima gaveta, além de acendê-la.
+- “Rever a rota” não tira o foco do botão e, com movimento reduzido, mostra a rota inteira de uma vez.

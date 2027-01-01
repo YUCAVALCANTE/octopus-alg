@@ -1,4 +1,4 @@
-// Octopus.alg: certificado dos 12 mundos (60 das 61 lições e desafios; o mínimo não sobe com lições novas), com código de validação e QR pela base comum do hub
+// Octopus.alg: certificado dos 12 mundos (as 60 lições e desafios exigidos; missões extra não entram no mínimo), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla OAL, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
@@ -9,7 +9,9 @@ import { calcularConquistas, seloSVG } from './conquistas.js';
 
 // Igual ao mínimo de certificado_cursos no banco (supabase/esquema.sql); gerar_conteudo.py --conferir confere os dois.
 export const MINIMO = 60;
-export const cursoCompleto = C => C.ordem.filter(id => E.estado().licoes[id]?.concluida).length >= Math.min(MINIMO, C.ordem.length);
+// As lições marcadas "extra" (acréscimos depois do lançamento) contam no progresso, mas não são exigidas.
+export const obrigatorias = C => C.ordem.filter(id => !C.licoes[id]?.extra);
+export const cursoCompleto = C => obrigatorias(C).every(id => E.estado().licoes[id]?.concluida);
 const dataLonga = ms => new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ms));
 
 const MOTIVOS = {
@@ -21,8 +23,9 @@ const MOTIVOS = {
 
 export function telaCertificado(C, raiz) {
   const st = E.estado();
-  const total = C.ordem.length;
-  const feitas = C.ordem.filter(id => st.licoes[id]?.concluida).length;
+  const exigidas = obrigatorias(C);
+  const total = exigidas.length;
+  const feitas = exigidas.filter(id => st.licoes[id]?.concluida).length;
   const voltar = h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa'));
   const titulo = L('Certificado', 'Certificate');
 
@@ -35,7 +38,7 @@ export function telaCertificado(C, raiz) {
     return;
   }
 
-  const quando = Math.max(...C.ordem.map(id => st.licoes[id].concluidaEm || Date.now()));
+  const quando = Math.max(...exigidas.map(id => st.licoes[id]?.concluidaEm || Date.now()));
   const nomeTxt = h('span', { class: 'cert-nome' });
   const nomeAtual = () => (st.ajustes.nome?.trim() || nomeUsuario() || '').slice(0, 80);
   const pintarNome = () => { nomeTxt.textContent = st.certificado?.nome || nomeAtual() || L('(seu nome)', '(your name)'); };
@@ -98,7 +101,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-marca' }, 'Code Fauna · Octopus.alg'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu os 12 mundos de Octopus.alg · Algoritmos e estruturas de dados: rastrear e provar algoritmos, medir custo com o O grande, vetores e matrizes, listas, pilhas, filas e tabelas hash, ordenação, recursão, árvores, heaps e grafos (BFS, DFS e Dijkstra), e estratégias gulosas, programação dinâmica e backtracking.`, `completed the 12 worlds of Octopus.alg · Algorithms and data structures: tracing and proving algorithms, measuring cost with Big O, arrays and matrices, lists, stacks, queues and hash tables, sorting, recursion, trees, heaps and graphs (BFS, DFS and Dijkstra), and greedy strategies, dynamic programming and backtracking.`)),
+      L(`concluiu os 12 mundos de Octopus.alg · Algoritmos e estruturas de dados: rastrear e provar algoritmos, medir custo com o O grande, vetores, listas, pilhas, filas e tabelas hash, ordenação, recursão, árvores, heaps e grafos (BFS, DFS e Dijkstra), e estratégias gulosas, programação dinâmica e backtracking.`, `completed the 12 worlds of Octopus.alg · Algorithms and data structures: tracing and proving algorithms, measuring cost with Big O, arrays, lists, stacks, queues and hash tables, sorting, recursion, trees, heaps and graphs (BFS, DFS and Dijkstra), and greedy strategies, dynamic programming and backtracking.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.titulo)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

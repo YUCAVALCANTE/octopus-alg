@@ -20,7 +20,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DEST = RAIZ / "conteudo"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conteudo import ATOS  # noqa: E402  (os 12 mundos e as 48 aulas da ementa)
+from conteudo import ATOS  # noqa: E402  (os 12 mundos e as aulas da ementa)
 
 
 from licao_base import *  # noqa: E402,F401,F403  (P, op, cartao, esc, num, banc, prev, erro, linhas, passo, rastros)
@@ -1039,7 +1039,8 @@ TODAS = [x for no in LICOES for x in LICOES[no] + [DESAFIOS[no]]]
 # Mínimo do certificado: fica em 60 mesmo com lições novas (decisão 0053 do hub). Quem já tinha os 60 continua
 # com direito ao certificado; as lições que entram depois contam, mas não são obrigatórias.
 MINIMO_CERTIFICADO = 60
-assert len(TODAS) >= MINIMO_CERTIFICADO
+# as lições marcadas "extra" (acréscimos) não entram na conta: o certificado exige todas as outras
+assert sum(not u.get("extra") for u in TODAS) == MINIMO_CERTIFICADO
 
 
 def conferir_conteudo():

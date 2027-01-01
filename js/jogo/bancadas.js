@@ -789,12 +789,14 @@ function mochila(def, ctx) {
 // =====================================================================
 function grade(def, ctx) {
   const L_ = def.linhas, C_ = def.colunas, N = L_ * C_;
-  let k = 0, feita = false, errosAqui = 0, foco = 0;
+  let k = 0, feita = false, errosAqui = 0, foco = 0, ultimoErro = null;
   const vez = {};  // "i,j" -> posição na ordem (0…N−1)
   def.ordem.forEach(([i, j], n) => { vez[`${i},${j}`] = n; });
   const rotulo = (i, j) => L(`Gaveta linha ${i}, coluna ${j}`, `Drawer row ${i}, column ${j}`);
-  const trilha = s('polyline', { class: 'gr-trilha', points: '', 'vector-effect': 'non-scaling-stroke' });
-  const svg = s('svg', { class: 'gr-svg', viewBox: `0 0 ${C_} ${L_}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }, trilha);
+  // o rastro liga as gavetas vizinhas; os saltos (linha a linha, diagonal) ficam tracejados e apagados
+  const trilha = s('path', { class: 'gr-trilha', d: '', 'vector-effect': 'non-scaling-stroke' });
+  const saltos = s('path', { class: 'gr-salto', d: '', 'vector-effect': 'non-scaling-stroke' });
+  const svg = s('svg', { class: 'gr-svg', viewBox: `0 0 ${C_} ${L_}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }, saltos, trilha);
   const celulas = [];
   for (let i = 0; i < L_; i++) for (let j = 0; j < C_; j++) {
     const b = h('button', { type: 'button', class: 'gr-gaveta', tabindex: i + j === 0 ? '0' : '-1', 'data-i': i, 'data-j': j,
@@ -804,11 +806,14 @@ function grade(def, ctx) {
   }
   const parede = h('div', { class: 'gr-parede', role: 'group', 'aria-label': L(`Parede de gavetas, ${L_} linhas por ${C_} colunas. Use as setas para andar e Enter para abrir.`, `Wall of drawers, ${L_} rows by ${C_} columns. Use the arrow keys to move and Enter to open.`),
     style: `grid-template-columns:repeat(${C_},1fr);aspect-ratio:${C_}/${L_}` }, svg, celulas);
-  const codigo = h('ol', { class: 'gr-codigo', 'aria-label': L('Pseudocódigo do percurso', 'Pseudocode of the route') }, def.pseudo.map(l => h('li', {}, h('code', {}, tx(l)))));
+  // m[i][j] e cada atribuição "x ← …" não quebram no meio da linha
+  const pedacos = txt => txt.split(/(m\[[^\]]+\]\[[^\]]+\]|[\p{L}]+ ← [^;:]+)/u).map((p, n) => (n % 2 ? h('span', { class: 'gr-nw' }, p) : p)).filter(p => p !== '');
+  const codigo = h('ol', { class: 'gr-codigo', 'aria-label': L('Pseudocódigo do percurso', 'Pseudocode of the route') }, def.pseudo.map(l => h('li', {}, h('code', {}, pedacos(tx(l))))));
   const vars = h('p', { class: 'gr-vars', 'aria-live': 'off' });
   const seq = h('p', { class: 'gr-seq' });
   const ret = h('p', { class: 'small', 'aria-live': 'polite' });
   const rever = h('button', { type: 'button', class: 'btn alt gr-rever', hidden: true, onclick: () => reverRota() }, L('Rever a rota', 'Replay the route'));
+  const raizEl = h('div', { class: 'bancada-grade' });
 
   function mover(e, i, j) {
     const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
@@ -827,9 +832,17 @@ function grade(def, ctx) {
       b.classList.toggle('aberta', aberta);
       b.classList.toggle('ultima', aberta && pos === ate - 1);
       b.querySelector('.gr-num').textContent = aberta ? String(pos + 1) : '';
-      b.setAttribute('aria-label', rotulo(i, j) + (aberta ? L(`, aberta em ${pos + 1}º`, `, opened as number ${pos + 1}`) : ''));
+      b.setAttribute('aria-label', rotulo(i, j) + (aberta ? L(`, a ${pos + 1}ª aberta`, `, opened ${pos + 1}${pos === 0 ? 'st' : pos === 1 ? 'nd' : pos === 2 ? 'rd' : 'th'}`) : ''));
     });
-    trilha.setAttribute('points', def.ordem.slice(0, ate).map(([i, j]) => `${j + 0.5},${i + 0.5}`).join(' '));
+    let dT = '', dS = '';
+    def.ordem.slice(0, ate).forEach(([i, j], n) => {
+      const pt = `${j + 0.5} ${i + 0.5}`;
+      if (!n) { dT += `M${pt}`; return; }
+      const [pi, pj] = def.ordem[n - 1];
+      if (Math.abs(pi - i) + Math.abs(pj - j) === 1) dT += `L${pt}`;
+      else { dS += `M${pj + 0.5} ${pi + 0.5}L${pt}`; dT += `M${pt}`; }
+    });
+    trilha.setAttribute('d', dT); saltos.setAttribute('d', dS);
     const lin = ate ? def.linhaPasso[ate - 1] : -1;
     [...codigo.children].forEach((li, n) => { li.classList.toggle('atual', n === lin); if (n === lin) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     if (ate) { const [i, j] = def.ordem[ate - 1]; limpar(vars).append(h('code', {}, `i = ${i} · j = ${j}${def.rota === 'diagonal' ? ` · d = i + j = ${i + j}` : ''}`)); }
@@ -843,19 +856,19 @@ function grade(def, ctx) {
     celulas.forEach(c => c.classList.remove('gr-dica'));
     if (pos < k) { ret.textContent = L(`A gaveta (${i},${j}) já foi aberta: cada uma, uma vez só.`, `Drawer (${i},${j}) is already open: each one only once.`); return; }
     if (pos !== k) {
-      som('erro'); ctx.aoErro?.(`grade:${def.rota}:${i},${j}`);
-      errosAqui++;
+      // o mesmo toque errado repetido (ou um duplo clique) conta uma vez só
+      if (ultimoErro !== `${k}:${i},${j}`) { som('erro'); ctx.aoErro?.(`grade:${def.rota}:${i},${j}`); errosAqui++; ultimoErro = `${k}:${i},${j}`; }
       const [ci, cj] = def.ordem[k];
       let msg = `${L(`Ainda não é a vez da (${i},${j}).`, `It's not (${i},${j})'s turn yet.`)} ${tx(def.regra)}`;
-      if (errosAqui >= 2) { celulas[ci * C_ + cj].classList.add('gr-dica'); msg += ' ' + L('Octo acendeu de leve a próxima gaveta.', 'Octo has dimly lit the next drawer.'); }
+      if (errosAqui >= 2) { celulas[ci * C_ + cj].classList.add('gr-dica'); msg += ' ' + L(`Octo acendeu de leve a próxima gaveta: a (${ci},${cj}).`, `Octo has dimly lit the next drawer: (${ci},${cj}).`); }
       ret.textContent = msg;
       return;
     }
-    k++; errosAqui = 0; som('passo');
+    k++; errosAqui = 0; ultimoErro = null; som('passo');
     if (k === N) {
       feita = true; som('ok'); desenhar();
       celulas.forEach(c => { c.setAttribute('aria-disabled', 'true'); });
-      ret.textContent = L(`Rota completa: ${N} aberturas, cada gaveta uma vez só. ${tx(def.nome)} custa O(L × C), como as outras rotas.`, `Route complete: ${N} openings, each drawer exactly once. ${tx(def.nome)} costs O(R × C), like the other routes.`);
+      ret.textContent = L(`Rota completa: ${N} aberturas, cada gaveta uma vez só. Esta rota custa O(L × C), como as outras.`, `Route complete: ${N} openings, each drawer exactly once. This route costs O(R × C), like the others.`);
       rever.hidden = false;
       ctx.aoMeta();
       return;
@@ -867,20 +880,21 @@ function grade(def, ctx) {
   let revendo = false;
   async function reverRota() {
     if (revendo) return;
-    revendo = true; rever.disabled = true;
+    revendo = true; rever.setAttribute('aria-disabled', 'true');  // sem disabled: o foco fica no botão
     const parado = document.documentElement.classList.contains('sem-movimento');
-    if (!parado) for (let n = 0; n <= N; n++) { desenhar(n); if (n) som('passo'); await espera(260); }
+    if (!parado) for (let n = 0; n <= N; n++) { if (!raizEl.isConnected && n) break; desenhar(n); if (n) som('passo'); await espera(260); }
     desenhar(N);
     ret.textContent = L(`A rota inteira: ${def.ordem.map(([i, j]) => `(${i},${j})`).join(' → ')}.`, `The whole route: ${def.ordem.map(([i, j]) => `(${i},${j})`).join(' → ')}.`);
-    revendo = false; rever.disabled = false;
+    revendo = false; rever.removeAttribute('aria-disabled');
   }
 
   desenhar();
-  return { el: h('div', { class: 'bancada-grade' },
+  raizEl.append(
     h('div', { class: 'gr-mesa' },
-      h('div', { class: 'gr-lado-parede', style: `--cols:${C_}` }, h('p', { class: 'gr-rota' }, h('span', { class: 'gr-tag' }, tx(def.nome)), ' ', L(`${L_} × ${C_}`, `${L_} × ${C_}`)), parede),
+      h('div', { class: 'gr-lado-parede', style: `--cols:${C_}` }, h('p', { class: 'gr-rota' }, h('span', { class: 'gr-tag' }, tx(def.nome)), ' ', `${L_} × ${C_}`), parede, ret),
       h('div', { class: 'gr-lado-codigo' }, codigo, vars)),
-    seq, h('div', { class: 'acoes esq' }, rever), ret), pronta: () => feita };
+    seq, h('div', { class: 'acoes esq' }, rever));
+  return { el: raizEl, pronta: () => feita };
 }
 
 const TIPOS = { tabela, classificar, ordenar, rastrear, contar, crescimento, vetor, lista, busca, pilha, hash, barras, intercalar, percurso, mochila, grade };
