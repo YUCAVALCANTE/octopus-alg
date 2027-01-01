@@ -553,3 +553,17 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
 /* o Octo nada de um mundo para o outro */
 .zona.aqui { z-index: 3; } .zona:has(> .andando) { overflow: visible; }
 .octo-aqui .octo-nadando { pointer-events: auto; }
+
+/* conquista nova: o selo gruda como ventosa: aperta, é puxado, não solta e assenta; uma vez só */
+.conq-nova-item > :first-child { animation: ventosa-gruda 0.9s ease-in-out 0.35s both; transform-origin: 50% 100%; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes ventosa-gruda { 0% { opacity: 0; transform: scale(1.5); } 30% { opacity: 1; transform: scale(1.14, .84); } 44% { transform: scale(1.14, .84); } 64% { transform: scale(.84, 1.24); } 78% { transform: scale(1.06, .94); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
+
+/* o topo e a barra de baixo são fixos: quem é levado até a tela para longe dos dois */
+.foco .previsao-ret { scroll-margin-top: 84px; }
+.foco .pista { scroll-margin: 84px 0 210px; }
+/* o bicho que se inclina na beirada não pode alargar a página */
+.foco { overflow-x: clip; }

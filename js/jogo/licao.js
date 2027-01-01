@@ -144,7 +144,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       if (nPista >= pistas.length) return;
       const ult = nPista === pistas.length - 1;
       pistasEl.append(h('div', { class: `pista ${ult ? 'pista-exemplo' : ''}` }, h('p', { class: 'pista-rot' }, ult ? L('Exemplo resolvido', 'Worked example') : L(`Pista ${nPista + 1}`, `Hint ${nPista + 1}`)), rico(pistas[nPista])));
-      nPista++; pistasUsadas++; som('clique');
+      nPista++; pistasUsadas++; som('clique'); levar(pistasEl.lastElementChild, 'nearest');
       btnPista.textContent = L(`Ver pista (${nPista}/${pistas.length})`, `Show hint (${nPista}/${pistas.length})`);
       btnPista.disabled = nPista >= pistas.length;
       ev('resposta', { licao: def.id, exercicio: ex.id, detalhe: `pista${nPista}` });
@@ -286,11 +286,14 @@ export function abrirLicao(def, raiz, opts = {}) {
             ' ', rico(p.explica, 'span')));
           som(certa ? 'ok' : 'passo');
           montarBancada();
-          corpo.querySelector('.bancada')?.scrollIntoView({ behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth', block: 'start' });
+          levar(caixa.querySelector('.previsao-ret'), 'start'); // primeiro o retorno da previsão; a bancada vem logo abaixo
         }, { desligado: true });
       } else montarBancada();
     }
   }
+
+  // rola a página até o elemento; as margens do CSS descontam o topo e a barra de baixo, que são fixos
+  const levar = (el, block) => el?.scrollIntoView({ behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth', block });
 
   function repetirDepois(passo) {
     if (passo.repetida || revisao) return;
